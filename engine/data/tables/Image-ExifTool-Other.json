@@ -1,0 +1,20 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Other",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Other::PFM": {
+   "ByteOrder": {"PrintConv": "$val > 0 ? \"Big-endian\" : \"Little-endian\""},
+   "ColorSpace": {"PrintConv": {"PF": "RGB", "Pf": "Monochrome"}},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "ImageHeight": {},
+   "ImageWidth": {},
+   "NOTES": "\n        Tags extracted from Portable FloatMap images. See\n        L<http://www.pauldebevec.com/Research/HDR/PFM/> for the specification.\n    ",
+   "VARS": {"ID_FMT": "none"}
+  },
+  "$Image::ExifTool::Other::VERSION": "1.00"
+ }
+}

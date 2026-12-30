@@ -162,7 +162,6 @@ fn files_of_other_types_are_unsupported() {
         ),
         ("dv.jpg", at(100, b"\x1f\x07\0\x3f", 12000), "DV file"),
         ("seven.jpg", at(0, b"7z\xbc\xaf\x27\x1c", 99), "7z"),
-        ("map.jpg", at(0, b"PF\n12 5\n-1.0\n", 300), "FloatMap"),
         ("disk.jpg", at(32768, b"\x01CD001", 40000), "ISO"),
         ("photo.jpg", at(2048, b"PCD_IPI", 5000), "Photo CD"),
         // (Ogg.pm is the first to look for ID3v2)
@@ -182,6 +181,24 @@ fn files_of_other_types_are_unsupported() {
         let cause = unsupported_cause(&file);
         assert!(cause.contains(expected), "{name}: {cause}");
     }
+}
+
+// Files that another type's reader accepts, and that the engine has.
+#[test]
+fn files_of_other_types_read_like_perl() {
+    let then_noise = |header: &[u8]| [header, &noise(300)].concat();
+    check(&[
+        (
+            "map.jpg",
+            then_noise(b"PF\n12 5\n-1.0\n"),
+            "\"File:FileType\": \"PFM\"",
+        ),
+        (
+            "pixels.jpg",
+            then_noise(b"P6\n12 5\n255\n"),
+            "\"File:FileType\": \"PPM\"",
+        ),
+    ]);
 }
 
 // Near misses of those types.
@@ -224,6 +241,8 @@ fn files_like_other_types_read_like_perl() {
             },
             error,
         ),
+        ("map.jpg", at(0, b"PF\n12 5\n-1,0\n", 300), error),
+        ("pixels.jpg", at(0, b"P6\n12 5\n2x5\n", 300), error),
         ("disk.jpg", at(32768, b"\x01CD001", 34815), error),
         ("photo.jpg", at(2048, b"PCD_IPI", 4095), error),
         // (frame headers with a reserved version, layer 2 and a free bit rate)

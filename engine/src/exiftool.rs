@@ -865,6 +865,7 @@ fn process_file(
                     | b"PFM2"
                     | b"PLIST"
                     | b"PNG"
+                    | b"PPM"
                     | b"RAF"
                     | b"RAW"
                     | b"RIFF"
@@ -882,11 +883,10 @@ fn process_file(
         }
         // load module if necessary
         match &t[..] {
-            // (these modules, which aren't in the slice, have only their own
-            // table, and `use` the modules named here)
-            b"7Z" | b"DV" | b"PCD" | b"RAW" | b"TXT" => {}
+            // (these modules, which aren't in the slice, have no table but
+            // their own, and `use` the modules named here)
+            b"7Z" | b"DV" | b"PCD" | b"PPM" | b"RAW" | b"TXT" => {}
             b"MXF" => require_module("Image::ExifTool::GPS")?,
-            b"PFM2" => require_module("Image::ExifTool::Exif")?,
             b"WV" => {
                 require_module("Image::ExifTool::RIFF")?;
                 require_module("Image::ExifTool::APE")?;
@@ -925,6 +925,7 @@ fn process_file(
             b"PFM2" => crate::other::process_pfm2(et)?,
             b"PLIST" => crate::plist::process_plist(et, &mut dir_info, None)?,
             b"PNG" => crate::png::process_png(et)?,
+            b"PPM" => crate::ppm::process_ppm(et)?,
             b"RAF" => crate::fujifilm::process_raf(et, &mut dir_info)?,
             b"RAW" => crate::kyoceraraw::process_raw(et)?,
             b"RIFF" => crate::riff::process_riff(et)?,
@@ -6855,6 +6856,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" | "Image::ExifTool::MNG" => &[],
+        "Image::ExifTool::Other" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],

@@ -251,6 +251,11 @@ mod png;
 mod png_tests;
 /// Hand ports of statement-level table strings and anonymous subs (T4).
 pub mod ported;
+/// Ports of PPM.pm subs.
+mod ppm;
+/// Portable images (PPM.pm and Other.pm) against vendored ExifTool.
+#[cfg(test)]
+mod ppm_tests;
 /// Ports of PrintIM.pm subs.
 pub mod printim;
 /// Ports of Qualcomm.pm subs.
