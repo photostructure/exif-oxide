@@ -1,0 +1,45 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::ICO",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::ICO::IconDir": {
+   "0": {"Name": "ImageWidth", "ValueConv": "$val or $val + 256"},
+   "1": {"Name": "ImageHeight", "ValueConv": "$val or $val + 256"},
+   "2": "NumColors",
+   "4": [
+    {
+     "Condition": "$$self{FileType} eq \"ICO\"",
+     "Format": "int16u",
+     "Name": "ColorPlanes",
+     "Notes": "ICO files"
+    },
+    {"Format": "int16u", "Name": "HotspotX", "Notes": "CUR files"}
+   ],
+   "6": [
+    {
+     "Condition": "$$self{FileType} eq \"ICO\"",
+     "Format": "int16u",
+     "Name": "BitsPerPixel",
+     "Notes": "ICO files"
+    },
+    {"Format": "int16u", "Name": "HotspotY", "Notes": "CUR files"}
+   ],
+   "8": {"Format": "int32u", "Name": "ImageLength"},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::ICO::Main": {
+   "2": {"Format": "int16u", "Name": "ImageType", "PrintConv": {"1": "Icon", "2": "Cursor"}},
+   "4": {"Format": "int16u", "Name": "ImageCount", "RawConv": "$$self{ImageCount} = $val"},
+   "6": {"Name": "IconDir", "SubDirectory": {"TagTable": "Image::ExifTool::ICO::IconDir"}},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "NOTES": "Information extracted from Windows ICO (icon) and CUR (cursor) files.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::ICO::VERSION": "1.01"
+ }
+}

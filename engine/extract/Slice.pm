@@ -110,6 +110,8 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # Other.pm reads Portable FloatMap files, and is loaded for every file that the
 # readers of the types before it refuse.
 # Radiance.pm reads Radiance RGBE files.
+# ICO.pm reads Windows icons and cursors.
+# PCX.pm reads PC Paintbrush files.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -188,6 +190,8 @@ our @MODULES = qw(
   Image::ExifTool::MNG
   Image::ExifTool::Other
   Image::ExifTool::Radiance
+  Image::ExifTool::ICO
+  Image::ExifTool::PCX
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -275,6 +279,8 @@ our @PACKAGES = qw(
   Image::ExifTool::MNG
   Image::ExifTool::Other
   Image::ExifTool::Radiance
+  Image::ExifTool::ICO
+  Image::ExifTool::PCX
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

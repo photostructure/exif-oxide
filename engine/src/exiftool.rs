@@ -850,6 +850,7 @@ fn process_file(
                     | b"FPF"
                     | b"GIF"
                     | b"HDR"
+                    | b"ICO"
                     | b"ISO"
                     | b"JP2"
                     | b"JUMBF"
@@ -863,6 +864,7 @@ fn process_file(
                     | b"MXF"
                     | b"ORF"
                     | b"PCD"
+                    | b"PCX"
                     | b"PFM2"
                     | b"PLIST"
                     | b"PNG"
@@ -911,6 +913,7 @@ fn process_file(
             b"FPF" => crate::flir::process_fpf(et)?,
             b"GIF" => crate::gif::process_gif(et)?,
             b"HDR" => crate::radiance::process_hdr(et)?,
+            b"ICO" => crate::ico::process_ico(et)?,
             b"ISO" => crate::iso::process_iso(et)?,
             b"JP2" => crate::jpeg2000::process_jp2(et, &mut dir_info)?,
             b"JUMBF" => crate::jpeg2000::process_jumbf(et)?,
@@ -924,6 +927,7 @@ fn process_file(
             b"MXF" => crate::mxf::process_mxf(et)?,
             b"ORF" => crate::olympus::process_orf(et, &mut dir_info)?,
             b"PCD" => crate::photocd::process_pcd(et)?,
+            b"PCX" => crate::pcx::process_pcx(et)?,
             b"PFM2" => crate::other::process_pfm2(et)?,
             b"PLIST" => crate::plist::process_plist(et, &mut dir_info, None)?,
             b"PNG" => crate::png::process_png(et)?,
@@ -6859,7 +6863,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" | "Image::ExifTool::MNG" => &[],
         "Image::ExifTool::Other" => &["Image::ExifTool::Exif"],
-        "Image::ExifTool::Radiance" => &[],
+        "Image::ExifTool::Radiance" | "Image::ExifTool::ICO" | "Image::ExifTool::PCX" => &[],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],

@@ -115,6 +115,11 @@ pub mod icc_profile;
 /// ICC_Profile.pm ports and APP2 ICC_Profile chunks against vendored ExifTool.
 #[cfg(test)]
 mod icc_profile_tests;
+/// Ports of ICO.pm subs.
+mod ico;
+/// Icons and cursors against vendored ExifTool.
+#[cfg(test)]
+mod ico_tests;
 /// Ports of ID3.pm subs.
 mod id3;
 /// Ports of Import.pm subs.
@@ -223,6 +228,11 @@ mod panasonicraw;
 /// RW2, RWL and RAW files against vendored ExifTool.
 #[cfg(test)]
 mod panasonicraw_tests;
+/// Ports of PCX.pm subs.
+mod pcx;
+/// PCX files against vendored ExifTool.
+#[cfg(test)]
+mod pcx_tests;
 /// Ports of Pentax.pm subs.
 mod pentax;
 /// Pentax.pm ports against vendored ExifTool.

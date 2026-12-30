@@ -1,0 +1,51 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PCX",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::PCX::Main": {
+   "0": {"Name": "Manufacturer", "PrintConv": {"10": "ZSoft"}},
+   "1": {
+    "Name": "Software",
+    "PrintConv": {
+     "0": "PC Paintbrush 2.5",
+     "2": "PC Paintbrush 2.8 (with palette)",
+     "3": "PC Paintbrush 2.8 (without palette)",
+     "4": "PC Paintbrush for Windows",
+     "5": "PC Paintbrush 3.0+"
+    }
+   },
+   "10": {
+    "Format": "int16u",
+    "Name": "ImageHeight",
+    "Notes": "adjusted for TopMargin",
+    "ValueConv": "$val - $$self{TopMargin} + 1"
+   },
+   "12": "XResolution",
+   "14": "YResolution",
+   "2": {"Name": "Encoding", "PrintConv": {"1": "RLE"}},
+   "3": "BitsPerPixel",
+   "4": {"Format": "int16u", "Name": "LeftMargin", "RawConv": "$$self{LeftMargin} = $val"},
+   "6": {"Format": "int16u", "Name": "TopMargin", "RawConv": "$$self{TopMargin} = $val"},
+   "65": "ColorPlanes",
+   "66": {"Format": "int16u", "Name": "BytesPerLine"},
+   "68": {"Name": "ColorMode", "PrintConv": {"0": "n/a", "1": "Color Palette", "2": "Grayscale"}},
+   "70": {"Format": "int16u", "Name": "ScreenWidth", "RawConv": "$val or undef"},
+   "72": {"Format": "int16u", "Name": "ScreenHeight", "RawConv": "$val or undef"},
+   "8": {
+    "Format": "int16u",
+    "Name": "ImageWidth",
+    "Notes": "adjusted for LeftMargin",
+    "ValueConv": "$val - $$self{LeftMargin} + 1"
+   },
+   "DATAMEMBER": [4, 5],
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "NOTES": "Tags extracted from PC Paintbrush images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::PCX::VERSION": "1.00"
+ }
+}
