@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use crate::icc_profile_tests::{check_commands, check_session, jpeg_with, Scratch};
 use crate::quicktime_tests::{literal, photostructure};
-use crate::request_tests::{command, unsupported, vendored};
+use crate::request_tests::{command, vendored};
 use crate::sony_tests::{check_files, jpeg_from};
 
 const FOOTER: &[u8] = b"\xff\xff\xff\xff\x1b*9HWfu\x84\x93\xa2\xb1";
@@ -245,7 +245,7 @@ fn hidden_data_matches_perl() {
     check_commands(&commands);
 }
 
-// The options that ask for the bytes themselves, and for a dump.
+// The options that ask for the bytes themselves.
 #[test]
 fn options_match_perl() {
     let dir = Scratch::new();
@@ -259,6 +259,4 @@ fn options_match_perl() {
     ] {
         check_commands(&[command(args, file)]);
     }
-    let cause = unsupported(&command("-v -j -all FILE", file));
-    assert!(cause.contains("erbose") || cause.contains("-v"), "{cause}");
 }

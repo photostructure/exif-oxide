@@ -84,7 +84,7 @@ pub(crate) fn process_vivo(
 /// `ProcessOnePlus($et, $dirInfo)`, reading: the trailer that ends
 /// `$$dirInfo{Offset}` bytes before the end of the file. Returns -1 without
 /// `scan` (`$$dirInfo{ScanForTrailer}`), as ProcessVivo does, 0 without a
-/// TrailerStart, or 1. Sets DataPos, and DirLen to 0 for a trailer it can't
+/// TrailerStart or a footer to read, or 1. Sets DataPos, and DirLen to 0 for a trailer it can't
 /// read. `data` is the `$raf` that isn't `$$self{RAF}`, if any.
 pub(crate) fn process_one_plus(
     et: &mut ExifTool,
@@ -141,6 +141,13 @@ pub(crate) fn process_one_plus(
                         continue;
                     }
                     let (off, len) = (number(item, b"offset")?, number(item, b"length")?);
+                    if len >= 1 << 32 && len & 0xf800_0000 == 0 {
+                        // (Read's test for a large size misses these: Perl
+                        //  allocates it all, and dies if it can't)
+                        return Err(PerlError::Unsupported(
+                            "OnePlus length: more than Perl may have memory for".into(),
+                        ));
+                    }
                     let pos = end - jlen - off;
                     let raf = the_raf(et, data);
                     if raf.seek(pos, 0) && raf.read(&mut buf2, len) as i64 == len {

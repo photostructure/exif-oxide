@@ -238,6 +238,10 @@ fn other_json_is_unsupported() {
             "[{\"offset\":13,\"name\":\"NOTES\",\"length\":13}]",
             "tag ID conflicts",
         ),
+        (
+            "[{\"offset\":13,\"name\":\"a\",\"length\":4503599627370496}]",
+            "OnePlus length: more than Perl may have memory for",
+        ),
         ("[{\"name\":\"\\u00e9\"}]", "a \\u escape in JSON"),
     ] {
         let found = unsupported_cause(&dir.write("a.jpg", &json(text)));

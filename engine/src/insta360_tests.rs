@@ -149,6 +149,8 @@ fn exiftool_reads_these_trailers() {
                 "\"Trailer:Parameters\": \"2 0 1\"",
                 "\"Trailer:PreviewImage\": \"(Binary data 11 bytes",
                 "\"Trailer:Accelerometer\"",
+                // (the 20-byte record, the last of the two and the first read)
+                "\"Trailer:Accelerometer\": \"0.016 0.016 0.016\"",
                 "\"Trailer:AngularVelocity\"",
                 "\"Trailer:ExposureTime\"",
                 "\"Trailer:VideoTimeStamp\"",
@@ -157,7 +159,7 @@ fn exiftool_reads_these_trailers() {
             ],
         };
         assert_has(&out, records);
-        unsupported(&args);
+        assert_eq!(unsupported(&args), "exiftool option -ee");
     }
 }
 
@@ -396,9 +398,13 @@ fn other_quicktime_files_match_perl() {
         commands.extend([literal(&file), photostructure(&file)]);
     }
     check_commands(&commands);
-    let cr3 = [sample("CanonRaw.cr3"), trailer].concat();
-    let cause = unsupported(&literal(&dir.write("a.cr3", &cr3)));
-    assert_eq!(cause, "Insta360 records (ExtractEmbedded option)");
+    // (in an `inst` box, it is ProcessInsta360 that stops)
+    let inst = [&atom(b"inst", &trailer)[..], &atom(b"free", b"")].concat();
+    for after in [trailer, inst] {
+        let cr3 = [sample("CanonRaw.cr3"), after].concat();
+        let cause = unsupported(&literal(&dir.write("a.cr3", &cr3)));
+        assert_eq!(cause, "Insta360 records (ExtractEmbedded option)");
+    }
 }
 
 // A JPEG with this trailer loads QuickTime.pm, whose Composite tags later
