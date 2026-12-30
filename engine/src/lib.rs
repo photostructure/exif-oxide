@@ -119,6 +119,10 @@ mod icc_profile_tests;
 mod id3;
 /// Ports of Import.pm subs.
 mod import;
+/// InfiRay.pm's tables and the segments of its thermal cameras against vendored
+/// ExifTool.
+#[cfg(test)]
+mod infiray_tests;
 /// Ports of IPTC.pm subs.
 pub mod iptc;
 /// Ports of ISO.pm subs.

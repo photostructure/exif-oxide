@@ -106,6 +106,8 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # the parts of an original raw file inside one.
 # M2TS.pm reads AVCHD video, and H264.pm the camera's information in it.
 # Matroska.pm reads MKV, MKA, MKS and WebM files.
+# InfiRay.pm holds the tables for the JPEG APP2 to APP9 segments of InfiRay's
+# thermal cameras.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -181,6 +183,7 @@ our @MODULES = qw(
   Image::ExifTool::M2TS
   Image::ExifTool::H264
   Image::ExifTool::Matroska
+  Image::ExifTool::InfiRay
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -265,6 +268,7 @@ our @PACKAGES = qw(
   Image::ExifTool::M2TS
   Image::ExifTool::H264
   Image::ExifTool::Matroska
+  Image::ExifTool::InfiRay
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

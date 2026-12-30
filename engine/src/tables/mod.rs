@@ -209,6 +209,7 @@ embed! {
     "Image::ExifTool::IPTC" => "Image-ExifTool-IPTC.json",
     "Image::ExifTool::ISO" => "Image-ExifTool-ISO.json",
     "Image::ExifTool::Import" => "Image-ExifTool-Import.json",
+    "Image::ExifTool::InfiRay" => "Image-ExifTool-InfiRay.json",
     "Image::ExifTool::JFIF" => "Image-ExifTool-JFIF.json",
     "Image::ExifTool::JPEG" => "Image-ExifTool-JPEG.json",
     "Image::ExifTool::JSON" => "Image-ExifTool-JSON.json",

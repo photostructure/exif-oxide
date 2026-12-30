@@ -5068,6 +5068,26 @@ fn dji_thermal_params(
     Ok(None)
 }
 
+/// `$$self{HasIJPEG}`: whether an APP2 segment says that the file is an
+/// InfiRay IJPEG, which decides what its APP3 to APP9 segments hold.
+fn has_ijpeg(et: &ExifTool) -> bool {
+    et.member(b"HasIJPEG").is_true()
+}
+
+/// ProcessJPEG's reading of a whole segment, in little-endian order, with one
+/// of InfiRay.pm's tables.
+fn process_infiray(
+    et: &mut ExifTool,
+    dir_info: &mut DirInfo,
+    table: &[u8],
+) -> Result<(), PerlError> {
+    set_byte_order(et, b"II");
+    let name = [b"Image::ExifTool::InfiRay::", table].concat();
+    let table = get_tag_table(&name)?.expect("InfiRay.pm's tables");
+    process_directory(et, dir_info, &table, None)?;
+    Ok(())
+}
+
 /// `$$nextSegDataPt=~/^FPXR\0/`
 fn is_fpxr(seg_data: Option<&[u8]>) -> bool {
     seg_data.is_some_and(|d| d.starts_with(b"FPXR\0"))
@@ -5077,8 +5097,7 @@ fn is_fpxr(seg_data: Option<&[u8]>) -> bool {
 /// stopping at SOS unless the image data is hashed or the trailer has to be
 /// searched for a preview or the Leica trailer: the SOF and COM
 /// segments, and the APP segments whose tables are embedded. The other
-/// segment types it recognizes return Unsupported. (`$$self{HasIJPEG}` is
-/// never set: the APP2 InfiRay segment that sets it is Unsupported.)
+/// segment types it recognizes return Unsupported.
 pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, PerlError> {
     let options = et.member(b"OPTIONS");
     let verbose = hget(&options, b"Verbose");
@@ -5881,7 +5900,9 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 let table = get_tag_table(b"Image::ExifTool::MPF::Main")?.expect("MPF::Main");
                 process_tiff(et, &mut seg_info, Some(&table))?;
             } else if regex::is_match_at(b"^....IJPEG\\0", "s", &seg_bytes)? {
-                return unsupported("JPEG APP2 InfiRay segment (InfiRay.pm is not embedded)");
+                dump_type_set = true;
+                et.set_member(b"HasIJPEG", Scalar::Int(1));
+                process_infiray(et, &mut seg_info, b"Version")?;
             } else if let Some(m) = regex::find_at(
                 b"^(|QVGA\\0|BGTH)\\xff\\xd8\\xff[\\xdb\\xe0\\xe1]",
                 "",
@@ -5905,7 +5926,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 found_preview(et, &mut preview)?;
             }
         } else if marker == 0xe3 {
-            // APP3 (Kodak "Meta", Stim, JPS, DJI, PreviewImage)
+            // APP3 (Kodak "Meta", Stim, JPS, InfiRay, DJI, PreviewImage)
             if regex::is_match_at(br"^(Meta|META|Exif)\0\0", "", &seg_bytes)? {
                 dump_type_defined = false; // (will be dumped here)
                 dir_start(&mut seg_info, 6, Some(6));
@@ -5921,7 +5942,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 set_byte_order(et, b"MM");
                 let table = get_tag_table(b"Image::ExifTool::JPEG::JPS")?.expect("JPEG::JPS");
                 process_directory(et, &mut seg_info, &table, None)?;
-            } else if is_dji(et) {
+            } else if has_ijpeg(et) || is_dji(et) {
                 dump_type_set = true;
                 // add this data to the combined data if it exists
                 let mut data = seg_bytes.clone();
@@ -5946,7 +5967,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 found_preview(et, &mut preview)?;
             }
         } else if marker == 0xe4 {
-            // APP4 ("SCALADO", Qualcomm, FPXR, DJI, PreviewImage)
+            // APP4 ("SCALADO", Qualcomm, FPXR, DJI, InfiRay, PreviewImage)
             if seg_bytes.starts_with(b"SCALADO\0") && length >= 16 {
                 dump_type_set = true;
                 // my ($num, $idx, $len) = unpack('x8n2N', $$segDataPt);
@@ -5991,6 +6012,9 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 dir_start(&mut seg_info, start, Some(0));
                 let table = get_tag_table(params)?.expect("DJI::ThermalParams tables");
                 process_directory(et, &mut seg_info, &table, None)?;
+            } else if has_ijpeg(et) && length >= 120 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"Factory")?;
             } else if let Some(p) = preview.as_mut() {
                 // continued Samsung S1060 preview from APP3
                 dump_type_set = true;
@@ -6001,7 +6025,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 found_preview(et, &mut preview)?;
             }
         } else if marker == 0xe5 {
-            // APP5 (Ricoh "RMETA", Samsung, DJI, PreviewImage)
+            // APP5 (Ricoh "RMETA", Samsung, DJI, InfiRay, PreviewImage)
             if seg_bytes.starts_with(b"RMETA\0") {
                 dump_type_set = true;
                 dir_start(&mut seg_info, 6, Some(6));
@@ -6019,13 +6043,16 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
             } else if is_dji(et) {
                 dump_type_set = true;
                 use_jpeg_main = true;
+            } else if has_ijpeg(et) && length >= 38 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"Picture")?;
             } else if let Some(p) = preview.as_mut() {
                 dump_type_set = true;
                 p.extend_from_slice(&seg_bytes);
                 found_preview(et, &mut preview)?;
             }
         } else if marker == 0xe6 {
-            // APP6 (Toshiba EPPIM, NITF, HP_TDHD, GoPro, DJI)
+            // APP6 (Toshiba EPPIM, NITF, HP_TDHD, GoPro, DJI, InfiRay)
             if seg_bytes.starts_with(b"EPPIM\0") {
                 dump_type_defined = false; // (will be dumped here)
                 dir_start(&mut seg_info, 6, Some(6));
@@ -6055,9 +6082,12 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
             } else if regex::is_match_at(br"^DTAT\0\0.\{", "s", &seg_bytes)? {
                 dump_type_set = true;
                 use_jpeg_main = true;
+            } else if has_ijpeg(et) && length >= 129 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"MixMode")?;
             }
         } else if marker == 0xe7 {
-            // APP7 (Pentax, Huawei, DJI, Qualcomm)
+            // APP7 (Pentax, Huawei, DJI, Qualcomm, InfiRay)
             if let Some(m) = regex::find_at(br"^(PENTAX |RICOH)\0(II|MM)", "", &seg_bytes, 0)? {
                 // found in K-3 and Ricoh GR_IV images (is this multi-segment??)
                 let hdr_len = m.end;
@@ -6093,9 +6123,12 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 dir_start(&mut seg_info, 27, None);
                 seg_info.dir_name = Some(b"Qualcomm".to_vec());
                 process_directory(et, &mut seg_info, &table, None)?;
+            } else if has_ijpeg(et) && length >= 32 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"OpMode")?;
             }
         } else if marker == 0xe8 {
-            // APP8 (SPIFF, SEAL)
+            // APP8 (SPIFF, InfiRay, SEAL)
             // my sample SPIFF has 32 bytes of data, but spec states 30
             if seg_bytes.starts_with(b"SPIFF\0") && length == 32 {
                 if !et.byte_order_set {
@@ -6105,11 +6138,14 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 dir_start(&mut seg_info, 6, None);
                 let table = get_tag_table(b"Image::ExifTool::JPEG::SPIFF")?.expect("JPEG::SPIFF");
                 process_directory(et, &mut seg_info, &table, None)?;
+            } else if has_ijpeg(et) && length >= 32 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"Isothermal")?;
             } else if seg_bytes.starts_with(b"SEAL\0") {
                 return unsupported("JPEG APP8 SEAL segment");
             }
         } else if marker == 0xe9 {
-            // APP9 (Media Jukebox, SEAL)
+            // APP9 (Media Jukebox, InfiRay, SEAL)
             if seg_bytes.starts_with(b"Media Jukebox\0") && length > 22 {
                 dump_type_set = true;
                 // (start parsing after the "<MJMD>")
@@ -6120,6 +6156,9 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                     .expect("JPEG::MediaJukebox");
                 let process_xmp = Scalar::CodeRef("Image::ExifTool::XMP::ProcessXMP".into());
                 process_directory(et, &mut seg_info, &table, Some(&process_xmp))?;
+            } else if has_ijpeg(et) && length >= 768 {
+                dump_type_set = true;
+                process_infiray(et, &mut seg_info, b"Sensor")?;
             } else if seg_bytes.starts_with(b"SEAL\0") {
                 return unsupported("JPEG APP9 SEAL segment");
             }
@@ -6865,7 +6904,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
             "Image::ExifTool::Microsoft",
         ],
         "Image::ExifTool::GE" => &["Image::ExifTool::Exif"],
-        "Image::ExifTool::HP" => &[],
+        "Image::ExifTool::HP" | "Image::ExifTool::InfiRay" => &[],
         "Image::ExifTool::Kodak" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JVC" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::Sanyo" => &["Image::ExifTool::Exif"],
