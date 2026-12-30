@@ -1,7 +1,7 @@
 //! Ports of subs from `lib/Image/ExifTool/QuickTimeStream.pl`, in source
-//! order: what a Canon CR3 and ImageDataHash need. ProcessMOV sets the
-//! ExtractEmbedded option itself for a CR3; the user's own ExtractEmbedded
-//! option isn't ported.
+//! order: what a Canon CR3, ImageDataHash and an Insta360 trailer need.
+//! ProcessMOV sets the ExtractEmbedded option itself for a CR3; the user's own
+//! ExtractEmbedded option isn't ported.
 
 use md5::Digest;
 
@@ -9,7 +9,7 @@ use crate::exiftool::{
     get64, get_int, get_tag_info, get_tag_table, handle_tag, options_get, warn, HandleParms,
 };
 use crate::perl::{PerlError, Scalar};
-use crate::reader::{as_offset, hget, new_data_pt, package_var, ExifTool};
+use crate::reader::{as_offset, hget, new_data_pt, package_var, DirInfo, ExifTool};
 use crate::regex;
 
 fn unsupported<T>(what: impl Into<String>) -> Result<T, PerlError> {
@@ -464,6 +464,49 @@ pub(crate) fn parse_tag(et: &mut ExifTool, tag: &[u8], data: &[u8]) -> Result<()
 /// `$$et{ee}`, made when it is first used.
 fn tables(et: &mut ExifTool) -> &mut SampleTables {
     et.ee.get_or_insert_with(SampleTables::default)
+}
+
+/// `ProcessInsta360($et, $dirInfo)`, reading without ExtractEmbedded: check the
+/// trailer that ends `$$dirInfo{Offset}` bytes before the end of the file, or
+/// at `$$dirInfo{DirEnd}`, and say that the option would read more. Returns 0
+/// for no trailer, or 1. Sets DataPos and DirLen. (It always reads
+/// `$$et{RAF}`.)
+pub(crate) fn process_insta360(
+    et: &mut ExifTool,
+    dir_info: &mut DirInfo,
+) -> Result<i64, PerlError> {
+    let mut offset = dir_info.offset.unwrap_or(0);
+    let raf = et.raf.as_mut().expect("open file");
+    if let Some(dir_end) = dir_info.dir_end.filter(|&end| end != 0) {
+        raf.seek(0, 2);
+        offset = raf.tell() as i64 - dir_end;
+    }
+    let mut buff = Vec::new();
+    if !(raf.seek(-78 - offset, 2)
+        && raf.read(&mut buff, 78) == 78
+        && buff[46..] == *b"8db42d694ccc418790edff439fe026bf")
+    {
+        return Ok(0); // check magic number
+    }
+    let trail_end = raf.tell() as i64;
+    get_tag_table(b"Image::ExifTool::QuickTime::Stream")?;
+    let trailer_len = i64::from(u32::from_le_bytes(buff[38..42].try_into().expect("4")));
+    if trailer_len > trail_end {
+        warn(et, b"Bad Insta360 trailer size", 0)?;
+        return Ok(0);
+    }
+    dir_info.dir_len = Some(trailer_len);
+    dir_info.data_pos = Some(trail_end - trailer_len);
+    if options_get(et, "Verbose").is_true() || et.member(b"HTML_DUMP").is_true() {
+        return unsupported("DumpTrailer");
+    }
+    if options_get(et, "ExtractEmbedded").is_true() {
+        return unsupported("Insta360 records (ExtractEmbedded option)");
+    }
+    // can arrive here when reading Insta360 trailer on JPEG image (INSP file)
+    let text = b"Use ExtractEmbedded option to extract timed metadata from Insta360 trailer";
+    warn(et, text, 3)?;
+    Ok(1)
 }
 
 /// `ScanMediaData($et)`: scan media data for "freeGPS" and GoPro metadata.

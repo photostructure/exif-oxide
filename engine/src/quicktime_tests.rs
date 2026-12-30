@@ -1135,7 +1135,11 @@ fn unported_parts_are_unsupported() {
     .concat();
     let ligo = [&heic(b"", &[])[..], &[1; 32], b"&&&&\0\0\0\x28"].concat();
     check_unsupported(&[
-        ("insta360.heic", trailer, "Insta360 trailer"),
+        (
+            "insta360.heic",
+            trailer,
+            "Insta360 trailer with a length of 0",
+        ),
         ("ligo.heic", ligo, "LigoGPS trailer"),
         ("deflated.heic", deflated, "deflated item (Compress::Zlib)"),
     ]);

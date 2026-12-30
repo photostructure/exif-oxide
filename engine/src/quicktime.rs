@@ -925,16 +925,26 @@ pub(crate) fn process_hybrid(
     Ok(1)
 }
 
-/// `IdentifyTrailers($raf)`: none of the trailers it finds is ported, so
-/// this only looks for the last one.
-fn identify_trailers(raf: &mut RandomAccess) -> Result<(), PerlError> {
+/// A trailer that IdentifyTrailers finds: only Insta360's is ported.
+struct Trailer {
+    /// Absolute offset to the start of this trailer. (Before the file, if the
+    /// length is wrong.)
+    start: i64,
+    len: i64,
+}
+
+/// `IdentifyTrailers($raf)`: the trailers at the end of the file, in file
+/// order. `$raf` is returned to its original location.
+fn identify_trailers(raf: &mut RandomAccess) -> Result<Vec<Trailer>, PerlError> {
+    let mut trailers = Vec::new();
     let pos = raf.tell() as i64;
     let mut buff = Vec::new();
-    if raf.seek(-40, 2) && raf.read(&mut buff, 40) == 40 {
-        let type_ = if buff[8..] == *b"8db42d694ccc418790edff439fe026bf" {
-            Some("Insta360")
+    let mut offset = 0; // positive offset back from end of file
+    while raf.seek(-40 - offset, 2) && raf.read(&mut buff, 40) == 40 {
+        let len = if buff[8..] == *b"8db42d694ccc418790edff439fe026bf" {
+            i64::from(u32::from_le_bytes(buff[..4].try_into().expect("4 bytes")))
         } else if regex::is_match_at(br"\&\&\&\&(.{4})$", "", &buff)? {
-            Some("LigoGPS")
+            return unsupported("LigoGPS trailer");
         } else if regex::is_match_at(
             br"~\0\x04\0zmie~\0\0\x06.{4}([\x10\x18])(\x04)$",
             "s",
@@ -944,16 +954,21 @@ fn identify_trailers(raf: &mut RandomAccess) -> Result<(), PerlError> {
             "s",
             &buff,
         )? {
-            Some("MIE")
+            return unsupported("MIE trailer");
         } else {
-            None
+            break;
         };
-        if let Some(type_) = type_ {
-            return unsupported(format!("{type_} trailer"));
+        if len == 0 {
+            // (Perl finds the same trailer again, for ever)
+            return unsupported("Insta360 trailer with a length of 0");
         }
+        let start = raf.tell() as i64 - len;
+        trailers.push(Trailer { start, len });
+        offset += len;
     }
     raf.seek(pos, 0);
-    Ok(())
+    trailers.reverse();
+    Ok(trailers)
 }
 
 /// The file type ProcessMOV gives a file by its `ftyp` atom, whose header
@@ -1378,9 +1393,11 @@ pub(crate) fn process_mov(
     let fast = et.option("FastScan");
     let fast = if fast.is_true() { fast.to_iv() } else { 0 };
     // check for Insta360, LIGOGPSINFO or MIE trailer
+    let mut trailers = Vec::new();
     if top_level && fast == 0 {
-        identify_trailers(the_raf(et, &mut data))?;
+        trailers = identify_trailers(the_raf(et, &mut data))?;
     }
+    let mut trailers = &trailers[..]; // ($trailer is the first of them)
     let mut save_ee = None;
     if !in_memory {
         // check on file type if called with a RAF
@@ -1719,6 +1736,10 @@ pub(crate) fn process_mov(
                 return unsupported("atom that ends past 2**63");
             };
             if dont_read && hget(tag_info.info().expect("checked"), b"SubDirectory").is_true() {
+                // ignore first trailer if it is the payload of this box
+                if trailers.first().is_some_and(|t| t.start == start) {
+                    trailers = &trailers[1..];
+                }
                 let info = tag_info.info().expect("checked").clone();
                 let subdir = hget(&info, b"SubDirectory");
                 let mut sub_info = DirInfo {
@@ -1756,6 +1777,13 @@ pub(crate) fn process_mov(
         }
         let raf = the_raf(et, &mut data);
         last_pos = raf.tell() as i64 + dir_base;
+        if let Some(Trailer { start, len }) = trailers.first().filter(|t| last_pos >= t.start) {
+            // (%x of a negative number is its two's complement)
+            let text = format!("Insta360 trailer at offset 0x{start:x} ({len} bytes)");
+            warn(et, text.as_bytes(), 1)?;
+            break;
+        }
+        let raf = the_raf(et, &mut data);
         if raf.read(&mut buff, 8) != 8 {
             break;
         }
@@ -1802,6 +1830,19 @@ pub(crate) fn process_mov(
     // process item information now that we are done processing its 'meta' container
     if top_level || dir_id == b"meta" {
         handle_item_info(et)?;
+    }
+    // process linked list of trailers
+    for trailer in trailers {
+        if last_pos > trailer.start {
+            continue; // skip if we have already processed this as an atom
+        }
+        if !the_raf(et, &mut data).seek(trailer.start, 0) {
+            break;
+        }
+        if ee {
+            // process Insta360 trailer if it exists
+            return unsupported("Insta360 records (ExtractEmbedded option)");
+        }
     }
     // brute force scan for metadata embedded in media data
     if ee && top_level && fast == 0 {

@@ -133,6 +133,9 @@ mod import;
 /// ExifTool.
 #[cfg(test)]
 mod infiray_tests;
+/// Insta360 trailers in JPEG and QuickTime files against vendored ExifTool.
+#[cfg(test)]
+mod insta360_tests;
 /// Ports of IPTC.pm subs.
 pub mod iptc;
 /// Ports of ISO.pm subs.

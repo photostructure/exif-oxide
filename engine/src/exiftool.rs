@@ -4853,6 +4853,11 @@ pub fn process_trailers(
                 require_module("Image::ExifTool::Samsung")?;
                 crate::samsung::process_samsung(et, data, &mut dir_info)?
             }
+            "Insta360" => {
+                // (QuickTimeStream.pl, which Perl loads here, uses QuickTime.pm)
+                require_module("Image::ExifTool::QuickTime")?;
+                crate::quicktime_stream::process_insta360(et, &mut dir_info)?
+            }
             "Vivo" => {
                 require_module("Image::ExifTool::Trailer")?;
                 let scan = info.scan_for_trailer;
@@ -7275,6 +7280,9 @@ pub fn call_process_proc(
             crate::item_list::process_keys(et, dir_info, table)
         }
         "Image::ExifTool::QuickTime::ProcessMetaKeys" => crate::quicktime::process_meta_keys(et),
+        "Image::ExifTool::QuickTime::ProcessInsta360" => {
+            crate::quicktime_stream::process_insta360(et, dir_info)
+        }
         "Image::ExifTool::QuickTime::ProcessEncodingParams" => {
             crate::quicktime::process_encoding_params(et, dir_info, table)
         }
