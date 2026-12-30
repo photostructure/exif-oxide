@@ -489,7 +489,7 @@ pub(crate) fn process_png_exif(
 }
 
 /// `ProcessPNG($et, $dirInfo)`, reading: 1, or 0 if this isn't a PNG, MNG or
-/// JNG image. MNG and JNG stop at MNG.pm.
+/// JNG image.
 pub(crate) fn process_png(et: &mut ExifTool) -> Result<i64, PerlError> {
     let fast_scan = options_get(et, "FastScan");
     // check to be sure this is a valid PNG/MNG/JNG image

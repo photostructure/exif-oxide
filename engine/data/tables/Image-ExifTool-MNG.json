@@ -1,0 +1,288 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MNG",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::MNG::MagnifyObject{17}{PrintConv}": {
+   "0": "No Magnification",
+   "1": "Pixel Replication",
+   "2": "Linear Interpolation",
+   "3": "Closest Pixel",
+   "4": "Color Linear Interpolation and Alpha Closest Pixel",
+   "5": "Color Closest Pixel and Alpha Linear Interpolation"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::MNG::Background": {
+   "0": {"Format": "int16u[3]", "Name": "BackgroundColor"},
+   "6": {
+    "Name": "MandatoryBackground",
+    "PrintConv": {
+     "0": "Color and Image Advisory",
+     "1": "Color Mandatory, Image Advisory",
+     "2": "Color Advisory, Image Mandatory",
+     "3": "Color and Image Mandatory"
+    }
+   },
+   "7": {"Format": "int16u", "Name": "BackgroundImageID"},
+   "9": {"Name": "BackgroundTiling", "PrintConv": {"0": "No", "1": "Yes"}},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::BasisObject": {
+   "0": {"Format": "int32u", "Name": "ImageWidth"},
+   "10": {"Name": "Compression", "PrintConv": {"0": "Deflate/Inflate"}},
+   "11": {"Name": "Filter", "PrintConv": {"0": "Adaptive"}},
+   "12": {"Name": "Interlace", "PrintConv": {"0": "Noninterlaced", "1": "Adam7 Interlace"}},
+   "13": {"Format": "int32u", "Name": "RedSample"},
+   "17": {"Format": "int32u", "Name": "GreenSample"},
+   "21": {"Format": "int32u", "Name": "BlueSample"},
+   "25": {"Format": "int32u", "Name": "AlphaSample"},
+   "26": "Viewable",
+   "4": {"Format": "int32u", "Name": "ImageHeight"},
+   "8": "BitDepth",
+   "9": {
+    "Name": "ColorType",
+    "PrintConv": {
+     "0": "Grayscale",
+     "2": "RGB",
+     "3": "Palette",
+     "4": "Grayscale with Alpha",
+     "6": "RGB with Alpha"
+    },
+    "RawConv": "$Image::ExifTool::PNG::colorType = $val"
+   },
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::ClipObjects": {
+   "0": {"Format": "int16u", "Name": "FirstObject"},
+   "2": {"Format": "int16u", "Name": "LastObject"},
+   "4": {"Name": "DeltaType", "PrintConv": {"0": "Absolute", "1": "Relative"}},
+   "5": {"Format": "int32u[4]", "Name": "ClipBoundary"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::CloneObject": {
+   "0": {"Format": "int16u", "Name": "SourceID"},
+   "2": {"Format": "int16u", "Name": "CloneID"},
+   "4": {"Name": "CloneType", "PrintConv": {"0": "Full", "1": "Parital", "2": "Renumber object"}},
+   "5": "DoNotShow",
+   "6": "ConcreteFlag",
+   "7": {"Name": "LocalDeltaType", "PrintConv": {"0": "Absolute", "1": "Relative"}},
+   "8": {"Format": "int32u[2]", "Name": "DeltaXY"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::DefineObject": {
+   "0": {"Format": "int16u", "Name": "ObjectID"},
+   "12": {"Format": "int32u[4]", "Name": "ClippingBoundary"},
+   "2": "DoNotShow",
+   "3": "ConcreteFlag",
+   "4": {"Format": "int32u[2]", "Name": "XYLocation"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::DeltaPNGHeader": {
+   "0": {"Format": "int16u", "Name": "ObjectID"},
+   "12": {"Format": "int32u[2]", "Name": "BlockLocation"},
+   "2": {"Name": "ImageType", "PrintConv": {"0": "Unspecified", "1": "PNG", "2": "JNG"}},
+   "3": {
+    "Name": "DeltaType",
+    "PrintConv": {
+     "0": "Full Replacement",
+     "1": "Pixel Addition",
+     "2": "Alpha Addition",
+     "3": "Color Addition",
+     "4": "Pixel Replacement",
+     "5": "Alpha Replacement",
+     "6": "Color Replacement",
+     "7": "No Change"
+    }
+   },
+   "4": {"Format": "int32u[2]", "Name": "BlockSize"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::ExportImage": {
+   "0": {"Format": "int16u", "Name": "SnapshotID"},
+   "2": {"Format": "string", "Name": "SnapshotName"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::FramePriority": {
+   "0": {"Name": "DeltaType", "PrintConv": {"0": "Absolute", "1": "Relative"}},
+   "2": "Priority",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::JNGHeader": {
+   "0": {"Format": "int32u", "Name": "ImageWidth"},
+   "10": {"Name": "Compression", "PrintConv": {"8": "Huffman-coded baseline JPEG"}},
+   "11": {"Name": "Interlace", "PrintConv": {"0": "Sequential", "8": "Progressive"}},
+   "12": "AlphaBitDepth",
+   "13": {
+    "Name": "AlphaCompression",
+    "PrintConv": {"0": "MNG Grayscale IDAT", "8": "JNG 8-bit Grayscale JDAA"}
+   },
+   "14": {"Name": "AlphaFilter", "PrintConv": {"0": "Adaptive MNG (N/A for JPEG)"}},
+   "15": {"Name": "AlphaInterlace", "PrintConv": {"0": "Noninterlaced"}},
+   "4": {"Format": "int32u", "Name": "ImageHeight"},
+   "8": {
+    "Name": "ColorType",
+    "PrintConv": {"10": "Color", "12": "Gray Alpha", "14": "Color Alpha", "8": "Gray"}
+   },
+   "9": "BitDepth",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::Loop": {
+   "0": "NestLevel",
+   "1": {"Format": "int32u", "Name": "IterationCount"},
+   "14": {"Format": "int32u", "Name": "SignalNumber"},
+   "5": {
+    "Name": "TerminationCondition",
+    "PrintConv": {
+     "0": "Deterministic, not cacheable",
+     "1": "Decoder discretion, not cacheable",
+     "2": "User discretion, not cacheable",
+     "3": "External signal, not cacheable",
+     "4": "Deterministic, cacheable",
+     "5": "Decoder discretion, cacheable",
+     "6": "User discretion, cacheable",
+     "7": "External signal, cacheable"
+    }
+   },
+   "6": {"Format": "int32u[2]", "Name": "IterationMinMax"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::MNGHeader": {
+   "0": "ImageWidth",
+   "1": "ImageHeight",
+   "2": "TicksPerSecond",
+   "3": "NominalLayerCount",
+   "4": "NominalFrameCount",
+   "5": "NominalPlayTime",
+   "6": {"Name": "SimplicityProfile", "PrintConv": "sprintf(\"0x%.8x\", $val)"},
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::MagnifyObject": {
+   "0": {"Format": "int16u", "Name": "FirstObjectID"},
+   "11": {"Format": "int16u", "Name": "RightMag"},
+   "13": {"Format": "int16u", "Name": "TopMag"},
+   "15": {"Format": "int16u", "Name": "BottomMag"},
+   "17": {"Name": "YMethod", "PrintConv": {"@ref": "%Image::ExifTool::MNG::MagnifyObject{17}{PrintConv}"}},
+   "2": {"Format": "int16u", "Name": "LastObjectID"},
+   "4": {"Name": "XMethod", "PrintConv": {"@ref": "%Image::ExifTool::MNG::MagnifyObject{17}{PrintConv}"}},
+   "5": {"Format": "int16u", "Name": "XMag"},
+   "7": {"Format": "int16u", "Name": "YMag"},
+   "9": {"Format": "int16u", "Name": "LeftMag"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::Main": {
+   "BACK": {"Name": "Background", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::Background"}},
+   "BASI": {"Name": "BasisObject", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::BasisObject"}},
+   "CLIP": {"Name": "ClipObjects", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::ClipObjects"}},
+   "CLON": {"Name": "CloneObject", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::CloneObject"}},
+   "DBYK": {"Binary": 1, "Name": "DropByKeyword"},
+   "DEFI": {"Name": "DefineObject", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::DefineObject"}},
+   "DHDR": {"Name": "DeltaPNGHeader", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::DeltaPNGHeader"}},
+   "DISC": {"Name": "DiscardObjects", "ValueConv": "join(\" \",unpack(\"n*\",$val))"},
+   "DROP": {"Name": "DropChunks", "ValueConv": "join(\" \",$val=~/..../g)"},
+   "FRAM": {"Binary": 1, "Name": "Frame"},
+   "GROUPS": {"2": "Image"},
+   "JHDR": {"Name": "JNGHeader", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::JNGHeader"}},
+   "LOOP": {"Name": "Loop", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::Loop"}},
+   "MAGN": {"Name": "MagnifyObject", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::MagnifyObject"}},
+   "MHDR": {"Name": "MNGHeader", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::MNGHeader"}},
+   "MOVE": {"Name": "MoveObjects", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::MoveObjects"}},
+   "NOTES": "\n        This table contains definitions for tags found in MNG and JNG images.  MNG\n        is a superset of PNG and JNG, so a MNG image may contain any of these tags\n        as well as any PNG tags.  Conversely, only some of these tags are valid for\n        JNG images.\n    ",
+   "ORDR": {"Binary": 1, "Name": "OrderingRestrictions"},
+   "PAST": {"Name": "PasteImage", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::PasteImage"}},
+   "PPLT": {"Binary": 1, "Name": "PartialPalette"},
+   "PROM": {"Name": "PromoteParent", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::PromoteParent"}},
+   "SAVE": {"Binary": 1, "Name": "SaveObjects"},
+   "SEEK": {"Name": "SeekPoint", "ValueConv": "$val=~s/\\0.*//s; $val"},
+   "SHOW": {"Name": "ShowObjects", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::ShowObjects"}},
+   "TERM": {
+    "Name": "TerminationAction",
+    "SubDirectory": {"TagTable": "Image::ExifTool::MNG::TerminationAction"}
+   },
+   "eXPi": {"Name": "ExportImage", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::ExportImage"}},
+   "fPRI": {"Name": "FramePriority", "SubDirectory": {"TagTable": "Image::ExifTool::MNG::FramePriority"}},
+   "nEED": {"Binary": 1, "Name": "ResourcesNeeded"},
+   "pHYg": {"Name": "GlobalPixelSize", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::PhysicalPixel"}}
+  },
+  "%Image::ExifTool::MNG::MoveObjects": {
+   "0": {"Format": "int16u", "Name": "FirstObject"},
+   "2": {"Format": "int16u", "Name": "LastObject"},
+   "4": {"Name": "DeltaType", "PrintConv": {"0": "Absolute", "1": "Relative"}},
+   "5": {"Format": "int32u[2]", "Name": "DeltaXY"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::PasteImage": {
+   "0": {"Format": "int16u", "Name": "DestinationID"},
+   "11": {"Format": "int16u", "Name": "SourceID"},
+   "13": {"Name": "CompositionMode", "PrintConv": {"0": "Over", "1": "Replace", "2": "Under"}},
+   "14": {
+    "Name": "Orientation",
+    "PrintConv": {
+     "0": "Same as source",
+     "2": "Flipped left-right, then up-down",
+     "4": "Flipped left-right",
+     "6": "Flipped up-down",
+     "8": "Tiled"
+    }
+   },
+   "15": {"Name": "OffsetOrigin", "PrintConv": {"0": "Desination Origin", "1": "Target Origin"}},
+   "16": {"Format": "int32u[2]", "Name": "OffsetXY"},
+   "2": {"Name": "TargetDeltaType", "PrintConv": {"0": "Absolute", "1": "Relative"}},
+   "24": {"Name": "BoundaryOrigin", "PrintConv": {"0": "Desination Origin", "1": "Target Origin"}},
+   "25": {"Format": "int32u[4]", "Name": "PastClippingBoundary"},
+   "3": {"Format": "int32u[2]", "Name": "TargetXY"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::PromoteParent": {
+   "0": "NewColorType",
+   "1": "NewBitDepth",
+   "2": {"Name": "FillMethod", "PrintConv": {"0": "Bit Replication", "1": "Zero Fill"}},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::ShowObjects": {
+   "0": {"Format": "int16u", "Name": "FirstObject"},
+   "2": {"Format": "int16u", "Name": "LastObject"},
+   "4": "ShowMode",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MNG::TerminationAction": {
+   "0": {
+    "Name": "TerminationAction",
+    "PrintConv": {
+     "0": "Show Last Frame",
+     "1": "Display Nothing",
+     "2": "Show First Frame",
+     "3": "Repeat Sequence"
+    }
+   },
+   "1": {
+    "Name": "IterationEndAction",
+    "PrintConv": {"0": "Show Last Frame", "1": "Display Nothing", "2": "Show First Frame"}
+   },
+   "2": {"Format": "int32u", "Name": "Delay"},
+   "6": {"Format": "int32u", "Name": "IterationMax"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::MNG::VERSION": "1.00"
+ }
+}

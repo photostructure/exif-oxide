@@ -21,6 +21,7 @@ mod jvc;
 mod kodak;
 mod makernotes;
 mod matroska;
+mod mng;
 mod mpeg;
 mod nikon;
 mod olympus;
@@ -71,6 +72,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     mpeg::HAND_PORTS,
     h264::HAND_PORTS,
     matroska::HAND_PORTS,
+    mng::HAND_PORTS,
 ];
 
 pub(crate) static CODE_PORTS: &[&[CodePort]] = &[

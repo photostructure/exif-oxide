@@ -191,6 +191,7 @@ embed! {
     "Image::ExifTool::DNG" => "Image-ExifTool-DNG.json",
     "Image::ExifTool::M2TS" => "Image-ExifTool-M2TS.json",
     "Image::ExifTool::H264" => "Image-ExifTool-H264.json",
+    "Image::ExifTool::MNG" => "Image-ExifTool-MNG.json",
     "Image::ExifTool::Matroska" => "Image-ExifTool-Matroska.json",
     "Image::ExifTool::Exif" => "Image-ExifTool-Exif.json",
     "Image::ExifTool::FLIR" => "Image-ExifTool-FLIR.json",

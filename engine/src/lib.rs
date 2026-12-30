@@ -180,6 +180,9 @@ pub mod minoltaraw;
 /// MRW and DSLR-A100 files against vendored ExifTool.
 #[cfg(test)]
 mod minoltaraw_tests;
+/// MNG and JNG files against vendored ExifTool.
+#[cfg(test)]
+mod mng_tests;
 /// Motorola.pm's table against vendored ExifTool.
 #[cfg(test)]
 mod motorola_tests;

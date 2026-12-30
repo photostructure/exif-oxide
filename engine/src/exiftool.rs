@@ -6854,7 +6854,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::ID3" | "Image::ExifTool::MPEG" => &[],
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
-        "Image::ExifTool::Matroska" => &[],
+        "Image::ExifTool::Matroska" | "Image::ExifTool::MNG" => &[],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],
