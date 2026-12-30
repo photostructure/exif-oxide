@@ -4774,9 +4774,10 @@ pub fn identify_trailer(
             }
         }
     }
-    raf.seek(pos, 0); // restore original file position
-                      // (Perl returns no Offset, which ProcessTrailers takes for 0; only its own
-                      //  call has another one, and it keeps that itself)
+    // restore original file position
+    raf.seek(pos, 0);
+    // (Perl returns no Offset, which ProcessTrailers takes for 0; only its own
+    //  call has another one, and it keeps that itself)
     Ok(type_.map(|dir_name| TrailerInfo {
         dir_name,
         offset: 0,

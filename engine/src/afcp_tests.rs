@@ -307,7 +307,7 @@ fn other_files_match_perl() {
         for (n, wrong) in [0, 40, -40].into_iter().enumerate() {
             let data = [data, b"some junk"].concat();
             let file = dir.write(&format!("{n}{name}"), &afcp(&data, true, wrong, ENTRIES));
-            let out = check_session(&[file.clone()], "-all");
+            let out = check_session(std::slice::from_ref(&file), "-all");
             assert_eq!(out.contains(TEXT), wrong == 0 || moved, "{out}");
             files.push(file);
         }
