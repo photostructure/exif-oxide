@@ -16,6 +16,7 @@ mod fujifilm;
 mod gopro;
 mod h264;
 mod hp;
+mod jpeg;
 mod jpeg2000;
 mod jvc;
 mod kodak;
@@ -66,6 +67,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     asf::HAND_PORTS,
     bmp::HAND_PORTS,
     flir::HAND_PORTS,
+    jpeg::HAND_PORTS,
     jpeg2000::HAND_PORTS,
     gopro::HAND_PORTS,
     mpeg::HAND_PORTS,

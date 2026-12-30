@@ -3,13 +3,15 @@
 //! over APP3 to APP5, and the ones it ignores. Each case is a whole JPEG with
 //! the segments before its own and read by both sides (`check_session`).
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
-use crate::icc_profile_tests::{check_session, jpeg_with, Scratch};
+use crate::icc_profile_tests::{check_commands, check_session, jpeg_with, Scratch};
 use crate::perl::{PerlError, Scalar};
+use crate::quicktime_tests::{literal, photostructure};
 use crate::reader::{new_data_pt, DirInfo};
+use crate::request_tests::{command, unsupported, vendored};
 use crate::segment_ports_tests::{both, hex, perl_tags, rust_tags};
 use crate::{exiftool, scalado};
 
@@ -92,16 +94,11 @@ fn unported_segments_are_unsupported() {
     let dir = Scratch::new();
     for (i, (marker, data)) in [
         (0xe3, &b"Stim\0\0II*\0"[..]),
-        (0xe3, b"_JPSJPS_"),
         (0xe6, b"GoPro\0"),
         (0xe8, SPIFF),
         (0xe8, b"SEAL\0"),
         (0xe9, b"SEAL\0"),
-        (0xe9, b"Media Jukebox\0<MJMD>\0\0\0"),
-        (0xea, b"UNICODE\0"),
         (0xea, b"AROT\0\0\0\0\0\0"),
-        (0xeb, b"HDR_RI "),
-        (0xef, b"Q100"),
     ]
     .into_iter()
     .enumerate()
@@ -425,4 +422,210 @@ fn app12_segments_read_like_perl() {
         ),
         ("ducky_empty", ducky(&[]), CANON),
     ]);
+}
+
+// An APP3 JPS segment: the four media types and layouts, a header block of
+// another length, which moves the type and the comment, and one cut short at
+// each length. Only a JPEG file becomes a JPS file.
+#[test]
+fn jps_segments_read_like_perl() {
+    let jps = |header_len: u16, descriptor: [u8; 4], rest: &[u8]| {
+        let len = header_len.to_be_bytes();
+        vec![segment(
+            0xe3,
+            &[&b"_JPSJPS_"[..], &len, &descriptor, rest].concat(),
+        )]
+    };
+    let comment = b"\0\x0bA test file";
+    let stereo = [0x10, 0x02, 0x05, 0x01];
+    check(&[
+        (
+            "stereo",
+            jps(4, stereo, comment),
+            "\"APP3:JPSComment\": \"A test file\"",
+        ),
+        (
+            "type",
+            jps(4, stereo, comment),
+            "\"File:FileType\": \"JPS\"",
+        ),
+        (
+            "mono",
+            jps(4, [0, 0, 2, 0], comment),
+            "\"APP3:JPSLayout\": \"Right Eye\"",
+        ),
+        ("media", jps(4, [9, 7, 4, 2], comment), "\"APP3:JPSFlags\""),
+        (
+            "longer",
+            jps(8, stereo, b"abcd\0\x03xyz"),
+            "\"APP3:JPSComment\": \"xyz\"",
+        ),
+        (
+            "shorter",
+            jps(0, stereo, comment),
+            "\"APP3:JPSSeparation\": 16",
+        ),
+        (
+            "past the end",
+            jps(0xffff, stereo, comment),
+            "\"APP3:JPSSeparation\": 16",
+        ),
+        (
+            "two",
+            [jps(4, stereo, comment), jps(4, [3, 1, 1, 1], b"\0\x01q")].concat(),
+            "\"APP3:JPSComment\": \"q\"",
+        ),
+        (
+            "no comment",
+            jps(4, stereo, b""),
+            "\"APP3:JPSSeparation\": 16",
+        ),
+    ]);
+    let whole = &jps(4, stereo, comment)[0].1;
+    let dir = Scratch::new();
+    for len in 8..18 {
+        let data = segment(0xe3, &whole[..len]);
+        let file = dir.write(&format!("{len}.jpg"), &jpeg_with(&[data]));
+        check_session(&[file], "-all");
+    }
+}
+
+// An APP9 Media Jukebox segment: every tag, one that the table lacks, values
+// that are empty or escaped, data that isn't XML, and an unknown tag again.
+#[test]
+fn media_jukebox_segments_read_like_perl() {
+    let mjmd = |xml: &str| {
+        let data = [b"Media Jukebox\0\x01\0<MJMD>", xml.as_bytes()].concat();
+        vec![segment(0xe9, &data)]
+    };
+    let all = "<Tool_Name>Media Jukebox</Tool_Name><Tool_Version>8.0.400</Tool_Version>\
+        <Album>Ab &amp; c</Album><Name>1</Name><Date>38000.5</Date><Caption/>\
+        <Keywords>x; y</Keywords><People>P</People><Places>Q</Places></MJMD>";
+    check(&[
+        ("all", mjmd(all), "\"XML:Date\": \"2004:01:14 12:00:00\""),
+        ("album", mjmd(all), "\"XML:Album\": \"Ab & c\""),
+        (
+            "unknown",
+            mjmd("<Album>a</Album><My_Tag>5</My_Tag></MJMD>"),
+            "\"XML:My_Tag\": 5",
+        ),
+        (
+            "unknown again",
+            mjmd("<My_Tag>6</My_Tag><My_Tag>7</My_Tag><x:b>8</x:b></MJMD>"),
+            "\"XML:My_Tag\": ",
+        ),
+        ("not xml", mjmd("text"), CANON),
+        ("cut", mjmd("<Album>a</Album><Name>b"), CANON),
+        ("one byte", mjmd(" "), CANON),
+        (
+            "two",
+            [mjmd("<Album>a</Album>"), mjmd("<Album>b</Album>")].concat(),
+            "\"XML:Album\"",
+        ),
+        ("negative date", mjmd("<Date>-1.25</Date>"), "\"XML:Date\""),
+        ("not a date", mjmd("<Date>x</Date>"), "\"XML:Date\""),
+    ]);
+    // (a year that gmtime can't give)
+    let dir = Scratch::new();
+    let file = jpeg_with(&mjmd("<Date>1e300</Date>"));
+    unsupported_cause(&dir.write("far.jpg", &file));
+}
+
+// An APP10 PhotoStudio comment, in UTF-16: characters of every size, an odd
+// length, its own byte order mark and nothing.
+#[test]
+fn photo_studio_comments_read_like_perl() {
+    let unicode = |text: &[u8]| vec![segment(0xea, &[b"UNICODE\0", text].concat())];
+    check(&[
+        ("text", unicode(b"\0A\0 \0b"), "\"File:Comment\": \"A b\""),
+        (
+            "wide",
+            unicode(b"\0\xe9\x26\x3a\xd8\x3d\xde\x00\0\0"),
+            "\"File:Comment\": \"\u{e9}\u{263a}\u{1f600}",
+        ),
+        ("odd", unicode(b"\0A\0"), "\"File:Comment\": \"A"),
+        ("mark", unicode(b"\xff\xfeA\0"), "\"File:Comment\""),
+        ("half", unicode(b"\xd8\x3d\0A"), "\"File:Comment\""),
+        ("empty", unicode(b""), "\"File:Comment\": \"\""),
+    ]);
+}
+
+// APP11 JPEG-HDR data in one segment and in several: known tags, ones that
+// the table lacks and that stay in it, and data without the mark that ends the
+// tags.
+#[test]
+fn jpeg_hdr_segments_read_like_perl() {
+    let hdr = |data: &[u8]| segment(0xeb, &[b"HDR_RI ", data].concat());
+    let tags = b"ver=11, ln0=3.5e-4,ln1=2, s2n=7 alp=1.0 bet=1 cor=a=b, x=1,new_1=, =3 y_z=q\xe9";
+    let one = [&tags[..], b"~\0\xff\xd8image"].concat();
+    let unrecognized = "\"ExifTool:Warning\": \"Unrecognized JPEG-HDR format\"";
+    check(&[
+        (
+            "one",
+            vec![hdr(&one)],
+            "\"APP11:RatioImage\": \"(Binary data 7 bytes",
+        ),
+        ("version", vec![hdr(&one)], "\"APP11:JPEG-HDRVersion\": 11"),
+        (
+            "two",
+            vec![hdr(&one), hdr(b"ext=2~\0more~\0")],
+            "\"APP11:RatioImage\": \"(Binary data 13 bytes",
+        ),
+        (
+            "three",
+            vec![hdr(&one), hdr(b"~\0more"), hdr(b"~\0")],
+            "\"APP11:RatioImage\": \"(Binary data 11 bytes",
+        ),
+        (
+            "apart",
+            vec![hdr(&one), segment(0xeb, b"other"), hdr(b"alp=2~\0")],
+            "\"APP11:RatioImage\"",
+        ),
+        (
+            "bad extension",
+            vec![hdr(&one), hdr(b"no mark")],
+            "Invalid format for JPEG-HDR extended segment",
+        ),
+        ("no mark", vec![hdr(b"ver=11")], unrecognized),
+        ("nothing", vec![hdr(b"")], unrecognized),
+        ("only the mark", vec![hdr(b"~\0")], "\"APP11:RatioImage\""),
+        (
+            "same again",
+            vec![hdr(b"x=5,new_1=6,Ver=7~\0")],
+            "\"APP11:New_1\": 6",
+        ),
+    ]);
+    // (a tag named like one of the table's own settings: Perl warns on stderr)
+    let dir = Scratch::new();
+    unsupported_cause(&dir.write("notes.jpg", &jpeg_with(&[hdr(b"NOTES=1~\0")])));
+}
+
+// APP15 GraphicConverter: a quality of three characters after the Q.
+#[test]
+fn graphic_converter_segments_read_like_perl() {
+    let q = |text: &[u8]| vec![segment(0xef, text)];
+    check(&[
+        ("100", q(b"Q100"), "\"APP15:Quality\": 100"),
+        ("space", q(b"Q 75"), "\"APP15:Quality\": 75"),
+        ("newline", q(b"Q\n\t9"), "\"APP15:Quality\": 9"),
+        ("zeros", q(b"Q005"), "\"APP15:Quality\": \"005\""),
+        ("more", q(b"Q9xy"), "\"APP15:Quality\": 9"),
+        ("none", q(b"Qabc"), CANON),
+    ]);
+}
+
+// ExifTool's own samples. ExifTool.jps reads the same with both commands.
+// ExifTool.jpg also has CanonVRD, MIE and Vivo trailers, which only -fast
+// ignores, and a city, which PhotoStructure's command looks up.
+#[test]
+fn sample_files_read_like_perl() {
+    let jpg = PathBuf::from(vendored("ExifTool.jpg"));
+    let jps = PathBuf::from(vendored("ExifTool.jps"));
+    let fast = command("-j -struct -G -fast -all FILE", &vendored("ExifTool.jpg"));
+    let commands = [fast, literal(&jps), photostructure(&jps)];
+    check_commands(&commands);
+    check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
+    assert_eq!(unsupported(&literal(&jpg)), "Vivo trailer");
+    let cause = unsupported(&photostructure(&jpg));
+    assert!(cause.starts_with("Geolocation.dat lookup"), "{cause}");
 }

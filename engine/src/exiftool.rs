@@ -5147,7 +5147,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
     let mut flir_chunk: Vec<Option<Vec<u8>>> = vec![None; 256];
     let mut flir_count: Option<i64> = None;
     let mut flir_total: Option<i64> = None;
-    // ($combinedSegData, which only the APP3 and APP13 branches build on the
+    // ($combinedSegData, which the APP3, APP11 and APP13 branches build on the
     //  ported path, and which stays for the next branch that reads it, APP1
     //  EXIF's included; $preview, true when set because it starts with ff d8 ff; and
     //  $scalado, empty when undefined)
@@ -5914,7 +5914,13 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
             } else if seg_bytes.starts_with(b"Stim\0") {
                 return unsupported("JPEG APP3 Stim segment (Stim.pm is not embedded)");
             } else if seg_bytes.starts_with(b"_JPSJPS_") {
-                return unsupported("JPEG APP3 JPS segment");
+                dump_type_set = true;
+                if et.member(b"FILE_TYPE").to_bytes().as_ref() == b"JPEG" {
+                    override_file_type(et, b"JPS", None, None);
+                }
+                set_byte_order(et, b"MM");
+                let table = get_tag_table(b"Image::ExifTool::JPEG::JPS")?.expect("JPEG::JPS");
+                process_directory(et, &mut seg_info, &table, None)?;
             } else if is_dji(et) {
                 dump_type_set = true;
                 // add this data to the combined data if it exists
@@ -6105,14 +6111,25 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
         } else if marker == 0xe9 {
             // APP9 (Media Jukebox, SEAL)
             if seg_bytes.starts_with(b"Media Jukebox\0") && length > 22 {
-                return unsupported("JPEG APP9 Media Jukebox segment");
+                dump_type_set = true;
+                // (start parsing after the "<MJMD>")
+                dir_start(&mut seg_info, 22, None);
+                seg_info.dir_name = Some(b"MediaJukebox".to_vec());
+                require_module("Image::ExifTool::XMP")?;
+                let table = get_tag_table(b"Image::ExifTool::JPEG::MediaJukebox")?
+                    .expect("JPEG::MediaJukebox");
+                let process_xmp = Scalar::CodeRef("Image::ExifTool::XMP::ProcessXMP".into());
+                process_directory(et, &mut seg_info, &table, Some(&process_xmp))?;
             } else if seg_bytes.starts_with(b"SEAL\0") {
                 return unsupported("JPEG APP9 SEAL segment");
             }
         } else if marker == 0xea {
             // APP10 (PhotoStudio Unicode comments, HDR gain curve)
             if seg_bytes.starts_with(b"UNICODE\0") {
-                return unsupported("JPEG APP10 PhotoStudio segment");
+                dump_type_set = true;
+                let comment = Scalar::Str(seg_bytes[8..].to_vec());
+                let comment = decode_in_order(et, comment, b"UTF16", b"MM")?;
+                found_tag(et, &s("Comment"), comment, &[])?;
             } else if regex::is_match_at(br"^AROT\0\0.{4}", "s", &seg_bytes)? {
                 if !et.byte_order_set {
                     return unsupported("JPEG APP10 segment in an earlier file's byte order");
@@ -6123,7 +6140,31 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
         } else if marker == 0xeb {
             // APP11 (JPEG-HDR, JUMBF)
             if seg_bytes.starts_with(b"HDR_RI ") {
-                return unsupported("JPEG APP11 JPEG-HDR segment");
+                dump_type_set = true;
+                if let Some(combined) = combined_seg_data.as_mut() {
+                    match regex::find_at(br"~\0", "", &seg_bytes, 0)? {
+                        Some(m) => combined.extend_from_slice(&seg_bytes[m.end..]),
+                        None => {
+                            warn(et, b"Invalid format for JPEG-HDR extended segment", 0)?;
+                        }
+                    }
+                }
+                let data = combined_seg_data
+                    .take()
+                    .unwrap_or_else(|| seg_bytes.clone());
+                let next_is_hdr = next_seg_data
+                    .as_ref()
+                    .is_some_and(|d| d.starts_with(b"HDR_RI "));
+                if next_marker == Some(marker) && next_is_hdr {
+                    combined_seg_data = Some(data);
+                } else {
+                    let table = get_tag_table(b"Image::ExifTool::JPEG::HDR")?.expect("JPEG::HDR");
+                    let mut hdr_info = DirInfo {
+                        data_pt: Some(new_data_pt(data)),
+                        ..DirInfo::default()
+                    };
+                    process_directory(et, &mut hdr_info, &table, None)?;
+                }
             } else if seg_bytes.starts_with(b"JP") && length >= 16 {
                 // JUMBF extension marker
                 dump_type_set = true;
@@ -6217,8 +6258,15 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
             }
         } else if marker == 0xef {
             // APP15 (GraphicConverter)
-            if regex::is_match_at(br"^Q\s*(\d+)", "", &seg_bytes)? && length == 4 {
-                return unsupported("JPEG APP15 GraphicConverter segment");
+            if let Some(m) =
+                regex::find_at(br"^Q\s*(\d+)", "", &seg_bytes, 0)?.filter(|_| length == 4)
+            {
+                dump_type_set = true;
+                let table =
+                    get_tag_table(b"Image::ExifTool::JPEG::GraphConv")?.expect("JPEG::GraphConv");
+                let quality = regex::group(&seg_bytes, &m, 1).expect("group 1");
+                let quality = Some(Scalar::from(quality));
+                handle_tag(et, &table, b"Q", quality, HandleParms::default())?;
             }
         } else if marker == 0x64 {
             // CME (J2C comment and extension)
@@ -7062,6 +7110,9 @@ pub fn call_process_proc(
         "Image::ExifTool::APP12::ProcessAPP12" => crate::app12::process_app12(et, dir_info, table),
         "Image::ExifTool::APP12::ProcessDucky" => crate::app12::process_ducky(et, dir_info, table),
         "Image::ExifTool::JPEG::ProcessOcad" => crate::jpeg::process_ocad(et, dir_info, table),
+        "Image::ExifTool::JPEG::ProcessJPEG_HDR" => {
+            crate::jpeg::process_jpeg_hdr(et, dir_info, table)
+        }
         "Image::ExifTool::Scalado::ProcessScalado" => {
             crate::scalado::process_scalado(et, dir_info, table)
         }

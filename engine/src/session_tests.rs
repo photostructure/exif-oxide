@@ -285,10 +285,10 @@ fn a_file_is_read_on_after_hdr_plus_data() {
 fn a_file_that_stops_again_after_hdr_plus_data() {
     let data = hdr_plus(3, b"\x62\x03\x0a\x01M");
     let mut earlier = hdr_plus_xmp("HdrPlusMakernote", &data, "");
-    // (an unread APP10 segment, then XMP with the tag)
+    // (an unread APP8 segment, then XMP with the tag)
     let xmp = foo(FOO_TEXT);
     let end = earlier.split_off(earlier.len() - 6);
-    earlier.extend(b"\xff\xea\0\x0cUNICODE\0\0a");
+    earlier.extend(b"\xff\xe8\0\x07SEAL\0");
     earlier.extend(&xmp[2..xmp.len() - 6]);
     earlier.extend(end);
     let cause = "an XMP property that isn't in the tables";
