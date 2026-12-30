@@ -1,0 +1,82 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::KyoceraRaw",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::KyoceraRaw::Main": {
+   "1": {
+    "Format": "string[10]",
+    "Name": "FirmwareVersion",
+    "ValueConv": {"@sub": "Image::ExifTool::KyoceraRaw::ReverseString"}
+   },
+   "104": {
+    "Format": "int32u",
+    "Name": "MaxAperture",
+    "PrintConv": "sprintf(\"%.2g\",$val)",
+    "ValueConv": "2**($val/16)"
+   },
+   "112": {"Format": "int32u", "Name": "FocalLength", "PrintConv": "\"$val mm\""},
+   "12": {
+    "Format": "string[12]",
+    "Name": "Model",
+    "ValueConv": {"@sub": "Image::ExifTool::KyoceraRaw::ReverseString"}
+   },
+   "124": {"Format": "string[32]", "Name": "Lens"},
+   "25": {
+    "Format": "string[7]",
+    "Name": "Make",
+    "ValueConv": {"@sub": "Image::ExifTool::KyoceraRaw::ReverseString"}
+   },
+   "33": {
+    "Description": "Date/Time Original",
+    "Format": "string[20]",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": {"@sub": "Image::ExifTool::KyoceraRaw::ReverseString"}
+   },
+   "52": {
+    "Format": "int32u",
+    "Groups": {"2": "Image"},
+    "Name": "ISO",
+    "PrintConv": {
+     "10": 50,
+     "11": 64,
+     "12": 80,
+     "13": 100,
+     "14": 125,
+     "15": 160,
+     "16": 200,
+     "17": 250,
+     "18": 320,
+     "19": 400,
+     "7": 25,
+     "8": 32,
+     "9": 40
+    }
+   },
+   "56": {
+    "Format": "int32u",
+    "Groups": {"2": "Image"},
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "2**($val / 8) / 16000"
+   },
+   "60": {"Format": "int32u[4]", "Groups": {"2": "Image"}, "Name": "WB_RGGBLevels"},
+   "88": {
+    "Format": "int32u",
+    "Groups": {"2": "Image"},
+    "Name": "FNumber",
+    "PrintConv": "sprintf(\"%.2g\",$val)",
+    "ValueConv": "2**($val/16)"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags for Kyocera Contax N Digital RAW images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::KyoceraRaw::VERSION": "1.03"
+ }
+}

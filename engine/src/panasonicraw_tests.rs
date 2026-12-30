@@ -81,18 +81,6 @@ fn raw_file_types_match_perl() {
     }
 }
 
-#[test]
-fn a_kyocera_raw_file_is_unsupported() {
-    let mut data = vec![0; 200];
-    data[0x19..0x20].copy_from_slice(b"ARECOYK");
-    let dir = Scratch::new();
-    let file = dir.write("contax.raw", &data);
-    let file = file.to_str().expect("UTF-8").as_bytes();
-    let args: [&[u8]; 5] = [b"-j", b"-struct", b"-G", b"-all", file];
-    let error = crate::json::exiftool_main(&args).expect_err("an error");
-    assert!(error.to_string().contains("Kyocera RAW"), "{error}");
-}
-
 // JpgFromRaw: its metadata, and the image itself, valid or not. The tags of
 // the raw file's own IFD follow it, in the byte order and with the file type
 // from before it.

@@ -158,6 +158,9 @@ mod kodak;
 mod kodak_tests;
 /// Ports of KyoceraRaw.pm subs.
 mod kyoceraraw;
+/// Contax N Digital raw files against vendored ExifTool.
+#[cfg(test)]
+mod kyoceraraw_tests;
 /// Ports of M2TS.pm subs.
 mod m2ts;
 /// M2TS, H264 and MPEG ports against vendored ExifTool.

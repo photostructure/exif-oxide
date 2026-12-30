@@ -86,6 +86,7 @@ pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
     pentax::CODE_PORTS,
     apple::CODE_PORTS,
     kodak::CODE_PORTS,
+    crate::kyoceraraw::CODE_PORTS,
     ricoh::CODE_PORTS,
     casio::CODE_PORTS,
     quicktime::CODE_PORTS,

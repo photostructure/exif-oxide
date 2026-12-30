@@ -884,7 +884,7 @@ fn process_file(
         match &t[..] {
             // (these modules, which aren't in the slice, have only their own
             // table, and `use` the modules named here)
-            b"7Z" | b"DV" | b"PCD" | b"RAW" | b"TXT" => {}
+            b"7Z" | b"DV" | b"PCD" | b"TXT" => {}
             b"MXF" => require_module("Image::ExifTool::GPS")?,
             b"PFM2" => require_module("Image::ExifTool::Exif")?,
             b"WV" => {
@@ -6854,7 +6854,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::ID3" | "Image::ExifTool::MPEG" => &[],
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
-        "Image::ExifTool::Matroska" => &[],
+        "Image::ExifTool::Matroska" | "Image::ExifTool::KyoceraRaw" => &[],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],

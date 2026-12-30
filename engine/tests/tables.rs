@@ -250,7 +250,7 @@ fn every_tag_table_in_the_slice_decodes() {
     }
     assert_eq!(
         (n_tables, n_entries, n_infos, n_lists),
-        (1059, 18970, 19943, 360)
+        (1060, 18981, 19954, 360)
     );
 }
 
