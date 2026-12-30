@@ -48,3 +48,62 @@ fn versions_match_perl() {
     ];
     check("ValueConv", r"$val =~ s/\0.*//s; $val", &values);
 }
+
+#[test]
+fn gamma_points_match_perl() {
+    let mut values: Vec<Value> = [
+        "0",
+        "-0.0",
+        "-2.5",
+        "1e-300",
+        "2.34375",
+        "2.3437500001",
+        "9.375",
+        "0.1",
+        "1200",
+        "16383.5",
+        "16384.00000001",
+        "1e+300",
+    ]
+    .iter()
+    .map(|n| json!({ "nv": n }))
+    .collect();
+    values.extend([
+        json!({ "iv": "4" }),
+        json!({ "iv": "-4" }),
+        json!("3.5"),
+        Value::Null,
+    ]);
+    for text in [
+        "
+            return 0 if $val <= 0;
+            $val = log($val / 4.6875) / log(2) + 1;
+            return abs($val) > 1e-10 ? $val : 0;
+        ",
+        "
+            return $val if $val <= 0;
+            $val = log($val / 4.6875) / log(2) - 11.77109325169954;
+            return abs($val) > 1e-10 ? $val : 0;
+        ",
+        "
+            return $val if $val <= 0;
+            $val = log($val / 4.6875) / log(2) - 8;
+            return abs($val) > 1e-10 ? $val : 0;
+        ",
+    ] {
+        check("ValueConv", text, &values);
+    }
+}
+
+#[test]
+fn white_balance_levels_match_perl() {
+    let values = [
+        json!("14 1 2 3"),
+        json!("14"),
+        json!(" 14 1"),
+        json!("a 1"),
+        json!({ "iv": "14" }),
+        Value::Null,
+    ];
+    check("PrintConv", r"$val =~ s/^\d+ //; $val", &values);
+}

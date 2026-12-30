@@ -488,3 +488,315 @@ fn sample_vrd_file_matches_perl() {
     check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
     unsupported(&command("-j -v -all FILE", name));
 }
+
+const EDIT4: u32 = 0xffff_00f7;
+
+/// An entry of DR4 data: its tag, format, flags and value.
+type Entry<'a> = (u32, u32, [u32; 3], &'a [u8]);
+
+/// Numbers of one size in `order`, from big-endian ones.
+fn ordered(order: &[u8], size: usize, data: &[u8]) -> Vec<u8> {
+    let mut data = data.to_vec();
+    if order == b"II" {
+        data.chunks_mut(size).for_each(<[u8]>::reverse);
+    }
+    data
+}
+
+/// DR4 data in this byte order, whose directory says that it has `count`
+/// entries, with the `extra` bytes after the values. (The values are given
+/// in that order.)
+fn dr4_with(order: &[u8], entries: &[Entry], count: usize, extra: &[u8]) -> Vec<u8> {
+    let mut words = vec![0x8000_0331, 3, 4, 5, count as u32, 0];
+    let mut values = Vec::new();
+    let start = 36 + 28 * entries.len();
+    for (tag, format, flags, value) in entries {
+        words.extend([*tag, *format]);
+        words.extend(flags);
+        words.extend([(start + values.len()) as u32, value.len() as u32]);
+        values.extend(*value);
+    }
+    let words: Vec<u8> = words.iter().flat_map(|w| w.to_be_bytes()).collect();
+    let magic = b"\x04\0\x04\0\x06\0\0\0";
+    let words = ordered(order, 4, &words);
+    [order, order, magic, &words, &values, extra].concat()
+}
+
+/// A DR4 file.
+fn dr4(entries: &[Entry]) -> Vec<u8> {
+    dr4_with(b"II", entries, entries.len(), &[0; 4])
+}
+
+fn le(values: &[u32]) -> Vec<u8> {
+    values.iter().flat_map(|v| v.to_le_bytes()).collect()
+}
+
+fn doubles(values: &[f64]) -> Vec<u8> {
+    values.iter().flat_map(|v| v.to_le_bytes()).collect()
+}
+
+const OFF: [u32; 3] = [0, 0, 0];
+const ON: [u32; 3] = [1, 1, 1];
+
+/// The IDs of CanonVRD::DR4 that hold values, and ones that it lacks.
+const TAGS: &[u32] = &[
+    0x10002,
+    0x10003,
+    0x10018,
+    0x10020,
+    0x10021,
+    0x10100,
+    0x10101,
+    0x10200,
+    0x20001,
+    0x20101,
+    0x20102,
+    0x20105,
+    0x20106,
+    0x20125,
+    0x20200,
+    0x20301,
+    0x20302,
+    0x20303,
+    0x20304,
+    0x20305,
+    0x20306,
+    0x20307,
+    0x20308,
+    0x20309,
+    0x2030a,
+    0x2030b,
+    0x2030c,
+    0x20310,
+    0x20311,
+    0x20410,
+    0x20411,
+    0x20500,
+    0x20600,
+    0x20601,
+    0x20670,
+    0x20701,
+    0x20702,
+    0x20703,
+    0x20704,
+    0x20705,
+    0x20706,
+    0x20707,
+    0x20708,
+    0x20709,
+    0x2070b,
+    0x20900,
+    0x20901,
+    0x20910,
+    0x20b10,
+    0x20b12,
+    0x20b20,
+    0x20b21,
+    0x20b30,
+    0x30101,
+    0x30102,
+    0xf0500,
+    0xf0512,
+    0,
+    0xffff_ffff,
+];
+
+// Every tag in every format, with values that the tables have names for and
+// with others.
+#[test]
+fn dr4_values_match_perl() {
+    let mut cases = Vec::new();
+    let small = [0, 1, 2, 5, 9, 0x81, 0xff].map(|n| le(&[n]));
+    let small = small.iter().map(|v| (1, v.clone()));
+    let numbers = [
+        (1, le(&[0xffff_ffff])),
+        (2, b"14 name\0\0".to_vec()),
+        (2, b"".to_vec()),
+        (8, le(&[3, 4, 5])),
+        (9, le(&[0xffff_ffff])),
+        (9, le(&[1])[..3].to_vec()),
+        (13, doubles(&[-0.25])),
+        (13, doubles(&[2.0])),
+        (13, doubles(&[1e-101])),
+        (13, doubles(&[-1e-99])),
+        (13, doubles(&[f64::NAN])),
+        (13, doubles(&[f64::INFINITY])),
+        (13, doubles(&[1.0 / 3.0, 7.0])),
+        (13, doubles(&[1.0])[..7].to_vec()),
+        (13, doubles(&[])),
+        (24, le(&[1, 0xffff_fffe, 3, 4])),
+        (33, le(&[14, 1, 2, 3])),
+        (38, doubles(&[14.0, 0.5, -1e300, 1e-200])),
+        (255, b"\0\x01\xff".to_vec()),
+        (254, b"\0\x01\xff".to_vec()),
+        (0, b"".to_vec()),
+        (0xffff_ffff, b"ab".to_vec()),
+    ];
+    for (i, (format, value)) in small.chain(numbers).enumerate() {
+        let entries: Vec<Entry> = TAGS
+            .iter()
+            .map(|&tag| (tag, format, if i % 2 == 0 { ON } else { OFF }, &value[..]))
+            .collect();
+        cases.push((format!("{i} {format}"), dr4(&entries)));
+    }
+    let cases: Vec<_> = cases
+        .iter()
+        .map(|(name, data)| (&name[..], data.clone(), "\"CanonVRD:DR4CameraModel\""))
+        .collect();
+    check("dr4", &cases);
+}
+
+// The directories inside DR4 data: whole, cut off and empty.
+#[test]
+fn dr4_directories_match_perl() {
+    let curve: Vec<u32> = (0..160).map(|n| if n % 38 == 7 { 3 } else { n }).collect();
+    let curve = le(&curve);
+    let gamma = |v: f64| doubles(&[v; 18]);
+    let crop = [
+        &le(&[1, 600, 400, 0xffff_ffff, 5, 60, 40, 90])[..],
+        &doubles(&[1.25]),
+        &le(&[7, 8]),
+    ]
+    .concat();
+    let entries = |gamma: &[u8], cut: usize| {
+        let part = |data: &[u8]| data[..data.len().min(cut)].to_vec();
+        let (stamp, dust) = (le(&[1, 2, 3, 4]), le(&[0, 0, 1]));
+        let parts = [&curve[..], gamma, &crop, &stamp, &dust].map(part);
+        let ids = [0x20400, 0x20a00, 0xf0100, 0xf0510, 0xf0511];
+        let entries: Vec<Entry> = std::iter::zip(ids, &parts)
+            .map(|(id, data)| (id, 255, ON, &data[..]))
+            .collect();
+        dr4(&entries)
+    };
+    let mut cases = Vec::new();
+    for v in [
+        0.0,
+        -0.0,
+        -3.5,
+        5e-324,
+        2.34375,
+        2.3437500001,
+        1200.0,
+        16383.0,
+        16383.75,
+        f64::NAN,
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+    ] {
+        cases.push((format!("gamma {v:e}"), entries(&gamma(v), 1000)));
+    }
+    for cut in [0, 1, 4, 9, 12, 31, 40, 42, 100] {
+        cases.push((format!("cut at {cut}"), entries(&gamma(9.0), cut)));
+    }
+    // (with a format that isn't binary, and one that ExifTool doesn't know)
+    for format in [2, 1, 13, 7] {
+        let data = doubles(&[1.0]);
+        let ids = [0x20400, 0x20a00, 0xf0100, 0xf0510, 0xf0511];
+        let entries = ids.map(|id| (id, format, OFF, &data[..]));
+        cases.push((format!("format {format}"), dr4(&entries)));
+    }
+    let cases: Vec<_> = cases
+        .iter()
+        .map(|(name, data)| (&name[..], data.clone(), "\"CanonVRD:ToneCurveOriginal\""))
+        .collect();
+    check("dr4", &cases);
+}
+
+// The header and the directory: both byte orders, repeated entries, counts,
+// offsets and lengths that are wrong, and files that aren't DR4 files.
+#[test]
+fn dr4_structure_matches_perl() {
+    let seven = le(&[7]);
+    let rotation = [(0x10002, 1, OFF, &seven[..])];
+    let angle = (0x10003, 1, OFF, &seven[..]);
+    let good = dr4(&rotation);
+    let edit = |at: usize, bytes: &[u8]| {
+        let mut data = good.clone();
+        put(&mut data, at, bytes);
+        data
+    };
+    let count = |n: usize| dr4_with(b"II", &rotation, n, &[0; 4]);
+    let big = [0, 0, 0, 7];
+    let found = "\"CanonVRD:Rotation\": 7";
+    let invalid = "\"Invalid DR4 directory\"";
+    let model = "\"CanonVRD:DR4CameraModel\"";
+    let size = good.len();
+    check(
+        "dr4",
+        &[
+            ("good", good.clone(), found),
+            ("empty", dr4(&[]), model),
+            ("version 5", edit(4, b"\x05"), found),
+            ("version bar", edit(4, b"|"), found),
+            ("version 6", edit(4, b"\x06"), "\"Bad IFD0 directory\""),
+            ("twice", dr4(&[rotation[0], rotation[0]]), found),
+            (
+                "three tags",
+                dr4(&[rotation[0], angle, (0x20400, 255, ON, &seven)]),
+                found,
+            ),
+            ("count of 0", count(0), model),
+            ("count of 2", count(2), invalid),
+            ("largest count", count(0xffff_ffff), invalid),
+            ("no more bytes", dr4_with(b"II", &rotation, 1, b""), model),
+            ("one more byte", dr4_with(b"II", &rotation, 1, b"\0"), found),
+            ("largest offset", edit(36 + 20, &[0xff; 4]), model),
+            ("largest length", edit(36 + 24, &[0xff; 4]), model),
+            ("offset 0", edit(36 + 20, &[0; 4]), "\"CanonVRD:Rotation\""),
+            ("length 0", edit(36 + 24, &[0; 4]), model),
+            ("no directory", good[..36].to_vec(), invalid),
+            ("only a header", good[..32].to_vec(), invalid),
+            ("less", good[..31].to_vec(), invalid),
+            ("only magic", good[..8].to_vec(), invalid),
+            ("not even that", good[..7].to_vec(), "\"SourceFile\""),
+            ("cut off", good[..size - 5].to_vec(), model),
+        ],
+    );
+    // in a VRD file, where the byte order can be anything
+    let within = |data: &[u8]| record(&block(EDIT4, &[&sized(data)[..], &[0; 4]].concat()));
+    let motorola = dr4_with(b"MM", &[(0x10002, 1, OFF, &big)], 1, &[0; 4]);
+    let mut neither = good.clone();
+    put(&mut neither, 0, b"IM");
+    let edit1 = block(EDIT, &sized(&ver1(340, 5)));
+    let edit4 = block(EDIT4, &sized(&good));
+    check(
+        "vrd",
+        &[
+            ("II", within(&good), found),
+            ("MM", within(&motorola), found),
+            ("neither", within(&neither), invalid),
+            ("short", within(&good[..31]), invalid),
+            ("nothing", within(b""), "\"VRD\""),
+            ("no end", record(&edit4), found),
+            ("both", record(&[&edit1[..], &edit4].concat()), found),
+            (
+                "both reversed",
+                record(&[&edit4[..], &edit1].concat()),
+                VERSION,
+            ),
+            ("again", record(&[&edit4[..], &edit4].concat()), found),
+        ],
+    );
+}
+
+#[test]
+fn sample_dr4_file_matches_perl() {
+    let sample = PathBuf::from(vendored("CanonVRD.dr4"));
+    let dir = Scratch::new();
+    let data = std::fs::read(&sample).unwrap();
+    // (Perl's WrapDR4)
+    let data = record(&block(EDIT4, &[&sized(&data)[..], &[0; 4]].concat()));
+    let wrapped = dir.write("wrapped.vrd", &data);
+    let mut commands = Vec::new();
+    for file in [&sample, &wrapped] {
+        let name = file.to_str().unwrap();
+        commands.push(literal(file));
+        commands.push(photostructure(file));
+        commands.push(command("-j -b -CanonDR4 -CanonVRD FILE", name));
+        commands.push(command("-j -G1 -CanonDR4:all -n FILE", name));
+    }
+    let out = check_commands(&commands);
+    assert_eq!(out.matches("\"CanonDR4\": \"base64:").count(), 2, "{out}");
+    assert!(!out.contains("\"CanonVRD\": "), "{out}");
+    check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
+}

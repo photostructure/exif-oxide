@@ -1,15 +1,16 @@
 //! Ports of subs from `lib/Image/ExifTool/CanonVRD.pm`, in source order.
 
 use crate::exiftool::{
-    found_tag, get_int, get_tag_table, handle_tag, options_get, process_directory, set_byte_order,
-    set_file_type, substr_bytes, the_raf, warn, HandleParms,
+    found_tag, get_int, get_tag_table, handle_tag, options_get, process_directory, read_value,
+    set_byte_order, set_file_type, substr_bytes, the_raf, warn, HandleParms,
 };
 use crate::expr::port::{arg, numeric_use, string_use};
 use crate::expr::registry::Helper;
 use crate::expr::EvalEnv;
 use crate::perl::{split_awk, PerlError, Scalar};
 use crate::random_access::RandomAccess;
-use crate::reader::{hget, new_data_pt, DirInfo, ExifTool};
+use crate::reader::{hget, new_data_pt, package_var, DirInfo, ExifTool};
+use crate::regex;
 
 /// What the header and the footer of a VRD record start with.
 const SIGNATURE: &[u8] = b"CANON OPTIONAL DATA\0";
@@ -197,6 +198,141 @@ pub(crate) fn process_ihl(
         };
         handle_tag(et, table, tag.to_string().as_bytes(), Some(val), parms)?;
         pos += next;
+    }
+    Ok(1)
+}
+
+/// `ProcessDR4($et, $dirInfo, $tagTablePtr)`, reading: the edit data of DPP
+/// version 4 in `DataPt`, or else the open file. Returns 1, or 0 for a file
+/// that isn't a DR4 file and for a directory that isn't valid.
+pub(crate) fn process_dr4(
+    et: &mut ExifTool,
+    dir_info: &mut DirInfo,
+    given_table: Option<&Scalar>,
+) -> Result<i64, PerlError> {
+    let data_pos = dir_info.data_pos.unwrap_or(0);
+    let (data_pt, pos, dir_len, table);
+    if let Some(given) = &dir_info.data_pt {
+        no_dump(et)?;
+        table = given_table.expect("a directory's table").clone();
+        data_pt = given.clone();
+        pos = dir_info.dir_start.unwrap_or(0);
+        dir_len = match dir_info.dir_len {
+            Some(len) if len != 0 => len,
+            _ => data_pt.borrow().len() as i64 - pos,
+        };
+    } else {
+        // load DR4 file into memory
+        let raf = et.raf.as_mut().expect("open file");
+        let mut buff = Vec::new();
+        if raf.read(&mut buff, 8) != 8
+            || !regex::is_match_at(br"^IIII[\x04|\x05]\0\x04\0", "", &buff)?
+        {
+            return Ok(0);
+        }
+        no_dump(et)?;
+        set_file_type(et, None, None, None)?;
+        let raf = et.raf.as_mut().expect("open file");
+        if !raf.seek(0, 2) {
+            return Ok(1);
+        }
+        dir_len = raf.tell() as i64;
+        if !raf.seek(0, 0) {
+            return Ok(1);
+        }
+        if raf.read(&mut buff, dir_len) as i64 != dir_len {
+            warn(et, b"Error reading DR4 file", 0)?;
+            return Ok(1);
+        }
+        table = get_tag_table(b"Image::ExifTool::CanonVRD::DR4")?.expect("CanonVRD::DR4");
+        data_pt = new_data_pt(buff);
+        pos = 0;
+    }
+    let dir_end = pos + dir_len;
+
+    // extract CanonDR4 block if requested
+    // (nothing ported sets TAGS_FROM_FILE)
+    if hget(&et.member(b"REQ_TAG_LOOKUP"), b"canondr4").is_true() {
+        let block = substr_bytes(&data_pt.borrow(), pos, dir_len);
+        found_tag(et, &Scalar::from("CanonDR4"), Scalar::Str(block), &[])?;
+    }
+
+    // version 4 header is 32 bytes (int32u[8])
+    let mut num_entries = 0;
+    let mut err = dir_len < 32;
+    if !err {
+        let order = substr_bytes(&data_pt.borrow(), pos, 2);
+        err = !set_byte_order(et, &order);
+        // process the DR4 header
+        let mut hdr_info = DirInfo {
+            data_pt: Some(data_pt.clone()),
+            dir_start: Some(pos),
+            dir_len: Some(32),
+            dir_name: Some(b"DR4Header".to_vec()),
+            ..DirInfo::default()
+        };
+        let hdr_table = get_tag_table(b"Image::ExifTool::CanonVRD::DR4Header")?;
+        let hdr_table = hdr_table.expect("CanonVRD::DR4Header");
+        process_directory(et, &mut hdr_info, &hdr_table, None)?;
+        // number of entries in the DR4 directory
+        num_entries = get_int(et, &data_pt.borrow(), pos + 28, 4)?;
+        err |= dir_len < 36 + 28 * num_entries;
+    }
+    if err {
+        warn(et, b"Invalid DR4 directory", 0)?;
+        return Ok(0);
+    }
+
+    let formats = package_var("my %Image::ExifTool::CanonVRD::vrdFormat")?;
+    for index in 0..num_entries {
+        let entry = pos + 36 + 28 * index;
+        if entry + 28 > dir_end {
+            break;
+        }
+        let words = substr_bytes(&data_pt.borrow(), entry, 28);
+        let word = |n: i64| get_int(et, &words, 4 * n, 4);
+        let (tag, fmt) = (word(0)?, word(1)?);
+        // flg[0] is on/off flag
+        // flg[1] "is default" flag?
+        // flg[2] changed to 0 when some unsharp mask settings were changed
+        let flg = [word(2)?, word(3)?, word(4)?];
+        let (off, len) = (word(5)? + pos, word(6)?);
+        if off + len >= dir_end {
+            continue;
+        }
+        let mut val = None;
+        let mut format = hget(&formats, fmt.to_string().as_bytes())
+            .to_bytes()
+            .into_owned();
+        if format.is_empty() {
+            // $val = unpack 'H*', substr($$dataPt, $off, $len);
+            let bytes = substr_bytes(&data_pt.borrow(), off, len);
+            let hex: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+            val = Some(Scalar::Str(hex.into_bytes()));
+            format = b"undef".to_vec();
+        } else if format == b"double" && len == 8 {
+            // avoid teeny weeny values
+            let (v, _) = read_value(et, &data_pt.borrow(), off, &format, None, Some(len), false)?;
+            let teeny = v.abs().num_lt(&Scalar::Float(1e-100));
+            val = Some(if teeny { Scalar::Int(0) } else { v });
+        }
+        let parms = HandleParms {
+            data_pt: Some(data_pt.clone()),
+            data_pos: Some(data_pos),
+            start: Some(off),
+            size: Some(len),
+            index: Some(index),
+            format: Some(format),
+            ..HandleParms::default()
+        };
+        handle_tag(et, &table, tag.to_string().as_bytes(), val, parms)?;
+        for (i, flag) in flg.into_iter().enumerate() {
+            let flag_id = format!("0x{tag:x}.{i}").into_bytes();
+            if hget(&table, &flag_id).is_true() {
+                let val = Some(Scalar::Int(flag));
+                handle_tag(et, &table, &flag_id, val, HandleParms::default())?;
+            }
+        }
     }
     Ok(1)
 }

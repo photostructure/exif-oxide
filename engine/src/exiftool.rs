@@ -845,6 +845,7 @@ fn process_file(
                     | b"ASF"
                     | b"BMP"
                     | b"CRW"
+                    | b"DR4"
                     | b"DV"
                     | b"FLIR"
                     | b"FPF"
@@ -906,6 +907,7 @@ fn process_file(
             b"ASF" => crate::asf::process_asf(et)?,
             b"BMP" => crate::bmp::process_bmp(et)?,
             b"CRW" => crate::canonraw::process_crw(et, None)?,
+            b"DR4" => crate::canonvrd::process_dr4(et, &mut dir_info, None)?,
             b"DV" => crate::dv::process_dv(et)?,
             b"FLIR" => crate::flir::process_flir(et, &mut dir_info, None)?,
             b"FPF" => crate::flir::process_fpf(et)?,
@@ -7053,6 +7055,9 @@ pub fn call_process_proc(
         }
         "Image::ExifTool::CanonVRD::ProcessCanonVRD" => {
             crate::canonvrd::process_canon_vrd(et, &mut None, dir_info)
+        }
+        "Image::ExifTool::CanonVRD::ProcessDR4" => {
+            crate::canonvrd::process_dr4(et, dir_info, Some(table))
         }
         "Image::ExifTool::CanonVRD::ProcessEditData" => {
             crate::canonvrd::process_edit_data(et, dir_info, table)
