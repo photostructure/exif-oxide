@@ -1,5 +1,6 @@
 //! Hand-ported table code from CanonVRD.pm's tables, in source order.
 
+use crate::canonvrd::compared;
 use crate::expr::port::{group, numeric_use, string_use, subst_literal, substitute};
 use crate::expr::registry::HandPort;
 use crate::expr::{EvalEnv, EvalSite};
@@ -71,7 +72,7 @@ fn gamma_black_point(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
 fn gamma_white_point(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
     let val = get(env, "val");
     if not_positive(env, &val)? {
-        return Ok(val);
+        return Ok(compared(val));
     }
     gamma_point(env, &val, -11.77109325169954)
 }
@@ -80,7 +81,7 @@ fn gamma_white_point(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
 fn gamma_mid_point(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
     let val = get(env, "val");
     if not_positive(env, &val)? {
-        return Ok(val);
+        return Ok(compared(val));
     }
     gamma_point(env, &val, -8.0)
 }

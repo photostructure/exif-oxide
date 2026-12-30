@@ -702,6 +702,47 @@ fn dr4_directories_match_perl() {
     check("dr4", &cases);
 }
 
+// Whole numbers around the largest ones that Perl prints as integers after it
+// compares them: a value alone, and one of the gamma curve, which only -n shows
+// as it is.
+#[test]
+fn large_dr4_doubles_match_perl() {
+    let dir = Scratch::new();
+    let mut commands = Vec::new();
+    let two53 = 9_007_199_254_740_992.0;
+    let large = [
+        999_999_999_999_999.0,
+        1e15,
+        1e15 + 0.5,
+        2.5e15,
+        two53 - 1.0,
+        two53,
+        1e16,
+    ];
+    let values = large.iter().flat_map(|&v| [v, -v]).chain([0.0, -0.0]);
+    for (i, v) in values.enumerate() {
+        let (one, two, gamma) = (doubles(&[v]), doubles(&[v, v]), doubles(&[v; 18]));
+        let entries = [
+            (0x20410, 13, OFF, &one[..]),
+            (0x20411, 38, OFF, &one),
+            (0x20702, 13, OFF, &one),
+            (0x30101, 13, OFF, &one),
+            (0x30102, 38, OFF, &two),
+            (0x20a00, 255, OFF, &gamma),
+        ];
+        let file = dir.write(&format!("{i}.dr4"), &dr4(&entries));
+        commands.push(literal(&file));
+        commands.push(photostructure(&file));
+        let name = file.to_str().unwrap();
+        commands.push(command("-j -struct -G -n -all FILE", name));
+    }
+    let out = check_commands(&commands);
+    for tag in ["ToneCurveBrightness", "GammaWhitePoint"] {
+        let text = format!("\"CanonVRD:{tag}\": \"-1000000000000000\"");
+        assert!(out.contains(&text), "{text}: {out}");
+    }
+}
+
 // The header and the directory: both byte orders, repeated entries, counts,
 // offsets and lengths that are wrong, and files that aren't DR4 files.
 #[test]

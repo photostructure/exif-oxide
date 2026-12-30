@@ -7,7 +7,7 @@ use crate::exiftool::{
 use crate::expr::port::{arg, numeric_use, string_use};
 use crate::expr::registry::Helper;
 use crate::expr::EvalEnv;
-use crate::perl::{split_awk, PerlError, Scalar};
+use crate::perl::{split_awk, Num, PerlError, Scalar};
 use crate::random_access::RandomAccess;
 use crate::reader::{hget, new_data_pt, package_var, DirInfo, ExifTool};
 use crate::regex;
@@ -202,6 +202,17 @@ pub(crate) fn process_ihl(
     Ok(1)
 }
 
+/// `$val` after Perl compares it with a number or takes its `abs`: a whole
+/// number below 2**53 then also has an integer value, which Perl prints
+/// instead (1000000000000000, not 1e+15). Zero stays as it is, because
+/// `sprintf` still shows the sign of -0.0.
+pub(crate) fn compared(val: Scalar) -> Scalar {
+    match val.num() {
+        Num::IV(n) if n != 0 && matches!(val, Scalar::Float(_)) => Scalar::Int(n),
+        _ => val,
+    }
+}
+
 /// `ProcessDR4($et, $dirInfo, $tagTablePtr)`, reading: the edit data of DPP
 /// version 4 in `DataPt`, or else the open file. Returns 1, or 0 for a file
 /// that isn't a DR4 file and for a directory that isn't valid.
@@ -314,7 +325,7 @@ pub(crate) fn process_dr4(
             // avoid teeny weeny values
             let (v, _) = read_value(et, &data_pt.borrow(), off, &format, None, Some(len), false)?;
             let teeny = v.abs().num_lt(&Scalar::Float(1e-100));
-            val = Some(if teeny { Scalar::Int(0) } else { v });
+            val = Some(if teeny { Scalar::Int(0) } else { compared(v) });
         }
         let parms = HandleParms {
             data_pt: Some(data_pt.clone()),
