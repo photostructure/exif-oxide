@@ -236,6 +236,9 @@ mod photocd;
 mod photomechanic;
 /// Ports of Photoshop.pm subs.
 pub mod photoshop;
+/// PSD and PSB files, and layers in TIFF files, against vendored ExifTool.
+#[cfg(test)]
+mod photoshop_tests;
 /// Ports of PLIST.pm subs.
 mod plist;
 /// Property list files, against vendored ExifTool.

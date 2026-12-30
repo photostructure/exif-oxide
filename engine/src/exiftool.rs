@@ -865,6 +865,7 @@ fn process_file(
                     | b"PFM2"
                     | b"PLIST"
                     | b"PNG"
+                    | b"PSD"
                     | b"RAF"
                     | b"RAW"
                     | b"RIFF"
@@ -925,6 +926,7 @@ fn process_file(
             b"PFM2" => crate::other::process_pfm2(et)?,
             b"PLIST" => crate::plist::process_plist(et, &mut dir_info, None)?,
             b"PNG" => crate::png::process_png(et)?,
+            b"PSD" => crate::photoshop::process_psd(et)?,
             b"RAF" => crate::fujifilm::process_raf(et, &mut dir_info)?,
             b"RAW" => crate::kyoceraraw::process_raw(et)?,
             b"RIFF" => crate::riff::process_riff(et)?,
@@ -7051,6 +7053,12 @@ pub fn call_process_proc(
         }
         "Image::ExifTool::Photoshop::ProcessPhotoshop" => {
             crate::photoshop::process_photoshop(et, dir_info, table)
+        }
+        "Image::ExifTool::Photoshop::ProcessChannelOptions" => {
+            crate::photoshop::process_channel_options(et, dir_info, table)
+        }
+        "Image::ExifTool::Photoshop::ProcessLayers" => {
+            crate::photoshop::process_layers(et, dir_info, table)
         }
         "Image::ExifTool::IPTC::ProcessIPTC" => crate::iptc::process_iptc(et, dir_info, table),
         "Image::ExifTool::MPF::ProcessMPImageList" => {

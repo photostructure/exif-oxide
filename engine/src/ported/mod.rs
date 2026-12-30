@@ -27,6 +27,7 @@ mod olympus;
 mod other;
 mod panasonic;
 mod pentax;
+mod photoshop;
 mod png;
 mod quicktime;
 mod ricoh;
@@ -71,6 +72,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     mpeg::HAND_PORTS,
     h264::HAND_PORTS,
     matroska::HAND_PORTS,
+    photoshop::HAND_PORTS,
 ];
 
 pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
@@ -94,6 +96,7 @@ pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
     asf::CODE_PORTS,
     bmp::CODE_PORTS,
     h264::CODE_PORTS,
+    photoshop::CODE_PORTS,
 ];
 
 pub(crate) static HELPERS: &[&[Helper]] = &[
@@ -112,6 +115,7 @@ pub(crate) static HELPERS: &[&[Helper]] = &[
     crate::nikon::HELPERS,
     crate::olympus::HELPERS,
     crate::pentax::HELPERS,
+    crate::photoshop::HELPERS,
     crate::riff::HELPERS,
     crate::samsung::HELPERS,
     crate::xmp::HELPERS,
