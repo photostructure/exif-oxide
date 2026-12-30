@@ -915,7 +915,7 @@ fn process_file(
             b"JUMBF" => crate::jpeg2000::process_jumbf(et)?,
             b"JXL" => crate::jpeg2000::process_jxl(et, &mut dir_info)?,
             b"M2TS" => crate::m2ts::process_m2ts(et)?,
-            b"MIE" => crate::mie::process_mie(et)?,
+            b"MIE" => crate::mie::process_mie(et, &mut None, &mut dir_info, false)?,
             b"MKV" => crate::matroska::process_mkv(et)?,
             b"MOV" => crate::quicktime::process_mov(et, &mut dir_info, None)?,
             b"MP3" => crate::id3::process_mp3(et)?,
@@ -4842,6 +4842,10 @@ pub fn process_trailers(
             "FotoStation" => {
                 require_module("Image::ExifTool::FotoStation")?;
                 crate::fotostation::process_foto_station(et, data, &mut dir_info)?
+            }
+            "MIE" => {
+                require_module("Image::ExifTool::MIE")?;
+                crate::mie::process_mie(et, data, &mut dir_info, true)?
             }
             "PhotoMechanic" => {
                 require_module("Image::ExifTool::PhotoMechanic")?;

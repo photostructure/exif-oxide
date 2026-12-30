@@ -6,12 +6,13 @@ use std::process::Command;
 
 use crate::exif_tests::tiff_with;
 use crate::exiftool::get_tag_table;
-use crate::icc_profile_tests::{check_commands, profile, typed, Scratch};
+use crate::icc_profile_tests::{check_commands, jpeg_with, profile, typed, Scratch};
 use crate::quicktime_tests::{assert_has, literal, photostructure};
 use crate::reader::{hget, hkeys, package_var};
 use crate::replay::tests::repo;
 use crate::request_tests::{check_every_way, command, unsupported, vendored};
 use crate::session_tests::{check_answered, check_depends};
+use crate::sony_tests::check_files;
 
 // A group's format, which gives the byte order in it.
 const MM: u8 = 0x10;
@@ -971,4 +972,269 @@ fn tags_of_earlier_files_match_perl() {
     check_answered("mie", &doc(&added.map(|tag| string(tag, "y"))), &known);
     let both = doc(&[string("a", "x"), string("a-en_US", "x")]);
     check(&[("one", both.clone()), ("other", language), ("one", both)]);
+}
+
+/// The last elements of a MIE trailer: the signature and the terminator, with
+/// a length of 4 or 8 bytes that says `len`.
+fn trailer_end(order: u8, n: usize, len: u64) -> Vec<u8> {
+    let length = int(order, n, len);
+    let head = [b"~\0\x04\0zmie~\0\0", &[n as u8 + 2][..]].concat();
+    [&head, &length[..], &[order, n as u8]].concat()
+}
+
+/// A MIE trailer of one main group whose length is wrong by `wrong`.
+fn trailer(order: u8, n: usize, wrong: i64, elements: &[Vec<u8>]) -> Vec<u8> {
+    let mut out = [element(order, "0MIE", b""), elements.concat()].concat();
+    let len = out.len() + 8 + 4 + n + 2;
+    out.extend(trailer_end(order, n, (len as i64 + wrong) as u64));
+    out
+}
+
+/// A Title in a Document group.
+fn titled(order: u8, title: &str) -> [Vec<u8>; 1] {
+    [group(order, "Document", &[string("Title", title)])]
+}
+
+/// A PhotoMechanic trailer with a ColorClass of 3.
+const EDITS: &[u8] = b"\x1c\x02\xde\0\x04\0\0\0\x03\0\0\0\x09cbipcbbl";
+
+const TITLE: &str = "\"MIE:Title\": \"tail\"";
+const COLOR: &str = "\"PhotoMechanic:ColorClass\"";
+/// A tag of [`jpeg_with`]'s JPEG.
+const CANON: &str = "\"EXIF:Make\": \"Canon\"";
+
+// Trailers of both lengths in both byte orders; several main groups; with other
+// data around them; and with every kind of block and value in them.
+#[test]
+fn trailers_match_perl() {
+    let jpeg = jpeg_with(&[]);
+    let after = |trailers: &[&[u8]]| [&jpeg[..], &trailers.concat()].concat();
+    let tail = |order, n| trailer(order, n, 0, &titled(order, "tail"));
+    let one = tail(MM, 4);
+    let other = trailer(II, 8, 0, &titled(II, "other"));
+    let blocks = [
+        string("2MIME", "image/png"),
+        group(
+            MM,
+            "Meta",
+            &[
+                element(
+                    0,
+                    "EXIF",
+                    &tiff_with("II", &[(0x10e, 2, 5, b"text\0")], &[]),
+                ),
+                element(0, "IPTC", IPTC),
+                element(0, "XMP", XMP),
+                group(MM, "Document", &[element(STRING_LIST, "Keywords", b"a\0b")]),
+            ],
+        ),
+    ];
+    let blocks = trailer(MM, 4, 0, &blocks);
+    let long = [string("Aa", &"x".repeat(70_000)), string("Title", "tail")];
+    let long = trailer(MM, 4, 0, &[group(MM, "Document", &long)]);
+    let after_edits = after(&[EDITS, &one]);
+    let newline = [&tail(MM, 8)[..], b"\n"].concat();
+    let cases = [
+        ("MM 4", after(&[&one]), TITLE),
+        ("MM 8", after(&[&tail(MM, 8)]), TITLE),
+        ("II 4", after(&[&tail(II, 4)]), TITLE),
+        ("II 8", after(&[&tail(II, 8)]), TITLE),
+        ("empty", after(&[&trailer(MM, 4, 0, &[])]), CANON),
+        ("two", after(&[&one, &other]), "\"MIE:Title\": \"other\""),
+        ("two reversed", after(&[&other, &one]), TITLE),
+        ("three", after(&[&one, &other, &one]), TITLE),
+        ("after junk", after(&[b"some junk", &one]), TITLE),
+        ("junk between", after(&[&other, b"junk", &one]), TITLE),
+        ("after another", after_edits.clone(), COLOR),
+        ("before another", after(&[&one, EDITS]), TITLE),
+        ("two before another", after(&[&one, &other, EDITS]), COLOR),
+        ("around another", after(&[&other, EDITS, &one]), COLOR),
+        ("before junk", after(&[&one, b"some junk"]), CANON),
+        ("before a newline", after(&[&newline]), CANON),
+        ("blocks", after(&[&blocks]), "image/jpeg-png"),
+        (
+            "blocks twice",
+            after(&[&blocks, &blocks]),
+            "image/jpeg-png-png",
+        ),
+        ("long", after(&[&long]), TITLE),
+        // (a group that isn't a trailer, before one that is)
+        (
+            "file before",
+            after(&[&mie(MM, &titled(MM, "a")), &one]),
+            TITLE,
+        ),
+    ];
+    check_files(&cases);
+    let dir = Scratch::new();
+    let files: Vec<_> = cases
+        .iter()
+        .map(|(name, data, _)| dir.write(&format!("{name}.jpg").replace(' ', "_"), data))
+        .collect();
+    check_paths(&files);
+}
+
+// Trailers whose length is wrong or whose groups are damaged, alone and before
+// another one.
+#[test]
+fn damaged_trailers_match_perl() {
+    let jpeg = jpeg_with(&[]);
+    let mut cases = Vec::new();
+    let mut add = |name: &'static str, end: &[u8]| {
+        cases.push((name, [&jpeg[..], end].concat(), CANON));
+        cases.push((name, [&jpeg[..], end, EDITS].concat(), CANON));
+    };
+    for order in ORDERS {
+        for n in [4, 8] {
+            let tail = |wrong| trailer(order, n, wrong, &titled(order, "tail"));
+            for wrong in [
+                -60,
+                -30,
+                -14,
+                -8,
+                -1,
+                1,
+                4,
+                10,
+                100,
+                2000,
+                5000,
+                1 << 31,
+                -100_000,
+            ] {
+                add("length", &tail(wrong));
+                add("length after one", &[tail(0), tail(wrong)].concat());
+                add("length before one", &[tail(wrong), tail(0)].concat());
+            }
+            // (lengths from none to a little more than the smallest)
+            for len in (0..20).chain([u64::MAX, 1 << 63, 0xffff_ffff]) {
+                add("end", &trailer_end(order, n, len));
+            }
+            let whole = tail(0);
+            for at in 0..whole.len() {
+                let mut changed = whole.clone();
+                changed[at] ^= 0x21;
+                add("changed", &changed);
+                // (which leaves the length wrong by one)
+                let cut = [&whole[..at], &whole[at + 1..]].concat();
+                add("cut", &cut);
+            }
+            // (its group ends too early, or not at all)
+            add(
+                "ends early",
+                &trailer(order, n, 0, &[END.into(), string("Aa", "x")]),
+            );
+            let open = element_in(order, order, b"Meta", b"");
+            add("no end", &trailer(order, n, 0, &[open]));
+            let long = header(order, STRING, b"Aa", 4, 1000);
+            add("too long", &trailer(order, n, 0, &[long]));
+            let next = string("Zz", &"next ".repeat(300));
+            let long = header(order, STRING, b"Aa", 2, 60);
+            add(
+                "eats the end",
+                &trailer(order, n, 0, &[string("Title", "x"), long, next]),
+            );
+        }
+    }
+    check_files(&cases);
+}
+
+// Trailers of files other than JPEG, and in an image inside a file.
+#[test]
+fn trailers_of_other_files_match_perl() {
+    let dir = Scratch::new();
+    let sample = |name| std::fs::read(vendored(name)).expect("a sample");
+    let tiff = tiff_with("II", &[(0x10f, 2, 5, b"Acme\0")], &[]);
+    let one = trailer(MM, 4, 0, &titled(MM, "tail"));
+    let wrong = trailer(MM, 4, 1, &titled(MM, "tail"));
+    // (this sample ends with a CanonVRD trailer)
+    let mut crw = sample("CanonRaw.crw");
+    let vrd = crw.windows(20).rposition(|w| w == b"CANON OPTIONAL DATA\0");
+    crw.truncate(vrd.map_or(crw.len(), |at| at - 0x20));
+    let mut files = Vec::new();
+    for (n, tail) in [one.clone(), wrong, [&one[..], EDITS].concat()]
+        .iter()
+        .enumerate()
+    {
+        for (name, data) in [
+            ("a.tif", &tiff),
+            ("b.tif", &sample("GeoTiff.tif")),
+            ("c.gif", &sample("GIF.gif")),
+            ("d.png", &sample("PNG.png")),
+        ] {
+            files.push(dir.write(&format!("{n}{name}"), &[&data[..], tail].concat()));
+        }
+    }
+    let out = check_paths(&files);
+    // (GIF and PNG files have no trailers)
+    assert_eq!(out.matches(TITLE).count(), 4, "{out}");
+    let movie = [sample("QuickTime.mov"), one].concat();
+    let file = dir.write("a.mov", &movie);
+    assert_eq!(unsupported(&literal(&file)), "MIE trailer");
+}
+
+// Trailers that ExifTool writes: a sidecar made into a trailer, and changed as
+// part of the image; asked for by group; and one whose elements it compressed.
+#[test]
+fn written_trailers_match_perl() {
+    let dir = Scratch::new();
+    let make = |name: &str, args: &[&str], image: &str| {
+        let sidecar = dir.write(&format!("{name}.mie"), b"");
+        std::fs::remove_file(&sidecar).expect("remove");
+        exiftool(&[&["-MIE:TrailerSignature=1"], args].concat(), &sidecar);
+        let sidecar = std::fs::read(sidecar).expect("a sidecar");
+        let image = std::fs::read(vendored(image)).expect("an image");
+        let extension = if image.starts_with(b"\xff") {
+            "jpg"
+        } else {
+            "tif"
+        };
+        dir.write(&format!("{name}.{extension}"), &[image, sidecar].concat())
+    };
+    let tags: &[&str] = &[
+        "-MIE:Title=Quiet harbor",
+        "-MIE:Keywords=boats",
+        "-MIE:Keywords=low tide",
+        "-MIE:CreateDate=2021:03:04 05:06:07",
+        "-MIE:Comment-fr_CA=à midi",
+        "-XMP:Rating=4",
+    ];
+    let changed = make("changed", tags, "Canon.jpg");
+    let change = [
+        "-overwrite_original",
+        "-MIE:Title=A longer title",
+        "-MIE:Keywords=",
+        "-EXIF:Artist=A. Example",
+    ];
+    exiftool(&change, &changed);
+    let little = [&["-api", "ByteOrder=II"], tags].concat();
+    let files = [
+        make("new", tags, "Canon.jpg"),
+        make("little", &little, "Canon.jpg"),
+        changed,
+        make("tiff", tags, "GeoTiff.tif"),
+    ];
+    let out = check_paths(&files);
+    assert_has(
+        &out,
+        &[
+            "\"MIE:Title\": \"Quiet harbor\"",
+            "\"MIE:Title\": \"A longer title\"",
+            "\"MIE:Comment-fr_CA\": \"à midi\"",
+            "\"MIE:TrailerSignature\"",
+            "\"XMP:Rating\": 4",
+            "\"MIE:Keywords\": [\"boats\",\"low tide\"]",
+        ],
+    );
+    let file = files[0].to_str().unwrap();
+    let requests = [
+        "-MIE:all",
+        "-MIE-Doc:Title -Make",
+        "-fast -all",
+        "-trailer:all -all",
+    ];
+    let requests = requests.map(|args| command(&format!("-j -G1 {args} FILE"), file));
+    check_commands(&requests);
+    let compressed = make("compressed", &["-z", tags[0], tags[5]], "Canon.jpg");
+    assert_eq!(unsupported(&literal(&compressed)), "compressed MIE element");
 }

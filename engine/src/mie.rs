@@ -1,7 +1,7 @@
 //! Ports of subs from `lib/Image/ExifTool/MIE.pm`, reading, in source order.
 
 use crate::exiftool::{
-    add_tag_to_table, decode, found_tag, get_tag_info, get_tag_table, options_get,
+    add_tag_to_table, decode, found_tag, get32u, get64, get_tag_info, get_tag_table, options_get,
     process_directory, read_value, set_byte_order, set_file_type, the_raf, truncate_at_null, warn,
 };
 use crate::perl::{self, PerlError, PerlHash, Scalar};
@@ -448,17 +448,100 @@ fn modify_mime_type(et: &mut ExifTool, mime: &Scalar) -> Result<(), PerlError> {
     Ok(())
 }
 
-/// `ProcessMIE($et, $dirInfo)`, reading a MIE file. Returns 1, or 0 if this
-/// isn't one.
-pub(crate) fn process_mie(et: &mut ExifTool) -> Result<i64, PerlError> {
-    let data = &mut None;
+/// ProcessMIE's search for a trailer that ends `$$dirInfo{Offset}` bytes before
+/// the end of the file. Goes to the start of its first group, and sets DataPos
+/// and DirLen. False if there is none.
+fn find_trailer(
+    et: &mut ExifTool,
+    data: &mut Option<RandomAccess>,
+    dir_info: &mut DirInfo,
+) -> Result<bool, PerlError> {
+    let mut buff = Vec::new();
+    let mut found = None;
+    let offset = dir_info.offset.unwrap_or(0); // offset from end of file
+    if !the_raf(et, data).seek(-10 - offset, 2) {
+        return Ok(false);
+    }
+    loop {
+        // read and validate last 10 bytes
+        if the_raf(et, data).read(&mut buff, 10) != 10 {
+            break;
+        }
+        let end4 = regex::find_at(br"~\0\0\x06.{4}(\x10|\x18)(\x04)$", "s", &buff, 0)?;
+        let end = match end4 {
+            Some(m) => Some(m),
+            None => regex::find_at(br"(\x10|\x18)(\x08)$", "s", &buff, 0)?,
+        };
+        let Some(m) = end else {
+            break;
+        };
+        let big = regex::group(&buff, &m, 1) == Some(b"\x10");
+        let long = regex::group(&buff, &m, 2) == Some(b"\x08");
+        set_byte_order(et, if big { b"MM" } else { b"II" });
+        let len = if long {
+            get64(et, &buff, 0, false)?
+        } else {
+            get32u(et, &buff, 4)?
+        };
+        let raf = the_raf(et, data);
+        let cur_pos = raf.tell() as i64;
+        if len.num_lt(&Scalar::Int(12)) || len.num_gt(&Scalar::Int(cur_pos)) {
+            break;
+        }
+        let len = len.to_iv();
+        // validate element header if 8-byte offset was used
+        if long
+            && !(len >= 14
+                && raf.seek(cur_pos - 14, 0)
+                && raf.read(&mut buff, 4) == 4
+                && buff == b"~\0\0\x0a")
+        {
+            break;
+        }
+        // looks like a good group, so remember start position
+        let pos = cur_pos - len;
+        let end = found.map_or(cur_pos, |(_, end)| end);
+        found = Some((pos, end));
+        // seek to 10 bytes from end of previous group
+        if !raf.seek(pos - 10, 0) {
+            break;
+        }
+    }
+    // seek to start of first MIE group
+    let Some((pos, end)) = found else {
+        return Ok(false);
+    };
+    the_raf(et, data).seek(pos, 0);
+    // update DataPos and DirLen for ProcessTrailers()
+    dir_info.data_pos = Some(pos);
+    dir_info.dir_len = Some(end - pos);
+    Ok(true)
+}
+
+/// `ProcessMIE($et, $dirInfo)`, reading: a MIE file, or with `trailer`
+/// (`$$dirInfo{Trailer}`) the MIE groups at the end of another one. Returns 1,
+/// or 0 if this isn't valid MIE data. `data` is the `$raf` that isn't
+/// `$$self{RAF}`, if any.
+pub(crate) fn process_mie(
+    et: &mut ExifTool,
+    data: &mut Option<RandomAccess>,
+    dir_info: &mut DirInfo,
+    trailer: bool,
+) -> Result<i64, PerlError> {
     for option in ["Verbose", "SaveBin", "SaveFormat"] {
         if options_get(et, option).is_true() {
             return unsupported(format!("{option} option on MIE data"));
         }
     }
+    if et.member(b"HTML_DUMP").is_true() {
+        return unsupported("DumpTrailer");
+    }
     let mut buff = Vec::new();
     let mut num_docs = 0;
+    // process as a trailer (from end of file) if specified
+    if trailer && !find_trailer(et, data, dir_info)? {
+        return Ok(0);
+    }
     // loop through all documents in MIE file
     loop {
         // look for "0MIE" group element
@@ -491,12 +574,15 @@ pub(crate) fn process_mie(et: &mut ExifTool) -> Result<i64, PerlError> {
             return Ok(0);
         }
         if let Some(msg) = msg {
-            warn(et, msg.as_bytes(), 0)?;
+            // (allow other trailers after MIE)
+            if !trailer {
+                warn(et, msg.as_bytes(), 0)?;
+            }
             break;
         }
         // this is a new MIE document -- increment document count
         if num_docs == 0 {
-            // this is a valid MIE file
+            // this is a valid MIE file (unless a trailer on another file)
             set_file_type(et, None, None, None)?;
             et.set_member(b"NO_LIST", Scalar::Int(1)); // handle lists ourself
             et.set_member(b"MIE_COUNT", Scalar::new_hash(PerlHash::new()));
