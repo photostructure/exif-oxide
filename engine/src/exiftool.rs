@@ -1602,6 +1602,9 @@ fn get_value_of(
                 }
                 if let Scalar::HashRef(_) = &conv {
                     // look up converted value in hash
+                    if !val.is_defined() {
+                        return unsupported("an undefined list item in a hash (a Perl warning)");
+                    }
                     converted = hget(&conv, &val.to_bytes());
                     if !converted.is_defined() {
                         let bitmask = hget(&conv, b"BITMASK");

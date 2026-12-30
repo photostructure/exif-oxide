@@ -432,6 +432,21 @@ fn layer_information_matches_perl() {
     }
 }
 
+// A value too short for its format, after another layer's: Perl warns when it
+// looks an undefined value up.
+#[test]
+fn undefined_list_items_match_perl() {
+    let scratch = Scratch::new();
+    let why = "an undefined list item in a hash (a Perl warning)";
+    for tag in [b"lclr", b"lsct"] {
+        let color = |data: &[u8]| layer(b"a", vec![PSD.block(tag, data)]);
+        let data = PSD.with_layers(&[color(&[0; 4]), color(b"\0")]);
+        let path = scratch.write("undefined.psd", &data);
+        assert_eq!(unsupported(&literal(&path)), why);
+        assert_eq!(unsupported(&photostructure(&path)), why);
+    }
+}
+
 // Lengths of a layer's parts that don't fit: the next layer starts where the
 // extra data says, but the file is read from where the last read ended.
 #[test]
