@@ -1,0 +1,38 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Radiance",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Radiance::Main": {
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        Information extracted from Radiance RGBE HDR images.  Tag ID's are all\n        uppercase as stored in the file, but converted to lowercase by when\n        extracting to avoid conflicts with internal ExifTool variables.  See\n        L<http://radsite.lbl.gov/radiance/refer/filefmts.pdf> and\n        L<http://www.graphics.cornell.edu/online/formats/rgbe/> for the\n        specification.\n    ",
+   "_command": "Command",
+   "_comment": "Comment",
+   "_orient": {
+    "Name": "Orientation",
+    "PrintConv": {
+     "+X +Y": "Rotate 90 CW",
+     "+X -Y": "Mirror horizontal and rotate 270 CW",
+     "+Y +X": "Mirror vertical",
+     "+Y -X": "Rotate 180",
+     "-X +Y": "Mirror horizontal and rotate 90 CW",
+     "-X -Y": "Rotate 270 CW",
+     "-Y +X": "Horizontal (normal)",
+     "-Y -X": "Mirror horizontal"
+    }
+   },
+   "colorcorr": "ColorCorrection",
+   "exposure": {"Name": "Exposure", "Notes": "divide pixel values by this to get watts/steradian/meter^2"},
+   "format": "Format",
+   "gamma": "Gamma",
+   "pixaspect": "PixelAspectRatio",
+   "primaries": "ColorPrimaries",
+   "software": "Software",
+   "view": "View"
+  },
+  "$Image::ExifTool::Radiance::VERSION": "1.02"
+ }
+}

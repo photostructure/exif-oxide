@@ -979,6 +979,14 @@ fn png_transparency_after_an_unanswered_file() {
     check_depends("png", &palette, &headless, cause);
 }
 
+// A Radiance variable that isn't in the table gets a tag from its name alone.
+#[test]
+fn radiance_variables_after_an_unanswered_file() {
+    let file = |lines: &str| format!("#?RGBE\n{lines}\n\n-Y 4 +X 6\n\x02").into_bytes();
+    let earlier = file("QQQ=1\n12=2\nMy Tag=3");
+    check_answered("hdr", &earlier, &file("qqq=a\n12=b\nmy tag=c\nMYTAG=d"));
+}
+
 // Two namespaces are unknown until a file uses their tables: afterwards their
 // URIs give any prefix the standard one, and their prefixes are taken.
 #[test]

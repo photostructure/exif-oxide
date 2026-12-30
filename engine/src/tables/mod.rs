@@ -243,6 +243,7 @@ embed! {
     "Image::ExifTool::Qualcomm" => "Image-ExifTool-Qualcomm.json",
     "Image::ExifTool::QuickTime" => "Image-ExifTool-QuickTime.json",
     "Image::ExifTool::RIFF" => "Image-ExifTool-RIFF.json",
+    "Image::ExifTool::Radiance" => "Image-ExifTool-Radiance.json",
     "Image::ExifTool::Ricoh" => "Image-ExifTool-Ricoh.json",
     "Image::ExifTool::Samsung" => "Image-ExifTool-Samsung.json",
     "Image::ExifTool::Sanyo" => "Image-ExifTool-Sanyo.json",

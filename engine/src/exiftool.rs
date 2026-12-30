@@ -849,6 +849,7 @@ fn process_file(
                     | b"FLIR"
                     | b"FPF"
                     | b"GIF"
+                    | b"HDR"
                     | b"ISO"
                     | b"JP2"
                     | b"JUMBF"
@@ -909,6 +910,7 @@ fn process_file(
             b"FLIR" => crate::flir::process_flir(et, &mut dir_info, None)?,
             b"FPF" => crate::flir::process_fpf(et)?,
             b"GIF" => crate::gif::process_gif(et)?,
+            b"HDR" => crate::radiance::process_hdr(et)?,
             b"ISO" => crate::iso::process_iso(et)?,
             b"JP2" => crate::jpeg2000::process_jp2(et, &mut dir_info)?,
             b"JUMBF" => crate::jpeg2000::process_jumbf(et)?,
@@ -6857,6 +6859,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" | "Image::ExifTool::MNG" => &[],
         "Image::ExifTool::Other" => &["Image::ExifTool::Exif"],
+        "Image::ExifTool::Radiance" => &[],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],

@@ -109,6 +109,7 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # MNG.pm holds the tables for the chunks of MNG and JNG files, which PNG.pm reads.
 # Other.pm reads Portable FloatMap files, and is loaded for every file that the
 # readers of the types before it refuse.
+# Radiance.pm reads Radiance RGBE files.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -186,6 +187,7 @@ our @MODULES = qw(
   Image::ExifTool::Matroska
   Image::ExifTool::MNG
   Image::ExifTool::Other
+  Image::ExifTool::Radiance
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -272,6 +274,7 @@ our @PACKAGES = qw(
   Image::ExifTool::Matroska
   Image::ExifTool::MNG
   Image::ExifTool::Other
+  Image::ExifTool::Radiance
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

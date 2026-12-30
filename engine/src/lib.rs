@@ -270,6 +270,11 @@ mod quicktime_stream;
 /// QuickTime.pm ports against vendored ExifTool.
 #[cfg(test)]
 mod quicktime_tests;
+/// Ports of Radiance.pm subs.
+mod radiance;
+/// Radiance HDR files against vendored ExifTool.
+#[cfg(test)]
+mod radiance_tests;
 /// FujiFilm.pm's RAF ports against vendored ExifTool.
 #[cfg(test)]
 mod raf_tests;
