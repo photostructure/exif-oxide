@@ -1,11 +1,14 @@
-//! Photoshop.pm ports against vendored ExifTool: PSD and PSB files built
-//! here, and ExifTool's own, read by both and compared.
+//! Photoshop.pm ports against vendored ExifTool: PSD and PSB files, and TIFF
+//! files with Photoshop's layers, built here, and ExifTool's own, read by both
+//! and compared.
 
 use std::path::{Path, PathBuf};
 
-use crate::icc_profile_tests::{check_commands, Scratch};
+use crate::exif_tests::tiff_with;
+use crate::icc_profile_tests::{check_commands, jpeg_with, Scratch};
 use crate::quicktime_tests::{assert_has, check_unsupported, literal, photostructure};
 use crate::request_tests::{check_every_way, command, unsupported, vendored};
+use crate::trace_check::tests::check_file;
 
 /// Read files with both requests: each file alone, and all in one session, in
 /// both orders. Returns ExifTool's output for the literal request.
@@ -691,6 +694,41 @@ fn image_resources_match_perl() {
     ]);
 }
 
+// Resources that aren't in a PSD file or in a JPEG's APP13 segment: in a TIFF
+// file's tag, and in the Exif segment of a JPEG, whose tags have low priority
+// there, before an APP13 segment and alone.
+#[test]
+fn resources_in_exif_match_perl() {
+    let resources = |url: &[u8], digest: u8| {
+        let blocks = [
+            resource(0x0404, b"", IPTC),
+            resource(DIGEST, b"", &[digest; 16]),
+            resource(0x040b, b"", url),
+            resource(0x0435, b"", &[0; 30]),
+        ];
+        blocks.concat()
+    };
+    let tiff = |data: &[u8]| tiff_with("II", &[(0x8649, 1, data.len() as u32, data)], &[]);
+    let exif = [b"Exif\0\0", &tiff(&resources(b"exif", 2))[..]].concat();
+    let app13 = [b"Photoshop 3.0\0", &resources(b"app13", 3)[..]].concat();
+    let url = |url: &str| format!("\"Photoshop:URL\": \"{url}\"");
+    let (in_exif, in_app13) = (url("exif"), url("app13"));
+    check(&[
+        ("tag.tif", tiff(&resources(b"exif", 1)), &[&in_exif]),
+        ("exif.jpg", jpeg_with(&[(0xe1, exif.clone())]), &[&in_exif]),
+        (
+            "exif_app13.jpg",
+            jpeg_with(&[(0xe1, exif.clone()), (0xed, app13.clone())]),
+            &[&in_app13],
+        ),
+        (
+            "app13_exif.jpg",
+            jpeg_with(&[(0xed, app13), (0xe1, exif)]),
+            &[&in_app13],
+        ),
+    ]);
+}
+
 // The parts of a file before its layers, with lengths that are wrong.
 #[test]
 fn damaged_headers_match_perl() {
@@ -782,4 +820,216 @@ fn written_files_read_like_perl() {
         "\"MakerNotes:",
     ];
     assert_has(&out, &expected);
+}
+
+/// Every way that a TIFF file can hold layers.
+const FORMS: [(&str, Form); 4] = [
+    ("big", PSD),
+    ("big_long", PSB),
+    (
+        "little",
+        Form {
+            psb: false,
+            little: true,
+        },
+    ),
+    (
+        "little_long",
+        Form {
+            psb: true,
+            little: true,
+        },
+    ),
+];
+
+impl Form {
+    /// The value of an ImageSourceData tag.
+    fn document(self, blocks: &[Vec<u8>]) -> Vec<u8> {
+        let version = if self.psb { "V0002" } else { "Block" };
+        let header = format!("Adobe Photoshop Document Data {version}\0");
+        [header.as_bytes(), &blocks.concat()].concat()
+    }
+}
+
+/// TIFF data with an ImageSourceData tag, and one after it.
+fn source_data(order: &str, data: &[u8]) -> Vec<u8> {
+    let software = (0x131, 2, 5, &b"text\0"[..]);
+    tiff_with(
+        order,
+        &[software, (0x935c, 7, data.len() as u32, data)],
+        &[],
+    )
+}
+
+// The byte order of the blocks doesn't depend on that of the file.
+#[test]
+fn layers_in_tiff_files_match_perl() {
+    let mut files = Vec::new();
+    for (name, form) in FORMS {
+        let layers = form.layers(5, &varied(form));
+        let blocks = [
+            form.block(b"Patt", b"12345"),
+            form.block(b"Layr", &layers),
+            form.sized(b"8B64", b"LMsk", 2, b"ab"),
+        ];
+        let data = form.document(&blocks);
+        for order in ["II", "MM"] {
+            files.push((format!("{name}_{order}.tif"), source_data(order, &data)));
+        }
+        let lr16 = form.document(&[form.block(b"Mt16", b""), form.block(b"Lr16", &layers)]);
+        files.push((format!("{name}_lr16.tif"), source_data("II", &lr16)));
+        // (an Exif segment has the data in memory, and isn't at its start)
+        let exif = [b"Exif\0\0", &source_data("MM", &data)[..]].concat();
+        files.push((format!("{name}.jpg"), jpeg_with(&[(0xe1, exif)])));
+    }
+    let files: Vec<(&str, Vec<u8>, &[&str])> = files
+        .iter()
+        .map(|(name, data)| (&name[..], data.clone(), VARIED))
+        .collect();
+    check(&files);
+}
+
+// Every conversion that Perl evaluates for the layers and resources, one by one
+// (see trace_check.rs).
+#[test]
+fn photoshop_evaluations_match_perl() {
+    let scratch = Scratch::new();
+    let resources = [
+        resource(0x03ee, b"", b"\x03one\x03tw\xf6"),
+        resource(0x0bb7, b"", b"\x04path\0\0"),
+        resource(0x041b, b"", &PSD.unicode("a:b")),
+        resource(0x0435, b"", &[0; 17]),
+    ];
+    let layers = PSD.section(&PSD.layers(5, &varied(PSD)), b"");
+    let psd = scratch.write("layers.psd", &PSD.file(&resources, &layers));
+    check_file(&psd);
+    for (name, form) in FORMS {
+        let layers = form.layers(5, &varied(form));
+        let data = source_data("II", &form.document(&[form.block(b"Layr", &layers)]));
+        check_file(&scratch.write(&format!("{name}.tif"), &data));
+    }
+}
+
+#[test]
+fn photoshop_document_blocks_match_perl() {
+    for (form_name, form) in FORMS {
+        let one = form.block(b"Layr", &form.layers(1, &[layer(b"one", vec![])]));
+        let two = form.block(b"Lr16", &form.layers(1, &[layer(b"two", vec![])]));
+        let one_name = "\"Photoshop:LayerNames\": \"one\"";
+        // the other byte order after the first block
+        let other = Form {
+            little: !form.little,
+            ..form
+        };
+        let mut wrong_header = form.document(std::slice::from_ref(&one));
+        wrong_header[30] = b'X';
+        let cases: Vec<(&str, Vec<u8>, &str)> = vec![
+            (
+                "both",
+                form.document(&[one.clone(), two.clone()]),
+                "\"two\"",
+            ),
+            (
+                "both_16",
+                form.document(&[two.clone(), one.clone()]),
+                one_name,
+            ),
+            ("no_blocks", form.document(&[]), "\"EXIF:Software\""),
+            (
+                "wrong_header",
+                wrong_header,
+                "Invalid Photoshop Document Data",
+            ),
+            (
+                "short",
+                b"Adobe Photoshop".to_vec(),
+                "Invalid Photoshop Document Data",
+            ),
+            ("tiny", b"Ado".to_vec(), "\"EXIF:Software\""),
+            (
+                "bad_signature",
+                form.document(&[one.clone(), b"8BPS1234\0\0\0\0".to_vec()]),
+                "Bad photoshop resource",
+            ),
+            (
+                "other_order",
+                form.document(&[one.clone(), other.block(b"Lr16", b"\0\0")]),
+                "Bad photoshop resource",
+            ),
+            (
+                "too_long",
+                form.document(&[one.clone(), form.sized(b"8BIM", b"Patt", 1 << 31, b"")]),
+                "Truncated photoshop resource",
+            ),
+            (
+                "too_long_layers",
+                form.document(&[form.sized(b"8BIM", b"Layr", 9, b"\0\0")]),
+                "Truncated photoshop resource",
+            ),
+            (
+                "empty_layers",
+                form.document(&[form.block(b"Layr", b""), one.clone()]),
+                one_name,
+            ),
+            (
+                "no_padding",
+                form.document(&[one.clone(), form.sized(b"8BIM", b"Patt", 1, b"")[..].into()]),
+                "\"EXIF:Software\"",
+            ),
+        ];
+        let cases: Vec<(String, Vec<u8>, &str)> = cases
+            .into_iter()
+            .map(|(name, data, expected)| {
+                let name = format!("{form_name}_{name}.tif");
+                (name, source_data("II", &data), expected)
+            })
+            .collect();
+        let files: Vec<(&str, Vec<u8>, &[&str])> = cases
+            .iter()
+            .map(|(name, data, expected)| (&name[..], data.clone(), std::slice::from_ref(expected)))
+            .collect();
+        check(&files);
+    }
+}
+
+// Data that stops after each byte: in the tag's size, and in memory.
+#[test]
+fn every_length_of_document_data_matches_perl() {
+    let scratch = Scratch::new();
+    let mut commands = Vec::new();
+    for (name, form) in FORMS {
+        let color = form.block(b"lclr", &form.u16(1));
+        let layers = form.layers(1, &[layer(b"one", vec![color])]);
+        let data = form.document(&[form.block(b"Layr", &layers), form.block(b"Abcd", b"123")]);
+        for len in 1..data.len() {
+            let tiff = source_data("II", &data[..len]);
+            let exif = [b"Exif\0\0", &tiff[..]].concat();
+            for (extension, data) in [("tif", tiff), ("jpg", jpeg_with(&[(0xe1, exif)]))] {
+                // (the JPEG's own segments are the same for each length)
+                if extension == "jpg" && len % 5 != 0 {
+                    continue;
+                }
+                let path = scratch.write(&format!("{name}{len}.{extension}"), &data);
+                commands.push(literal(&path));
+            }
+        }
+    }
+    check_commands(&commands);
+}
+
+// Layers in a file that ends before the tag's value does.
+#[test]
+fn cut_tiff_files_match_perl() {
+    let data = PSD.document(&[PSD.block(b"Layr", &PSD.layers(5, &varied(PSD)))]);
+    let file = source_data("MM", &data);
+    let cut = file[..file.len() - 9].to_vec();
+    check(&[("cut.tif", cut, &["Error reading value for IFD0 entry 1"])]);
+}
+
+// A value over 10 MB, which ExifTool reads from the file (see exif.rs).
+#[test]
+fn large_document_data_is_unsupported() {
+    let large = PSD.document(&[PSD.block(b"Patt", &vec![0; 10 << 20])]);
+    let file = source_data("MM", &large);
+    check_unsupported(&[("large.tif", file, "ReadFromRAF")]);
 }

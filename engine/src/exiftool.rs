@@ -7060,6 +7060,9 @@ pub fn call_process_proc(
         "Image::ExifTool::Photoshop::ProcessLayers" => {
             crate::photoshop::process_layers(et, dir_info, table)
         }
+        "Image::ExifTool::Photoshop::ProcessDocumentData" => {
+            crate::photoshop::process_document_data(et, dir_info, table)
+        }
         "Image::ExifTool::IPTC::ProcessIPTC" => crate::iptc::process_iptc(et, dir_info, table),
         "Image::ExifTool::MPF::ProcessMPImageList" => {
             crate::mpf::process_mp_image_list(et, dir_info, table)

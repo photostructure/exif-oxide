@@ -1,7 +1,8 @@
 //! Ports of subs from `lib/Image/ExifTool/Photoshop.pm`, in source order.
 //! PSD and PSB files, the APP13 segment of a JPEG and the Photoshop IFD0 tag
 //! of a TIFF hold Photoshop image resource blocks, which ProcessPhotoshop
-//! walks. PSD and PSB files also hold layers.
+//! walks. PSD and PSB files also hold layers, as the ImageSourceData tag of a
+//! TIFF does.
 
 use std::collections::BTreeMap;
 
@@ -339,6 +340,118 @@ pub(crate) fn process_layers(
         for _ in entries..num {
             handle_tag(et, table, &tag, blank(&tag), HandleParms::default())?;
         }
+    }
+    Ok(1)
+}
+
+/// `ProcessDocumentData($et, $dirInfo, $tagTablePtr)`: Photoshop's blocks in
+/// the ImageSourceData tag of a TIFF. `$$dirInfo{RAF}` is at the start of the
+/// data. Without it, the data is in `$$dirInfo{DataPt}`.
+pub(crate) fn process_document_data(
+    et: &mut ExifTool,
+    dir_info: &mut DirInfo,
+    table: &Scalar,
+) -> Result<i64, PerlError> {
+    if dir_info.raf {
+        return read_document_data(et, dir_info.dir_len.unwrap_or(0), table);
+    }
+    let data_pt = dir_info.data_pt.clone().expect("DataPt");
+    let start = dir_info.dir_start.unwrap_or(0);
+    let len = data_pt.borrow().len() as i64;
+    let mut data = RandomAccess::from_data_pt(data_pt);
+    if start != 0 {
+        data.seek(start, 0);
+    }
+    let dir_len = dir_info.dir_len.unwrap_or(len - start);
+    // (nothing that reads the blocks uses $$et{RAF})
+    let file = et.raf.replace(data);
+    let result = read_document_data(et, dir_len, table);
+    et.raf = file;
+    result
+}
+
+/// ProcessDocumentData once it has its `$raf` and `$dirLen`.
+fn read_document_data(et: &mut ExifTool, dir_len: i64, table: &Scalar) -> Result<i64, PerlError> {
+    let mut pos = 36; // length of header
+    let mut buff = Vec::new();
+    let mut err: Option<&[u8]> = None;
+    let psb = match read_all(et, &mut buff, pos).then_some(&buff[..]) {
+        Some(b"Adobe Photoshop Document Data Block\0") => false,
+        Some(b"Adobe Photoshop Document Data V0002\0") => true,
+        _ => {
+            warn(et, b"Invalid Photoshop Document Data", 0)?;
+            return Ok(0);
+        }
+    };
+    // set PSB flag (needed when handling Layers directory)
+    et.set_member(b"IsPSB", Scalar::from_bool(psb));
+    while pos + 12 <= dir_len {
+        if !read_all(et, &mut buff, 8) {
+            err = Some(b"Error reading document data");
+            break;
+        }
+        // set byte order according to byte order of first signature
+        if pos == 36 {
+            let big = matches!(&buff[..4], b"8BIM" | b"8B64");
+            set_byte_order(et, if big { b"MM" } else { b"II" });
+        }
+        if et.byte_order == *b"II" {
+            buff = swap_words(&buff);
+        }
+        let (sig, tag) = buff.split_at(4);
+        if !matches!(sig, b"8BIM" | b"8B64") {
+            err = Some(b"Bad photoshop resource"); // verify signature
+            break;
+        }
+        let tag = tag.to_vec();
+        let n = if psb && has_long_size(&tag)? {
+            if pos + 16 > dir_len {
+                err = Some(b"Short PSB resource");
+                break;
+            }
+            if !read_all(et, &mut buff, 8) {
+                err = Some(b"Error reading PSB resource");
+                break;
+            }
+            pos += 4;
+            get_size(et, &buff, 0, true)?
+        } else {
+            if !read_all(et, &mut buff, 4) {
+                err = Some(b"Error reading PSD resource");
+                break;
+            }
+            get_size(et, &buff, 0, false)?
+        };
+        pos += 12;
+        if pos + n > dir_len {
+            err = Some(b"Truncated photoshop resource");
+            break;
+        }
+        let pad = (4 - (n & 3)) & 3; // number of padding bytes
+        let tag_info = hget(table, &tag);
+        let fpos = raf(et).tell() as i64 + n + pad;
+        if tag_info.is_true() {
+            let subdir = hget(&tag_info, b"SubDirectory");
+            if !subdir.is_true() {
+                return unsupported("a Photoshop document data tag without a SubDirectory");
+            }
+            let sub_table = get_tag_table(&hget(&subdir, b"TagTable").to_bytes())?
+                .expect("GetTagTable gives a table or is Unsupported");
+            let mut dir_info = DirInfo {
+                raf: true,
+                dir_len: Some(n),
+                ..DirInfo::default()
+            };
+            process_directory(et, &mut dir_info, &sub_table, None)?;
+        }
+        if !raf(et).seek(fpos, 0) {
+            err = Some(b"Seek error");
+            break;
+        }
+        pos += n + pad; // step to start of next structure
+    }
+    if let Some(err) = err {
+        warn(et, err, 0)?;
     }
     Ok(1)
 }
