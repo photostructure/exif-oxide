@@ -869,6 +869,7 @@ fn process_file(
                     | b"RAW"
                     | b"RIFF"
                     | b"TXT"
+                    | b"VRD"
                     | b"WV"
                     | b"X3F"
                     | b"XMP"
@@ -929,6 +930,7 @@ fn process_file(
             b"RAW" => crate::kyoceraraw::process_raw(et)?,
             b"RIFF" => crate::riff::process_riff(et)?,
             b"TXT" => crate::text::process_txt(et, &dir_info)?,
+            b"VRD" => crate::canonvrd::process_vrd(et, &mut dir_info)?,
             b"WV" => crate::wavpack::process_wv(et)?,
             b"X3F" => crate::sigmaraw::process_x3f(et)?,
             b"XMP" => crate::xmp::process_xmp(et, &mut dir_info, None)?,
@@ -6970,6 +6972,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::GE" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::HP" | "Image::ExifTool::InfiRay" => &[],
         "Image::ExifTool::AFCP" | "Image::ExifTool::FotoStation" => &[],
+        "Image::ExifTool::CanonVRD" => &["Image::ExifTool::Canon"],
         "Image::ExifTool::Kodak" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JVC" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::Sanyo" => &["Image::ExifTool::Exif"],
@@ -7047,6 +7050,15 @@ pub fn call_process_proc(
         "Image::ExifTool::ProcessTIFF" => process_tiff(et, dir_info, Some(table)),
         "Image::ExifTool::CanonRaw::ProcessCanonRaw" => {
             crate::canonraw::process_canon_raw(et, dir_info, table)
+        }
+        "Image::ExifTool::CanonVRD::ProcessCanonVRD" => {
+            crate::canonvrd::process_canon_vrd(et, &mut None, dir_info)
+        }
+        "Image::ExifTool::CanonVRD::ProcessEditData" => {
+            crate::canonvrd::process_edit_data(et, dir_info, table)
+        }
+        "Image::ExifTool::CanonVRD::ProcessIHL" => {
+            crate::canonvrd::process_ihl(et, dir_info, table)
         }
         "Image::ExifTool::MakerNotes::ProcessCanon" => {
             crate::makernotes::process_canon(et, dir_info, table)

@@ -186,6 +186,7 @@ embed! {
     "Image::ExifTool::Canon" => "Image-ExifTool-Canon.json",
     "Image::ExifTool::CanonCustom" => "Image-ExifTool-CanonCustom.json",
     "Image::ExifTool::CanonRaw" => "Image-ExifTool-CanonRaw.json",
+    "Image::ExifTool::CanonVRD" => "Image-ExifTool-CanonVRD.json",
     "Image::ExifTool::Casio" => "Image-ExifTool-Casio.json",
     "Image::ExifTool::Charset" => "Image-ExifTool-Charset.json",
     "Image::ExifTool::DJI" => "Image-ExifTool-DJI.json",

@@ -8,6 +8,7 @@ mod apple;
 mod asf;
 mod bmp;
 mod canon;
+mod canonvrd;
 mod casio;
 mod exif;
 mod exiftool;
@@ -75,6 +76,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     h264::HAND_PORTS,
     matroska::HAND_PORTS,
     afcp::HAND_PORTS,
+    canonvrd::HAND_PORTS,
 ];
 
 pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
@@ -106,6 +108,7 @@ pub(crate) static HELPERS: &[&[Helper]] = &[
     crate::exif::HELPERS,
     crate::canon::HELPERS,
     crate::canoncustom::HELPERS,
+    crate::canonvrd::HELPERS,
     crate::gopro::HELPERS,
     crate::gps::HELPERS,
     crate::icc_profile::HELPERS,

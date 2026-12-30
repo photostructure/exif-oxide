@@ -41,6 +41,11 @@ mod canonraw;
 /// CRW files and JPEG CIFF segments against vendored ExifTool.
 #[cfg(test)]
 mod canonraw_tests;
+/// Ports of CanonVRD.pm subs.
+mod canonvrd;
+/// VRD and DR4 files and CanonVRD trailers against vendored ExifTool.
+#[cfg(test)]
+mod canonvrd_tests;
 /// Casio.pm's tables and QVCI segments against vendored ExifTool.
 #[cfg(test)]
 mod casio_tests;

@@ -205,6 +205,7 @@ key_enum! {
         SetGroups = "SetGroups",
         SetResourceName = "SetResourceName",
         Shift = "Shift",
+        Size = "Size",
         SrcTagInfo = "SrcTagInfo",
         Struct = "Struct",
         StructType = "StructType",
