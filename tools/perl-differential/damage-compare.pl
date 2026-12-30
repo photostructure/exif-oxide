@@ -19,6 +19,7 @@
 #   --seed N          the same seed makes the same copies (1)
 #   --jobs N          images read at the same time (4)
 #   --out DIR         where to write findings.jsonl, one line for each finding
+#                     and each copy on which ExifTool failed
 #   --seconds N       a longer answer counts as slow (20)
 #   --megabytes N     a larger process counts as large (1024)
 #   --list            print the copies' edits and run nothing
@@ -380,6 +381,9 @@ sub Signature
 {
     my ($class, $answers, $n, $m) = @_;
     my ($mine, $other) = @$answers{$n, $m};
+    return "$class: $$other{failed} $$other{why}, engine: "
+        . ($$mine{failed} ? "$$mine{failed} $$mine{why}"
+            : $$mine{stdout} =~ /^\{unsupported\}/ ? 'unsupported' : 'an answer') if $class eq 'exiftool-failed';
     return "$class: $$mine{why}" if $$mine{failed} and $class ne 'builds';
     return "$class: " . join(' and ', map { $$_{failed} ? "$$_{failed} $$_{why}" : 'an answer' } $mine, $other)
         if $$mine{failed} or $$other{failed};
@@ -496,7 +500,7 @@ sub CompareImage
             lines => [ DifferentLines(@$answers{$n, $m}) ],
         );
         # the first finding of each kind in the image stands for the others
-        $finding{reduced} = [ Reduce($dir, $image, $data, \%finding) ]
+        $finding{reduced} = $isFinding{$class} ? [ Reduce($dir, $image, $data, \%finding) ] : [ $edits[-1] ]
             unless $reduced{"$class $n $finding{alike}"}++;
         push @findings, \%finding;
     };
@@ -520,7 +524,7 @@ sub CompareImage
                 my $only = Class(@alone{$n, -1});
                 if ($only ne 'identical' and $only ne 'unsupported') {
                     $class = $only;
-                    $add->($class, \%alone, $n, -1, $edit) if $isFinding{$class};
+                    $add->($class, \%alone, $n, -1, $edit);
                 } elsif ($isFinding{$class}) {
                     $class = $class eq 'order' ? 'session-order' : 'session';
                     $restart = 1;
@@ -617,7 +621,8 @@ sub RunImages
         push @{ $groups{"engine $$_{n}: " . ($$_{class} =~ /^session/ ? "$$_{class}: " : '')
             . $$_{alike}} }, $_;
     }
-    print "\n", scalar(@findings), " findings in ", scalar(keys %groups), " kinds\n";
+    my $total = grep { $isFinding{$$_{class}} } @findings;
+    print "\n$total findings; kinds, with the copies on which ExifTool failed:\n";
     foreach my $kind (sort { @{ $groups{$b} } <=> @{ $groups{$a} } || $a cmp $b } keys %groups) {
         my $first = $groups{$kind}[0];
         my %in = map { $$_{image} => 1 } @{ $groups{$kind} };
@@ -630,7 +635,7 @@ sub RunImages
         print $fh $json->encode($_), "\n" foreach @findings;
         close $fh or die "$opt{out}/findings.jsonl: $!\n";
     }
-    return @findings ? 1 : 0;
+    return $total ? 1 : 0;
 }
 
 # Run the --edit edits of one image, and print the differences
