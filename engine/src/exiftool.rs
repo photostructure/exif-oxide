@@ -4853,8 +4853,13 @@ pub fn process_trailers(
                 require_module("Image::ExifTool::Samsung")?;
                 crate::samsung::process_samsung(et, data, &mut dir_info)?
             }
-            // (Trailer.pm, which Perl loads here, has only tables that no
-            //  ported sub reads)
+            "Vivo" => {
+                require_module("Image::ExifTool::Trailer")?;
+                let scan = info.scan_for_trailer;
+                crate::trailer::process_vivo(et, data, &mut dir_info, scan)?
+            }
+            // (Trailer.pm, which Perl loads here, has only tables that this
+            //  sub doesn't read)
             "Google" => crate::trailer::process_google(et)?,
             _ => return unsupported(format!("{dir_name} trailer")),
         };
@@ -5711,7 +5716,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 }
                 // scan for Vivo HiddenData if necessary
                 if et.member(b"Make").to_bytes().as_ref() == b"vivo" {
-                    return unsupported("Vivo HiddenData");
+                    crate::trailer::vivo_hidden_data(et, &seg_bytes)?;
                 }
                 // avoid looking for preview unless necessary
                 let start = first(get_value(
@@ -6970,6 +6975,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::GE" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::HP" | "Image::ExifTool::InfiRay" => &[],
         "Image::ExifTool::AFCP" | "Image::ExifTool::FotoStation" => &[],
+        "Image::ExifTool::Trailer" => &[],
         "Image::ExifTool::Kodak" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JVC" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::Sanyo" => &["Image::ExifTool::Exif"],

@@ -625,7 +625,7 @@ fn sample_files_read_like_perl() {
     let commands = [fast, literal(&jps), photostructure(&jps)];
     check_commands(&commands);
     check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
-    assert_eq!(unsupported(&literal(&jpg)), "Vivo trailer");
+    assert_eq!(unsupported(&literal(&jpg)), "MIE trailer");
     let cause = unsupported(&photostructure(&jpg));
     assert!(cause.starts_with("Geolocation.dat lookup"), "{cause}");
 }

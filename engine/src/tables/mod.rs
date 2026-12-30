@@ -253,6 +253,7 @@ embed! {
     "Image::ExifTool::SigmaRaw" => "Image-ExifTool-SigmaRaw.json",
     "Image::ExifTool::Sony" => "Image-ExifTool-Sony.json",
     "Image::ExifTool::SonyIDC" => "Image-ExifTool-SonyIDC.json",
+    "Image::ExifTool::Trailer" => "Image-ExifTool-Trailer.json",
     "Image::ExifTool::Unknown" => "Image-ExifTool-Unknown.json",
     "Image::ExifTool::XMP" => "Image-ExifTool-XMP.json",
 }

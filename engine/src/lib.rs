@@ -354,6 +354,9 @@ mod trailer;
 /// ProcessTrailers and the trailers it reads against vendored ExifTool.
 #[cfg(test)]
 mod trailer_tests;
+/// Trailer.pm's Vivo trailer against vendored ExifTool.
+#[cfg(test)]
+mod vivo_tests;
 /// Ports of WavPack.pm subs.
 mod wavpack;
 /// Ports of WriteExif.pl subs the read path reaches.

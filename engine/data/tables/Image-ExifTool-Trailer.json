@@ -1,0 +1,47 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Trailer",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Trailer::Google": {
+   "Confidence": {"Groups": {"2": "Preview"}, "Name": "ConfidenceMapImage"},
+   "Depth": {"Groups": {"2": "Preview"}, "Name": "DepthMapImage"},
+   "GROUPS": {"0": "Trailer", "1": "Google", "2": "Image"},
+   "GainMap": {"Groups": {"2": "Preview"}, "Name": "GainMapImage"},
+   "MotionPhoto": {"Groups": {"2": "Video"}, "Name": "MotionPhotoVideo"},
+   "NOTES": "\n        Google-defined information written in the trailer of JPEG images by some\n        phones.  This information is referenced by DirectoryItem entries in the XMP.\n        Note that some of this information may also be referenced from other\n        metadata formats, and hence may be extracted twice.  For example,\n        MotionPhotoVideo may also exist within a Samsung trailer as\n        EmbbededVideoFile, or GainMapImage may also exist in an MPF trailer as\n        MPImage2.\n    ",
+   "android/confidencemap": {"Groups": {"2": "Preview"}, "Name": "ConfidenceMapImage"},
+   "android/depthmap": {"Groups": {"2": "Preview"}, "Name": "DepthMapImage"}
+  },
+  "%Image::ExifTool::Trailer::OnePlus": {
+   "GROUPS": {"0": "Trailer", "1": "OnePlus", "2": "Image"},
+   "JSONInfo": {},
+   "NOTES": "Information written in JPEG trailer by some OnePlus phones.",
+   "private.emptyspace": {
+    "Name": "OnePlusTrailerLen",
+    "Unknown": 1,
+    "ValueConv": "length $val == 4 ? unpack(\"N\", $val) : $val"
+   },
+   "watermark.device": {
+    "Format": "string",
+    "Name": "Device",
+    "ValueConv": "\"0x\" . join(\" \", unpack(\"H10Z*\", $val))"
+   }
+  },
+  "$Image::ExifTool::Trailer::VERSION": "1.01",
+  "%Image::ExifTool::Trailer::Vivo": {
+   "GROUPS": {"0": "Trailer", "1": "Vivo", "2": "Image"},
+   "HDRImage": {"Binary": 1, "Groups": {"2": "Preview"}, "Notes": "highlights of HDR image"},
+   "HiddenData": {
+    "Groups": {"0": "EXIF"},
+    "Notes": "hidden in EXIF, not in trailer.  This data is lost if the file is edited"
+   },
+   "JSONInfo": {},
+   "NOTES": "Information written in JPEG trailer by some Vivo phones.",
+   "VARS": {"ID_FMT": "none"}
+  }
+ }
+}
