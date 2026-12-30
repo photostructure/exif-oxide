@@ -669,7 +669,9 @@ sub RunEdits
         }
         ++$found if $isFinding{$class};
         print "$_\n" foreach DifferentLines(@$answers{$n, $m});
-        print "(the same lines in another order)\n" unless DifferentLines(@$answers{$n, $m});
+        next if DifferentLines(@$answers{$n, $m});
+        print $$answers{$n}{failed} ? "both $$answers{$n}{failed}: $$answers{$n}{why}\n"
+            : "(the same lines in another order)\n";
     }
     return $found ? 1 : 0;
 }
