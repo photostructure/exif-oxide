@@ -23,6 +23,7 @@ mod jvc;
 mod kodak;
 mod makernotes;
 mod matroska;
+mod mie;
 mod mpeg;
 mod nikon;
 mod olympus;
@@ -75,6 +76,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     h264::HAND_PORTS,
     matroska::HAND_PORTS,
     afcp::HAND_PORTS,
+    mie::HAND_PORTS,
 ];
 
 pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
@@ -98,6 +100,7 @@ pub(crate) static CODE_PORTS: &[&[CodePort]] = &[
     asf::CODE_PORTS,
     bmp::CODE_PORTS,
     h264::CODE_PORTS,
+    mie::CODE_PORTS,
 ];
 
 pub(crate) static HELPERS: &[&[Helper]] = &[

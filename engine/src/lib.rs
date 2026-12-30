@@ -187,6 +187,11 @@ mod matroska;
 /// Matroska.pm ports against vendored ExifTool.
 #[cfg(test)]
 mod matroska_tests;
+/// Ports of MIE.pm subs.
+mod mie;
+/// MIE files against vendored ExifTool.
+#[cfg(test)]
+mod mie_tests;
 /// Ports of Minolta.pm subs.
 mod minolta;
 /// Ports of MinoltaRaw.pm subs.

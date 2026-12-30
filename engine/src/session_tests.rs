@@ -77,7 +77,7 @@ fn write_pair(dir: &Scratch, extension: &str, earlier: &[u8], later: &[u8]) -> [
 /// Require that ExifTool reads `later` differently after `earlier`, and that
 /// the engine reads it like ExifTool in a new session but, after a command it
 /// didn't answer for `earlier`, gives this cause.
-fn check_depends(extension: &str, earlier: &[u8], later: &[u8], cause: &str) {
+pub(crate) fn check_depends(extension: &str, earlier: &[u8], later: &[u8], cause: &str) {
     let request = ["-j", "-struct", "-G", "-all"];
     check_request_depends(&request, extension, earlier, later, cause);
 }
@@ -107,7 +107,7 @@ fn check_request_depends(
 
 /// Require that the engine answers `later` like ExifTool after a command it
 /// didn't answer for `earlier`.
-fn check_answered(extension: &str, earlier: &[u8], later: &[u8]) {
+pub(crate) fn check_answered(extension: &str, earlier: &[u8], later: &[u8]) {
     let dir = Scratch::new();
     let [earlier, later] = write_pair(&dir, extension, earlier, later);
     let session = [unanswered(&earlier), literal(&later)];

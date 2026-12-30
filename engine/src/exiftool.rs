@@ -854,6 +854,7 @@ fn process_file(
                     | b"JUMBF"
                     | b"JXL"
                     | b"M2TS"
+                    | b"MIE"
                     | b"MKV"
                     | b"MOV"
                     | b"MP3"
@@ -914,6 +915,7 @@ fn process_file(
             b"JUMBF" => crate::jpeg2000::process_jumbf(et)?,
             b"JXL" => crate::jpeg2000::process_jxl(et, &mut dir_info)?,
             b"M2TS" => crate::m2ts::process_m2ts(et)?,
+            b"MIE" => crate::mie::process_mie(et)?,
             b"MKV" => crate::matroska::process_mkv(et)?,
             b"MOV" => crate::quicktime::process_mov(et, &mut dir_info, None)?,
             b"MP3" => crate::id3::process_mp3(et)?,
@@ -1922,11 +1924,10 @@ pub fn get_group_list(et: &mut ExifTool, tag: &[u8]) -> Result<Vec<Scalar>, Perl
     if !ex.is_true() {
         ex = Scalar::new_hash(PerlHash::new());
     }
-    let g = dynamic_groups(et, tag, &groups, &ex, true)?;
-    // MIE groups (added for a true $family) don't occur on this path
-    if g[1].to_bytes().starts_with(b"MIE") {
-        return unsupported("MIE group names");
-    }
+    let mut g = dynamic_groups(et, tag, &groups, &ex, true)?;
+    // add additional matching group names to list
+    // (a list for several families doesn't have them: see get_groups)
+    g.extend(crate::mie::group_names(&g[1].to_bytes())?);
     Ok(g)
 }
 
@@ -1952,7 +1953,8 @@ pub fn get_groups(et: &mut ExifTool, tag: &[u8], family: &[u8]) -> Result<Vec<u8
         return get_group(et, tag, None).map(bytes);
     }
     let simplify = !family.starts_with(b":");
-    let groups = get_group_list(et, tag)?;
+    let mut groups = get_group_list(et, tag)?;
+    groups.truncate(8);
     // create list of group names (without identical adjacent groups if simplifying)
     let mut grps: Vec<Vec<u8>> = Vec::new();
     for n in families {
@@ -7007,6 +7009,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" => &[],
+        "Image::ExifTool::MIE" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],

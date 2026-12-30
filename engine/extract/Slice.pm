@@ -109,6 +109,7 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # InfiRay.pm holds the tables for the JPEG APP2 to APP9 segments of InfiRay's
 # thermal cameras.
 # AFCP.pm and FotoStation.pm read the trailers of the same names.
+# MIE.pm reads MIE files.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -187,6 +188,7 @@ our @MODULES = qw(
   Image::ExifTool::InfiRay
   Image::ExifTool::AFCP
   Image::ExifTool::FotoStation
+  Image::ExifTool::MIE
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -274,6 +276,7 @@ our @PACKAGES = qw(
   Image::ExifTool::InfiRay
   Image::ExifTool::AFCP
   Image::ExifTool::FotoStation
+  Image::ExifTool::MIE
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

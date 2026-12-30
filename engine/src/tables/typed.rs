@@ -162,6 +162,10 @@ key_enum! {
         NotFlat = "NotFlat",
         NotIFD = "NotIFD",
         NotRealPair = "NotRealPair",
+        // (MIE.pm has ImageStabilization's `%offOn` outside a PrintConv, which
+        // ExifTool never reads)
+        OffMisplaced = "0",
+        OnMisplaced = "1",
         // (Pentax.pm and Jpeg2000.pm have one misspelled key each and Sony.pm
         // two, which ExifTool never reads)
         NoteMisspelled = "Note",

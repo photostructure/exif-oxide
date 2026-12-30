@@ -218,6 +218,7 @@ embed! {
     "Image::ExifTool::JVC" => "Image-ExifTool-JVC.json",
     "Image::ExifTool::Jpeg2000" => "Image-ExifTool-Jpeg2000.json",
     "Image::ExifTool::Kodak" => "Image-ExifTool-Kodak.json",
+    "Image::ExifTool::MIE" => "Image-ExifTool-MIE.json",
     "Image::ExifTool::MPEG" => "Image-ExifTool-MPEG.json",
     "Image::ExifTool::MPF" => "Image-ExifTool-MPF.json",
     "Image::ExifTool::MWG" => "Image-ExifTool-MWG.json",
