@@ -534,7 +534,8 @@ sub CompareImage
                 Stop($session);
                 return undef;
             }
-            ++$counts[$n]{$class};
+            # (the counts are of damaged copies)
+            ++$counts[$n]{$class} unless $edit eq 'none';
         }
         foreach my $n (1 .. $#engines) {
             next if SameAnswer(@$answers{0, $n});

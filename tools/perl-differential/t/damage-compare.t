@@ -97,9 +97,9 @@ is($err, '', 'no errors');
 is($status >> 8, 1, 'the exit status tells of findings');
 my @tables = map { [ split /\t/ ] } grep { /^t(?:ype|xt|otal)\t/ } split /\n/, $out;
 is(scalar(@tables), 6, 'a table for each engine') or diag($out);
-foreach ([ debug => @tables[0, 1], { identical => 57, unsupported => 1, different => 1, order => 1,
+foreach ([ debug => @tables[0, 1], { identical => 56, unsupported => 1, different => 1, order => 1,
         session => 1, crash => 2, slow => 1, large => 1 } ],
-    [ release => @tables[3, 4], { identical => 64, different => 1, builds => 8 } ])
+    [ release => @tables[3, 4], { identical => 63, different => 1, builds => 8 } ])
 {
     my ($name, $head, $cells, $expected) = @$_;
     my %count;
