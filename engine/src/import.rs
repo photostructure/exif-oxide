@@ -18,13 +18,18 @@ fn unsupported<T>(why: &str) -> Result<T, PerlError> {
 
 /// `ToUTF8($)`: the character with this code point in `$charset`.
 fn to_utf8(code: i64, charset: &[u8]) -> Result<Vec<u8>, PerlError> {
+    if charset.is_empty() {
+        // (only ReadJSON sets $charset: that of an earlier file is used, or
+        //  Perl warns on stderr)
+        return unsupported("a \\u escape in JSON that isn't in a file");
+    }
     require_module("Image::ExifTool::Charset")?;
     recompose(&[code], charset)
 }
 
 /// ReadJSONObject's `$raf` and `$$buffPt`, which its calls share.
 struct JsonReader {
-    raf: RandomAccess,
+    raf: Option<RandomAccess>,
     buff: Vec<u8>,
     /// `pos $$buffPt`
     pos: Option<usize>,
@@ -70,9 +75,12 @@ impl JsonReader {
         let mut key: Option<Vec<u8>> = None;
         'tok: while let Some(start) = pos {
             if start >= self.buff.len() || read_more {
+                let Some(raf) = &mut self.raf else {
+                    break;
+                };
                 // read another 64kB and add to unparsed data
                 let mut more = Vec::new();
-                if self.raf.read(&mut more, 65536) == 0 {
+                if raf.read(&mut more, 65536) == 0 {
                     self.buff.clear();
                     self.pos = None;
                     break;
@@ -253,6 +261,18 @@ impl JsonReader {
     }
 }
 
+/// `ReadJSONObject(undef, \$buff)`: the JSON object in this text.
+pub(crate) fn read_json_object(text: &[u8]) -> Result<Scalar, PerlError> {
+    let mut reader = JsonReader {
+        raf: None,
+        buff: text.to_vec(),
+        pos: None,
+        charset: Vec::new(),
+        depth: 0,
+    };
+    reader.read_json_object()
+}
+
 /// `ReadJSON($raf, \%database, $missingValue, $chset)`: the database, or
 /// `None` on error.
 pub(crate) fn read_json(
@@ -270,7 +290,7 @@ pub(crate) fn read_json(
         b"UTF8".to_vec()
     };
     let mut reader = JsonReader {
-        raf,
+        raf: Some(raf),
         buff: Vec::new(),
         pos: None,
         charset,

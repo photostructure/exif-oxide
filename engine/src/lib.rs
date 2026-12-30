@@ -222,6 +222,9 @@ mod olympus;
 /// Olympus.pm ports against vendored ExifTool.
 #[cfg(test)]
 mod olympus_tests;
+/// Trailer.pm's OnePlus trailer against vendored ExifTool.
+#[cfg(test)]
+mod one_plus_tests;
 /// Ports of Other.pm subs.
 mod other;
 /// Ports of Panasonic.pm subs.

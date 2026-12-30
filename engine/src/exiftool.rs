@@ -4858,6 +4858,11 @@ pub fn process_trailers(
                 let scan = info.scan_for_trailer;
                 crate::trailer::process_vivo(et, data, &mut dir_info, scan)?
             }
+            "OnePlus" => {
+                require_module("Image::ExifTool::Trailer")?;
+                let scan = info.scan_for_trailer;
+                crate::trailer::process_one_plus(et, data, &mut dir_info, scan)?
+            }
             // (Trailer.pm, which Perl loads here, has only tables that this
             //  sub doesn't read)
             "Google" => crate::trailer::process_google(et)?,
