@@ -13,7 +13,7 @@ use crate::reader::{hget, new_data_pt, package_var, DirInfo, ExifTool};
 use crate::regex;
 
 /// What the header and the footer of a VRD record start with.
-const SIGNATURE: &[u8] = b"CANON OPTIONAL DATA\0";
+pub(crate) const SIGNATURE: &[u8] = b"CANON OPTIONAL DATA\0";
 
 fn unsupported<T>(why: impl Into<String>) -> Result<T, PerlError> {
     Err(PerlError::Unsupported(why.into()))

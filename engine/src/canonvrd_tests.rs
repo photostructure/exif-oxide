@@ -3,8 +3,9 @@
 
 use std::path::PathBuf;
 
-use crate::icc_profile_tests::{check_commands, Scratch};
-use crate::quicktime_tests::{literal, photostructure};
+use crate::canonvrd::SIGNATURE;
+use crate::icc_profile_tests::{check_commands, jpeg_with, Scratch};
+use crate::quicktime_tests::{atom, literal, photostructure};
 use crate::request_tests::{command, unsupported, vendored};
 
 const EDIT: u32 = 0xffff_00f4;
@@ -18,10 +19,9 @@ fn be(n: usize) -> [u8; 4] {
 
 /// A VRD record: the header, this data, and the footer.
 fn record(data: &[u8]) -> Vec<u8> {
-    let start = b"CANON OPTIONAL DATA\0";
     let len = be(data.len());
-    let header = [&start[..], b"\0\x01\0\0", &len].concat();
-    let footer = [&start[..], &len, &[0; 38], b"\xff\xd9"].concat();
+    let header = [SIGNATURE, b"\0\x01\0\0", &len].concat();
+    let footer = [SIGNATURE, &len, &[0; 38], b"\xff\xd9"].concat();
     [&header, data, &footer].concat()
 }
 
@@ -799,4 +799,235 @@ fn sample_dr4_file_matches_perl() {
     assert_eq!(out.matches("\"CanonDR4\": \"base64:").count(), 2, "{out}");
     assert!(!out.contains("\"CanonVRD\": "), "{out}");
     check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
+}
+
+/// A sample of ExifTool's own.
+fn sample(name: &str) -> Vec<u8> {
+    std::fs::read(vendored(name)).unwrap()
+}
+
+/// A JPEG, or the start of one, before these trailers.
+fn jpeg(trailers: &[&[u8]]) -> Vec<u8> {
+    [&jpeg_with(&[])[..], &trailers.concat()].concat()
+}
+
+/// VRD records of edits by DPP 3, with an XMP block, and by DPP 4.
+fn records() -> [Vec<u8>; 2] {
+    let edit = block(EDIT, &sized(&ver1(340, 5)));
+    let xmp = block(XMP, PACKET);
+    let value = le(&[7]);
+    let dr4 = dr4(&[(0x10002, 1, ON, &value)]);
+    let edit4 = block(EDIT4, &[&sized(&dr4)[..], &[0; 4]].concat());
+    [record(&[edit, xmp].concat()), record(&edit4)]
+}
+
+const ROTATION: &str = "\"CanonVRD:Rotation\": 7";
+const CANON: &str = "\"EXIF:Make\": \"Canon\"";
+
+// A trailer after each kind of image whose reader looks for one.
+#[test]
+fn trailers_of_images_match_perl() {
+    let [vrd, dr4] = records();
+    let sample_vrd = sample("CanonVRD.vrd");
+    for (extension, name) in [
+        ("jpg", "Canon.jpg"),
+        ("cr2", "CanonRaw.cr2"),
+        ("tif", "GeoTiff.tif"),
+        ("dng", "DNG.dng"),
+        ("rw2", "Panasonic.rw2"),
+    ] {
+        let image = sample(name);
+        let with = |trailer: &[u8]| [&image[..], trailer].concat();
+        check(
+            extension,
+            &[
+                ("vrd", with(&vrd), RATING),
+                ("dr4", with(&dr4), ROTATION),
+                ("sample", with(&sample_vrd), "\"CanonVRD:PictureStyle\""),
+            ],
+        );
+    }
+    // a CRW file's raw directory ends at the end of the file, so only one that
+    // ExifTool wrote has a trailer after it
+    let crw = sample("CanonRaw.crw");
+    let start = crw.windows(20).position(|w| w == SIGNATURE).unwrap();
+    let len = crw.len();
+    let mut bad = crw.clone();
+    put(&mut bad, start, b"c");
+    check(
+        "crw",
+        &[
+            ("sample", crw.clone(), "\"XMP:Description\""),
+            ("bad header", bad, "\"Bad CanonVRD trailer\""),
+            ("none", crw[..start].to_vec(), "\"MakerNotes:Model\""),
+            ("cut off", crw[..len - 1].to_vec(), "\"CRW\""),
+        ],
+    );
+}
+
+// Two trailers in both orders, and the same one twice.
+#[test]
+fn two_trailers_match_perl() {
+    let [vrd, dr4] = records();
+    let edits = b"\x1c\x02\xde\0\x04\0\0\0\x03\0\0\0\x09cbipcbbl";
+    let rotation = [&[0; 40][..], b"\0\x02\0\0\0\x32\xa1\xb2\xc3\xd4"].concat();
+    let color = "\"PhotoMechanic:ColorClass\"";
+    let station = "\"FotoStation:Rotation\"";
+    // (the AFCP trailer is searched for when it isn't where it says)
+    let afcp = sample("AFCP.jpg");
+    let end = afcp.windows(4).position(|w| w == b"AXS!").unwrap();
+    let (image, afcp) = afcp.split_at(end);
+    check(
+        "jpg",
+        &[
+            ("vrd dr4", jpeg(&[&vrd, &dr4]), VERSION),
+            ("dr4 vrd", jpeg(&[&dr4, &vrd]), ROTATION),
+            ("twice", jpeg(&[&vrd, &vrd]), VERSION),
+            ("edits vrd", jpeg(&[edits, &vrd]), color),
+            ("vrd edits", jpeg(&[&vrd, edits]), RATING),
+            ("station vrd", jpeg(&[&rotation, &vrd]), station),
+            ("vrd station", jpeg(&[&vrd, &rotation]), RATING),
+            ("afcp vrd", [image, afcp, &vrd].concat(), RATING),
+            ("vrd afcp", [image, &vrd, afcp].concat(), RATING),
+            ("three", jpeg(&[&vrd, edits, &dr4]), RATING),
+        ],
+    );
+    let tiff = sample("GeoTiff.tif");
+    let tiff = |trailers: &[&[u8]]| [&tiff[..], &trailers.concat()].concat();
+    check(
+        "tif",
+        &[
+            ("vrd dr4", tiff(&[&vrd, &dr4]), VERSION),
+            ("dr4 vrd", tiff(&[&dr4, &vrd]), ROTATION),
+            ("edits vrd", tiff(&[edits, &vrd]), color),
+            ("vrd edits", tiff(&[&vrd, edits]), RATING),
+        ],
+    );
+}
+
+// Bytes before, between and after trailers, and trailers that aren't valid:
+// reading stops there, and only a wrong header gives a warning.
+#[test]
+fn trailers_with_errors_match_perl() {
+    let [vrd, dr4] = records();
+    let len = vrd.len();
+    let edit = |at: usize, bytes: &[u8]| {
+        let mut data = vrd.clone();
+        put(&mut data, at, bytes);
+        data
+    };
+    let length = |n: usize| edit(len - 0x2c, &be(n));
+    let bad = "\"Bad CanonVRD trailer\"";
+    let image_len = jpeg(&[]).len();
+    let long = [&XMP.to_be_bytes()[..], &[0xff; 4], PACKET].concat();
+    check(
+        "jpg",
+        &[
+            ("padding", jpeg(&[&[0; 100], &vrd]), RATING),
+            ("one byte", jpeg(&[b"\0", &vrd]), RATING),
+            ("other bytes", jpeg(&[b"\xff\xd8junk", &dr4]), ROTATION),
+            ("padding between", jpeg(&[&vrd, &[0; 100], &dr4]), ROTATION),
+            ("padding after", jpeg(&[&vrd, b"\0"]), CANON),
+            ("bad header", jpeg(&[&edit(5, b"-")]), bad),
+            ("bad footer", jpeg(&[&edit(len - 0x40, b"-")]), CANON),
+            ("header length", jpeg(&[&edit(0x18, &be(0))]), RATING),
+            ("no length", jpeg(&[&length(0)]), bad),
+            ("whole file", jpeg(&[&length(len - 0x5c + image_len)]), bad),
+            ("more", jpeg(&[&length(len - 0x5c + image_len + 1)]), bad),
+            ("largest", jpeg(&[&length(0xffff_ffff)]), bad),
+            ("bad then good", jpeg(&[&vrd, &edit(5, b"-")]), bad),
+            ("good then bad", jpeg(&[&edit(5, b"-"), &vrd]), RATING),
+            ("no blocks", jpeg(&[&record(b"")]), CANON),
+            ("no blocks before", jpeg(&[&dr4, &record(b"")]), ROTATION),
+            ("long block", jpeg(&[&record(&long)]), CORRUPT),
+            // (the longer one starts where the other does)
+            ("same start", jpeg(&[&record(&vrd)]), CORRUPT),
+            (
+                "only trailers",
+                [&vrd[..], &dr4].concat(),
+                "\"File:FileType\": \"VRD\"",
+            ),
+        ],
+    );
+    let dir = Scratch::new();
+    let file = dir.write("fast.jpg", &jpeg(&[&vrd]));
+    let fast = command("-j -struct -G -fast -all FILE", file.to_str().unwrap());
+    let out = check_commands(&[fast, literal(&file)]);
+    assert_eq!(out.matches(RATING).count(), 1, "{out}");
+    let file = dir.write("short.jpg", &jpeg(&[&record(b"\0\0\0")]));
+    let cause = "CanonVRD data too short for a block (a Perl warning)";
+    assert_eq!(unsupported(&literal(&file)), cause);
+}
+
+// The samples' records, copied to other images by ExifTool.
+#[test]
+fn copied_records_match_perl() {
+    let dir = Scratch::new();
+    let mut commands = Vec::new();
+    for (from, tag) in [("CanonVRD.vrd", "CanonVRD"), ("CanonVRD.dr4", "CanonDR4")] {
+        for (name, extension) in [
+            ("Writer.jpg", "jpg"),
+            ("CanonRaw.crw", "crw"),
+            ("CanonRaw.cr2", "cr2"),
+            ("CanonRaw.cr3", "cr3"),
+            ("GeoTiff.tif", "tif"),
+        ] {
+            let file = dir.write(&format!("{tag}.{extension}"), &sample(name));
+            let args = format!(
+                "-q -overwrite_original -tagsfromfile {} -{tag} FILE",
+                vendored(from)
+            );
+            let exiftool = vendored("../../exiftool");
+            let status = std::process::Command::new("perl")
+                .arg(exiftool)
+                .args(command(&args, file.to_str().unwrap()))
+                .status();
+            assert!(status.expect("perl").success(), "{file:?}");
+            commands.push(literal(&file));
+            commands.push(photostructure(&file));
+            let name = file.to_str().unwrap();
+            commands.push(command("-j -G1 -b -CanonVRD -CanonDR4 FILE", name));
+        }
+    }
+    let out = check_commands(&commands);
+    // (PhotoStructure's command ignores a JPEG's trailer)
+    for tag in ["DR4CameraModel", "VRDVersion"] {
+        let count = out.matches(&format!("\"CanonVRD:{tag}\"")).count();
+        assert_eq!(count, 9, "{tag}: {out}");
+    }
+    check_commands(&commands.into_iter().rev().collect::<Vec<_>>());
+}
+
+// A CR3's record, which is read from memory: it is taken to start where the
+// atom does, even with bytes before it.
+#[test]
+fn cr3_records_match_perl() {
+    let [vrd, dr4] = records();
+    let id = b"\x21\x0f\x16\x87\x91\x49\x11\xe4\x81\x11\x00\x24\x21\x31\xfc\xe4";
+    let image = sample("CanonRaw.cr3");
+    let cr3 = |parts: &[&[u8]]| {
+        let data = atom(b"CNOP", &parts.concat());
+        let uuid = atom(b"uuid", &[&id[..], &data].concat());
+        [&image[..], &uuid].concat()
+    };
+    check(
+        "cr3",
+        &[
+            ("dr4", cr3(&[&dr4]), ROTATION),
+            ("vrd", cr3(&[&vrd]), RATING),
+            ("before", cr3(&[&[0; 9], &dr4]), "\"CR3\""),
+            ("long before", cr3(&[&vrd, &dr4]), "\"CR3\""),
+            ("after", cr3(&[&dr4, b"\0"]), "\"CR3\""),
+            ("empty", cr3(&[]), "\"CR3\""),
+        ],
+    );
+    let dir = Scratch::new();
+    let file = dir.write("a.cr3", &cr3(&[&vrd]));
+    let name = file.to_str().unwrap();
+    check_commands(&[command("-j -b -CanonVRD FILE", name)]);
+    // CR3 files are read with ExtractEmbedded
+    let exif = record(&block(IHL, &ihl(1, b"II*\0", 4, 4)));
+    let file = dir.write("ihl.cr3", &cr3(&[&exif]));
+    let cause = "process proc Image::ExifTool::CanonVRD::ProcessIHLExif";
+    assert_eq!(unsupported(&literal(&file)), cause);
 }

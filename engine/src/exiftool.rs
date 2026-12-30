@@ -4841,6 +4841,10 @@ pub fn process_trailers(
                 let scan = info.scan_for_trailer;
                 crate::afcp::process_afcp(et, data, &mut dir_info, scan)?
             }
+            "CanonVRD" => {
+                require_module("Image::ExifTool::CanonVRD")?;
+                crate::canonvrd::process_canon_vrd(et, data, &mut dir_info)?
+            }
             "FotoStation" => {
                 require_module("Image::ExifTool::FotoStation")?;
                 crate::fotostation::process_foto_station(et, data, &mut dir_info)?

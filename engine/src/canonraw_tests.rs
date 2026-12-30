@@ -494,12 +494,6 @@ fn ciff_segments_match_perl() {
 #[test]
 fn exiftool_test_images_match_perl() {
     let image = repo().join("third-party/exiftool/t/images/CanonRaw.crw");
-    assert_eq!(unsupported_cause(&image), "CanonVRD trailer");
-    let mut data = std::fs::read(image).unwrap();
-    let trailer = b"CANON OPTIONAL DATA\0";
-    let start = data.windows(trailer.len()).position(|w| w == trailer);
-    data.truncate(start.expect("CanonVRD trailer"));
-    let dir = Scratch::new();
-    let out = check_session(&[dir.write("CanonRaw.crw", &data)], "-all");
+    let out = check_session(&[image], "-all");
     assert!(out.contains("\"MakerNotes:Model\": "), "{out}");
 }
