@@ -11,23 +11,21 @@
 
 #![cfg(feature = "integration-tests")]
 
+use exif_oxide::compat::VENDORED_EXIFTOOL;
 use exif_oxide::formats::extract_metadata;
 use exif_oxide::hash::ImageHashType;
 use exif_oxide::types::FilterOptions;
 use std::path::Path;
 use std::process::Command;
 
-/// Path to ExifTool binary
-const EXIFTOOL_PATH: &str = "third-party/exiftool/exiftool";
-
 /// Test images for hash verification
-const TEST_JPEG: &str = "../test-images/Canon/CanonCanoScanLiDE100.jpg";
-const TEST_PNG: &str = "../test-images/exif-oxide-test-images/example.png";
+const TEST_JPEG: &str = "test-images/canon/eos_rebel_t3i.jpg";
+const TEST_PNG: &str = "test-images/example.png";
 
 /// Get ImageDataHash from ExifTool for comparison
 fn exiftool_image_hash(path: &str, hash_type: &str) -> Option<String> {
     let hash_type_lower = hash_type.to_lowercase();
-    let output = Command::new(EXIFTOOL_PATH)
+    let output = Command::new(VENDORED_EXIFTOOL)
         .args([
             "-api",
             "requesttags=imagedatahash",
@@ -40,17 +38,18 @@ fn exiftool_image_hash(path: &str, hash_type: &str) -> Option<String> {
             path,
         ])
         .output()
-        .ok()?;
+        .expect("failed to run vendored ExifTool");
+    assert!(
+        output.status.success(),
+        "vendored ExifTool failed on {path}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
 
-    if output.status.success() {
-        let hash = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        if hash.is_empty() {
-            None
-        } else {
-            Some(hash)
-        }
-    } else {
+    let hash = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    if hash.is_empty() {
         None
+    } else {
+        Some(hash)
     }
 }
 
@@ -62,7 +61,8 @@ fn exif_oxide_image_hash(path: &str, hash_type: ImageHashType) -> Option<String>
         ..FilterOptions::default()
     };
 
-    let metadata = extract_metadata(Path::new(path), false, false, Some(filter_options)).ok()?;
+    let metadata = extract_metadata(Path::new(path), false, false, Some(filter_options))
+        .unwrap_or_else(|e| panic!("exif-oxide failed on {path}: {e}"));
 
     // Find ImageDataHash in tags
     for tag in &metadata.tags {
@@ -78,12 +78,6 @@ fn exif_oxide_image_hash(path: &str, hash_type: ImageHashType) -> Option<String>
 #[test]
 fn test_jpeg_image_hash_md5_matches_exiftool() {
     let path = TEST_JPEG;
-
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
 
     let exiftool_hash = exiftool_image_hash(path, "md5");
     let oxide_hash = exif_oxide_image_hash(path, ImageHashType::Md5);
@@ -111,12 +105,6 @@ fn test_jpeg_image_hash_md5_matches_exiftool() {
 fn test_jpeg_image_hash_sha256_matches_exiftool() {
     let path = TEST_JPEG;
 
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
-
     let exiftool_hash = exiftool_image_hash(path, "sha256");
     let oxide_hash = exif_oxide_image_hash(path, ImageHashType::Sha256);
 
@@ -142,12 +130,6 @@ fn test_jpeg_image_hash_sha256_matches_exiftool() {
 #[test]
 fn test_png_image_hash_md5_matches_exiftool() {
     let path = TEST_PNG;
-
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
 
     let exiftool_hash = exiftool_image_hash(path, "md5");
     let oxide_hash = exif_oxide_image_hash(path, ImageHashType::Md5);
@@ -175,12 +157,6 @@ fn test_png_image_hash_md5_matches_exiftool() {
 fn test_png_image_hash_sha256_matches_exiftool() {
     let path = TEST_PNG;
 
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
-
     let exiftool_hash = exiftool_image_hash(path, "sha256");
     let oxide_hash = exif_oxide_image_hash(path, ImageHashType::Sha256);
 
@@ -207,12 +183,6 @@ fn test_png_image_hash_sha256_matches_exiftool() {
 fn test_hash_not_computed_when_not_requested() {
     let path = TEST_JPEG;
 
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
-
     // Default filter options - no hash computation
     let filter_options = FilterOptions::default();
     let metadata = extract_metadata(Path::new(path), false, false, Some(filter_options))
@@ -229,12 +199,6 @@ fn test_hash_not_computed_when_not_requested() {
 #[test]
 fn test_sha512_hash_length() {
     let path = TEST_JPEG;
-
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
 
     let hash = exif_oxide_image_hash(path, ImageHashType::Sha512);
     assert!(hash.is_some(), "Should produce SHA512 hash");
@@ -253,12 +217,6 @@ fn test_sha512_hash_length() {
 fn test_hash_consistency() {
     let path = TEST_JPEG;
 
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
-
     let hash1 = exif_oxide_image_hash(path, ImageHashType::Md5);
     let hash2 = exif_oxide_image_hash(path, ImageHashType::Md5);
 
@@ -272,12 +230,6 @@ fn test_hash_consistency() {
 #[test]
 fn test_jpeg_image_hash_sha512_matches_exiftool() {
     let path = TEST_JPEG;
-
-    // Skip if test image not available
-    if !Path::new(path).exists() {
-        eprintln!("Skipping test: {} not found", path);
-        return;
-    }
 
     let exiftool_hash = exiftool_image_hash(path, "sha512");
     let oxide_hash = exif_oxide_image_hash(path, ImageHashType::Sha512);

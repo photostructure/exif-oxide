@@ -1,0 +1,513 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Jpeg2000",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Jpeg2000::CaptureResolution{8}{PrintConv}": {
+   "-1": "10 m",
+   "-2": "100 m",
+   "-3": "km",
+   "0": "m",
+   "1": "10 cm",
+   "2": "cm",
+   "3": "mm",
+   "4": "0.1 mm",
+   "5": "0.01 mm",
+   "6": "um"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::Jpeg2000::CaptureResolution": {
+   "0": {"Format": "rational32u", "Name": "CaptureYResolution"},
+   "4": {"Format": "rational32u", "Name": "CaptureXResolution"},
+   "8": {
+    "Name": "CaptureYResolutionUnit",
+    "PrintConv": {"@ref": "%Image::ExifTool::Jpeg2000::CaptureResolution{8}{PrintConv}"},
+    "SeparateTable": "ResolutionUnit"
+   },
+   "9": {
+    "Name": "CaptureXResolutionUnit",
+    "PrintConv": {"@ref": "%Image::ExifTool::Jpeg2000::CaptureResolution{8}{PrintConv}"},
+    "SeparateTable": "ResolutionUnit"
+   },
+   "FORMAT": "int8s",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Jpeg2000::ColorSpec": {
+   "0": {
+    "Name": "ColorSpecMethod",
+    "Notes": "\n            default for writing is 2 when writing ICC_Profile, 1 when writing\n            ColorSpace, or 4 when writing ColorSpecData\n        ",
+    "PrintConv": {"1": "Enumerated", "2": "Restricted ICC", "3": "Any ICC", "4": "Vendor Color"},
+    "Protected": 1,
+    "RawConv": "$$self{ColorSpecMethod} = $val"
+   },
+   "1": {"Name": "ColorSpecPrecedence", "Notes": "default for writing is 0", "Protected": 1},
+   "2": {
+    "Name": "ColorSpecApproximation",
+    "Notes": "default for writing is 0",
+    "PrintConv": {
+     "0": "Not Specified",
+     "1": "Accurate",
+     "2": "Exceptional Quality",
+     "3": "Reasonable Quality",
+     "4": "Poor Quality"
+    },
+    "Protected": 1
+   },
+   "3": [
+    {
+     "Condition": "\n                $$self{ColorSpecMethod} == 2 or\n                $$self{ColorSpecMethod} == 3\n            ",
+     "Format": "undef[$size-3]",
+     "Name": "ICC_Profile",
+     "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"}
+    },
+    {
+     "Condition": "$$self{ColorSpecMethod} == 1",
+     "Format": "int32u",
+     "Name": "ColorSpace",
+     "PrintConv": {
+      "0": "Bi-level",
+      "1": "YCbCr(1)",
+      "11": "CMY",
+      "12": "CMYK",
+      "13": "YCCK",
+      "14": "CIELab",
+      "15": "Bi-level(2)",
+      "16": "sRGB",
+      "17": "Grayscale",
+      "18": "sYCC",
+      "19": "CIEJab",
+      "20": "e-sRGB",
+      "21": "ROMM-RGB",
+      "22": "YPbPr(1125/60)",
+      "23": "YPbPr(1250/50)",
+      "24": "e-sYCC",
+      "3": "YCbCr(2)",
+      "4": "YCbCr(3)",
+      "9": "PhotoYCC"
+     },
+     "Protected": 1
+    },
+    {"Binary": 1, "Format": "undef[$size-3]", "Name": "ColorSpecData", "Protected": 1}
+   ],
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0],
+   "FORMAT": "int8s",
+   "GROUPS": {"2": "Image"},
+   "IS_SUBDIR": [3],
+   "NOTES": "\n        The table below contains tags in the color specification (colr) box.  This\n        box may be rewritten by writing either ICC_Profile, ColorSpace or\n        ColorSpecData.  When writing, any existing colr boxes are replaced with the\n        newly created colr box.\n\n        B<NOTE>: Care must be taken when writing this color specification because\n        writing a specification that is incompatible with the image data may make\n        the image undisplayable.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_GROUP": "colr",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Jpeg2000::DisplayResolution": {
+   "0": {"Format": "rational32u", "Name": "DisplayYResolution"},
+   "4": {"Format": "rational32u", "Name": "DisplayXResolution"},
+   "8": {
+    "Name": "DisplayYResolutionUnit",
+    "PrintConv": {"@ref": "%Image::ExifTool::Jpeg2000::CaptureResolution{8}{PrintConv}"},
+    "SeparateTable": "ResolutionUnit"
+   },
+   "9": {
+    "Name": "DisplayXResolutionUnit",
+    "PrintConv": {"@ref": "%Image::ExifTool::Jpeg2000::CaptureResolution{8}{PrintConv}"},
+    "SeparateTable": "ResolutionUnit"
+   },
+   "FORMAT": "int8s",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Jpeg2000::FileType": {
+   "0": {
+    "Format": "undef[4]",
+    "Name": "MajorBrand",
+    "PrintConv": {
+     "jp2 ": "JPEG 2000 Image (.JP2)",
+     "jph ": "High-throughput JPEG 2000 (.JPH)",
+     "jpm ": "JPEG 2000 Compound Image (.JPM)",
+     "jpx ": "JPEG 2000 with extensions (.JPX)",
+     "jxl ": "JPEG XL Image (.JXL)"
+    }
+   },
+   "1": {
+    "Format": "undef[4]",
+    "Name": "MinorVersion",
+    "ValueConv": "sprintf(\"%x.%x.%x\", unpack(\"nCC\", $val))"
+   },
+   "2": {
+    "Format": "undef[$size-8]",
+    "List": 1,
+    "Name": "CompatibleBrands",
+    "ValueConv": "my @a=($val=~/.{4}/sg); @a=grep(!/\\0/,@a); \\@a"
+   },
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Jpeg2000::ImageHeader": {
+   "0": {"Format": "int32u", "Name": "ImageHeight"},
+   "10": {
+    "Name": "BitsPerComponent",
+    "PrintConv": "\n            $val == 0xff and return 'Variable';\n            my $sign = ($val & 0x80) ? 'Signed' : 'Unsigned';\n            return (($val & 0x7f) + 1) . \" Bits, $sign\";\n        "
+   },
+   "11": {
+    "Name": "Compression",
+    "PrintConv": {
+     "0": "Uncompressed",
+     "1": "Modified Huffman",
+     "2": "Modified READ",
+     "3": "Modified Modified READ",
+     "4": "JBIG",
+     "5": "JPEG",
+     "6": "JPEG-LS",
+     "7": "JPEG 2000",
+     "8": "JBIG2"
+    }
+   },
+   "4": {"Format": "int32u", "Name": "ImageWidth"},
+   "8": {"Format": "int16u", "Name": "NumberOfComponents"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Jpeg2000::JUMD": {
+   "GROUPS": {"0": "JUMBF", "1": "JUMBF", "2": "Image"},
+   "NOTES": "Information extracted from the JUMBF description box.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Jpeg2000::ProcessJUMD"},
+   "id": {"Description": "JUMD ID", "Name": "JUMDID"},
+   "label": {"Name": "JUMDLabel"},
+   "sig": {"Name": "JUMDSignature", "PrintConv": "unpack \"H*\", $val"},
+   "toggles": {
+    "Name": "JUMDToggles",
+    "PrintConv": {"BITMASK": {"0": "Requestable", "1": "Label", "2": "ID", "3": "Signature"}},
+    "Unknown": 1
+   },
+   "type": {
+    "Name": "JUMDType",
+    "PrintConv": "\n            my @a = $val =~ /^(\\w{8})(\\w{4})(\\w{4})(\\w{16})$/;\n            return $val unless @a;\n            my $ascii = pack 'H*', $a[0];\n            $a[0] = \"($ascii)\" if $ascii =~ /^[a-zA-Z0-9]{4}$/;\n            return join '-', @a;\n        ",
+    "ValueConv": "unpack \"H*\", $val"
+   }
+  },
+  "%Image::ExifTool::Jpeg2000::Main": {
+   "Exif": {
+    "Name": "EXIF",
+    "SubDirectory": {
+     "DirName": "EXIF",
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": "$valuePtr + 4 + (length($$dataPt)-$valuePtr > 4 ? unpack(\"N\", $$dataPt) : 0)",
+     "TagTable": "Image::ExifTool::Exif::Main",
+     "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+    }
+   },
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        The tags below are found in JPEG 2000 images and the C2PA CAI JUMBF metadata\n        in various file types (see below).  Note that ExifTool currently writes only\n        EXIF, IPTC and XMP tags in Jpeg2000 images, and EXIF and XMP in JXL images.\n        ExifTool will read/write Brotli-compressed EXIF and XMP in JXL images, but\n        the API L<Compress|../ExifTool.html#Compress> option must be set to create new EXIF and XMP in compressed\n        format.\n\n        C2PA (Coalition for Content Provenance and Authenticity) CAI (Content\n        Authenticity Initiative) JUMBF (JPEG Universal Metadata Box Format) metdata\n        is currently extracted from JPEG, PNG, TIFF-based (eg. TIFF, DNG),\n        QuickTime-based (eg. MP4, MOV, HEIF, AVIF), RIFF-based (eg. WAV, AVI, WebP),\n        PDF, SVG and GIF files, and ID3v2 metadata.  The suggested ExifTool\n        command-line arguments for reading C2PA metadata are C<-jumbf:all -G3 -b -j\n        -u -struct>.  This metadata may be deleted from writable JPEG, PNG, WebP,\n        TIFF-based, and QuickTime-based files by deleting the JUMBF group with\n        C<-jumbf:all=>.  The C2PA JUMBF metadata may be extracted as a block via the\n        JUMBF tag.  See L<https://c2pa.org/specifications/> for the C2PA\n        specification.\n    ",
+   "PREFERRED": 1,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Jpeg2000::ProcessJpeg2000Box"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Jpeg2000::ProcessJpeg2000Box"},
+   "asoc": {"Name": "Association", "SubDirectory": {}},
+   "bfdb": {
+    "Format": "undef",
+    "JUMBF_Suffix": "Type",
+    "Name": "BinaryDataType",
+    "Notes": "JUMBF, MIME type and optional file name",
+    "ValueConv": "$_=substr($val,1); s/\\0+$//; s/\\0/, /; $_"
+   },
+   "bfil": "BinaryFilter",
+   "bidb": {
+    "Binary": 1,
+    "Format": "undef",
+    "Groups": {"2": "Preview"},
+    "JUMBF_Suffix": "Data",
+    "Name": "BinaryData",
+    "Notes": "JUMBF"
+   },
+   "bpcc": "BitsPerComponent",
+   "brob": [
+    {
+     "Condition": "$$valPt =~ /^xml /i",
+     "Name": "BrotliXMP",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessBrotli"},
+      "TagTable": "Image::ExifTool::XMP::Main",
+      "WriteProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessBrotli"}
+     }
+    },
+    {
+     "Condition": "$$valPt =~ /^exif/i",
+     "Name": "BrotliEXIF",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessBrotli"},
+      "TagTable": "Image::ExifTool::Exif::Main",
+      "WriteProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessBrotli"}
+     }
+    },
+    {
+     "Condition": "$$valPt =~ /^jumb/i",
+     "Name": "BrotliJUMB",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessBrotli"},
+      "TagTable": "Image::ExifTool::Jpeg2000::Main"
+     }
+    }
+   ],
+   "c2sh": {
+    "Format": "undef",
+    "JUMBF_Suffix": "Salt",
+    "Name": "C2PASaltHash",
+    "ValueConv": "unpack(\"H*\",$val)"
+   },
+   "cbor": {
+    "Flags": ["Binary", "Protected"],
+    "Name": "CBORData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CBOR::Main"}
+   },
+   "cdef": "ComponentDefinition",
+   "cgrp": "ColorGroup",
+   "chck": "DigitalSignature",
+   "cmap": "ComponentMapping",
+   "colr": {
+    "Name": "ColorSpecification",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::ColorSpec"}
+   },
+   "comp": "Composition",
+   "copt": "CompositionOptions",
+   "cref": "Cross-Reference",
+   "creg": "CodestreamRegistration",
+   "drep": "DesiredReproductions",
+   "dtbl": "DataReference",
+   "flst": "FragmentList",
+   "free": "Free",
+   "ftbl": {"Name": "FragmentTable", "Subdirectory": {}},
+   "ftyp": {"Name": "FileType", "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::FileType"}},
+   "gtso": "GraphicsTechnologyStandardOutput",
+   "hrgm": {"Binary": 1, "Format": "undef", "Groups": {"2": "Preview"}, "Name": "GainMapImage"},
+   "ihdr": {"Name": "ImageHeader", "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::ImageHeader"}},
+   "inst": "InstructionSet",
+   "jP\u001a\u001a": "JP2Signature",
+   "jP  ": "JP2Signature",
+   "jp2c": [
+    {"Condition": "not $$self{jumd_level}", "Name": "ContiguousCodestream"},
+    {"Binary": 1, "Format": "undef", "Groups": {"2": "Preview"}, "Name": "PreviewImage"}
+   ],
+   "jp2h": {"Name": "JP2Header", "SubDirectory": {}},
+   "jp2i": {"Name": "IntellectualProperty", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}},
+   "jpch": {"Name": "CodestreamHeader", "SubDirectory": {}},
+   "jplh": {"Name": "CompositingLayerHeader", "SubDirectory": {}},
+   "json": {
+    "Flags": ["Binary", "Protected", "BlockExtract"],
+    "Name": "JSONData",
+    "Notes": "\n            by default, data in this tag is parsed using the ExifTool JSON module to to\n            allow individual tags to be accessed when reading, but it may also be\n            extracted as a block via the \"JSONData\" tag or by setting the API\n            BlockExtract option\n        ",
+    "SubDirectory": {"TagTable": "Image::ExifTool::JSON::Main"}
+   },
+   "jumb": {
+    "Name": "JUMBFBox",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::Jpeg2000::ProcessJUMB"},
+     "TagTable": "Image::ExifTool::Jpeg2000::Main"
+    }
+   },
+   "jumd": {"Name": "JUMBFDescr", "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::JUMD"}},
+   "jxlc": {
+    "Format": "undef",
+    "Name": "JXLCodestream",
+    "Notes": "\n            Codestream in JPEG XL image.  Currently processed only to determine\n            ImageSize\n        ",
+    "RawConv": "Image::ExifTool::Jpeg2000::ProcessJXLCodestream($self,\\$val); undef"
+   },
+   "jxlp": {
+    "Format": "undef",
+    "Name": "PartialJXLCodestream",
+    "Notes": "\n            Partial codestreams in JPEG XL image.  Currently processed only to determine\n            ImageSize\n        ",
+    "RawConv": "Image::ExifTool::Jpeg2000::ProcessJXLCodestream($self,\\$val); undef"
+   },
+   "lbl ": {"Format": "string", "Name": "Label"},
+   "mdat": "MediaData",
+   "mp7b": "MPEG7Binary",
+   "nlst": "NumberList",
+   "opct": "Opacity",
+   "pclr": "Palette",
+   "prfl": "Profile",
+   "res ": {"Name": "Resolution", "SubDirectory": {}},
+   "resc": {
+    "Name": "CaptureResolution",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::CaptureResolution"}
+   },
+   "resd": {
+    "Name": "DisplayResolution",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::DisplayResolution"}
+   },
+   "roid": "ROIDescription",
+   "rreq": "ReaderRequirements",
+   "uinf": {"Name": "UUIDInfo", "SubDirectory": {}},
+   "ulst": "UUIDList",
+   "url ": {"Format": "string", "Name": "URL"},
+   "uuid": [
+    {
+     "Condition": "$$valPt=~/^JpgTiffExif->JP2(?!Exif\\0\\0)/",
+     "Name": "UUID-EXIF",
+     "SubDirectory": {
+      "DirName": "EXIF",
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "Start": "$valuePtr + 16",
+      "TagTable": "Image::ExifTool::Exif::Main",
+      "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+     }
+    },
+    {
+     "Condition": "$$valPt=~/^\\x05\\x37\\xcd\\xab\\x9d\\x0c\\x44\\x31\\xa7\\x2a\\xfa\\x56\\x1f\\x2a\\x11\\x3e/",
+     "Name": "UUID-EXIF2",
+     "SubDirectory": {
+      "DirName": "EXIF",
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "Start": "$valuePtr + 16",
+      "TagTable": "Image::ExifTool::Exif::Main",
+      "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+     }
+    },
+    {
+     "Condition": "$$valPt=~/^JpgTiffExif->JP2/",
+     "Name": "UUID-EXIF_bad",
+     "SubDirectory": {
+      "DirName": "EXIF",
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "Start": "$valuePtr + 22",
+      "TagTable": "Image::ExifTool::Exif::Main",
+      "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+     }
+    },
+    {
+     "Condition": "$$valPt=~/^\\x33\\xc7\\xa4\\xd2\\xb8\\x1d\\x47\\x23\\xa0\\xba\\xf1\\xa3\\xe0\\x97\\xad\\x38/",
+     "Name": "UUID-IPTC",
+     "SubDirectory": {"Start": "$valuePtr + 16", "TagTable": "Image::ExifTool::IPTC::Main"}
+    },
+    {
+     "Condition": "$$valPt=~/^\\x09\\xa1\\x4e\\x97\\xc0\\xb4\\x42\\xe0\\xbe\\xbf\\x36\\xdf\\x6f\\x0c\\xe3\\x6f/",
+     "Name": "UUID-IPTC2",
+     "SubDirectory": {"Start": "$valuePtr + 16", "TagTable": "Image::ExifTool::IPTC::Main"}
+    },
+    {
+     "Condition": "$$valPt=~/^\\xbe\\x7a\\xcf\\xcb\\x97\\xa9\\x42\\xe8\\x9c\\x71\\x99\\x94\\x91\\xe3\\xaf\\xac/",
+     "Name": "UUID-XMP",
+     "SubDirectory": {"Start": "$valuePtr + 16", "TagTable": "Image::ExifTool::XMP::Main"}
+    },
+    {
+     "Condition": "$$valPt=~/^\\xb1\\x4b\\xf8\\xbd\\x08\\x3d\\x4b\\x43\\xa5\\xae\\x8c\\xd7\\xd5\\xa6\\xce\\x03/",
+     "Name": "UUID-GeoJP2",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "Start": "$valuePtr + 16",
+      "TagTable": "Image::ExifTool::Exif::Main"
+     }
+    },
+    {
+     "Condition": "$$valPt=~/^\\x2c\\x4c\\x01\\x00\\x85\\x04\\x40\\xb9\\xa0\\x3e\\x56\\x21\\x48\\xd6\\xdf\\xeb/",
+     "Name": "UUID-Photoshop",
+     "SubDirectory": {"Start": "$valuePtr + 16", "TagTable": "Image::ExifTool::Photoshop::Main"}
+    },
+    {
+     "Condition": "$$valPt=~/^c2cs\\x00\\x11\\x00\\x10\\x80\\x00\\x00\\xaa\\x00\\x38\\x9b\\x71/",
+     "Name": "UUID-C2PAClaimSignature",
+     "SubDirectory": {"Start": "$valuePtr + 16", "TagTable": "Image::ExifTool::CBOR::Main"}
+    },
+    {
+     "Condition": "$$valPt=~/^casg\\x00\\x11\\x00\\x10\\x80\\x00\\x00\\xaa\\x00\\x38\\x9b\\x71/",
+     "Format": "undef",
+     "Name": "UUID-Signature",
+     "ValueConv": "substr($val,16)"
+    },
+    {"Name": "UUID-Unknown"}
+   ],
+   "xml ": [
+    {
+     "Condition": "not $$self{IsJXL}",
+     "Flags": ["Binary", "Protected", "BlockExtract"],
+     "List": 1,
+     "Name": "XML",
+     "Notes": "\n            by default, the XML data in this tag is parsed using the ExifTool XMP module\n            to to allow individual tags to be accessed when reading, but it may also be\n            extracted as a block via the \"XML\" tag, which is also how this tag is\n            written and copied.  It may also be extracted as a block by setting the API\n            BlockExtract option.  This is a List-type tag because multiple XML blocks\n            may exist\n        ",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::XML"},
+     "Writable": "undef"
+    },
+    {
+     "Name": "XMP",
+     "Notes": "used for XMP in JPEG XL files",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+    }
+   ]
+  },
+  "$Image::ExifTool::Jpeg2000::VERSION": "1.43",
+  "my %Image::ExifTool::Jpeg2000::isImageData": {"jbrd": 1, "jp2c": 1, "jxlc": 1, "jxlp": 1},
+  "my %Image::ExifTool::Jpeg2000::j2cMarker": {
+   "100": "CME",
+   "112": "DCO",
+   "113": "VMS",
+   "114": "DFS",
+   "115": "ADS",
+   "116": "MCT",
+   "117": "MCC",
+   "118": "NLT",
+   "119": "MIC",
+   "120": "CBD",
+   "144": "SOT",
+   "145": "SOP",
+   "146": "EPH",
+   "147": "SOD",
+   "79": "SOC",
+   "81": "SIZ",
+   "82": "COD",
+   "83": "COC",
+   "85": "TLM",
+   "87": "PLM",
+   "88": "PLT",
+   "92": "QCD",
+   "93": "QCC",
+   "94": "RGN",
+   "95": "POD",
+   "96": "PPM",
+   "97": "PPT",
+   "99": "CRG"
+  },
+  "my %Image::ExifTool::Jpeg2000::jp2Map": {
+   "EXIF": "IFD0",
+   "ExifIFD": "IFD0",
+   "GPS": "IFD0",
+   "GlobParamIFD": "IFD0",
+   "ICC_Profile": "colr",
+   "IFD0": "UUID-EXIF",
+   "IFD1": "IFD0",
+   "IPTC": "UUID-IPTC",
+   "InteropIFD": "ExifIFD",
+   "MakerNotes": "ExifIFD",
+   "PrintIM": "IFD0",
+   "SubIFD": "IFD0",
+   "UUID-EXIF": "JP2",
+   "UUID-IPTC": "JP2",
+   "UUID-XMP": "JP2",
+   "XMP": "UUID-XMP",
+   "colr": "jp2h",
+   "jp2h": "JP2"
+  },
+  "my %Image::ExifTool::Jpeg2000::jxlMap": {
+   "EXIF": "IFD0",
+   "Exif": "JP2",
+   "ExifIFD": "IFD0",
+   "GPS": "IFD0",
+   "GlobParamIFD": "IFD0",
+   "IFD0": "Exif",
+   "IFD1": "IFD0",
+   "InteropIFD": "ExifIFD",
+   "MakerNotes": "ExifIFD",
+   "PrintIM": "IFD0",
+   "SubIFD": "IFD0",
+   "XMP": "xml "
+  },
+  "my %Image::ExifTool::Jpeg2000::uuid": {
+   "UUID-EXIF": "JpgTiffExif->JP2",
+   "UUID-EXIF2": "",
+   "UUID-EXIF_bad": "0",
+   "UUID-IPTC": "3\u00c7\u00a4\u00d2\u00b8\u001dG#\u00a0\u00ba\u00f1\u00a3\u00e0\u0097\u00ad8",
+   "UUID-XMP": "\u00bez\u00cf\u00cb\u0097\u00a9B\u00e8\u009cq\u0099\u0094\u0091\u00e3\u00af\u00ac"
+  }
+ }
+}

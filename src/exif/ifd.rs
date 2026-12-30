@@ -136,20 +136,15 @@ impl ExifReader {
         // tracking; the Canon/Sony dispatch below bypasses process_subdirectory,
         // so apply the same guard here. Do NOT insert into `processed` yet: the
         // generic fallback delegates to process_subdirectory, which does its
-        // own check with the same address (when base == 0) and would wrongly
+        // own check with the same address and would wrongly
         // skip a legitimate first visit — only the direct-dispatch branches
         // below register the address.
         // ExifTool: $$self{PROCESSED} in ProcessDirectory (lib/Image/ExifTool.pm)
         let addr = adjusted_offset as u64 + self.base;
         if let Some(prev_dir) = self.processed.get(&addr) {
-            warn!(
-                "Circular reference detected: MakerNotes already processed at address {:#x} (was {})",
-                addr, prev_dir
-            );
-            self.warnings.push(format!(
-                "Circular reference detected: MakerNotes already processed at address {:#x} (was {})",
-                addr, prev_dir
-            ));
+            let message = format!("MakerNotes pointer references previous {prev_dir} directory");
+            warn!("{message}");
+            self.warnings.push(message);
             return Ok(());
         }
 
@@ -249,18 +244,22 @@ impl ExifReader {
         // ExifTool: $addr = $$dirInfo{DirStart} + $$dirInfo{DataPos} + ($$dirInfo{Base}||0) + $$self{BASE}
         let addr = dir_info.dir_start as u64 + dir_info.data_pos + dir_info.base + self.base;
 
-        // Check for infinite loops (ExifTool PROCESSED tracking)
+        // Check for infinite loops (ExifTool PROCESSED tracking). ExifTool still
+        // processes a GPS directory that an InteropIFD pointer already reached
+        // ("patch for bug in Windows phone 7.5 O/S that writes incorrect
+        // InteropIFD pointer"). ExifTool: lib/Image/ExifTool.pm ProcessDirectory
         if let Some(prev_dir) = self.processed.get(&addr) {
             if !dir_info.allow_reprocess {
-                warn!(
-                    "Circular reference detected: {} already processed at address {:#x} (was {})",
-                    dir_info.name, addr, prev_dir
+                let message = format!(
+                    "{} pointer references previous {} directory",
+                    dir_info.name, prev_dir
                 );
-                self.warnings.push(format!(
-                    "Circular reference detected: {} already processed at address {:#x} (was {})",
-                    dir_info.name, addr, prev_dir
-                ));
-                return Ok(()); // Graceful degradation, not fatal
+                warn!("{message}");
+                let gps_after_interop = dir_info.name == "GPS" && prev_dir == "InteropIFD";
+                self.warnings.push(message);
+                if !gps_after_interop {
+                    return Ok(());
+                }
             }
         }
 

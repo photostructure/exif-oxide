@@ -9,7 +9,7 @@
 //!   (M1a decision 3) - never as a lowercase `errors` array (invisible:
 //!   ReadTask.ts:111 overwrites it) and never as invented
 //!   `System:*DetectionStatus`/`Warning:Xxx` keys;
-//! - `ExifToolVersion` reports the emulated ExifTool version;
+//! - `ExifTool:ExifToolVersion` reports the emulated ExifTool version;
 //! - no cross-task residue: each cycle's output mentions only its own file.
 //!
 //! Payload shape verified against the consumer source
@@ -20,6 +20,7 @@
 
 #![cfg(feature = "integration-tests")]
 
+use exif_oxide::compat::VENDORED_EXIFTOOL;
 use std::io::{Read, Write};
 use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -175,8 +176,8 @@ fn check_entry(cycle_stdout: &str, source_file: &str) -> serde_json::Value {
 
     // Decision 2: the emulated ExifTool version.
     assert_eq!(
-        obj["ExifToolVersion"].as_str(),
-        Some(exif_oxide::EXIFTOOL_VERSION)
+        obj["ExifTool:ExifToolVersion"].to_string(),
+        exif_oxide::EXIFTOOL_VERSION
     );
 
     // Decision 3: errors/warnings ONLY as ExifTool:Error / ExifTool:Warning.
@@ -323,10 +324,7 @@ fn test_framing_matches_vendored_exiftool() {
         env!("CARGO_BIN_EXE_exif-oxide"),
         &["-stay_open", "True", "-@", "-"],
     );
-    let (ref_out, ref_err) = ver_cycle(
-        "third-party/exiftool/exiftool",
-        &["-stay_open", "True", "-@", "-"],
-    );
+    let (ref_out, ref_err) = ver_cycle(VENDORED_EXIFTOOL, &["-stay_open", "True", "-@", "-"]);
 
     assert_eq!(
         ours_out, ref_out,

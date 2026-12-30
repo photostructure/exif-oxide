@@ -1,0 +1,100 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PLIST",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::PLIST::Main": {
+   "FrameworkVersions/CMCaptureCore": "CMCaptureCoreVersion",
+   "FrameworkVersions/CoreMedia": "CoreMediaVersion",
+   "FrameworkVersions/CoreMotion": "CoreMotionVersion",
+   "FrameworkVersions/H16ISPServices": "H16ISPServicesVersion",
+   "GROUPS": {"0": "PLIST", "1": "XML", "2": "Document"},
+   "LivePhotoMetadataSetupDataVersion": {},
+   "MetaDataList//DateTimeOriginal": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "IsFloat($val) ? ConvertUnixTime(($val - 25569) * 24 * 3600) : $val"
+   },
+   "MetaDataList//Duration": {"Groups": {"2": "Video"}, "Name": "Duration", "PrintConv": "ConvertDuration($val)"},
+   "MetaDataList//Geolocation/Latitude": {
+    "Groups": {"2": "Location"},
+    "Name": "GPSLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"
+   },
+   "MetaDataList//Geolocation/Longitude": {
+    "Groups": {"2": "Location"},
+    "Name": "GPSLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"
+   },
+   "MetaDataList//Geolocation/MapDatum": {"Groups": {"2": "Location"}, "Name": "GPSMapDatum"},
+   "NOTES": "\n        Apple Property List tags.  ExifTool reads both XML and binary-format PLIST\n        files, and will extract any existing tags even if they aren't listed below.\n        These tags belong to the family 0 \"PLIST\" group, but family 1 group may be\n        either \"XML\" or \"PLIST\" depending on whether the format is XML or binary.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PLIST::ProcessPLIST"},
+   "SystemVersion/ProductBuildVersion": "ProductBuildVersion",
+   "SystemVersion/ProductName": "ProductName",
+   "SystemVersion/ProductVersion": "ProductVersion",
+   "VARS": {"LONG_TAGS": 18},
+   "XMLFileType": {
+    "RawConv": "\n            if ($val eq 'ModdXML' and $$self{FILE_TYPE} eq 'XMP') {\n                $self->OverrideFileType('MODD');\n            }\n            return $val;\n        "
+   },
+   "adjustmentData": {
+    "CompressedPLIST": 1,
+    "Name": "AdjustmentData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PLIST::Main"}
+   },
+   "cast//name": {"List": 1, "Name": "Cast"},
+   "codirectors//name": {"List": 1, "Name": "Codirectors"},
+   "directors//name": {"List": 1, "Name": "Directors"},
+   "producers//name": {"List": 1, "Name": "Producers"},
+   "screenwriters//name": {"List": 1, "Name": "Screenwriters"},
+   "slowMotion/rate": "SlowMotionRate",
+   "slowMotion/regions": "SlowMotionRegions",
+   "slowMotion/regions/timeRange/duration/epoch": "SlowMotionRegionsDurationEpoch",
+   "slowMotion/regions/timeRange/duration/flags": {
+    "Name": "SlowMotionRegionsDurationFlags",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Valid",
+      "1": "Has been rounded",
+      "2": "Positive infinity",
+      "3": "Negative infinity",
+      "4": "Indefinite"
+     }
+    }
+   },
+   "slowMotion/regions/timeRange/duration/timescale": "SlowMotionRegionsDurationTimeScale",
+   "slowMotion/regions/timeRange/duration/value": "SlowMotionRegionsDurationValue",
+   "slowMotion/regions/timeRange/start/epoch": "SlowMotionRegionsStartTimeEpoch",
+   "slowMotion/regions/timeRange/start/flags": {
+    "Name": "SlowMotionRegionsStartTimeFlags",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Valid",
+      "1": "Has been rounded",
+      "2": "Positive infinity",
+      "3": "Negative infinity",
+      "4": "Indefinite"
+     }
+    }
+   },
+   "slowMotion/regions/timeRange/start/timescale": "SlowMotionRegionsStartTimeScale",
+   "slowMotion/regions/timeRange/start/value": "SlowMotionRegionsStartTimeValue",
+   "studio//name": {"List": 1, "Name": "Studio"}
+  },
+  "$Image::ExifTool::PLIST::VERSION": "1.17",
+  "my %Image::ExifTool::PLIST::plistType": {"adjustmentBaseVersion": "AAE"},
+  "my %Image::ExifTool::PLIST::readProc": {
+   "1": {"@sub": "Image::ExifTool::Get8u"},
+   "2": {"@sub": "Image::ExifTool::Get16u"},
+   "260": {"@sub": "Image::ExifTool::GetFloat"},
+   "264": {"@sub": "Image::ExifTool::GetDouble"},
+   "3": {"@sub": "Image::ExifTool::PLIST::Get24u"},
+   "4": {"@sub": "Image::ExifTool::Get32u"},
+   "8": {"@sub": "Image::ExifTool::Get64u"}
+  }
+ }
+}

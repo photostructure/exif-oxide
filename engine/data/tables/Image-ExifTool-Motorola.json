@@ -1,0 +1,23 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Motorola",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Motorola::Main": {
+   "21760": {"Name": "BuildNumber", "Writable": "string"},
+   "21761": {"Name": "SerialNumber", "Writable": "string"},
+   "25632": {"Condition": "$format eq \"string\"", "Name": "CustomRendered", "Writable": "string"},
+   "25808": {"Name": "DriveMode", "Writable": "string"},
+   "26206": {"Name": "Sensor", "Writable": "string"},
+   "26373": {"Name": "ManufactureDate", "Writable": "string"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::Motorola::VERSION": "1.02"
+ }
+}

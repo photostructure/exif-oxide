@@ -244,64 +244,9 @@ pub fn extract_metadata(
                 // Scan for EXIF data in JPEG segments and extract SOF data
                 let (segment_info_opt, sof_data_opt) = scan_jpeg_segments(&mut reader)?;
 
-                // Process SOF data first to add dimension tags
+                // SOF File tags (ImageWidth, ImageHeight, EncodingProcess, ...)
                 if let Some(sof) = sof_data_opt {
-                    // Add ImageWidth from SOF
-                    tag_entries.push(TagEntry {
-                        group: "File".to_string(),
-                        group1: "File".to_string(),
-                        name: "ImageWidth".to_string(),
-                        value: TagValue::U16(sof.image_width),
-                        print: TagValue::U16(sof.image_width),
-                    });
-
-                    // Add ImageHeight from SOF
-                    tag_entries.push(TagEntry {
-                        group: "File".to_string(),
-                        group1: "File".to_string(),
-                        name: "ImageHeight".to_string(),
-                        value: TagValue::U16(sof.image_height),
-                        print: TagValue::U16(sof.image_height),
-                    });
-
-                    // Add BitsPerSample from SOF
-                    tag_entries.push(TagEntry {
-                        group: "File".to_string(),
-                        group1: "File".to_string(),
-                        name: "BitsPerSample".to_string(),
-                        value: TagValue::U16(sof.bits_per_sample as u16),
-                        print: TagValue::String(sof.bits_per_sample.to_string()),
-                    });
-
-                    // Add ColorComponents from SOF
-                    tag_entries.push(TagEntry {
-                        group: "File".to_string(),
-                        group1: "File".to_string(),
-                        name: "ColorComponents".to_string(),
-                        value: TagValue::U16(sof.color_components as u16),
-                        print: TagValue::String(sof.color_components.to_string()),
-                    });
-
-                    // Add YCbCrSubSampling if available
-                    if let Some(subsampling) = sof.ycbcr_subsampling {
-                        tag_entries.push(TagEntry {
-                            group: "File".to_string(),
-                            group1: "File".to_string(),
-                            name: "YCbCrSubSampling".to_string(),
-                            value: TagValue::String(subsampling.clone()),
-                            print: TagValue::String(subsampling),
-                        });
-                    }
-
-                    // Add EncodingProcess
-                    // Note: ExifTool uses a PrintConv for this, but for now we'll use the raw value
-                    tag_entries.push(TagEntry {
-                        group: "File".to_string(),
-                        group1: "File".to_string(),
-                        name: "EncodingProcess".to_string(),
-                        value: TagValue::U16(sof.encoding_process as u16),
-                        print: TagValue::String(sof.encoding_process.to_string()),
-                    });
+                    tag_entries.extend(jpeg::sof_tag_entries(sof));
                 }
 
                 match segment_info_opt {
@@ -975,16 +920,11 @@ pub fn extract_metadata(
 
     // Create final ExifData structure
     let source_file = path.to_string_lossy().to_string();
-    // P12: Only include ExifToolVersion when not filtering (matches ExifTool behavior).
     // The value is the emulated ExifTool version (decision 2, M1a TPP), never the
     // crate version: exiftool-vendored.js treats it as an opaque passthrough tag
     // but its bare-version shape is part of the compatibility contract.
-    let version = if filter_options.as_ref().is_none_or(|f| f.extract_all) {
-        crate::EXIFTOOL_VERSION.to_string()
-    } else {
-        String::new() // Empty version when filtering
-    };
-    let mut exif_data = ExifData::new(source_file, version);
+    // prepare_for_serialization decides whether the tag request includes it.
+    let mut exif_data = ExifData::new(source_file, crate::EXIFTOOL_VERSION.to_string());
 
     // ⚠️ CRITICAL ARCHITECTURE: Build composite tags after all tags (including File group tags) are available
     // This ensures File:ImageWidth/ImageHeight are available for Composite:ImageSize dependency resolution
@@ -1115,22 +1055,27 @@ pub fn extract_metadata(
 }
 
 /// Add ExifByteOrder tag based on TIFF header information
-/// ExifTool.pm:1795-1805 - ExifByteOrder tag
+/// ExifTool.pm `%Image::ExifTool::Extra` ExifByteOrder
 fn add_exif_byte_order_tag(exif_reader: &ExifReader, tag_entries: &mut Vec<TagEntry>) {
     if let Some(header) = &exif_reader.header {
         use crate::tiff_types::ByteOrder;
 
-        let byte_order_str = match header.byte_order {
-            ByteOrder::LittleEndian => "Little-endian (Intel, II)",
-            ByteOrder::BigEndian => "Big-endian (Motorola, MM)",
+        // The value is the TIFF header's byte-order mark (ExifTool.pm
+        // DoProcessTIFF: `FoundTag('ExifByteOrder', $byteOrder)`); the
+        // PrintConv hash gives the long form. That hash is in
+        // `%Image::ExifTool::Extra`, which codegen leaves empty, so the print
+        // strings are still written here.
+        let (value, print) = match header.byte_order {
+            ByteOrder::LittleEndian => ("II", "Little-endian (Intel, II)"),
+            ByteOrder::BigEndian => ("MM", "Big-endian (Motorola, MM)"),
         };
 
         tag_entries.push(TagEntry {
             group: "File".to_string(),
             group1: "File".to_string(),
             name: "ExifByteOrder".to_string(),
-            value: TagValue::String(byte_order_str.to_string()),
-            print: TagValue::String(byte_order_str.to_string()),
+            value: TagValue::String(value.to_string()),
+            print: TagValue::String(print.to_string()),
         });
     }
 }
@@ -1505,13 +1450,10 @@ fn extract_file_tags_only(
         }
     }
 
-    // Create final ExifData structure. This shortcut only ever serves
-    // filtered requests (is_file_group_only), and ExifTool omits
-    // ExifToolVersion from filtered output (probed: `exiftool -j -struct -G
-    // -FileSize x.jpg` has no version key) - so the version stays empty,
-    // matching the full-parse path's gating.
+    // Create final ExifData structure; prepare_for_serialization decides
+    // whether the tag request includes ExifTool:ExifToolVersion.
     let source_file = path.to_string_lossy().to_string();
-    let mut exif_data = ExifData::new(source_file, String::new());
+    let mut exif_data = ExifData::new(source_file, crate::EXIFTOOL_VERSION.to_string());
 
     // Set tag entries
     exif_data.tags = tag_entries;

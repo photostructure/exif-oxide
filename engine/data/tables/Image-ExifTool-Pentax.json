@@ -1,0 +1,5579 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Pentax",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Pentax::CameraInfo{0}{PrintConv}": {
+   "13": "Optio 330/430",
+   "76070": "Optio 230",
+   "76120": "Optio 330GS",
+   "76130": "Optio 450/550",
+   "76140": "Optio S",
+   "76145": "Optio S V1.01",
+   "76180": "*ist D",
+   "76210": "Optio 33L",
+   "76220": "Optio 33LF",
+   "76230": "Optio 33WR/43WR/555",
+   "76245": "Optio S4",
+   "76290": "Optio MX",
+   "76300": "Optio S40",
+   "76310": "Optio S4i",
+   "76340": "Optio 30",
+   "76370": "Optio S30",
+   "76390": "Optio 750Z",
+   "76400": "Optio SV",
+   "76405": "Optio SVi",
+   "76410": "Optio X",
+   "76430": "Optio S5i",
+   "76440": "Optio S50",
+   "76450": "*ist DS",
+   "76470": "Optio MX4",
+   "76480": "Optio S5n",
+   "76490": "Optio WP",
+   "76540": "Optio S55",
+   "76560": "Optio S5z",
+   "76570": "*ist DL",
+   "76580": "Optio S60",
+   "76590": "Optio S45",
+   "76600": "Optio S6",
+   "76620": "Optio WPi",
+   "76630": "BenQ DC X600",
+   "76640": "*ist DS2",
+   "76642": "Samsung GX-1S",
+   "76650": "Optio A10",
+   "76670": "*ist DL2",
+   "76672": "Samsung GX-1L",
+   "76700": "K100D",
+   "76701": "K110D",
+   "76706": "K100D Super",
+   "76720": "Optio T10/T20",
+   "76770": "Optio W10",
+   "76790": "Optio M10",
+   "76830": "K10D",
+   "76832": "Samsung GX10",
+   "76840": "Optio S7",
+   "76845": "Optio L20",
+   "76850": "Optio M20",
+   "76860": "Optio W20",
+   "76870": "Optio A20",
+   "76920": "Optio E30",
+   "76925": "Optio E35",
+   "76930": "Optio T30",
+   "76940": "Optio M30",
+   "76945": "Optio L30",
+   "76950": "Optio W30",
+   "76960": "Optio A30",
+   "76980": "Optio E40",
+   "76990": "Optio M40",
+   "76995": "Optio L40",
+   "76997": "Optio L36",
+   "77000": "Optio Z10",
+   "77010": "K20D",
+   "77012": "Samsung GX20",
+   "77020": "Optio S10",
+   "77030": "Optio A40",
+   "77040": "Optio V10",
+   "77050": "K200D",
+   "77060": "Optio S12",
+   "77070": "Optio E50",
+   "77080": "Optio M50",
+   "77090": "Optio L50",
+   "77100": "Optio V20",
+   "77120": "Optio W60",
+   "77130": "Optio M60",
+   "77160": "Optio E60/M90",
+   "77170": "K2000",
+   "77171": "K-m",
+   "77190": "Optio P70",
+   "77200": "Optio L70",
+   "77210": "Optio E70",
+   "77230": "X70",
+   "77240": "K-7",
+   "77260": "Optio W80",
+   "77290": "Optio P80",
+   "77300": "Optio WS80",
+   "77310": "K-x",
+   "77320": "645D",
+   "77330": "Optio E80",
+   "77360": "Optio W90",
+   "77370": "Optio I-10",
+   "77380": "Optio H90",
+   "77390": "Optio E90",
+   "77400": "X90",
+   "77420": "K-r",
+   "77430": "K-5",
+   "77450": "Optio RS1000/RS1500",
+   "77460": "Optio RZ10",
+   "77470": "Optio LS1000",
+   "77500": "Optio WG-1 GPS",
+   "77520": "Optio S1",
+   "77540": "Q",
+   "77560": "K-01",
+   "77580": "Optio RZ18",
+   "77590": "Optio VS20",
+   "77610": "Optio WG-2 GPS",
+   "77640": "Optio LS465",
+   "77650": "K-30",
+   "77660": "X-5",
+   "77670": "Q10",
+   "77680": "K-5 II",
+   "77681": "K-5 II s",
+   "77690": "Q7",
+   "77700": "MX-1",
+   "77710": "WG-3 GPS",
+   "77720": "WG-3",
+   "77730": "WG-10",
+   "77750": "K-50",
+   "77760": "K-3",
+   "77770": "K-500",
+   "77790": "WG-4 GPS",
+   "77800": "WG-4",
+   "77830": "WG-20",
+   "77840": "645Z",
+   "77850": "K-S1",
+   "77860": "K-S2",
+   "77870": "Q-S1",
+   "77910": "WG-30",
+   "77950": "WG-30W",
+   "77960": "WG-5 GPS",
+   "77970": "K-1",
+   "77980": "K-3 II",
+   "78320": "WG-M2",
+   "78350": "GR III",
+   "78370": "K-70",
+   "78380": "KP",
+   "78400": "K-1 Mark II",
+   "78420": "K-3 Mark III",
+   "78480": "WG-70",
+   "78490": "GR IIIx",
+   "78520": "KF",
+   "78550": "K-3 Mark III Monochrome",
+   "78560": "GR IV",
+   "78640": "GR IV Monochrome"
+  },
+  "%Image::ExifTool::Pentax::CameraSettings{17.1}{PrintConv}": {"0": "No", "1": "Yes"},
+  "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}": {
+   "0": "Off",
+   "1": "Base Parameter Adjust",
+   "10": "Toy Camera",
+   "11": "Retro",
+   "12": "Pastel",
+   "13": "Water Color",
+   "14": "HDR",
+   "16": "Miniature",
+   "17": "Starburst",
+   "18": "Posterization",
+   "19": "Sketch Filter",
+   "2": "Soft Focus",
+   "20": "Shading",
+   "21": "Invert Color",
+   "23": "Tone Expansion",
+   "254": "Custom Filter",
+   "27": "Unicolor Bold",
+   "28": "Bold Monochrome",
+   "29": "Replace Color",
+   "3": "High Contrast",
+   "4": "Color Filter",
+   "5": "Extract Color",
+   "6": "Monochrome",
+   "7": "Slim",
+   "9": "Fisheye",
+   "OTHER": {"@sub": "Image::ExifTool::Pentax::PrintFilter"}
+  },
+  "%Image::ExifTool::Pentax::Main{35}{PrintConv}": {
+   "0": "Pago Pago",
+   "1": "Honolulu",
+   "10": "Miami",
+   "11": "Toronto",
+   "12": "New York",
+   "13": "Santiago",
+   "14": "Caracus",
+   "15": "Halifax",
+   "16": "Buenos Aires",
+   "17": "Sao Paulo",
+   "18": "Rio de Janeiro",
+   "19": "Madrid",
+   "2": "Anchorage",
+   "20": "London",
+   "21": "Paris",
+   "22": "Milan",
+   "23": "Rome",
+   "24": "Berlin",
+   "25": "Johannesburg",
+   "26": "Istanbul",
+   "27": "Cairo",
+   "28": "Jerusalem",
+   "29": "Moscow",
+   "3": "Vancouver",
+   "30": "Jeddah",
+   "31": "Tehran",
+   "32": "Dubai",
+   "33": "Karachi",
+   "34": "Kabul",
+   "35": "Male",
+   "36": "Delhi",
+   "37": "Colombo",
+   "38": "Kathmandu",
+   "39": "Dacca",
+   "4": "San Francisco",
+   "40": "Yangon",
+   "41": "Bangkok",
+   "42": "Kuala Lumpur",
+   "43": "Vientiane",
+   "44": "Singapore",
+   "45": "Phnom Penh",
+   "46": "Ho Chi Minh",
+   "47": "Jakarta",
+   "48": "Hong Kong",
+   "49": "Perth",
+   "5": "Los Angeles",
+   "50": "Beijing",
+   "51": "Shanghai",
+   "52": "Manila",
+   "53": "Taipei",
+   "54": "Seoul",
+   "55": "Adelaide",
+   "56": "Tokyo",
+   "57": "Guam",
+   "58": "Sydney",
+   "59": "Noumea",
+   "6": "Calgary",
+   "60": "Wellington",
+   "61": "Auckland",
+   "62": "Lima",
+   "63": "Dakar",
+   "64": "Algiers",
+   "65": "Helsinki",
+   "66": "Athens",
+   "67": "Nairobi",
+   "68": "Amsterdam",
+   "69": "Stockholm",
+   "7": "Denver",
+   "70": "Lisbon",
+   "71": "Copenhagen",
+   "72": "Warsaw",
+   "73": "Prague",
+   "74": "Budapest",
+   "8": "Mexico City",
+   "9": "Chicago"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::Pentax::AEInfo": {
+   "0": {
+    "Name": "AEExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "1": {
+    "Name": "AEAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "10": {
+    "Name": "AEMaxAperture2",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "11": {
+    "Name": "AEMinAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.0f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "12": {
+    "Name": "AEMeteringMode",
+    "PrintConv": {"0": "Multi-segment", "BITMASK": {"4": "Center-weighted average", "5": "Spot"}}
+   },
+   "13": {
+    "Condition": "$$self{AEInfoSize} == 24",
+    "Mask": 240,
+    "Name": "AEWhiteBalance",
+    "Notes": "K7 and Kx",
+    "PrintConv": {
+     "0": "Standard",
+     "1": "Daylight",
+     "2": "Shade",
+     "3": "Cloudy",
+     "4": "Daylight Fluorescent",
+     "5": "Day White Fluorescent",
+     "6": "White Fluorescent",
+     "7": "Tungsten",
+     "8": "Unknown"
+    }
+   },
+   "13.1": {
+    "Condition": "$$self{AEInfoSize} == 24",
+    "Mask": 15,
+    "Name": "AEMeteringMode2",
+    "Notes": "K7 and Kx, override for an incompatible metering mode setting",
+    "PrintConv": {"0": "Multi-segment", "BITMASK": {"0": "Center-weighted average", "1": "Spot"}}
+   },
+   "14": {
+    "Description": "Flash Exposure Comp. Setting",
+    "Format": "int8s",
+    "Name": "FlashExposureCompSet",
+    "Notes": "\n            reports the camera setting, unlike tag 0x004d which reports 0 in Green mode\n            or if flash was on but did not fire.  Both this tag and 0x004d report the\n            setting even if the flash is off\n        ",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "Image::ExifTool::Pentax::PentaxEv($val)",
+    "ValueConvInv": "Image::ExifTool::Pentax::PentaxEvInv($val)"
+   },
+   "2": {
+    "Name": "AE_ISO",
+    "Notes": "val = 100 * 2**((raw-32)/8)",
+    "PrintConv": "int($val + 0.5)",
+    "PrintConvInv": "$val",
+    "ValueConv": "100*exp(($val-32)*log(2)/8)",
+    "ValueConvInv": "log($val/100)*8/log(2)+32"
+   },
+   "21": {
+    "Name": "LevelIndicator",
+    "PrintConv": "$val == 90 ? \"n/a\" : $val",
+    "PrintConvInv": "$val eq \"n/a\" ? 90 : $val"
+   },
+   "3": {
+    "Name": "AEXv",
+    "Notes": "val = (raw-64)/8",
+    "ValueConv": "($val-64)/8",
+    "ValueConvInv": "$val * 8 + 64"
+   },
+   "4": {
+    "Format": "int8s",
+    "Name": "AEBXv",
+    "Notes": "val = raw / 8",
+    "ValueConv": "$val / 8",
+    "ValueConvInv": "$val * 8"
+   },
+   "5": {
+    "Name": "AEMinExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "6": {
+    "Name": "AEProgramMode",
+    "PrintConv": {
+     "0": "M, P or TAv",
+     "1": "Av, B or X",
+     "104": "Night Snap",
+     "107": "Text",
+     "11": "Hi-speed Program (P-Shift)",
+     "115": "Sunset",
+     "123": "Kids",
+     "131": "Pet",
+     "139": "Candlelight",
+     "144": "SCN",
+     "147": "Museum",
+     "16": "DOF Program",
+     "160": "Program",
+     "184": "Shallow DOF Program",
+     "19": "DOF Program (P-Shift)",
+     "2": "Tv",
+     "216": "HDR",
+     "24": "MTF Program",
+     "27": "MTF Program (P-Shift)",
+     "3": "Sv or Green Mode",
+     "35": "Standard",
+     "43": "Portrait",
+     "51": "Landscape",
+     "59": "Macro",
+     "67": "Sport",
+     "75": "Night Scene Portrait",
+     "8": "Hi-speed Program",
+     "83": "No Flash",
+     "91": "Night Scene",
+     "99": "Surf & Snow"
+    },
+    "PrintConvColumns": 2
+   },
+   "7": {
+    "Hook": "$size > 20 and $varSize += 1",
+    "Name": "AEFlags",
+    "Notes": "indices after this are incremented by 1 for some models",
+    "PrintConv": {"BITMASK": {"3": "AE lock", "4": "Flash recommended?", "7": "Aperture wide open"}},
+    "RawConv": "$$self{OPTIONS}{Unknown} ? $val : undef",
+    "Writable": 0
+   },
+   "8": {
+    "Name": "AEApertureSteps",
+    "Notes": "\n            number of steps the aperture has been stopped down from wide open.  There\n            are roughly 8 steps per F-stop for most lenses, or 18 steps for 645D lenses,\n            but it varies slightly by lens\n        ",
+    "PrintConv": "$val == 255 ? \"n/a\" : $val",
+    "PrintConvInv": "$val eq \"n/a\" ? 255 : $val"
+   },
+   "9": {
+    "Name": "AEMaxAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [7],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Auto-exposure information for most Pentax models.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AEInfo2": {
+   "11": {
+    "Name": "AEApertureSteps",
+    "Notes": "\n            number of steps the aperture has been stopped down from wide open.  There\n            are roughly 8 steps per F-stop, but it varies slightly by lens\n        ",
+    "PrintConv": "$val == 255 ? \"n/a\" : $val",
+    "PrintConvInv": "$val eq \"n/a\" ? 255 : $val"
+   },
+   "15": {
+    "Name": "SceneMode",
+    "PrintConv": {
+     "0": "Off",
+     "1": "HDR",
+     "10": "No Flash",
+     "11": "Night Scene",
+     "12": "Surf & Snow",
+     "14": "Sunset",
+     "15": "Kids",
+     "16": "Pet",
+     "17": "Candlelight",
+     "18": "Museum",
+     "20": "Food",
+     "21": "Stage Lighting",
+     "22": "Night Snap",
+     "25": "Night Scene HDR",
+     "26": "Blue Sky",
+     "27": "Forest",
+     "29": "Backlight Silhouette",
+     "4": "Auto PICT",
+     "5": "Portrait",
+     "6": "Landscape",
+     "7": "Macro",
+     "8": "Sport",
+     "9": "Night Scene Portrait"
+    },
+    "PrintConvColumns": 2
+   },
+   "16": {
+    "Name": "AEMaxAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "17": {
+    "Name": "AEMaxAperture2",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "18": {
+    "Name": "AEMinAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.0f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "19": {
+    "Name": "AEMinExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "2": {
+    "Name": "AEExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "3": {
+    "Name": "AEAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "4": {
+    "Name": "AE_ISO",
+    "Notes": "val = 100 * 2**((raw-32)/8)",
+    "PrintConv": "int($val + 0.5)",
+    "PrintConvInv": "$val",
+    "ValueConv": "100*exp(($val-32)*log(2)/8)",
+    "ValueConvInv": "log($val/100)*8/log(2)+32"
+   },
+   "5": {
+    "Name": "AEXv",
+    "Notes": "val = (raw-64)/8",
+    "ValueConv": "($val-64)/8",
+    "ValueConvInv": "$val * 8 + 64"
+   },
+   "6": {
+    "Format": "int8s",
+    "Name": "AEBXv",
+    "Notes": "val = raw / 8",
+    "ValueConv": "$val / 8",
+    "ValueConvInv": "$val * 8"
+   },
+   "8": {
+    "Format": "int8s",
+    "Name": "AEError",
+    "ValueConv": "-($val-64)/8",
+    "ValueConvInv": "-$val * 8 + 64"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Auto-exposure information for the K-01.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AEInfo3": {
+   "16": {
+    "Name": "AEExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "17": {
+    "Name": "AEAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "18": {
+    "Name": "AE_ISO",
+    "Notes": "val = 100 * 2**((raw-32)/8)",
+    "PrintConv": "int($val + 0.5)",
+    "PrintConvInv": "$val",
+    "ValueConv": "100*exp(($val-32)*log(2)/8)",
+    "ValueConvInv": "log($val/100)*8/log(2)+32"
+   },
+   "28": {
+    "Name": "AEMaxAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "29": {
+    "Name": "AEMaxAperture2",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "30": {
+    "Name": "AEMinAperture",
+    "Notes": "val = 2**((raw-68)/16)",
+    "PrintConv": "sprintf(\"%.0f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(($val-68)*log(2)/16)",
+    "ValueConvInv": "log($val)*16/log(2)+68"
+   },
+   "31": {
+    "Name": "AEMinExposureTime",
+    "Notes": "val = 24 * 2**((32-raw)/8)",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "24*exp(-($val-32)*log(2)/8)",
+    "ValueConvInv": "-log($val/24)*8/log(2)+32"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        Auto-exposure information for the K-1mkII, K-3, K-30, K-50, K-70, K-500 and\n        KP.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AEInfoUnknown": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AFInfo": {
+   "0": {
+    "Condition": "$$self{Model} !~ /K-3 Mark III/",
+    "Format": "int16u",
+    "Name": "AFPointsUnknown1",
+    "PrintConv": {
+     "0": "(none)",
+     "1911": "Central 9 points",
+     "2047": "All",
+     "BITMASK": {
+      "0": "Upper-left",
+      "1": "Top",
+      "10": "Lower-right",
+      "2": "Upper-right",
+      "3": "Left",
+      "4": "Mid-left",
+      "5": "Center",
+      "6": "Mid-right",
+      "7": "Right",
+      "8": "Lower-left",
+      "9": "Bottom"
+     }
+    },
+    "PrintConvColumns": 2,
+    "Unknown": 1,
+    "ValueConv": "$self->Options(\"Unknown\") ? $val : $val & 0x7ff",
+    "ValueConvInv": "$val"
+   },
+   "11": {
+    "Condition": "$$self{Model} !~ /(K-(1|3|70|S1|S2)|KP)\\b/",
+    "Name": "AFPointsInFocus",
+    "Notes": "\n            models other than the K-1, K-3, K-70, KP and K-S1/S2. May report two points\n            in focus even though a single AFPoint has been selected, in which case the\n            selected AFPoint is the first reported\n        ",
+    "PrintConv": {
+     "0": "None",
+     "1": "Lower-left, Bottom",
+     "10": "Right",
+     "11": "Lower-left, Mid-left",
+     "12": "Upper-left, Mid-left",
+     "13": "Bottom, Center",
+     "14": "Top, Center",
+     "15": "Lower-right, Mid-right",
+     "16": "Upper-right, Mid-right",
+     "17": "Left",
+     "18": "Mid-left",
+     "19": "Center (vertical)",
+     "2": "Bottom",
+     "20": "Mid-right",
+     "3": "Lower-right, Bottom",
+     "4": "Mid-left, Center",
+     "5": "Center (horizontal)",
+     "6": "Mid-right, Center",
+     "7": "Upper-left, Top",
+     "8": "Top",
+     "9": "Upper-right, Top"
+    },
+    "PrintConvColumns": 2
+   },
+   "2": {
+    "Condition": "$$self{Model} !~ /K-3 Mark III/",
+    "Format": "int16u",
+    "Name": "AFPointsUnknown2",
+    "PrintConv": {
+     "0": "Auto",
+     "BITMASK": {
+      "0": "Upper-left",
+      "1": "Top",
+      "10": "Lower-right",
+      "2": "Upper-right",
+      "3": "Left",
+      "4": "Mid-left",
+      "5": "Center",
+      "6": "Mid-right",
+      "7": "Right",
+      "8": "Lower-left",
+      "9": "Bottom"
+     }
+    },
+    "PrintConvColumns": 2,
+    "Unknown": 1,
+    "ValueConv": "$self->Options(\"Unknown\") ? $val : $val & 0x7ff",
+    "ValueConvInv": "$val"
+   },
+   "20": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Format": "int16uRev[69]",
+    "Name": "AFPointValues",
+    "Notes": "some unknown values related to each AFPoint",
+    "PrintConv": {"@sub": "Image::ExifTool::Pentax::AFPointValuesK3III"},
+    "Unknown": 1,
+    "ValueConv": "my @a=split \" \",$val;$_>32767 and $_-=65536 foreach @a;join \" \",@a"
+   },
+   "2400": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Name": "SubjectRecognition",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "298": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Format": "int8u[101]",
+    "Name": "AFPointsSelected",
+    "Notes": "\n            K-3III only. 41 selectable AF points from a total of 101 available in a 13x9\n            grid. Columns are labelled A-M and rows are 1-9. The center point is G5. The\n            exact meaning of this tag is not fully understood, although it does seem\n            related to the selected AF point\n        ",
+    "PrintConv": {"@sub": "Image::ExifTool::Pentax::AFPointNamesK3III"}
+   },
+   "399": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Format": "int8u[101]",
+    "Name": "AFPointsUnknown",
+    "PrintConv": {"@sub": "Image::ExifTool::Pentax::AFPointNamesK3III"},
+    "Unknown": 1
+   },
+   "4": {"Format": "int16s", "Name": "AFPredictor"},
+   "506": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Name": "LiveView",
+    "Notes": "decoded only for the K-3 III",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "509": {
+    "Condition": "$$self{Model} eq \"PENTAX K-3 II\"",
+    "Name": "AFHold",
+    "Notes": "decoded only for the K-3 II",
+    "PrintConv": {"0": "Off", "1": "Short", "2": "Medium", "3": "Long"}
+   },
+   "543": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Name": "FirstFrameActionInAFC",
+    "PrintConv": {"0": "Auto", "1": "Release Priority", "2": "Focus Priority"}
+   },
+   "544": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Name": "ActionInAFCCont",
+    "PrintConv": {"0": "Auto", "1": "Focus Priority", "2": "FPS Priority"}
+   },
+   "545": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Mask": 3,
+    "Name": "AFCHold",
+    "PrintConv": {"0": "Low", "1": "Medium", "2": "High", "3": "Off"}
+   },
+   "545.1": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Mask": 12,
+    "Name": "AFCPointTracking",
+    "PrintConv": {"0": "Type 1", "1": "Type 2", "2": "Type 3"}
+   },
+   "545.2": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Mask": 112,
+    "Name": "AFCSensitivity",
+    "PrintConv": "5 - $val",
+    "PrintConvInv": "5 - $val"
+   },
+   "6": "AFDefocus",
+   "7": {
+    "Name": "AFIntegrationTime",
+    "Notes": "times less than 2 ms give a value of 0",
+    "PrintConv": "\"$val ms\"",
+    "PrintConvInv": "$val=~tr/0-9//dc; $val",
+    "ValueConv": "$val * 2",
+    "ValueConvInv": "int($val / 2)"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AFInfoK3III": {
+   "0": {
+    "Format": "int16u[$size/2]",
+    "Name": "AFInfoK3III",
+    "Notes": "\n            entire AFInfoK3III structure. Provides access to raw numerical values and\n            facilitates the writing of the whole structure\n        ",
+    "Unknown": 1
+   },
+   "0.1": {
+    "Name": "AFMode",
+    "PrintConv": {"0": "Phase Detect", "2": "Contrast Detect", "255": "Manual Focus"}
+   },
+   "1": {
+    "Name": "AFSelectionMode",
+    "PrintConv": {
+     "0": "Manual Focus",
+     "1": "Spot",
+     "2": "Select (5-points)",
+     "255": "Auto Area",
+     "3": "Expanded Area (S)",
+     "4": "Expanded Area (M)",
+     "5": "Expanded Area (L)",
+     "6": "Select (S)",
+     "7": "Zone Select (21-point)",
+     "8": "Select XS",
+     "8193": "Contrast-detect Auto Area",
+     "8194": "Contrast-detect Select",
+     "8195": "Pinpoint",
+     "8196": "Tracking",
+     "8197": "Continuous",
+     "8198": "Face Detection",
+     "8199": "Contrast-detect Select (S)",
+     "8200": "Contrast-detect Select (M)",
+     "8201": "Contrast-detect Select (L)",
+     "8202": "Contrast-detect Zone Select",
+     "8203": "Contrast-detect Spot"
+    },
+    "PrintHex": 1
+   },
+   "11": {
+    "Condition": "$$self{NumAFPoints} > 0 and $$valPt !~ /^\\0\\0\\0\\0/",
+    "Format": "int16u[2]",
+    "Name": "AFAreaSize",
+    "Notes": "only for contrast-detect modes",
+    "PrintConv": "$val=~s/ /x/; $val",
+    "Writable": 0
+   },
+   "2": {"Name": "MaxNumAFPoints", "RawConv": "$$self{MaxNumAFPoints} = $val"},
+   "3": {"Name": "NumAFPoints", "RawConv": "$$self{NumAFPoints} = $val"},
+   "7": {
+    "Condition": "$$self{NumAFPoints} > 0",
+    "Format": "int16u[2]",
+    "Name": "AFFrameSize",
+    "PrintConv": "$val=~s/ /x/; $val",
+    "Writable": 0
+   },
+   "7.1": {
+    "Format": "int16u[7 * $val{3}]",
+    "List": 1,
+    "Name": "AFAreas",
+    "Notes": "\n            X,Y position of each AF area, width, with \"in-focus\" for points in focus,\n            \"central\" for the center of the selected area, or \"peripheral\" for points\n            outside the selected area\n        ",
+    "PrintConv": {"@sub": "Image::ExifTool::Pentax::AFAreasK3III"},
+    "Writable": 0
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [2, 3],
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "AF tags written by the K-3 Mark III, GR III, GR IIIx and GR IV.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AFPointInfo": {
+   "2": {"Format": "int16u", "Name": "NumAFPoints", "RawConv": "$$self{NumAFPoints} = $val"},
+   "4": {
+    "Condition": "$$self{Model} =~ /K(P|-1|-70)\\b/",
+    "Format": "int8u[int(($val{2}+3)/4)]",
+    "Name": "AFPointsInFocus",
+    "PrintConv": "Image::ExifTool::Pentax::DecodeAFPoints($val,$$self{NumAFPoints},2,0x02)",
+    "Writable": 0
+   },
+   "4.1": {
+    "Condition": "$$self{Model} =~ /K(P|-1|-70)\\b/",
+    "Format": "int8u[int(($val{2}+3)/4)]",
+    "Name": "AFPointsSelected",
+    "PrintConv": "Image::ExifTool::Pentax::DecodeAFPoints($val,$$self{NumAFPoints},2,0x03)",
+    "Writable": 0
+   },
+   "4.2": {
+    "Condition": "$$self{Model} =~ /K(P|-1|-70)\\b/",
+    "Format": "int8u[int(($val{2}+3)/4)]",
+    "Name": "AFPointsSpecial",
+    "PrintConv": "Image::ExifTool::Pentax::DecodeAFPoints($val,$$self{NumAFPoints},2,0x03,0x03)",
+    "Writable": 0
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [2],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "AF point information written by the K-1.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::AVI": {
+   "GROUPS": {"0": "MakerNotes", "2": "Video"},
+   "NOTES": "Pentax-specific RIFF tags found in AVI videos.",
+   "hymn": {
+    "Name": "MakerNotes",
+    "SubDirectory": {
+     "Base": "$start",
+     "ByteOrder": "Unknown",
+     "Start": 10,
+     "TagTable": "Image::ExifTool::Pentax::Main"
+    }
+   },
+   "mknt": {
+    "Name": "MakerNotes",
+    "SubDirectory": {
+     "Base": "$start",
+     "ByteOrder": "Unknown",
+     "Start": 10,
+     "TagTable": "Image::ExifTool::Pentax::Main"
+    }
+   }
+  },
+  "%Image::ExifTool::Pentax::AWBInfo": {
+   "0": {"Name": "WhiteBalanceAutoAdjustment", "PrintConv": {"0": "Off", "1": "On"}},
+   "1": {"Name": "TungstenAWB", "PrintConv": {"0": "Subtle Correction", "1": "Strong Correction"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::BatteryInfo": {
+   "0.1": [
+    {
+     "Condition": "$$self{Model} !~ /K-3 Mark III/",
+     "Mask": 15,
+     "Name": "PowerSource",
+     "PrintConv": {"1": "Camera Battery", "2": "Body Battery", "3": "Grip Battery", "4": "External Power Supply"}
+    },
+    {
+     "Mask": 15,
+     "Name": "PowerSource",
+     "Notes": "K-3III",
+     "PrintConv": {"1": "Body Battery", "2": "Grip Battery", "4": "External Power Supply"}
+    }
+   ],
+   "0.2": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Mask": 240,
+    "Name": "PowerAvailable",
+    "Notes": "K-3III",
+    "PrintConv": {"BITMASK": {"0": "Body Battery", "1": "Grip Battery", "3": "External Power Supply"}}
+   },
+   "1.1": [
+    {
+     "Condition": "$$self{Model} =~ /(\\*ist|K100D|K200D|K10D|GX10|K20D|GX20|GX-1[LS]?)\\b/",
+     "Mask": 240,
+     "Name": "BodyBatteryState",
+     "Notes": "*istD, K100D, K200D, K10D and K20D",
+     "PrintConv": {"1": "Empty or Missing", "2": "Almost Empty", "3": "Running Low", "4": "Full"}
+    },
+    {
+     "Condition": "$$self{Model} !~ /(K110D|K2000|K-m|K-3 Mark III)\\b/",
+     "Mask": 240,
+     "Name": "BodyBatteryState",
+     "Notes": "most other models except the K110D, K2000, K-m and K-3III",
+     "PrintConv": {
+      "1": "Empty or Missing",
+      "2": "Almost Empty",
+      "3": "Running Low",
+      "4": "Close to Full",
+      "5": "Full"
+     }
+    }
+   ],
+   "1.2": [
+    {
+     "Condition": "$$self{Model} =~ /(K10D|GX10|K20D|GX20)\\b/",
+     "Mask": 15,
+     "Name": "GripBatteryState",
+     "Notes": "K10D and K20D",
+     "PrintConv": {"1": "Empty or Missing", "2": "Almost Empty", "3": "Running Low", "4": "Full"}
+    }
+   ],
+   "16": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Name": "GripBatteryState",
+    "Notes": "K-3III",
+    "PrintConv": {
+     "0": "Empty or Missing",
+     "1": "Almost Empty",
+     "2": "Running Low",
+     "3": "Half Full",
+     "4": "Close to Full",
+     "5": "Full"
+    }
+   },
+   "17": {"Condition": "$$self{Model} =~ /K-3 Mark III/", "Name": "GripBatteryPercent", "Notes": "K-3III"},
+   "18": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Format": "int32u",
+    "Name": "GripBatteryVoltage",
+    "Notes": "K-3III",
+    "PrintConv": "sprintf(\"%.2f V\", $val)",
+    "PrintConvInv": "$val =~ s/\\s*V$//",
+    "ValueConv": "$val * 4e-8 + 0.27219",
+    "ValueConvInv": "($val - 0.27219) / 4e-8"
+   },
+   "2": [
+    {
+     "Condition": "$$self{Model} =~ /(K10D|GX10|K20D|GX20)\\b/",
+     "Description": "Body Battery A/D No Load",
+     "Name": "BodyBatteryADNoLoad",
+     "Notes": "roughly calibrated for K10D with a new Pentax battery",
+     "PrintConv": "sprintf(\"%d (%.1fV, %d%%)\",$val,$val*8.18/186,($val-155)*100/35)",
+     "PrintConvInv": "$val=~s/ .*//; $val"
+    },
+    {
+     "Condition": "$$self{Model} =~ /(\\*ist|K100D|K200D|GX-1[LS]?)\\b/",
+     "Description": "Body Battery A/D No Load",
+     "Name": "BodyBatteryADNoLoad"
+    },
+    {
+     "Condition": "$$self{Model} =~ /(645D|645Z|K-(1|01|3|5|7|30|50|70|500|r|x|S[12])|KP)\\b/ and $$self{Model} !~ /III/",
+     "Format": "int16u",
+     "Name": "BodyBatteryVoltage1",
+     "PrintConv": "sprintf(\"%.2f V\", $val)",
+     "PrintConvInv": "$val =~ s/\\s*V$//",
+     "ValueConv": "$val / 100",
+     "ValueConvInv": "$val * 100"
+    },
+    {
+     "Condition": "$$self{Model} =~ /K-3 Mark III/",
+     "Name": "BodyBatteryState",
+     "Notes": "K-3III",
+     "PrintConv": {
+      "0": "Empty or Missing",
+      "1": "Almost Empty",
+      "2": "Running Low",
+      "3": "Half Full",
+      "4": "Close to Full",
+      "5": "Full"
+     }
+    }
+   ],
+   "3": [
+    {
+     "Condition": "$$self{Model} =~ /(K10D|GX10|K20D|GX20)\\b/",
+     "Description": "Body Battery A/D Load",
+     "Name": "BodyBatteryADLoad",
+     "Notes": "roughly calibrated for K10D with a new Pentax battery",
+     "PrintConv": "sprintf(\"%d (%.1fV, %d%%)\",$val,$val*8.18/186,($val-152)*100/34)",
+     "PrintConvInv": "$val=~s/ .*//; $val"
+    },
+    {
+     "Condition": "$$self{Model} =~ /(\\*ist|K100D|K200D)\\b/",
+     "Description": "Body Battery A/D Load",
+     "Name": "BodyBatteryADLoad"
+    },
+    {
+     "Condition": "$$self{Model} =~ /K-3 Mark III/",
+     "Name": "BodyBatteryPercent",
+     "Notes": "K-3III"
+    }
+   ],
+   "4": [
+    {
+     "Condition": "$$self{Model} =~ /(\\*ist|K10D|GX10|K20D|GX20|GX-1[LS]?)\\b/",
+     "Description": "Grip Battery A/D No Load",
+     "Name": "GripBatteryADNoLoad"
+    },
+    {
+     "Condition": "$$self{Model} =~ /(645D|645Z|K-(1|01|3|5|7|30|50|70|500|r|x|S[12])|KP)\\b/ and $$self{Model} !~ /III/",
+     "Format": "int16u",
+     "Name": "BodyBatteryVoltage2",
+     "PrintConv": "sprintf(\"%.2f V\", $val)",
+     "PrintConvInv": "$val =~ s/\\s*V$//",
+     "ValueConv": "$val / 100",
+     "ValueConvInv": "$val * 100"
+    },
+    {
+     "Condition": "$$self{Model} =~ /K-3 Mark III/",
+     "Format": "int32u",
+     "Name": "BodyBatteryVoltage",
+     "PrintConv": "sprintf(\"%.2f V\", $val)",
+     "PrintConvInv": "$val =~ s/\\s*V$//",
+     "ValueConv": "$val * 4e-8 + 0.27219",
+     "ValueConvInv": "($val - 0.27219) / 4e-8"
+    }
+   ],
+   "5": {
+    "Condition": "$$self{Model} =~ /(\\*ist|K10D|GX10|K20D|GX20)\\b/",
+    "Description": "Grip Battery A/D Load",
+    "Name": "GripBatteryADLoad"
+   },
+   "6": {
+    "Condition": "$$self{Model} =~ /(K-5|K-r|645D)\\b/",
+    "Format": "int16u",
+    "Name": "BodyBatteryVoltage3",
+    "Notes": "K-5, K-r and 645D only",
+    "PrintConv": "sprintf(\"%.2f V\", $val)",
+    "PrintConvInv": "$val =~ s/\\s*V$//",
+    "ValueConv": "$val / 100",
+    "ValueConvInv": "$val * 100"
+   },
+   "8": {
+    "Condition": "$$self{Model} =~ /(K-5|K-r)\\b/",
+    "Format": "int16u",
+    "Name": "BodyBatteryVoltage4",
+    "Notes": "K-5 and K-r only",
+    "PrintConv": "sprintf(\"%.2f V\", $val)",
+    "PrintConvInv": "$val =~ s/\\s*V$//",
+    "ValueConv": "$val / 100",
+    "ValueConvInv": "$val * 100"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::CAFPointInfo": {
+   "1": {
+    "Name": "NumCAFPoints",
+    "RawConv": "$$self{NumCAFPoints} = ($val & 0x0f) * ($val >> 4); $val",
+    "ValueConv": "($val >> 4) * ($val & 0x0f)"
+   },
+   "1.1": {
+    "Name": "CAFGridSize",
+    "PrintConv": "$val =~ tr/ /x/; $val",
+    "ValueConv": "($val >> 4) . \" \" . ($val & 0x0f)"
+   },
+   "2": {
+    "Format": "int8u[int(($val{1}+3)/4)]",
+    "Name": "CAFPointsInFocus",
+    "PrintConv": "Image::ExifTool::Pentax::DecodeAFPoints($val,$$self{NumCAFPoints},2,0x02)",
+    "Writable": 0
+   },
+   "2.1": {
+    "Format": "int8u[int(($val{1}+3)/4)]",
+    "Name": "CAFPointsSelected",
+    "PrintConv": "Image::ExifTool::Pentax::DecodeAFPoints($val,$$self{NumCAFPoints},2,0x03)",
+    "Writable": 0
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [1],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Contrast-detect AF-point information for the K-01 and later models.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::CameraInfo": {
+   "0": {
+    "Name": "PentaxModelID",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::CameraInfo{0}{PrintConv}"},
+    "PrintHex": 1,
+    "Priority": 0,
+    "SeparateTable": 1
+   },
+   "1": {
+    "Groups": {"2": "Time"},
+    "Name": "ManufactureDate",
+    "Notes": "\n            this value, and the values of the tags below, may change if the camera is\n            serviced\n        ",
+    "ValueConv": "\n            $val =~ /^(\\d{4})(\\d{2})(\\d{2})$/ and return \"$1:$2:$3\";\n            # Optio A10 and A20 leave \"200\" off the year\n            $val =~ /^(\\d)(\\d{2})(\\d{2})$/ and return \"200$1:$2:$3\";\n            return \"Unknown ($val)\";\n        ",
+    "ValueConvInv": "$val=~tr/0-9//dc; $val"
+   },
+   "2": {
+    "Format": "int32u[2]",
+    "Name": "ProductionCode",
+    "Note": "values of 8.x indicate that the camera has been serviced",
+    "PrintConv": "$val=~/^8\\./ ? \"$val (camera has been serviced)\" : $val",
+    "PrintConvInv": "$val=~s/\\s+.*//s; $val",
+    "ValueConv": "$val=~tr/ /./; $val",
+    "ValueConvInv": "$val=~tr/./ /; $val"
+   },
+   "4": "InternalSerialNumber",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::CameraSettings": {
+   "0": {
+    "Name": "PictureMode2",
+    "PrintConv": {
+     "0": "Scene Mode",
+     "1": "Auto PICT",
+     "10": "Aperture Priority, Off-Auto-Aperture",
+     "11": "Manual, Off-Auto-Aperture",
+     "12": "Bulb, Off-Auto-Aperture",
+     "13": "Shutter & Aperture Priority AE",
+     "15": "Sensitivity Priority AE",
+     "16": "Flash X-Sync Speed AE",
+     "2": "Program AE",
+     "3": "Green Mode",
+     "4": "Shutter Speed Priority",
+     "5": "Aperture Priority",
+     "6": "Program Tv Shift",
+     "7": "Program Av Shift",
+     "8": "Manual",
+     "9": "Bulb"
+    }
+   },
+   "1.1": {
+    "Mask": 3,
+    "Name": "ProgramLine",
+    "PrintConv": {"0": "Normal", "1": "Hi Speed", "2": "Depth", "3": "MTF"}
+   },
+   "1.2": {"Mask": 32, "Name": "EVSteps", "PrintConv": {"0": "1/2 EV Steps", "1": "1/3 EV Steps"}},
+   "1.3": {"Mask": 64, "Name": "E-DialInProgram", "PrintConv": {"0": "Tv or Av", "1": "P Shift"}},
+   "1.4": {"Mask": 128, "Name": "ApertureRingUse", "PrintConv": {"0": "Prohibited", "1": "Permitted"}},
+   "10": {
+    "Mask": 240,
+    "Name": "WhiteBalanceSet",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Daylight",
+     "12": "Set Color Temperature 1",
+     "13": "Set Color Temperature 2",
+     "14": "Set Color Temperature 3",
+     "2": "Shade",
+     "3": "Cloudy",
+     "4": "Daylight Fluorescent",
+     "5": "Day White Fluorescent",
+     "6": "White Fluorescent",
+     "7": "Tungsten",
+     "8": "Flash",
+     "9": "Manual"
+    }
+   },
+   "10.1": {"Mask": 15, "Name": "MultipleExposureSet", "PrintConv": {"0": "Off", "1": "On"}},
+   "13": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Name": "RawAndJpgRecording",
+    "Notes": "K10D only",
+    "PrintConv": {
+     "1": "JPEG (Best)",
+     "33": "JPEG (Better)",
+     "36": "RAW (PEF, Better)",
+     "37": "RAW+JPEG (PEF, Better)",
+     "4": "RAW (PEF, Best)",
+     "40": "RAW (DNG, Better)",
+     "41": "RAW+JPEG (DNG, Better)",
+     "5": "RAW+JPEG (PEF, Best)",
+     "65": "JPEG (Good)",
+     "68": "RAW (PEF, Good)",
+     "69": "RAW+JPEG (PEF, Good)",
+     "72": "RAW (DNG, Good)",
+     "73": "RAW+JPEG (DNG, Good)",
+     "8": "RAW (DNG, Best)",
+     "9": "RAW+JPEG (DNG, Best)"
+    },
+    "PrintHex": 1
+   },
+   "14.1": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 3,
+    "Name": "JpgRecordedPixels",
+    "Notes": "K10D only",
+    "PrintConv": {"0": "10 MP", "1": "6 MP", "2": "2 MP"}
+   },
+   "14.2": {
+    "Condition": "$$self{Model} =~ /K-5\\b/",
+    "Mask": 1,
+    "Name": "LinkAEToAFPoint",
+    "Notes": "K-5 only",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "14.3": {
+    "Condition": "$$self{Model} =~ /K-5\\b/",
+    "Mask": 2,
+    "Name": "SensitivitySteps",
+    "Notes": "K-5 only",
+    "PrintConv": {"0": "1 EV Steps", "1": "As EV Steps"}
+   },
+   "14.4": {
+    "Condition": "$$self{Model} =~ /K-5\\b/",
+    "Mask": 4,
+    "Name": "ISOAuto",
+    "Notes": "K-5 only",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "16": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 240,
+    "Name": "FlashOptions2",
+    "Notes": "K10D only; set even if the flash is off",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Red-eye reduction",
+     "10": "Trailing-curtain Sync",
+     "2": "Auto",
+     "3": "Auto, Red-eye reduction",
+     "5": "Wireless (Master)",
+     "6": "Wireless (Control)",
+     "8": "Slow-sync",
+     "9": "Slow-sync, Red-eye reduction"
+    }
+   },
+   "16.1": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 15,
+    "Name": "MeteringMode3",
+    "Notes": "K10D only",
+    "PrintConv": {"0": "Multi-segment", "BITMASK": {"0": "Center-weighted average", "1": "Spot"}}
+   },
+   "17.1": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 128,
+    "Name": "SRActive",
+    "Notes": "\n            K10D only; SR is active only when ShakeReduction is On, DriveMode is not\n            Remote or Self-timer, and Internal/ExternalFlashMode is not \"On, Wireless\"\n        ",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::CameraSettings{17.1}{PrintConv}"}
+   },
+   "17.2": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 96,
+    "Name": "Rotation",
+    "Notes": "K10D only",
+    "PrintConv": {"0": "Horizontal (normal)", "1": "Rotate 180", "2": "Rotate 90 CW", "3": "Rotate 270 CW"}
+   },
+   "17.3": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 4,
+    "Name": "ISOSetting",
+    "Notes": "K10D only",
+    "PrintConv": {"0": "Manual", "1": "Auto"}
+   },
+   "17.4": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Mask": 2,
+    "Name": "SensitivitySteps",
+    "Notes": "K10D only",
+    "PrintConv": {"0": "1 EV Steps", "1": "As EV Steps"}
+   },
+   "18": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Name": "TvExposureTimeSetting",
+    "Notes": "K10D only",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "exp(-Image::ExifTool::Pentax::PentaxEv($val-68)*log(2))",
+    "ValueConvInv": "Image::ExifTool::Pentax::PentaxEvInv(-log($val)/log(2))+68"
+   },
+   "19": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Name": "AvApertureSetting",
+    "Notes": "K10D only",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "exp(Image::ExifTool::Pentax::PentaxEv($val-68)*log(2)/2)",
+    "ValueConvInv": "Image::ExifTool::Pentax::PentaxEvInv(log($val)*2/log(2))+68"
+   },
+   "2": {
+    "Mask": 240,
+    "Name": "FlashOptions",
+    "Notes": "the camera flash options settings, set even if the flash is off",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Red-eye reduction",
+     "10": "Trailing-curtain Sync",
+     "2": "Auto",
+     "3": "Auto, Red-eye reduction",
+     "5": "Wireless (Master)",
+     "6": "Wireless (Control)",
+     "8": "Slow-sync",
+     "9": "Slow-sync, Red-eye reduction"
+    }
+   },
+   "2.1": {
+    "Mask": 15,
+    "Name": "MeteringMode2",
+    "Notes": "may not be valid for some models, eg. *ist D",
+    "PrintConv": {"0": "Multi-segment", "BITMASK": {"0": "Center-weighted average", "1": "Spot"}}
+   },
+   "20": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Name": "SvISOSetting",
+    "Notes": "K10D only",
+    "ValueConv": "int(100*exp(Image::ExifTool::Pentax::PentaxEv($val-32)*log(2))+0.5)",
+    "ValueConvInv": "Image::ExifTool::Pentax::PentaxEvInv(log($val/100)/log(2))+32"
+   },
+   "21": {
+    "Condition": "$$self{Model} =~ /(K10D|GX10)\\b/",
+    "Name": "BaseExposureCompensation",
+    "Notes": "K10D only; exposure compensation without auto bracketing",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "Image::ExifTool::Pentax::PentaxEv(64-$val)",
+    "ValueConvInv": "64-Image::ExifTool::Pentax::PentaxEvInv($val)"
+   },
+   "3": {
+    "Mask": 240,
+    "Name": "AFPointMode",
+    "PrintConv": {"0": "Auto", "BITMASK": {"0": "Select", "1": "Fixed Center"}}
+   },
+   "3.1": {
+    "Mask": 15,
+    "Name": "FocusMode2",
+    "PrintConv": {"0": "Manual", "1": "AF-S", "2": "AF-C", "3": "AF-A"}
+   },
+   "4": {
+    "Format": "int16u",
+    "Name": "AFPointSelected2",
+    "PrintConv": {
+     "0": "Auto",
+     "BITMASK": {
+      "0": "Upper-left",
+      "1": "Top",
+      "10": "Lower-right",
+      "2": "Upper-right",
+      "3": "Left",
+      "4": "Mid-left",
+      "5": "Center",
+      "6": "Mid-right",
+      "7": "Right",
+      "8": "Lower-left",
+      "9": "Bottom"
+     }
+    }
+   },
+   "6": {
+    "Name": "ISOFloor",
+    "ValueConv": "int(100*exp(Image::ExifTool::Pentax::PentaxEv($val-32)*log(2))+0.5)",
+    "ValueConvInv": "Image::ExifTool::Pentax::PentaxEvInv(log($val/100)/log(2))+32"
+   },
+   "7": {
+    "Name": "DriveMode2",
+    "PrintConv": {
+     "0": "Single-frame",
+     "BITMASK": {
+      "0": "Continuous",
+      "1": "Continuous (Lo)",
+      "2": "Self-timer (12 s)",
+      "3": "Self-timer (2 s)",
+      "4": "Remote Control (3 s delay)",
+      "5": "Remote Control",
+      "6": "Exposure Bracket",
+      "7": "Multiple Exposure"
+     }
+    }
+   },
+   "8": {
+    "Name": "ExposureBracketStepSize",
+    "PrintConv": {
+     "11": "1.3",
+     "12": "1.5",
+     "13": "1.7",
+     "16": "2.0",
+     "3": "0.3",
+     "4": "0.5",
+     "5": "0.7",
+     "8": "1.0"
+    }
+   },
+   "9": {
+    "Name": "BracketShotNumber",
+    "PrintConv": {
+     "0": "n/a",
+     "18": "2 of 2",
+     "19": "2 of 3",
+     "2": "1 of 2",
+     "21": "2 of 5",
+     "3": "1 of 3",
+     "35": "3 of 3",
+     "37": "3 of 5",
+     "5": "1 of 5",
+     "53": "4 of 5",
+     "69": "5 of 5"
+    },
+    "PrintHex": 1
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Camera settings information written by Pentax DSLR cameras.",
+   "PRIORITY": 0,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::CameraSettingsUnknown": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information has not yet been decoded for models such as the K-01.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::ColorInfo": {
+   "16": {"Name": "WBShiftAB", "Notes": "positive is a shift toward blue"},
+   "17": {"Name": "WBShiftGM", "Notes": "positive is a shift toward green"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8s",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::EVStepInfo": {
+   "0": {"Name": "EVSteps", "PrintConv": {"0": "1/2 EV Steps", "1": "1/3 EV Steps"}},
+   "1": {"Name": "SensitivitySteps", "PrintConv": {"0": "1 EV Steps", "1": "As EV Steps"}},
+   "3": {"Name": "LiveView", "PrintConv": {"0": "Off", "1": "On"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FaceInfo": {
+   "0": {"Name": "FacesDetected", "RawConv": "$$self{FacesDetected} = $val"},
+   "2": {
+    "Format": "int8u[2]",
+    "Name": "FacePosition",
+    "Notes": "\n            X/Y coordinates of the center of the main face in percent of frame size,\n            with positive Y downwards\n        "
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FaceInfoK3III": {
+   "0": {"Format": "int32u[2]", "Name": "FaceImageSize"},
+   "0.1": {
+    "Format": "int32u[$size/4]",
+    "Name": "FaceInfoK3III",
+    "Notes": "\n            entire FaceInfoK3III structure. Provides access to raw numerical values and\n            facilitates the writing of the whole structure\n        ",
+    "Unknown": 1
+   },
+   "10": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1AArea"},
+   "110": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6AArea"},
+   "114": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6AEye1"},
+   "118": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6AEye2"},
+   "130": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7AArea"},
+   "134": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7AEye1"},
+   "138": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7AEye2"},
+   "14": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1AEye1"},
+   "150": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8AArea"},
+   "154": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8AEye1"},
+   "158": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8AEye2"},
+   "170": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9AArea"},
+   "174": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9AEye1"},
+   "178": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9AEye2"},
+   "18": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1AEye2"},
+   "190": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10AArea"},
+   "194": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10AEye1"},
+   "198": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10AEye2"},
+   "2": {"Format": "int32u[4]", "Name": "CAFArea", "Notes": "top, left, width, height"},
+   "210": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1BArea"},
+   "214": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1BEye1"},
+   "218": {"Condition": "$$self{FacesA} >= 1", "Format": "int32u[4]", "Name": "Face1BEye2"},
+   "230": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2BArea"},
+   "234": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2BEye1"},
+   "238": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2BEye2"},
+   "250": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3BArea"},
+   "254": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3BEye1"},
+   "258": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3BEye2"},
+   "270": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4BArea"},
+   "274": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4BEye1"},
+   "278": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4BEye2"},
+   "290": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5BArea"},
+   "294": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5BEye1"},
+   "298": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5BEye2"},
+   "30": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2AArea"},
+   "310": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6BArea"},
+   "314": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6BEye1"},
+   "318": {"Condition": "$$self{FacesA} >= 6", "Format": "int32u[4]", "Name": "Face6BEye2"},
+   "330": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7BArea"},
+   "334": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7BEye1"},
+   "338": {"Condition": "$$self{FacesA} >= 7", "Format": "int32u[4]", "Name": "Face7BEye2"},
+   "34": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2AEye1"},
+   "350": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8BArea"},
+   "354": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8BEye1"},
+   "358": {"Condition": "$$self{FacesA} >= 8", "Format": "int32u[4]", "Name": "Face8BEye2"},
+   "370": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9BArea"},
+   "374": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9BEye1"},
+   "378": {"Condition": "$$self{FacesA} >= 9", "Format": "int32u[4]", "Name": "Face9BEye2"},
+   "38": {"Condition": "$$self{FacesA} >= 2", "Format": "int32u[4]", "Name": "Face2AEye2"},
+   "390": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10BArea"},
+   "394": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10BEye1"},
+   "398": {"Condition": "$$self{FacesA} >= 10", "Format": "int32u[4]", "Name": "Face10BEye2"},
+   "50": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3AArea"},
+   "54": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3AEye1"},
+   "58": {"Condition": "$$self{FacesA} >= 3", "Format": "int32u[4]", "Name": "Face3AEye2"},
+   "6": {"Name": "FacesDetectedA", "RawConv": "$$self{FacesA} = $val"},
+   "70": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4AArea"},
+   "74": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4AEye1"},
+   "78": {"Condition": "$$self{FacesA} >= 4", "Format": "int32u[4]", "Name": "Face4AEye2"},
+   "8": {"Name": "FacesDetectedB", "RawConv": "$$self{FacesA} = $val"},
+   "90": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5AArea"},
+   "94": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5AEye1"},
+   "98": {"Condition": "$$self{FacesA} >= 5", "Format": "int32u[4]", "Name": "Face5AEye2"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [6, 8],
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FacePos": {
+   "0": {
+    "Format": "int16u[2]",
+    "Name": "Face1Position",
+    "Notes": "X/Y coordinates of face center in full-sized image",
+    "RawConv": "$$self{FacesDetected} < 1 ? undef : $val"
+   },
+   "10": {
+    "Format": "int16u[2]",
+    "Name": "Face6Position",
+    "RawConv": "$$self{FacesDetected} < 6 ? undef : $val"
+   },
+   "12": {
+    "Format": "int16u[2]",
+    "Name": "Face7Position",
+    "RawConv": "$$self{FacesDetected} < 7 ? undef : $val"
+   },
+   "14": {
+    "Format": "int16u[2]",
+    "Name": "Face8Position",
+    "RawConv": "$$self{FacesDetected} < 8 ? undef : $val"
+   },
+   "16": {
+    "Format": "int16u[2]",
+    "Name": "Face9Position",
+    "RawConv": "$$self{FacesDetected} < 9 ? undef : $val"
+   },
+   "18": {
+    "Format": "int16u[2]",
+    "Name": "Face10Position",
+    "RawConv": "$$self{FacesDetected} < 10 ? undef : $val"
+   },
+   "2": {
+    "Format": "int16u[2]",
+    "Name": "Face2Position",
+    "RawConv": "$$self{FacesDetected} < 2 ? undef : $val"
+   },
+   "20": {
+    "Format": "int16u[2]",
+    "Name": "Face11Position",
+    "RawConv": "$$self{FacesDetected} < 11 ? undef : $val"
+   },
+   "22": {
+    "Format": "int16u[2]",
+    "Name": "Face12Position",
+    "RawConv": "$$self{FacesDetected} < 12 ? undef : $val"
+   },
+   "24": {
+    "Format": "int16u[2]",
+    "Name": "Face13Position",
+    "RawConv": "$$self{FacesDetected} < 13 ? undef : $val"
+   },
+   "26": {
+    "Format": "int16u[2]",
+    "Name": "Face14Position",
+    "RawConv": "$$self{FacesDetected} < 14 ? undef : $val"
+   },
+   "28": {
+    "Format": "int16u[2]",
+    "Name": "Face15Position",
+    "RawConv": "$$self{FacesDetected} < 15 ? undef : $val"
+   },
+   "30": {
+    "Format": "int16u[2]",
+    "Name": "Face16Position",
+    "RawConv": "$$self{FacesDetected} < 16 ? undef : $val"
+   },
+   "32": {
+    "Format": "int16u[2]",
+    "Name": "Face17Position",
+    "RawConv": "$$self{FacesDetected} < 17 ? undef : $val"
+   },
+   "34": {
+    "Format": "int16u[2]",
+    "Name": "Face18Position",
+    "RawConv": "$$self{FacesDetected} < 18 ? undef : $val"
+   },
+   "36": {
+    "Format": "int16u[2]",
+    "Name": "Face19Position",
+    "RawConv": "$$self{FacesDetected} < 19 ? undef : $val"
+   },
+   "38": {
+    "Format": "int16u[2]",
+    "Name": "Face20Position",
+    "RawConv": "$$self{FacesDetected} < 20 ? undef : $val"
+   },
+   "4": {
+    "Format": "int16u[2]",
+    "Name": "Face3Position",
+    "RawConv": "$$self{FacesDetected} < 3 ? undef : $val"
+   },
+   "40": {
+    "Format": "int16u[2]",
+    "Name": "Face21Position",
+    "RawConv": "$$self{FacesDetected} < 21 ? undef : $val"
+   },
+   "42": {
+    "Format": "int16u[2]",
+    "Name": "Face22Position",
+    "RawConv": "$$self{FacesDetected} < 22 ? undef : $val"
+   },
+   "44": {
+    "Format": "int16u[2]",
+    "Name": "Face23Position",
+    "RawConv": "$$self{FacesDetected} < 23 ? undef : $val"
+   },
+   "46": {
+    "Format": "int16u[2]",
+    "Name": "Face24Position",
+    "RawConv": "$$self{FacesDetected} < 24 ? undef : $val"
+   },
+   "48": {
+    "Format": "int16u[2]",
+    "Name": "Face25Position",
+    "RawConv": "$$self{FacesDetected} < 25 ? undef : $val"
+   },
+   "50": {
+    "Format": "int16u[2]",
+    "Name": "Face26Position",
+    "RawConv": "$$self{FacesDetected} < 26 ? undef : $val"
+   },
+   "52": {
+    "Format": "int16u[2]",
+    "Name": "Face27Position",
+    "RawConv": "$$self{FacesDetected} < 27 ? undef : $val"
+   },
+   "54": {
+    "Format": "int16u[2]",
+    "Name": "Face28Position",
+    "RawConv": "$$self{FacesDetected} < 28 ? undef : $val"
+   },
+   "56": {
+    "Format": "int16u[2]",
+    "Name": "Face29Position",
+    "RawConv": "$$self{FacesDetected} < 29 ? undef : $val"
+   },
+   "58": {
+    "Format": "int16u[2]",
+    "Name": "Face30Position",
+    "RawConv": "$$self{FacesDetected} < 30 ? undef : $val"
+   },
+   "6": {
+    "Format": "int16u[2]",
+    "Name": "Face4Position",
+    "RawConv": "$$self{FacesDetected} < 4 ? undef : $val"
+   },
+   "60": {
+    "Format": "int16u[2]",
+    "Name": "Face31Position",
+    "RawConv": "$$self{FacesDetected} < 31 ? undef : $val"
+   },
+   "62": {
+    "Format": "int16u[2]",
+    "Name": "Face32Position",
+    "RawConv": "$$self{FacesDetected} < 32 ? undef : $val"
+   },
+   "8": {
+    "Format": "int16u[2]",
+    "Name": "Face5Position",
+    "RawConv": "$$self{FacesDetected} < 5 ? undef : $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FaceSize": {
+   "0": {
+    "Format": "int16u[2]",
+    "Name": "Face1Size",
+    "RawConv": "$$self{FacesDetected} < 1 ? undef : $val"
+   },
+   "10": {
+    "Format": "int16u[2]",
+    "Name": "Face6Size",
+    "RawConv": "$$self{FacesDetected} < 6 ? undef : $val"
+   },
+   "12": {
+    "Format": "int16u[2]",
+    "Name": "Face7Size",
+    "RawConv": "$$self{FacesDetected} < 7 ? undef : $val"
+   },
+   "14": {
+    "Format": "int16u[2]",
+    "Name": "Face8Size",
+    "RawConv": "$$self{FacesDetected} < 8 ? undef : $val"
+   },
+   "16": {
+    "Format": "int16u[2]",
+    "Name": "Face9Size",
+    "RawConv": "$$self{FacesDetected} < 9 ? undef : $val"
+   },
+   "18": {
+    "Format": "int16u[2]",
+    "Name": "Face10Size",
+    "RawConv": "$$self{FacesDetected} < 10 ? undef : $val"
+   },
+   "2": {
+    "Format": "int16u[2]",
+    "Name": "Face2Size",
+    "RawConv": "$$self{FacesDetected} < 2 ? undef : $val"
+   },
+   "20": {
+    "Format": "int16u[2]",
+    "Name": "Face11Size",
+    "RawConv": "$$self{FacesDetected} < 11 ? undef : $val"
+   },
+   "22": {
+    "Format": "int16u[2]",
+    "Name": "Face12Size",
+    "RawConv": "$$self{FacesDetected} < 12 ? undef : $val"
+   },
+   "24": {
+    "Format": "int16u[2]",
+    "Name": "Face13Size",
+    "RawConv": "$$self{FacesDetected} < 13 ? undef : $val"
+   },
+   "26": {
+    "Format": "int16u[2]",
+    "Name": "Face14Size",
+    "RawConv": "$$self{FacesDetected} < 14 ? undef : $val"
+   },
+   "28": {
+    "Format": "int16u[2]",
+    "Name": "Face15Size",
+    "RawConv": "$$self{FacesDetected} < 15 ? undef : $val"
+   },
+   "30": {
+    "Format": "int16u[2]",
+    "Name": "Face16Size",
+    "RawConv": "$$self{FacesDetected} < 16 ? undef : $val"
+   },
+   "32": {
+    "Format": "int16u[2]",
+    "Name": "Face17Size",
+    "RawConv": "$$self{FacesDetected} < 17 ? undef : $val"
+   },
+   "34": {
+    "Format": "int16u[2]",
+    "Name": "Face18Size",
+    "RawConv": "$$self{FacesDetected} < 18 ? undef : $val"
+   },
+   "36": {
+    "Format": "int16u[2]",
+    "Name": "Face19Size",
+    "RawConv": "$$self{FacesDetected} < 19 ? undef : $val"
+   },
+   "38": {
+    "Format": "int16u[2]",
+    "Name": "Face20Size",
+    "RawConv": "$$self{FacesDetected} < 20 ? undef : $val"
+   },
+   "4": {
+    "Format": "int16u[2]",
+    "Name": "Face3Size",
+    "RawConv": "$$self{FacesDetected} < 3 ? undef : $val"
+   },
+   "40": {
+    "Format": "int16u[2]",
+    "Name": "Face21Size",
+    "RawConv": "$$self{FacesDetected} < 21 ? undef : $val"
+   },
+   "42": {
+    "Format": "int16u[2]",
+    "Name": "Face22Size",
+    "RawConv": "$$self{FacesDetected} < 22 ? undef : $val"
+   },
+   "44": {
+    "Format": "int16u[2]",
+    "Name": "Face23Size",
+    "RawConv": "$$self{FacesDetected} < 23 ? undef : $val"
+   },
+   "46": {
+    "Format": "int16u[2]",
+    "Name": "Face24Size",
+    "RawConv": "$$self{FacesDetected} < 24 ? undef : $val"
+   },
+   "48": {
+    "Format": "int16u[2]",
+    "Name": "Face25Size",
+    "RawConv": "$$self{FacesDetected} < 25 ? undef : $val"
+   },
+   "50": {
+    "Format": "int16u[2]",
+    "Name": "Face26Size",
+    "RawConv": "$$self{FacesDetected} < 26 ? undef : $val"
+   },
+   "52": {
+    "Format": "int16u[2]",
+    "Name": "Face27Size",
+    "RawConv": "$$self{FacesDetected} < 27 ? undef : $val"
+   },
+   "54": {
+    "Format": "int16u[2]",
+    "Name": "Face28Size",
+    "RawConv": "$$self{FacesDetected} < 28 ? undef : $val"
+   },
+   "56": {
+    "Format": "int16u[2]",
+    "Name": "Face29Size",
+    "RawConv": "$$self{FacesDetected} < 29 ? undef : $val"
+   },
+   "58": {
+    "Format": "int16u[2]",
+    "Name": "Face30Size",
+    "RawConv": "$$self{FacesDetected} < 30 ? undef : $val"
+   },
+   "6": {
+    "Format": "int16u[2]",
+    "Name": "Face4Size",
+    "RawConv": "$$self{FacesDetected} < 4 ? undef : $val"
+   },
+   "60": {
+    "Format": "int16u[2]",
+    "Name": "Face31Size",
+    "RawConv": "$$self{FacesDetected} < 31 ? undef : $val"
+   },
+   "62": {
+    "Format": "int16u[2]",
+    "Name": "Face32Size",
+    "RawConv": "$$self{FacesDetected} < 32 ? undef : $val"
+   },
+   "8": {
+    "Format": "int16u[2]",
+    "Name": "Face5Size",
+    "RawConv": "$$self{FacesDetected} < 5 ? undef : $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FilterInfo": {
+   "0": {"Format": "int16u", "Name": "SourceDirectoryIndex"},
+   "107": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter07",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "124": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter08",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "141": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter09",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "158": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter10",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "175": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter11",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "192": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter12",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "2": {"Format": "int16u", "Name": "SourceFileIndex"},
+   "209": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter13",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "22": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter02",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "226": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter14",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "243": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter15",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "260": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter16",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "277": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter17",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "294": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter18",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "311": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter19",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "328": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter20",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "39": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter03",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "5": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter01",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "56": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter04",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "73": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter05",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "90": {
+    "Format": "undef[17]",
+    "Name": "DigitalFilter06",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::FilterInfo{107}{PrintConv}"},
+    "RawConv": "($val!~/^\\0/ or $$self{OPTIONS}{Unknown}) ? join(\" \",unpack(\"Cc*\",$val)) : undef",
+    "SeparateTable": "DigitalFilter",
+    "ValueConvInv": "\n        return \"\\0\" x 17 if $val eq \"0\";\n        $val = pack(\"Cc*\", $val=~/[-+]?\\d+/g);\n        length($val)==17 or warn(\"Expecting 17 values\\n\"), return undef;\n        return $val;\n    "
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        The parameters associated with each type of digital filter are unique, and\n        these settings are also extracted with the DigitalFilter tag.  Information\n        is not extracted for filters that are \"Off\" unless the L<Unknown|../ExifTool.html#Unknown> option is\n        used.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FlashInfo": {
+   "0": {
+    "Name": "FlashStatus",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Off (1)",
+     "13": "Internal, Fired",
+     "2": "External, Did not fire",
+     "6": "External, Fired",
+     "8": "Internal, Did not fire (0x08)",
+     "9": "Internal, Did not fire"
+    },
+    "PrintHex": 1
+   },
+   "1": {
+    "Name": "InternalFlashMode",
+    "PrintConv": {
+     "0": "n/a - Off-Auto-Aperture",
+     "134": "Fired, Wireless (Control)",
+     "149": "Fired, Wireless (Master)",
+     "192": "Fired",
+     "193": "Fired, Red-eye reduction",
+     "194": "Fired, Auto",
+     "195": "Fired, Auto, Red-eye reduction",
+     "198": "Fired, Wireless (Control), Fired normally not as control",
+     "200": "Fired, Slow-sync",
+     "201": "Fired, Slow-sync, Red-eye reduction",
+     "202": "Fired, Trailing-curtain Sync",
+     "240": "Did not fire, Normal",
+     "241": "Did not fire, Red-eye reduction",
+     "242": "Did not fire, Auto",
+     "243": "Did not fire, Auto, Red-eye reduction",
+     "244": "Did not fire, (Unknown 0xf4)",
+     "245": "Did not fire, Wireless (Master)",
+     "246": "Did not fire, Wireless (Control)",
+     "248": "Did not fire, Slow-sync",
+     "249": "Did not fire, Slow-sync, Red-eye reduction",
+     "250": "Did not fire, Trailing-curtain Sync"
+    },
+    "PrintHex": 1
+   },
+   "2": {
+    "Name": "ExternalFlashMode",
+    "PrintConv": {
+     "0": "n/a - Off-Auto-Aperture",
+     "191": "On, Flash Problem",
+     "192": "On, Manual",
+     "196": "On, P-TTL Auto",
+     "197": "On, Contrast-control Sync",
+     "198": "On, High-speed Sync",
+     "204": "On, Wireless",
+     "205": "On, Wireless, High-speed Sync",
+     "240": "Not Connected",
+     "63": "Off",
+     "64": "On, Auto"
+    },
+    "PrintHex": 1
+   },
+   "24.1": {
+    "Mask": 31,
+    "Name": "ExternalFlashGuideNumber",
+    "Notes": "val = 2**(raw/16 + 4), with a few exceptions",
+    "PrintConv": "$val ? int($val + 0.5) : \"n/a\"",
+    "PrintConvInv": "$val=~/^n/ ? 0 : $val",
+    "ValueConv": "\n            return 0 unless $val;\n            $val = -3 if $val == 29;  # -3 is stored as 0x1d\n            return 2**($val/16 + 4);\n        ",
+    "ValueConvInv": "\n            return 0 unless $val;\n            my $raw = int((log($val)/log(2)-4)*16+0.5);\n            $raw = 29 if $raw < 0;   # guide number of 14 gives -3 which is stored as 0x1d\n            $raw = 31 if $raw > 31;  # maximum value is 0x1f\n            return $raw;\n        "
+   },
+   "25": {
+    "Name": "ExternalFlashExposureComp",
+    "PrintConv": {
+     "0": "n/a",
+     "144": "n/a (Manual Mode)",
+     "164": "-3.0",
+     "167": "-2.5",
+     "168": "-2.0",
+     "171": "-1.5",
+     "172": "-1.0",
+     "175": "-0.5",
+     "176": "0.0",
+     "179": "0.5",
+     "180": "1.0"
+    }
+   },
+   "26": {
+    "Name": "ExternalFlashBounce",
+    "Notes": "saved from the most recent external flash picture",
+    "PrintConv": {"0": "n/a", "16": "Direct", "48": "Bounce"}
+   },
+   "3": {
+    "Name": "InternalFlashStrength",
+    "Notes": "saved from the most recent flash picture, on a scale of about 0 to 100"
+   },
+   "4": "TTL_DA_AUp",
+   "5": "TTL_DA_ADown",
+   "6": "TTL_DA_BUp",
+   "7": "TTL_DA_BDown",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Flash information tags for the K10D, K20D and K200D.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::FlashInfoUnknown": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::Junk": {
+   "12": {"Description": "Camera Model Name", "Format": "string[32]", "Name": "Model"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags found in the JUNK chunk of AVI videos from the RS1000.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::Junk2": {
+   "131": {"Format": "string[24]", "Groups": {"2": "Time"}, "Name": "DateTime1"},
+   "157": {"Format": "string[24]", "Groups": {"2": "Time"}, "Name": "DateTime2"},
+   "18": {"Format": "string[24]", "Name": "Make"},
+   "299": {"Format": "int16u", "Name": "ThumbnailWidth"},
+   "301": {"Format": "int16u", "Name": "ThumbnailHeight"},
+   "303": {"Format": "int32u", "Name": "ThumbnailLength"},
+   "307": {
+    "Format": "undef[$val{0x12f}]",
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "Notes": "160x120 JPEG thumbnail image",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "44": {"Description": "Camera Model Name", "Format": "string[24]", "Name": "Model"},
+   "94": {"Format": "rational64u", "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information is found in AVI videos from the Optio RZ18.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::KelvinWB": {
+   "1": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_Daylight",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "13": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_03",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "17": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_04",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "21": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_05",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "25": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_06",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "29": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_07",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "33": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_08",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "37": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_09",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "41": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_10",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "45": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_11",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "49": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_12",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "5": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_01",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "53": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_13",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "57": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_14",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "61": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_15",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "65": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_16",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "9": {
+    "Format": "int16u[4]",
+    "Name": "KelvinWB_02",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:838"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:842"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "White balance Blue/Red gains as a function of color temperature.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensCorr": {
+   "0": {"Name": "DistortionCorrection", "PrintConv": {"0": "Off", "1": "On"}},
+   "1": {"Name": "ChromaticAberrationCorrection", "PrintConv": {"0": "Off", "1": "On"}},
+   "2": {"Name": "PeripheralIlluminationCorr", "PrintConv": {"0": "Off", "1": "On"}},
+   "3": {"Name": "DiffractionCorrection", "PrintConv": {"0": "Off", "16": "On"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensData": {
+   "0.1": {
+    "Condition": "not $$self{NewLensData}",
+    "Mask": 1,
+    "Name": "AutoAperture",
+    "Notes": "not valid for the K-r, K-5 or K-5II",
+    "PrintConv": {"0": "On", "1": "Off"}
+   },
+   "0.2": {
+    "Condition": "not $$self{NewLensData}",
+    "Mask": 6,
+    "Name": "MinAperture",
+    "Notes": "not valid for the K-r, K-5 or K-5II",
+    "PrintConv": {"0": 22, "1": 32, "2": 45, "3": 16}
+   },
+   "0.3": {
+    "Condition": "not $$self{NewLensData}",
+    "Mask": 112,
+    "Name": "LensFStops",
+    "Notes": "not valid for the K-r, K-5 or K-5II",
+    "ValueConv": "5 + ($val ^ 0x07) / 2",
+    "ValueConvInv": "(($val - 5) * 2) ^ 0x07"
+   },
+   "1": {
+    "Name": "LensKind",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "10": {
+    "Mask": 240,
+    "Name": "NominalMaxAperture",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2**($val/4)",
+    "ValueConvInv": "4*log($val)/log(2)"
+   },
+   "10.1": {
+    "Mask": 15,
+    "Name": "NominalMinAperture",
+    "PrintConv": "sprintf(\"%.0f\", $val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2**(($val+10)/4)",
+    "ValueConvInv": "4*log($val)/log(2) - 10"
+   },
+   "11": {
+    "Name": "LC10",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "12": {
+    "Name": "LC11",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "12.1": {
+    "Hidden": 1,
+    "Hook": "$varSize += 1 if $$self{NewLensData}",
+    "Name": "NewLensDataHook",
+    "RawConv": "undef"
+   },
+   "13": {
+    "Name": "LC12",
+    "Notes": "ID's 13-16 are offset by 1 for the K-r, K-5 and K-5II",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "14.1": {
+    "Condition": "$$self{Model} ne \"K-5\"",
+    "Mask": 127,
+    "Name": "MaxAperture",
+    "Notes": "effective wide open aperture for current focal length",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "PrintConvInv": "$val",
+    "RawConv": "$val > 1 ? $val : undef",
+    "ValueConv": "2**(($val-1)/32)",
+    "ValueConvInv": "32*log($val)/log(2) + 1"
+   },
+   "15": {
+    "Name": "LC14",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "16": {
+    "Name": "LC15",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "2": {
+    "Name": "LC1",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "3": {
+    "Mask": 248,
+    "Name": "MinFocusDistance",
+    "Notes": "minimum focus distance for the lens",
+    "PrintConv": {
+     "0": "0.13-0.19 m",
+     "1": "0.20-0.24 m",
+     "10": "1.0 m",
+     "11": "1.1-1.2 m",
+     "12": "1.4-1.5 m",
+     "13": "1.5 m",
+     "14": "2.0 m",
+     "15": "2.0-2.1 m",
+     "16": "2.1 m",
+     "17": "2.2-2.9 m",
+     "18": "3.0 m",
+     "19": "4-5 m",
+     "2": "0.25-0.28 m",
+     "20": "5.6 m",
+     "3": "0.28-0.30 m",
+     "4": "0.35-0.38 m",
+     "5": "0.40-0.45 m",
+     "6": "0.49-0.50 m",
+     "7": "0.6 m",
+     "8": "0.7 m",
+     "9": "0.8-0.9 m"
+    }
+   },
+   "3.1": {
+    "Mask": 7,
+    "Name": "FocusRangeIndex",
+    "PrintConv": {
+     "0": "5",
+     "1": "4",
+     "2": "6 (far)",
+     "3": "7 (very far)",
+     "4": "2",
+     "5": "3",
+     "6": "1 (close)",
+     "7": "0 (very close)"
+    }
+   },
+   "4": {
+    "Name": "LC3",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "5": {
+    "Name": "LC4",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "6": {
+    "Name": "LC5",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "7": {
+    "Name": "LC6",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "8": {
+    "Name": "LC7",
+    "PrintConv": "sprintf(\"0x%.2x\", $val)",
+    "PrintConvInv": "hex($val)",
+    "Unknown": 1
+   },
+   "9": [
+    {
+     "Condition": "$$self{Model} !~ /645Z/",
+     "Name": "LensFocalLength",
+     "Notes": "focal length of lens alone, without adapter",
+     "PrintConv": "sprintf(\"%.1f mm\", $val)",
+     "PrintConvInv": "$val=~s/\\s*mm//; $val",
+     "Priority": 0,
+     "ValueConv": "10*($val>>2) * 4**(($val&0x03)-2)",
+     "ValueConvInv": "\n            my $range = int(log($val/10)/(2*log(2)));\n            warn(\"Value out of range\") and return undef if $range < 0 or $range > 3;\n            return $range + (int($val/(10*4**($range-2))+0.5) << 2);\n        "
+    },
+    {
+     "Name": "LC8",
+     "PrintConv": "sprintf(\"0x%.2x\", $val)",
+     "PrintConvInv": "hex($val)",
+     "Unknown": 1
+    }
+   ],
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [12.1],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        Pentax lens data information.  Some of these tags require interesting binary\n        gymnastics to decode them into useful values.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfo": {
+   "0": {
+    "Format": "int8u[2]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConvInv": "$val=~s/\\.\\d+$//; $val"
+   },
+   "3": {
+    "Format": "undef[17]",
+    "Name": "LensData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensData"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "IS_SUBDIR": [3],
+   "NOTES": "Pentax lens information structure for models such as the *istD.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfo2": {
+   "0": {
+    "Format": "int8u[4]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConv": "\n            my @v = split(' ',$val);\n            $v[0] &= 0x0f;\n            $v[1] = $v[2] * 256 + $v[3]; # (always high byte first)\n            return \"$v[0] $v[1]\";\n        ",
+    "ValueConvInv": "\n            my @v = split(' ',$val);\n            return undef unless @v == 2;\n            $v[2] = ($v[1] >> 8) & 0xff;\n            $v[3] = $v[1] & 0xff;\n            $v[1] = 0;\n            return \"@v\";\n        "
+   },
+   "4": {
+    "Format": "undef[17]",
+    "Name": "LensData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensData"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "IS_SUBDIR": [4],
+   "NOTES": "Pentax lens information structure for models such as the K10D and K20D.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfo3": {
+   "1": {
+    "Format": "int8u[4]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConv": "\n            my @v = split(' ',$val);\n            $v[0] &= 0x0f;\n            $v[1] = $v[2] * 256 + $v[3]; # (always high byte first)\n            return \"$v[0] $v[1]\";\n        ",
+    "ValueConvInv": "\n            my @v = split(' ',$val);\n            return undef unless @v == 2;\n            $v[2] = ($v[1] >> 8) & 0xff;\n            $v[3] = $v[1] & 0xff;\n            $v[1] = 0;\n            return \"@v\";\n        "
+   },
+   "13": {
+    "Format": "undef[17]",
+    "Name": "LensData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensData"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "IS_SUBDIR": [13],
+   "NOTES": "Pentax lens information structure for 645D.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfo4": {
+   "1": {
+    "Format": "int8u[4]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConv": "\n            my @v = split(' ',$val);\n            $v[0] &= 0x0f;\n            $v[1] = $v[2] * 256 + $v[3]; # (always high byte first)\n            return \"$v[0] $v[1]\";\n        ",
+    "ValueConvInv": "\n            my @v = split(' ',$val);\n            return undef unless @v == 2;\n            $v[2] = ($v[1] >> 8) & 0xff;\n            $v[3] = $v[1] & 0xff;\n            $v[1] = 0;\n            return \"@v\";\n        "
+   },
+   "12": {
+    "Condition": "$$self{NewLensData} = 1",
+    "Format": "undef[18]",
+    "Name": "LensData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensData"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "IS_SUBDIR": [12],
+   "NOTES": "Pentax lens information structure for models such as the K-5 and K-r.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfo5": {
+   "1": {
+    "Format": "int8u[5]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConv": "\n            my @v = split(' ',$val);\n            $v[0] &= 0x0f;\n            $v[1] = $v[3] * 256 + $v[4]; # (always high byte first)\n            return \"$v[0] $v[1]\";\n        ",
+    "ValueConvInv": "\n            my @v = split(' ',$val);\n            return undef unless @v == 2;\n            $v[3] = ($v[1] >> 8) & 0xff;\n            $v[4] = $v[1] & 0xff;\n            $v[1] = $v[2] = 0;\n            return \"@v\";\n        "
+   },
+   "15": {
+    "Format": "undef[17]",
+    "Name": "LensData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensData"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "IS_SUBDIR": [15],
+   "NOTES": "Pentax lens information structure for the K-01 and newer models.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensInfoQ": {
+   "12": {"Format": "string[30]", "Name": "LensModel"},
+   "42": {
+    "Format": "string[20]",
+    "Name": "LensInfo",
+    "ValueConv": "$val=~s/mm/mm /; $val",
+    "ValueConvInv": "$val=~tr/ //d; $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "More lens information stored by the Pentax Q.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LensRec": {
+   "0": {
+    "Format": "int8u[2]",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::pentaxLensTypes"},
+    "PrintInt": 1,
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConvInv": "$val=~s/\\.\\d+$//; $val"
+   },
+   "3": {
+    "Name": "ExtenderStatus",
+    "Notes": "not valid if a non-AF lens is used",
+    "PrintConv": {"0": "Not attached", "1": "Attached"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        This record stores the LensType, plus one or two unknown bytes for some\n        models.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LevelInfo": {
+   "0": {
+    "Mask": 15,
+    "Name": "LevelOrientation",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Horizontal (normal)",
+     "10": "Rotate 180; Off Level",
+     "11": "Rotate 90 CW; Off Level",
+     "12": "Rotate 270 CW; Off Level",
+     "13": "Upwards",
+     "14": "Downwards",
+     "2": "Rotate 180",
+     "3": "Rotate 90 CW",
+     "4": "Rotate 270 CW",
+     "9": "Horizontal; Off Level"
+    },
+    "PrintHex": 0
+   },
+   "0.1": {
+    "Mask": 240,
+    "Name": "CompositionAdjust",
+    "PrintConv": {
+     "0": "Off",
+     "10": "Composition Adjust + Horizon Correction",
+     "12": "Horizon Correction",
+     "2": "Composition Adjust"
+    }
+   },
+   "1": {
+    "Name": "RollAngle",
+    "Notes": "converted to degrees of clockwise camera rotation",
+    "ValueConv": "-$val / 2",
+    "ValueConvInv": "-$val * 2"
+   },
+   "2": {
+    "Name": "PitchAngle",
+    "Notes": "converted to degrees of upward camera tilt",
+    "ValueConv": "-$val / 2",
+    "ValueConvInv": "-$val * 2"
+   },
+   "5": {
+    "Name": "CompositionAdjustX",
+    "Notes": "steps to the right, 1/16 mm per step",
+    "ValueConv": "-$val",
+    "ValueConvInv": "-$val"
+   },
+   "6": {
+    "Name": "CompositionAdjustY",
+    "Notes": "steps up, 1/16 mm per step",
+    "ValueConv": "-$val",
+    "ValueConvInv": "-$val"
+   },
+   "7": {
+    "Name": "CompositionAdjustRotation",
+    "Notes": "steps clockwise, 1/8 degree per step",
+    "ValueConv": "-$val / 2",
+    "ValueConvInv": "-$val * 2"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8s",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        Tags decoded from the electronic level information for the K-5.  May not be\n        valid for other models.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::LevelInfoK3III": {
+   "1": {
+    "Name": "CameraOrientation",
+    "PrintConv": {
+     "0": "Horizontal (normal)",
+     "1": "Rotate 270 CW",
+     "2": "Rotate 180",
+     "3": "Rotate 90 CW",
+     "4": "Upwards",
+     "5": "Downwards"
+    }
+   },
+   "3": {
+    "Format": "int16s",
+    "Name": "RollAngle",
+    "Notes": "converted to degrees of clockwise camera rotation",
+    "ValueConv": "-$val / 2",
+    "ValueConvInv": "-$val * 2"
+   },
+   "5": {
+    "Format": "int16s",
+    "Name": "PitchAngle",
+    "Notes": "converted to degrees of upward camera tilt",
+    "ValueConv": "-$val / 2",
+    "ValueConvInv": "-$val * 2"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8s",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags decoded from the electronic level information for the K-3 III.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::MOV": {
+   "0": {"Format": "string[24]", "Name": "Make"},
+   "175": {"Format": "int16u", "Name": "ISO"},
+   "38": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val ? 10 / $val : 0"
+   },
+   "42": {"Format": "rational64u", "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "50": {
+    "Format": "rational64s",
+    "Name": "ExposureCompensation",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0"
+   },
+   "68": {
+    "Format": "int16u",
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Daylight", "2": "Shade", "3": "Fluorescent", "4": "Tungsten", "5": "Manual"}
+   },
+   "72": {"Format": "rational64u", "Name": "FocalLength", "PrintConv": "sprintf(\"%.1f mm\",$val)"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information is found in MOV videos from cameras such as the Optio WP.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::Main": {
+   "0": {
+    "Count": 4,
+    "Name": "PentaxVersion",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~tr/./ /; $val",
+    "Writable": "int8u"
+   },
+   "1": {"Name": "PentaxModelType", "Writable": "int16u"},
+   "1022": {"Name": "DataDump", "PrintConv": "\\$val", "Writable": 0},
+   "1023": [
+    {
+     "Condition": "$$self{Model} =~ /K-(01|3|30|5|50|500)\\b/",
+     "Name": "TempInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::TempInfo"}
+    },
+    {"Name": "UnknownInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::UnknownInfo"}}
+   ],
+   "1026": {"Name": "ToneCurve", "PrintConv": "\\$val"},
+   "1027": {"Name": "ToneCurves", "PrintConv": "\\$val"},
+   "1029": {
+    "Flags": ["Unknown", "Binary", "Drop"],
+    "Name": "UnknownBlock",
+    "Notes": "large unknown data block in PEF/DNG images but not JPG images",
+    "Writable": "undef"
+   },
+   "103": {
+    "Name": "Hue",
+    "PrintConv": {
+     "0": -2,
+     "1": "Normal",
+     "2": 2,
+     "3": -1,
+     "4": 1,
+     "5": -3,
+     "6": 3,
+     "65535": "None",
+     "7": -4,
+     "8": 4
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "1035": {"Name": "FaceInfoK3III", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FaceInfoK3III"}},
+   "1036": {"Name": "AFInfoK3III", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AFInfoK3III"}},
+   "104": {
+    "Format": "undef",
+    "Name": "AWBInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AWBInfo"}
+   },
+   "105": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "DynamicRangeExpansion",
+    "Notes": "\n            called highlight correction by Pentax for the K20D, K-5, K-01 and maybe\n            other models\n        ",
+    "PrintConv": [{"0": "Off", "1": "On"}, {"0": 0, "1": "Enabled", "2": "Auto"}],
+    "Writable": "undef"
+   },
+   "107": {
+    "Format": "undef",
+    "Name": "TimeInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::TimeInfo"}
+   },
+   "108": {
+    "Count": 2,
+    "Description": "High/Low Key Adj",
+    "Name": "HighLowKeyAdj",
+    "PrintConv": {
+     "-1 0": -1,
+     "-2 0": -2,
+     "-3 0": -3,
+     "-4 0": -4,
+     "0 0": 0,
+     "1 0": 1,
+     "2 0": 2,
+     "3 0": 3,
+     "4 0": 4
+    },
+    "PrintConvColumns": 3,
+    "Writable": "int16s"
+   },
+   "109": {
+    "Count": 2,
+    "Name": "ContrastHighlight",
+    "PrintConv": {
+     "-1 0": -1,
+     "-2 0": -2,
+     "-3 0": -3,
+     "-4 0": -4,
+     "0 0": 0,
+     "1 0": 1,
+     "2 0": 2,
+     "3 0": 3,
+     "4 0": 4
+    },
+    "PrintConvColumns": 3,
+    "Writable": "int16s"
+   },
+   "11": {
+    "Count": -1,
+    "Name": "PictureMode",
+    "Notes": "\n            1 or 2 values.  Decimal values differentiate Optio 555 modes which are\n            different from other models\n        ",
+    "PrintConv": [
+     {
+      "0": "Program",
+      "0.1": "Av",
+      "1": "Shutter Speed Priority",
+      "1.1": "M",
+      "11": "Soft",
+      "12": "Surf & Snow",
+      "13": "Candlelight",
+      "14": "Autumn",
+      "15": "Macro",
+      "17": "Fireworks",
+      "18": "Text",
+      "19": "Panorama",
+      "2": "Program AE",
+      "2.1": "Tv",
+      "20": "3-D",
+      "21": "Black & White",
+      "22": "Sepia",
+      "221": "P",
+      "23": "Red",
+      "24": "Pink",
+      "25": "Purple",
+      "255": "PICT",
+      "26": "Blue",
+      "27": "Green",
+      "28": "Yellow",
+      "3": "Manual",
+      "3.1": "USER",
+      "30": "Self Portrait",
+      "31": "Illustrations",
+      "33": "Digital Filter",
+      "35": "Night Scene Portrait",
+      "37": "Museum",
+      "38": "Food",
+      "39": "Underwater",
+      "40": "Green Mode",
+      "49": "Light Pet",
+      "5": "Portrait",
+      "50": "Dark Pet",
+      "51": "Medium Pet",
+      "53": "Underwater",
+      "54": "Candlelight",
+      "55": "Natural Skin Tone",
+      "56": "Synchro Sound Record",
+      "58": "Frame Composite",
+      "59": "Report",
+      "6": "Landscape",
+      "60": "Kids",
+      "61": "Blur Reduction",
+      "63": "Panorama 2",
+      "65": "Half-length Portrait",
+      "66": "Portrait 2",
+      "74": "Digital Microscope",
+      "75": "Blue Sky",
+      "8": "Sport",
+      "80": "Miniature",
+      "81": "HDR",
+      "83": "Fisheye",
+      "85": "Digital Filter 4",
+      "9": "Night Scene"
+     }
+    ],
+    "PrintConvColumns": 2,
+    "ValueConv": "(IsInt($val) and $val < 4 and $$self{Model} =~ /Optio 555\\b/) ? $val + 0.1 : $val",
+    "ValueConvInv": "int $val",
+    "Writable": "int16u"
+   },
+   "110": {
+    "Count": 2,
+    "Name": "ContrastShadow",
+    "PrintConv": {
+     "-1 0": -1,
+     "-2 0": -2,
+     "-3 0": -3,
+     "-4 0": -4,
+     "0 0": 0,
+     "1 0": 1,
+     "2 0": 2,
+     "3 0": 3,
+     "4 0": 4
+    },
+    "PrintConvColumns": 3,
+    "Writable": "int16s"
+   },
+   "111": {
+    "Description": "Contrast Highlight/Shadow Adj",
+    "Name": "ContrastHighlightShadowAdj",
+    "PrintConv": {"0": "Off", "1": "On"},
+    "Writable": "int8u"
+   },
+   "112": {
+    "Count": -1,
+    "Name": "FineSharpness",
+    "PrintConv": [{"0": "Off", "1": "On"}, {"0": "Normal", "2": "Extra fine"}],
+    "Writable": "int8u"
+   },
+   "113": {
+    "Format": "int8u",
+    "Name": "HighISONoiseReduction",
+    "PrintConv": [
+     {"0": "Off", "1": "Weakest", "2": "Weak", "255": "Auto", "3": "Strong", "4": "Medium"},
+     {
+      "0": "Inactive",
+      "1": "Active",
+      "2": "Active (Weak)",
+      "3": "Active (Strong)",
+      "4": "Active (Medium)"
+     },
+     {"48": "ISO>400", "56": "ISO>800", "64": "ISO>1600", "72": "ISO>3200"}
+    ]
+   },
+   "114": {"Name": "AFAdjustment", "Writable": "int16s"},
+   "115": {
+    "Name": "MonochromeFilterEffect",
+    "PrintConv": {
+     "1": "Green",
+     "2": "Yellow",
+     "3": "Orange",
+     "4": "Red",
+     "5": "Magenta",
+     "6": "Blue",
+     "65535": "None",
+     "7": "Cyan",
+     "8": "Infrared"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "116": {
+    "Name": "MonochromeToning",
+    "PrintConv": {"0": -4, "1": -3, "2": -2, "3": -1, "4": 0, "5": 1, "6": 2, "65535": "None", "7": 3, "8": 4},
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "118": {
+    "Count": 2,
+    "DataMember": "FacesDetected",
+    "Name": "FaceDetect",
+    "PrintConv": ["$val ? \"On ($val faces max)\" : \"Off\"", "\"$val faces detected\""],
+    "PrintConvInv": ["$val =~ /(\\d+)/ ? $1 : 0", "$val =~ /(\\d+)/ ? $1 : 0"],
+    "RawConv": "$val =~ / (\\d+)/ and $$self{FacesDetected} = $1; $val",
+    "Writable": "int8u"
+   },
+   "119": {"Count": 2, "Name": "FaceDetectFrameSize", "Writable": "int16u"},
+   "12": {
+    "Count": -1,
+    "Name": "FlashMode",
+    "PrintConv": [
+     {
+      "0": "Auto, Did not fire",
+      "1": "Off, Did not fire",
+      "2": "On, Did not fire",
+      "256": "Auto, Fired",
+      "258": "On, Fired",
+      "259": "Auto, Fired, Red-eye reduction",
+      "260": "On, Red-eye reduction",
+      "261": "On, Wireless (Master)",
+      "262": "On, Wireless (Control)",
+      "264": "On, Soft",
+      "265": "On, Slow-sync",
+      "266": "On, Slow-sync, Red-eye reduction",
+      "267": "On, Trailing-curtain Sync",
+      "3": "Auto, Did not fire, Red-eye reduction",
+      "5": "On, Did not fire, Wireless (Master)"
+     },
+     {
+      "0": "n/a - Off-Auto-Aperture",
+      "256": "External, Auto",
+      "575": "External, Flash Problem",
+      "63": "Internal",
+      "768": "External, Manual",
+      "772": "External, P-TTL Auto",
+      "773": "External, Contrast-control Sync",
+      "774": "External, High-speed Sync",
+      "780": "External, Wireless",
+      "781": "External, Wireless, High-speed Sync"
+     }
+    ],
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "121": {
+    "Count": -1,
+    "Name": "ShadowCorrection",
+    "PrintConv": {
+     "0": "Off",
+     "0 0": "Off",
+     "1": "On",
+     "1 1": "Weak",
+     "1 2": "Normal",
+     "1 3": "Strong",
+     "2": "Auto 2",
+     "2 4": "Auto"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int8u"
+   },
+   "122": {
+    "Count": 2,
+    "Name": "ISOAutoMinSpeed",
+    "PrintConv": [
+     {"1": "Shutter Speed Control", "2": "Auto Slow", "3": "Auto Standard", "4": "Auto Fast"},
+     "Image::ExifTool::Exif::PrintExposureTime($val)"
+    ],
+    "PrintConvInv": [null, "Image::ExifTool::Exif::ConvertFraction($val)"],
+    "ValueConv": [null, "$val ? exp(-Image::ExifTool::Pentax::PentaxEv($val-68)*log(2)) : 0"],
+    "ValueConvInv": [null, "$val ? Image::ExifTool::Pentax::PentaxEvInv(-log($val)/log(2))+68 : 0"],
+    "Writable": "int8u"
+   },
+   "123": {
+    "Name": "CrossProcess",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Random",
+     "2": "Preset 1",
+     "3": "Preset 2",
+     "33": "Favorite 1",
+     "34": "Favorite 2",
+     "35": "Favorite 3",
+     "4": "Preset 3"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int8u"
+   },
+   "125": {
+    "Format": "undef",
+    "Name": "LensCorr",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensCorr"}
+   },
+   "126": {"Name": "WhiteLevel", "Writable": "int32u"},
+   "127": {
+    "Name": "BleachBypassToning",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Green",
+     "2": "Yellow",
+     "3": "Orange",
+     "4": "Red",
+     "5": "Magenta",
+     "6": "Purple",
+     "65535": "n/a",
+     "7": "Blue",
+     "8": "Cyan"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "128": {"Name": "AspectRatio", "PrintConv": {"0": "4:3", "1": "3:2", "2": "16:9", "3": "1:1"}},
+   "13": [
+    {
+     "Condition": "$$self{Make} !~ /^Asahi/",
+     "Name": "FocusMode",
+     "Notes": "Pentax models",
+     "PrintConv": {
+      "0": "Normal",
+      "1": "Macro",
+      "10": "Tracking",
+      "11": "Continuous",
+      "12": "Snap",
+      "16": "AF-S (Focus-priority)",
+      "17": "AF-C (Focus-priority)",
+      "18": "AF-A (Focus-priority)",
+      "2": "Infinity",
+      "272": "AF-S (Release-priority)",
+      "273": "AF-C (Release-priority)",
+      "274": "AF-A (Release-priority)",
+      "288": "Contrast-detect (Release-priority)",
+      "3": "Manual",
+      "32": "Contrast-detect (Focus-priority)",
+      "32771": "Manual (Macro)",
+      "32774": "Auto-area (Macro)",
+      "32775": "Zone Select (Macro)",
+      "32776": "Select (Macro)",
+      "32777": "Pinpoint (Macro)",
+      "32778": "Tracking (Macro)",
+      "32779": "Continuous (Macro)",
+      "33": "Tracking Contrast-detect (Focus-priority)",
+      "4": "Super Macro",
+      "5": "Pan Focus",
+      "6": "Auto-area",
+      "7": "Zone Select",
+      "8": "Select",
+      "9": "Pinpoint"
+     },
+     "PrintConvColumns": 2,
+     "PrintHex": 1,
+     "Writable": "int16u"
+    },
+    {
+     "Name": "FocusMode",
+     "Notes": "Asahi models",
+     "PrintConv": {"0": "Normal", "1": "Macro (1)", "2": "Macro (2)", "3": "Infinity"},
+     "Writable": "int16u"
+    }
+   ],
+   "130": {
+    "Count": 4,
+    "Name": "BlurControl",
+    "PrintConv": [{"0": "Off", "1": "Low", "2": "Medium", "3": "High"}, null, null, null],
+    "Writable": "int8u"
+   },
+   "133": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "HDR",
+    "PrintConv": [
+     {"0": "Off", "1": "HDR Auto", "2": "HDR 1", "3": "HDR 2", "4": "HDR 3", "5": "HDR Advanced"},
+     {"0": "Auto-align Off", "1": "Auto-align On"},
+     {"0": "n/a", "12": "3 EV", "4": "1 EV", "8": "2 EV"}
+    ]
+   },
+   "135": {"Name": "ShutterType", "PrintConv": {"0": "Normal", "1": "Electronic"}, "Writable": "int8u"},
+   "136": {
+    "Count": -1,
+    "Name": "NeutralDensityFilter",
+    "PrintConv": {
+     "0": "Off",
+     "0 0": "Off (Off)",
+     "0 2": "Off (Auto)",
+     "1": "On",
+     "1 1": "On (On)",
+     "1 2": "On (Auto)"
+    },
+    "Writable": "int8u"
+   },
+   "139": {"Name": "ISO", "Priority": 0, "Writable": "int32u"},
+   "14": [
+    {
+     "Condition": "$$self{Model} =~ /(K-1|645Z)\\b/",
+     "Name": "AFPointSelected",
+     "Notes": "K-1",
+     "PrintConv": [
+      {
+       "0": "None",
+       "1": "Top-left",
+       "10": "Upper Near-right",
+       "11": "Upper-right",
+       "12": "Upper Far-right",
+       "13": "Far Far Left",
+       "14": "Far Left",
+       "15": "Left",
+       "16": "Near-left",
+       "17": "Center",
+       "18": "Near-right",
+       "19": "Right",
+       "2": "Top Near-left",
+       "20": "Far Right",
+       "21": "Far Far Right",
+       "22": "Lower Far-left",
+       "23": "Lower-left",
+       "24": "Lower Near-left",
+       "25": "Lower-middle",
+       "26": "Lower Near-right",
+       "263": "Zone Select Upper-left",
+       "264": "Zone Select Upper Near-left",
+       "265": "Zone Select Upper Middle",
+       "266": "Zone Select Upper Near-right",
+       "267": "Zone Select Upper-right",
+       "27": "Lower-right",
+       "270": "Zone Select Far Left",
+       "271": "Zone Select Left",
+       "272": "Zone Select Near-left",
+       "273": "Zone Select Center",
+       "274": "Zone Select Near-right",
+       "275": "Zone Select Right",
+       "276": "Zone Select Far Right",
+       "279": "Zone Select Lower-left",
+       "28": "Lower Far-right",
+       "280": "Zone Select Lower Near-left",
+       "281": "Zone Select Lower-middle",
+       "282": "Zone Select Lower Near-right",
+       "283": "Zone Select Lower-right",
+       "29": "Bottom-left",
+       "3": "Top",
+       "30": "Bottom Near-left",
+       "31": "Bottom",
+       "32": "Bottom Near-right",
+       "33": "Bottom-right",
+       "4": "Top Near-right",
+       "5": "Top-right",
+       "6": "Upper Far-left",
+       "65531": "AF Select",
+       "65532": "Face Detect AF",
+       "65533": "Automatic Tracking AF",
+       "65534": "Fixed Center",
+       "65535": "Auto",
+       "7": "Upper-left",
+       "8": "Upper Near-left",
+       "9": "Upper-middle"
+      },
+      {
+       "0": "Single Point",
+       "1": "Expanded Area 9-point (S)",
+       "3": "Expanded Area 25-point (M)",
+       "5": "Expanded Area 33-point (L)"
+      }
+     ],
+     "PrintConvColumns": 2,
+     "Writable": "int16u"
+    },
+    {
+     "Condition": "$$self{Model} =~ /(K-3|KP)\\b/",
+     "Name": "AFPointSelected",
+     "Notes": "K-3",
+     "PrintConv": [
+      {
+       "0": "None",
+       "1": "Top-left",
+       "10": "Upper-right",
+       "11": "Far Left",
+       "12": "Left",
+       "13": "Near-left",
+       "14": "Center",
+       "15": "Near-right",
+       "16": "Right",
+       "17": "Far Right",
+       "18": "Lower-left",
+       "19": "Lower Near-left",
+       "2": "Top Near-left",
+       "20": "Lower-middle",
+       "21": "Lower Near-right",
+       "22": "Lower-right",
+       "23": "Bottom-left",
+       "24": "Bottom Near-left",
+       "25": "Bottom",
+       "257": "Zone Select Top-left",
+       "258": "Zone Select Top Near-left",
+       "259": "Zone Select Top",
+       "26": "Bottom Near-right",
+       "260": "Zone Select Top Near-right",
+       "261": "Zone Select Top-right",
+       "262": "Zone Select Upper-left",
+       "263": "Zone Select Upper Near-left",
+       "264": "Zone Select Upper-middle",
+       "265": "Zone Select Upper Near-right",
+       "266": "Zone Select Upper-right",
+       "267": "Zone Select Far Left",
+       "268": "Zone Select Left",
+       "269": "Zone Select Near-left",
+       "27": "Bottom-right",
+       "270": "Zone Select Center",
+       "271": "Zone Select Near-right",
+       "272": "Zone Select Right",
+       "273": "Zone Select Far Right",
+       "274": "Zone Select Lower-left",
+       "275": "Zone Select Lower Near-left",
+       "276": "Zone Select Lower-middle",
+       "277": "Zone Select Lower Near-right",
+       "278": "Zone Select Lower-right",
+       "279": "Zone Select Bottom-left",
+       "280": "Zone Select Bottom Near-left",
+       "281": "Zone Select Bottom",
+       "282": "Zone Select Bottom Near-right",
+       "283": "Zone Select Bottom-right",
+       "3": "Top",
+       "4": "Top Near-right",
+       "5": "Top-right",
+       "6": "Upper-left",
+       "65531": "AF Select",
+       "65532": "Face Detect AF",
+       "65533": "Automatic Tracking AF",
+       "65534": "Fixed Center",
+       "65535": "Auto",
+       "7": "Upper Near-left",
+       "8": "Upper-middle",
+       "9": "Upper Near-right"
+      },
+      {
+       "0": "Single Point",
+       "1": "Expanded Area 9-point (S)",
+       "3": "Expanded Area 25-point (M)",
+       "5": "Expanded Area 27-point (L)"
+      }
+     ],
+     "PrintConvColumns": 2,
+     "Writable": "int16u"
+    },
+    {
+     "Name": "AFPointSelected",
+     "Notes": "other models",
+     "PrintConv": [
+      {
+       "0": "None",
+       "1": "Upper-left",
+       "10": "Bottom",
+       "11": "Lower-right",
+       "2": "Top",
+       "3": "Upper-right",
+       "4": "Left",
+       "5": "Mid-left",
+       "6": "Center",
+       "65530": "Auto 2",
+       "65531": "AF Select",
+       "65532": "Face Detect AF",
+       "65533": "Automatic Tracking AF",
+       "65534": "Fixed Center",
+       "65535": "Auto",
+       "7": "Mid-right",
+       "8": "Right",
+       "9": "Lower-left"
+      },
+      {"0": "Single Point", "1": "Expanded Area"}
+     ],
+     "PrintConvColumns": 2,
+     "Writable": "int16u"
+    }
+   ],
+   "146": {
+    "Count": 2,
+    "Name": "IntervalShooting",
+    "Notes": "2 numbers: 1. Shot number 2. Total number of shots",
+    "PrintConv": {"0 0": "Off", "OTHER": {"@anon_sub": "Image/ExifTool/Pentax.pm:2698"}},
+    "Writable": "int16u"
+   },
+   "149": [
+    {
+     "Condition": "$count == 2",
+     "Count": 2,
+     "Name": "SkinToneCorrection",
+     "PrintConv": {"0 0": "Off", "1 1": "On (type 1)", "1 2": "On (type 2)"},
+     "Writable": "int8s"
+    },
+    {
+     "Condition": "$count == 3",
+     "Count": 3,
+     "Name": "SkinToneCorrection",
+     "PrintConv": {"0 0 0": "Off"},
+     "Writable": "int8s"
+    }
+   ],
+   "15": [
+    {
+     "Condition": "$$self{Model} =~ /K-(3|S1|S2)\\b/",
+     "Name": "AFPointsInFocus",
+     "Notes": "K-3, K-S1 and K-S2 only",
+     "PrintConv": {
+      "0": "(none)",
+      "BITMASK": {
+       "0": "Top-left",
+       "1": "Top Near-left",
+       "10": "Far Left",
+       "11": "Left",
+       "12": "Near-left",
+       "13": "Center",
+       "14": "Near-right",
+       "15": "Right",
+       "16": "Far Right",
+       "17": "Lower-left",
+       "18": "Lower Near-left",
+       "19": "Lower-middle",
+       "2": "Top",
+       "20": "Lower Near-right",
+       "21": "Lower-right",
+       "22": "Bottom-left",
+       "23": "Bottom Near-left",
+       "24": "Bottom",
+       "25": "Bottom Near-right",
+       "26": "Bottom-right",
+       "3": "Top Near-right",
+       "4": "Top-right",
+       "5": "Upper-left",
+       "6": "Upper Near-left",
+       "7": "Upper-middle",
+       "8": "Upper Near-right",
+       "9": "Upper-right"
+      }
+     },
+     "PrintHex": 1,
+     "Writable": "int32u"
+    },
+    {
+     "Name": "AFPointsInFocus",
+     "Notes": "other models",
+     "PrintConv": {
+      "0": "Fixed Center or Multiple",
+      "1": "Top-left",
+      "2": "Top-center",
+      "3": "Top-right",
+      "4": "Left",
+      "5": "Center",
+      "6": "Right",
+      "65535": "None",
+      "7": "Bottom-left",
+      "8": "Bottom-center",
+      "9": "Bottom-right"
+     },
+     "PrintHex": 1,
+     "Writable": "int16u"
+    }
+   ],
+   "150": {
+    "Count": 2,
+    "Name": "ClarityControl",
+    "PrintConv": {"0 0": "Off", "OTHER": {"@anon_sub": "Image/ExifTool/Pentax.pm:2734"}},
+    "Writable": "int8s"
+   },
+   "158": {"Name": "HDF", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int8u"},
+   "16": {
+    "Name": "FocusPosition",
+    "Notes": "related to focus distance but affected by focal length",
+    "Writable": "int16u"
+   },
+   "18": {
+    "Name": "ExposureTime",
+    "PrintConv": "$val > 42949 ? \"Unknown (Bulb)\" : Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "$val=~/(unknown|bulb)/i ? $val : Image::ExifTool::Exif::ConvertFraction($val)",
+    "Priority": 0,
+    "ValueConv": "$val * 1e-5",
+    "ValueConvInv": "$val * 1e5",
+    "Writable": "int32u"
+   },
+   "19": {
+    "Name": "FNumber",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10",
+    "Writable": "int16u"
+   },
+   "2": {
+    "Count": 2,
+    "Groups": {"2": "Image"},
+    "Name": "PreviewImageSize",
+    "PrintConv": "$val =~ tr/ /x/; $val",
+    "PrintConvInv": "$val =~ tr/x/ /; $val",
+    "Writable": "int16u"
+   },
+   "20": {
+    "Name": "ISO",
+    "Notes": "may be different than EXIF:ISO, which can round to the nearest full stop",
+    "PrintConv": {
+     "10": 250,
+     "100": 100,
+     "11": 320,
+     "12": 400,
+     "13": 500,
+     "14": 640,
+     "15": 800,
+     "16": 1000,
+     "1600": 1600,
+     "17": 1250,
+     "18": 1600,
+     "19": 2000,
+     "20": 2500,
+     "200": 200,
+     "21": 3200,
+     "22": 4000,
+     "23": 5000,
+     "24": 6400,
+     "25": 8000,
+     "258": 50,
+     "259": 70,
+     "26": 10000,
+     "260": 100,
+     "261": 140,
+     "262": 200,
+     "263": 280,
+     "264": 400,
+     "265": 560,
+     "266": 800,
+     "267": 1100,
+     "268": 1600,
+     "269": 2200,
+     "27": 12800,
+     "270": 3200,
+     "271": 4500,
+     "272": 6400,
+     "273": 9000,
+     "274": 12800,
+     "275": 18000,
+     "276": 25600,
+     "277": 36000,
+     "278": 51200,
+     "279": 72000,
+     "28": 16000,
+     "280": 102400,
+     "281": 144000,
+     "282": 204800,
+     "283": 288000,
+     "284": 409600,
+     "285": 576000,
+     "286": 819200,
+     "29": 20000,
+     "3": 50,
+     "30": 25600,
+     "31": 32000,
+     "32": 40000,
+     "3200": 3200,
+     "33": 51200,
+     "34": 64000,
+     "35": 80000,
+     "36": 102400,
+     "37": 128000,
+     "38": 160000,
+     "39": 204800,
+     "4": 64,
+     "40": 256000,
+     "400": 400,
+     "41": 320000,
+     "42": 409600,
+     "43": 512000,
+     "44": 640000,
+     "45": 819200,
+     "5": 80,
+     "50": 50,
+     "6": 100,
+     "65534": "Auto 2",
+     "65535": "Auto",
+     "7": 125,
+     "8": 160,
+     "800": 800,
+     "9": 200
+    },
+    "PrintConvColumns": 4,
+    "Writable": "int16u"
+   },
+   "21": {
+    "Format": "int16s",
+    "Name": "LightReading",
+    "Notes": "\n            calibrated differently for different models.  For the Optio WP, add 6 to get\n            approximate Light Value.  May not be valid for some models, eg. Optio S\n        ",
+    "Writable": "int16u"
+   },
+   "22": [
+    {
+     "Condition": "$count == 1",
+     "Name": "ExposureCompensation",
+     "Notes": "\n            some models write two values here.  The second value is meaning of the\n            second value is not yet known\n        ",
+     "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+     "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+     "ValueConv": "($val - 50) / 10",
+     "ValueConvInv": "int($val * 10 + 50.5)",
+     "Writable": "int16u"
+    },
+    {
+     "Count": 2,
+     "Name": "ExposureCompensation",
+     "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+     "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+     "ValueConv": "$val =~ s/ .*//; ($val - 50) / 10",
+     "ValueConvInv": "int($val * 10 + 50.5) . \" 0\"",
+     "Writable": "int16u"
+    }
+   ],
+   "23": {
+    "Name": "MeteringMode",
+    "PrintConv": {"0": "Multi-segment", "1": "Center-weighted average", "2": "Spot", "6": "Highlight"},
+    "Writable": "int16u"
+   },
+   "24": {
+    "Count": -1,
+    "Name": "AutoBracketing",
+    "Notes": "\n            1 or 2 values: exposure bracket step in EV, then extended bracket if\n            available.  Extended bracket values are printed as 'WB-BA', 'WB-GM',\n            'Saturation', 'Sharpness', 'Contrast', 'Hue' or 'HighLowKey' followed by\n            '+1', '+2' or '+3' for step size\n        ",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:1655"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:1668"},
+    "ValueConv": [
+     "\n            return $val / 3 if $val < 10;\n            return $val - 9.5 if $val < 20;\n            return ($val - 0x1000) . '/2' if $val & 0x1000;\n            return ($val - 0x2000) . '/3' if $val & 0x2000;\n            return $val; # (shouldn't happen)\n        "
+    ],
+    "ValueConvInv": [
+     "\n            if ($val =~ s{/(\\d+)$}{}) {\n                return $val + 0x1000 if $1 == 2;\n                return $val + 0x2000 if $1 == 3;\n                return undef;\n            }\n            return abs($val-int($val)-.5)>0.05 ? int($val*3+0.5) : int($val+10);\n        "
+    ],
+    "Writable": "int16u"
+   },
+   "25": {
+    "Name": "WhiteBalance",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Daylight",
+     "10": "Cloudy",
+     "11": "Warm White Fluorescent",
+     "14": "Multi Auto",
+     "15": "Color Temperature Enhancement",
+     "17": "Kelvin",
+     "2": "Shade",
+     "3": "Fluorescent",
+     "4": "Tungsten",
+     "5": "Manual",
+     "6": "Daylight Fluorescent",
+     "65534": "Unknown",
+     "65535": "User-Selected",
+     "7": "Day White Fluorescent",
+     "8": "White Fluorescent",
+     "9": "Flash"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "26": {
+    "Name": "WhiteBalanceMode",
+    "PrintConv": {
+     "1": "Auto (Daylight)",
+     "10": "Auto (Cloudy)",
+     "2": "Auto (Shade)",
+     "3": "Auto (Flash)",
+     "4": "Auto (Tungsten)",
+     "6": "Auto (Daylight Fluorescent)",
+     "65534": "Unknown",
+     "65535": "User-Selected",
+     "7": "Auto (Day White Fluorescent)",
+     "8": "Auto (White Fluorescent)"
+    },
+    "Writable": "int16u"
+   },
+   "27": {
+    "Name": "BlueBalance",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "28": {
+    "Name": "RedBalance",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "29": [
+    {
+     "Condition": "$self->{Model} =~ /^PENTAX Optio (30|33WR|43WR|450|550|555|750Z|X)\\b/",
+     "Name": "FocalLength",
+     "PrintConv": "sprintf(\"%.1f mm\",$val)",
+     "PrintConvInv": "$val=~s/\\s*mm//;$val",
+     "Priority": 0,
+     "ValueConv": "$val / 10",
+     "ValueConvInv": "$val * 10",
+     "Writable": "int32u"
+    },
+    {
+     "Name": "FocalLength",
+     "PrintConv": "sprintf(\"%.1f mm\",$val)",
+     "PrintConvInv": "$val=~s/\\s*mm//;$val",
+     "Priority": 0,
+     "ValueConv": "$val / 100",
+     "ValueConvInv": "$val * 100",
+     "Writable": "int32u"
+    }
+   ],
+   "3": {
+    "DataTag": "PreviewImage",
+    "Groups": {"2": "Image"},
+    "Name": "PreviewImageLength",
+    "OffsetPair": 4,
+    "Protected": 2,
+    "Writable": "int32u",
+    "WriteGroup": "MakerNotes"
+   },
+   "30": {
+    "Name": "DigitalZoom",
+    "ValueConv": "$val / 100",
+    "ValueConvInv": "$val * 100",
+    "Writable": "int16u"
+   },
+   "31": {
+    "Count": -1,
+    "Name": "Saturation",
+    "Notes": "1 or 2 values",
+    "PrintConv": [
+     {
+      "0": "-2 (low)",
+      "1": "0 (normal)",
+      "2": "+2 (high)",
+      "3": "-1 (medium low)",
+      "4": "+1 (medium high)",
+      "5": "-3 (very low)",
+      "6": "+3 (very high)",
+      "65535": "None",
+      "7": "-4 (minimum)",
+      "8": "+4 (maximum)"
+     }
+    ],
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "32": {
+    "Count": -1,
+    "Name": "Contrast",
+    "Notes": "1 or 2 values",
+    "PrintConv": [
+     {
+      "0": "-2 (low)",
+      "1": "0 (normal)",
+      "2": "+2 (high)",
+      "3": "-1 (medium low)",
+      "4": "+1 (medium high)",
+      "5": "-3 (very low)",
+      "6": "+3 (very high)",
+      "65535": "n/a",
+      "7": "-4 (minimum)",
+      "8": "+4 (maximum)"
+     }
+    ],
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "33": {
+    "Count": -1,
+    "Name": "Sharpness",
+    "Notes": "1 or 2 values",
+    "PrintConv": [
+     {
+      "0": "-2 (soft)",
+      "1": "0 (normal)",
+      "2": "+2 (hard)",
+      "3": "-1 (medium soft)",
+      "4": "+1 (medium hard)",
+      "5": "-3 (very soft)",
+      "6": "+3 (very hard)",
+      "7": "-4 (minimum)",
+      "8": "+4 (maximum)"
+     }
+    ],
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "34": {
+    "Groups": {"2": "Time"},
+    "Name": "WorldTimeLocation",
+    "PrintConv": {"0": "Hometown", "1": "Destination"},
+    "Writable": "int16u"
+   },
+   "35": {
+    "Groups": {"2": "Time"},
+    "Name": "HometownCity",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::Main{35}{PrintConv}"},
+    "SeparateTable": "City",
+    "Writable": "int16u"
+   },
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": 0
+   },
+   "36": {
+    "Groups": {"2": "Time"},
+    "Name": "DestinationCity",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::Main{35}{PrintConv}"},
+    "SeparateTable": "City",
+    "Writable": "int16u"
+   },
+   "37": {
+    "Groups": {"2": "Time"},
+    "Name": "HometownDST",
+    "PrintConv": {"0": "No", "1": "Yes"},
+    "Writable": "int16u"
+   },
+   "38": {
+    "Groups": {"2": "Time"},
+    "Name": "DestinationDST",
+    "PrintConv": {"0": "No", "1": "Yes"},
+    "Writable": "int16u"
+   },
+   "39": {
+    "Name": "DSPFirmwareVersion",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~s/^(\\d+)\\.(\\d+)\\.(\\d+)\\.(\\d+)/$1 $2 $3 $4/ ? $val : undef",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:772"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:779"},
+    "Writable": "undef"
+   },
+   "4": {
+    "DataTag": "PreviewImage",
+    "Groups": {"2": "Image"},
+    "IsOffset": 2,
+    "Name": "PreviewImageStart",
+    "OffsetPair": 3,
+    "Protected": 2,
+    "Writable": "int32u",
+    "WriteGroup": "MakerNotes"
+   },
+   "40": {
+    "Name": "CPUFirmwareVersion",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~s/^(\\d+)\\.(\\d+)\\.(\\d+)\\.(\\d+)/$1 $2 $3 $4/ ? $val : undef",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:772"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:779"},
+    "Writable": "undef"
+   },
+   "41": {"Name": "FrameNumber", "Writable": "int32u"},
+   "45": [
+    {
+     "Condition": "$format eq \"int16u\"",
+     "Format": "int16s",
+     "Name": "EffectiveLV",
+     "Notes": "camera-calculated light value, but includes exposure compensation",
+     "PrintConv": "sprintf(\"%.1f\",$val)",
+     "PrintConvInv": "$val",
+     "ValueConv": "$val/1024",
+     "ValueConvInv": "$val * 1024",
+     "Writable": "int16u"
+    },
+    {
+     "Condition": "$format eq \"int32u\"",
+     "Format": "int32s",
+     "Name": "EffectiveLV",
+     "PrintConv": "sprintf(\"%.1f\",$val)",
+     "PrintConvInv": "$val",
+     "ValueConv": "$val/1024",
+     "ValueConvInv": "$val * 1024",
+     "Writable": "int32u"
+    }
+   ],
+   "5": {
+    "DataMember": "PentaxModelID",
+    "Name": "PentaxModelID",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::CameraInfo{0}{PrintConv}"},
+    "PrintHex": 1,
+    "RawConv": "$$self{PentaxModelID} = $val",
+    "SeparateTable": 1,
+    "Writable": "int32u"
+   },
+   "50": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "ImageEditing",
+    "PrintConv": {
+     "0 0": "None",
+     "0 0 0 0": "None",
+     "0 0 0 4": "Digital Filter",
+     "1 0 0 0": "Resized",
+     "16 0 0 0": "Frame Synthesis?",
+     "2 0 0 0": "Cropped",
+     "4 0 0 0": "Digital Filter 4",
+     "6 0 0 0": "Digital Filter 6",
+     "8 0 0 0": "Red-eye Correction"
+    },
+    "Writable": "undef"
+   },
+   "51": {
+    "Count": 3,
+    "Name": "PictureMode",
+    "PrintConv": [
+     {
+      "0 0": "Program",
+      "0 1": "Hi-speed Program",
+      "0 10": "No Flash",
+      "0 11": "Night Scene",
+      "0 12": "Surf & Snow",
+      "0 13": "Text",
+      "0 14": "Sunset",
+      "0 15": "Kids",
+      "0 16": "Pet",
+      "0 17": "Candlelight",
+      "0 18": "Museum",
+      "0 19": "Food",
+      "0 2": "DOF Program",
+      "0 20": "Stage Lighting",
+      "0 21": "Night Snap",
+      "0 23": "Blue Sky",
+      "0 24": "Sunset",
+      "0 26": "Night Scene HDR",
+      "0 27": "HDR",
+      "0 28": "Quick Macro",
+      "0 29": "Forest",
+      "0 3": "MTF Program",
+      "0 30": "Backlight Silhouette",
+      "0 31": "Max. Aperture Priority",
+      "0 32": "DOF",
+      "0 4": "Standard",
+      "0 5": "Portrait",
+      "0 6": "Landscape",
+      "0 7": "Macro",
+      "0 8": "Sport",
+      "0 9": "Night Scene Portrait",
+      "1 4": "Auto PICT (Standard)",
+      "1 5": "Auto PICT (Portrait)",
+      "1 6": "Auto PICT (Landscape)",
+      "1 7": "Auto PICT (Macro)",
+      "1 8": "Auto PICT (Sport)",
+      "10 0": "Aperture Priority, Off-Auto-Aperture",
+      "11 0": "Manual, Off-Auto-Aperture",
+      "12 0": "Bulb, Off-Auto-Aperture",
+      "13 0": "Shutter & Aperture Priority AE",
+      "14 0": "Shutter Priority AE",
+      "15 0": "Sensitivity Priority AE",
+      "16 0": "Flash X-Sync Speed AE",
+      "17 0": "Flash X-Sync Speed",
+      "18 0": "Auto Program (Normal)",
+      "18 1": "Auto Program (Hi-speed)",
+      "18 2": "Auto Program (DOF)",
+      "18 22": "Auto Program (Shallow DOF)",
+      "18 3": "Auto Program (MTF)",
+      "19 0": "Astrotracer",
+      "2 0": "Program (HyP)",
+      "2 1": "Hi-speed Program (HyP)",
+      "2 2": "DOF Program (HyP)",
+      "2 22": "Shallow DOF (HyP)",
+      "2 3": "MTF Program (HyP)",
+      "20 22": "Blur Control",
+      "24 0": "Aperture Priority (Adv.Hyp)",
+      "249 0": "Movie (TAv)",
+      "25 0": "Manual Exposure (Adv.Hyp)",
+      "250 0": "Movie (TAv, Auto Aperture)",
+      "251 0": "Movie (Manual)",
+      "252 0": "Movie (Manual, Auto Aperture)",
+      "253 0": "Movie (Av)",
+      "254 0": "Movie (Av, Auto Aperture)",
+      "255 0": "Movie (P, Auto Aperture)",
+      "255 4": "Video (4)",
+      "26 0": "Shutter and Aperture Priority (TAv)",
+      "3 0": "Green Mode",
+      "4 0": "Shutter Speed Priority",
+      "4 2": "Shutter Speed Priority 2",
+      "4 31": "Shutter Speed Priority 31",
+      "5 0": "Aperture Priority",
+      "5 2": "Aperture Priority 2",
+      "5 31": "Aperture Priority 31",
+      "6 0": "Program Tv Shift",
+      "7 0": "Program Av Shift",
+      "8 0": "Manual",
+      "9 0": "Bulb"
+     },
+     {"0": "1/2 EV steps", "1": "1/3 EV steps"}
+    ],
+    "PrintConvColumns": 2,
+    "Relist": [[0, 1], 2],
+    "Writable": "int8u"
+   },
+   "512": {"Count": 4, "Name": "BlackPoint", "Writable": "int16u"},
+   "513": {"Count": 4, "Name": "WhitePoint", "Writable": "int16u"},
+   "515": {
+    "Count": 9,
+    "Name": "ColorMatrixA",
+    "PrintConv": "join(\" \",map({sprintf(\"%.5f\",$_)} split(\" \",$val)))",
+    "PrintConvInv": "\"$val\"",
+    "ValueConv": "join(\" \",map({ $_/8192 } split(\" \",$val)))",
+    "ValueConvInv": "join(\" \",map({ int($_*8192 + ($_<0?-0.5:0.5)) } split(\" \",$val)))",
+    "Writable": "int16s"
+   },
+   "516": {
+    "Count": 9,
+    "Name": "ColorMatrixB",
+    "PrintConv": "join(\" \",map({sprintf(\"%.5f\",$_)} split(\" \",$val)))",
+    "PrintConvInv": "\"$val\"",
+    "ValueConv": "join(\" \",map({ $_/8192 } split(\" \",$val)))",
+    "ValueConvInv": "join(\" \",map({ int($_*8192 + ($_<0?-0.5:0.5)) } split(\" \",$val)))",
+    "Writable": "int16s"
+   },
+   "517": [
+    {
+     "Condition": "$count < 25",
+     "Name": "CameraSettings",
+     "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Pentax::CameraSettings"}
+    },
+    {
+     "Name": "CameraSettingsUnknown",
+     "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Pentax::CameraSettingsUnknown"}
+    }
+   ],
+   "518": [
+    {
+     "Condition": "$count <= 25 and $count != 21 and $$self{AEInfoSize} = $count",
+     "Name": "AEInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AEInfo"}
+    },
+    {
+     "Condition": "$count == 21",
+     "Name": "AEInfo2",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AEInfo2"}
+    },
+    {
+     "Condition": "$count == 48 or $count == 64",
+     "Name": "AEInfo3",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AEInfo3"}
+    },
+    {
+     "Name": "AEInfoUnknown",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AEInfoUnknown"}
+    }
+   ],
+   "519": [
+    {
+     "Condition": "\n                $$self{Model}=~/(\\*ist|GX-1[LS])/ or\n               ($$self{Model}=~/(K100D|K110D)/ and $$valPt=~/^.{20}(\\xff|\\0\\0)/s)\n            ",
+     "Name": "LensInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfo"}
+    },
+    {
+     "Condition": "$count != 90 and $count != 91 and $count != 80 and $count != 128 and $count != 168",
+     "Name": "LensInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfo2"}
+    },
+    {
+     "Condition": "$count == 90",
+     "Name": "LensInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfo3"}
+    },
+    {
+     "Condition": "$count == 91",
+     "Name": "LensInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfo4"}
+    },
+    {
+     "Condition": "$count == 80 or $count == 128",
+     "Name": "LensInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfo5"}
+    }
+   ],
+   "52": {
+    "Count": 4,
+    "Name": "DriveMode",
+    "PrintConv": [
+     {
+      "0": "Single-frame",
+      "1": "Continuous",
+      "2": "Continuous (Lo)",
+      "255": "Video",
+      "3": "Burst",
+      "4": "Continuous (Medium)",
+      "5": "Continuous (Low)"
+     },
+     {
+      "0": "No Timer",
+      "1": "Self-timer (12 s)",
+      "15": "Video",
+      "16": "Mirror Lock-up",
+      "2": "Self-timer (2 s)",
+      "255": "n/a"
+     },
+     {
+      "0": "Shutter Button",
+      "1": "Remote Control (3 s delay)",
+      "2": "Remote Control",
+      "4": "Remote Continuous Shooting"
+     },
+     {
+      "0": "Single Exposure",
+      "1": "Multiple Exposure",
+      "10": "Interval Composite Average",
+      "11": "Interval Composite Additive",
+      "12": "Interval Composite Bright",
+      "15": "Interval Movie",
+      "16": "HDR",
+      "2": "Composite Average",
+      "224": "HDR Auto",
+      "255": "Video",
+      "3": "Composite Additive",
+      "32": "HDR Strong 1",
+      "4": "Composite Bright",
+      "48": "HDR Strong 2",
+      "64": "HDR Strong 3",
+      "8": "Interval Shooting",
+      "80": "HDR Manual"
+     }
+    ],
+    "Writable": "int8u"
+   },
+   "520": [
+    {
+     "Condition": "$count == 27",
+     "Name": "FlashInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FlashInfo"}
+    },
+    {
+     "Name": "FlashInfoUnknown",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FlashInfoUnknown"}
+    }
+   ],
+   "521": {
+    "Count": -1,
+    "Format": "int8u",
+    "Name": "AEMeteringSegments",
+    "Notes": "\n            measurements from each of the 16 AE metering segments for models such as the\n            K10D, 77 metering segments for models such as the K-5, and 4050 metering\n            segments for the K-3, converted to LV\n        ",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:792"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:795"}
+   },
+   "522": {
+    "Count": -1,
+    "Format": "int8u",
+    "Name": "FlashMeteringSegments",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:792"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:795"}
+   },
+   "523": {
+    "Count": -1,
+    "Format": "int8u",
+    "Name": "SlaveFlashMeteringSegments",
+    "Notes": "used in wireless control mode",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:792"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:795"}
+   },
+   "525": {"Count": 4, "Name": "WB_RGGBLevelsDaylight", "Writable": "int16u"},
+   "526": {"Count": 4, "Name": "WB_RGGBLevelsShade", "Writable": "int16u"},
+   "527": {"Count": 4, "Name": "WB_RGGBLevelsCloudy", "Writable": "int16u"},
+   "528": {"Count": 4, "Name": "WB_RGGBLevelsTungsten", "Writable": "int16u"},
+   "529": {"Count": 4, "Name": "WB_RGGBLevelsFluorescentD", "Writable": "int16u"},
+   "53": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "SensorSize",
+    "Notes": "includes masked pixels",
+    "PrintConv": "sprintf(\"%.3f x %.3f mm\", split(\" \",$val))",
+    "PrintConvInv": "$val=~s/\\s*mm$//; $val=~s/\\s*x\\s*/ /; $val",
+    "ValueConv": "my @a=split(\" \",$val); $_/=500 foreach @a; join(\" \",@a)",
+    "ValueConvInv": "my @a=split(\" \",$val); $_*=500 foreach @a; join(\" \",@a)"
+   },
+   "530": {"Count": 4, "Name": "WB_RGGBLevelsFluorescentN", "Writable": "int16u"},
+   "531": {"Count": 4, "Name": "WB_RGGBLevelsFluorescentW", "Writable": "int16u"},
+   "532": {"Count": 4, "Name": "WB_RGGBLevelsFlash", "Writable": "int16u"},
+   "533": {
+    "Format": "undef",
+    "Name": "CameraInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::CameraInfo"}
+   },
+   "534": {
+    "Name": "BatteryInfo",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Pentax::BatteryInfo"}
+   },
+   "539": {
+    "Flags": ["Unknown", "Binary"],
+    "Name": "SaturationInfo",
+    "Notes": "only in PEF and DNG images",
+    "Writable": 0
+   },
+   "540": {"Count": 9, "Format": "int16s", "Name": "ColorMatrixA2", "Writable": "undef"},
+   "541": {"Count": 9, "Format": "int16s", "Name": "ColorMatrixB2", "Writable": "undef"},
+   "543": {
+    "Name": "AFInfo",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Pentax::AFInfo"}
+   },
+   "544": {
+    "Flags": ["Unknown", "Binary"],
+    "Name": "HuffmanTable",
+    "Notes": "found in K10D, K20D and K2000 PEF images",
+    "Writable": 0
+   },
+   "545": {"Name": "KelvinWB", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::KelvinWB"}},
+   "546": {"Name": "ColorInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::ColorInfo"}},
+   "548": {
+    "Drop": 200,
+    "Name": "EVStepInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::EVStepInfo"}
+   },
+   "55": {"Name": "ColorSpace", "PrintConv": {"0": "sRGB", "1": "Adobe RGB"}, "Writable": "int16u"},
+   "550": {"Name": "ShotInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::ShotInfo"}},
+   "551": {
+    "Condition": "$$self{FacesDetected}",
+    "Name": "FacePos",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FacePos"}
+   },
+   "552": {
+    "Condition": "$$self{FacesDetected}",
+    "Name": "FaceSize",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FaceSize"}
+   },
+   "553": {"Name": "SerialNumber", "Notes": "left blank by some cameras", "Writable": "string"},
+   "554": [
+    {
+     "Condition": "$$self{Make} =~ /^RICOH/",
+     "Name": "FilterInfo",
+     "SubDirectory": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Pentax::FilterInfo"}
+    },
+    {
+     "Name": "FilterInfo",
+     "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Pentax::FilterInfo"}
+    }
+   ],
+   "555": [
+    {
+     "Condition": "$$self{Model} =~ /K-3 Mark III/",
+     "Name": "LevelInfoK3III",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LevelInfoK3III"}
+    },
+    {"Name": "LevelInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LevelInfo"}}
+   ],
+   "557": {
+    "Condition": "$count == 100",
+    "Name": "WBLevels",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::WBLevels"}
+   },
+   "558": {"Groups": {"2": "Author"}, "Name": "Artist", "Writable": "string"},
+   "559": {"Groups": {"2": "Author"}, "Name": "Copyright", "Writable": "string"},
+   "56": {"Count": 2, "Name": "ImageAreaOffset", "Writable": "int16u"},
+   "560": {"Name": "FirmwareVersion", "Notes": "only in videos", "Writable": "string"},
+   "561": {
+    "Count": 4,
+    "Name": "ContrastDetectAFArea",
+    "Notes": "\n            AF area of the most recent contrast-detect focus operation. Coordinates\n            are left, top, width and height in a 720x480 frame, with Y downwards\n        ",
+    "Writable": "int16u"
+   },
+   "565": {"Count": 10, "Format": "int8u", "Name": "CrossProcessParams", "Writable": "undef"},
+   "568": {"Name": "CAFPointInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::CAFPointInfo"}},
+   "569": {"Name": "LensInfoQ", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensInfoQ"}},
+   "57": {"Count": 2, "Name": "RawImageSize", "PrintConv": "$_=$val;s/ /x/;$_", "Writable": "int16u"},
+   "575": {"Description": "Camera Model Name", "Name": "Model", "Writable": "string"},
+   "579": {
+    "Name": "PixelShiftInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::PixelShiftInfo"}
+   },
+   "581": {"Name": "AFPointInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::AFPointInfo"}},
+   "6": {
+    "Count": 4,
+    "DataMember": "PentaxDate",
+    "Groups": {"2": "Time"},
+    "Name": "Date",
+    "Notes": "changing either Date or Time will affect ShutterCount decryption",
+    "RawConv": "$$self{PentaxDate} = $val",
+    "Shift": "Time",
+    "ValueConv": "length($val)==4 ? sprintf(\"%.4d:%.2d:%.2d\",unpack(\"nC2\",$val)) : \"Unknown ($val)\"",
+    "ValueConvInv": "\n            $val =~ s/(\\d) .*/$1/;          # remove Time\n            my @v = split /:/, $val;\n            return pack(\"nC2\",$v[0],$v[1],$v[2]);\n        ",
+    "Writable": "undef"
+   },
+   "60": {
+    "Format": "int32u",
+    "Name": "AFPointsInFocus",
+    "Notes": "*istD only",
+    "PrintConv": {
+     "0": "(none)",
+     "BITMASK": {
+      "0": "Upper-left",
+      "1": "Top",
+      "10": "Lower-right",
+      "2": "Upper-right",
+      "3": "Left",
+      "4": "Mid-left",
+      "5": "Center",
+      "6": "Mid-right",
+      "7": "Right",
+      "8": "Lower-left",
+      "9": "Bottom"
+     }
+    },
+    "PrintConvColumns": 2,
+    "ValueConv": "$val & 0x7ff"
+   },
+   "61": {"Name": "DataScaling", "Writable": "int16u"},
+   "62": {
+    "Count": 4,
+    "Name": "PreviewImageBorders",
+    "Notes": "top, bottom, left, right",
+    "Writable": "int8u"
+   },
+   "63": {"Name": "LensRec", "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::LensRec"}},
+   "64": {
+    "Name": "SensitivityAdjust",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+    "PrintConvInv": "$val",
+    "ValueConv": "($val - 50) / 10",
+    "ValueConvInv": "$val * 10 + 50",
+    "Writable": "int16u"
+   },
+   "65": {"Name": "ImageEditCount", "Writable": "int16u"},
+   "7": {
+    "Count": 3,
+    "DataMember": "PentaxTime",
+    "Groups": {"2": "Time"},
+    "Name": "Time",
+    "RawConv": "$$self{PentaxTime} = $val",
+    "Shift": "Time",
+    "ValueConv": "length($val)>=3 ? sprintf(\"%.2d:%.2d:%.2d\",unpack(\"C3\",$val)) : \"Unknown ($val)\"",
+    "ValueConvInv": "\n            $val =~ s/^[0-9:]+ (\\d)/$1/;    # remove Date\n            return pack(\"C3\",split(/:/,$val));\n        ",
+    "Writable": "undef"
+   },
+   "71": {
+    "Name": "CameraTemperature",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val",
+    "Writable": "int8s"
+   },
+   "72": {"Name": "AELock", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "73": {"Name": "NoiseReduction", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "77": [
+    {
+     "Condition": "$count == 1",
+     "Name": "FlashExposureComp",
+     "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0",
+     "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+     "ValueConv": "$val / 256",
+     "ValueConvInv": "int($val * 256 + ($val > 0 ? 0.5 : -0.5))",
+     "Writable": "int32s"
+    },
+    {
+     "Count": 2,
+     "Name": "FlashExposureComp",
+     "PrintConv": ["$val ? sprintf(\"%+.1f\", $val) : 0"],
+     "PrintConvInv": ["Image::ExifTool::Exif::ConvertFraction($val)"],
+     "ValueConv": ["$val / 6"],
+     "ValueConvInv": ["$val / 6"],
+     "Writable": "int8s"
+    }
+   ],
+   "79": {
+    "Name": "ImageTone",
+    "PrintConv": {
+     "0": "Natural",
+     "1": "Bright",
+     "10": "Cross Processing",
+     "11": "Flat",
+     "2": "Portrait",
+     "256": "Standard",
+     "257": "Vivid",
+     "258": "Monotone",
+     "259": "Soft Monotone",
+     "260": "Hard Monotone",
+     "261": "Hi-contrast B&W",
+     "262": "Positive Film",
+     "263": "Bleach Bypass 2",
+     "264": "Retro",
+     "265": "HDR Tone",
+     "266": "Cross Processing 2",
+     "267": "Negative Film",
+     "3": "Landscape",
+     "32768": "Standard",
+     "32769": "Hard",
+     "32770": "Soft",
+     "33024": "Monochrome",
+     "4": "Vibrant",
+     "5": "Monochrome",
+     "6": "Muted",
+     "7": "Reversal Film",
+     "8": "Bleach Bypass",
+     "9": "Radiant"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "8": {
+    "Name": "Quality",
+    "PrintConv": {
+     "0": "Good",
+     "1": "Better",
+     "2": "Best",
+     "3": "TIFF",
+     "4": "RAW",
+     "5": "Premium",
+     "65535": "n/a",
+     "7": "RAW (pixel shift enabled)",
+     "8": "Dynamic Pixel Shift",
+     "9": "Monochrome"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "80": {
+    "Name": "ColorTemperature",
+    "RawConv": "$val ? $val : undef",
+    "ValueConv": "53190 - $val",
+    "ValueConvInv": "53190 - $val",
+    "Writable": "int16u"
+   },
+   "83": {
+    "Count": 4,
+    "Name": "ColorTempDaylight",
+    "Notes": "0x0053-0x005a are 3 numbers: Kelvin, shift AB, shift GM",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "84": {
+    "Count": 4,
+    "Name": "ColorTempShade",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "85": {
+    "Count": 4,
+    "Name": "ColorTempCloudy",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "86": {
+    "Count": 4,
+    "Name": "ColorTempTungsten",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "87": {
+    "Count": 4,
+    "Name": "ColorTempFluorescentD",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "88": {
+    "Count": 4,
+    "Name": "ColorTempFluorescentN",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "89": {
+    "Count": 4,
+    "Name": "ColorTempFluorescentW",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "9": {
+    "Groups": {"2": "Image"},
+    "Name": "PentaxImageSize",
+    "PrintConv": {
+     "0": "640x480",
+     "0 0": "2304x1728",
+     "1": "Full",
+     "10": "3264x2448",
+     "129": "1920x1080",
+     "135": "4608x2592",
+     "19": "320x240",
+     "2": "1024x768",
+     "20": "2288x1712",
+     "21": "2592x1944",
+     "22": "2304x1728 or 2592x1944",
+     "23": "3056x2296",
+     "25": "2816x2212 or 2816x2112",
+     "257": "3216x3216",
+     "27": "3648x2736",
+     "29": "4000x3000",
+     "3": "1280x960",
+     "30": "4288x3216",
+     "31": "4608x3456",
+     "32 2": "960x640",
+     "33 2": "1152x768",
+     "34 2": "1536x1024",
+     "35 1": "2400x1600",
+     "36 0": "3008x2008 or 3040x2024",
+     "37 0": "3008x2000",
+     "4": "1600x1200",
+     "4 0": "1600x1200",
+     "5": "2048x1536",
+     "5 0": "2048x1536",
+     "8": "2560x1920 or 2304x1728",
+     "8 0": "2560x1920",
+     "9": "3072x2304"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "90": {
+    "Count": 4,
+    "Name": "ColorTempFlash",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:826"},
+    "PrintConvInv": "$val",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Pentax.pm:811"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Pentax.pm:820"},
+    "Writable": "undef"
+   },
+   "92": [
+    {
+     "Condition": "$count == 4",
+     "Format": "undef",
+     "Name": "ShakeReductionInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::SRInfo"}
+    },
+    {
+     "Format": "undef",
+     "Name": "ShakeReductionInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::SRInfo2"}
+    }
+   ],
+   "93": {
+    "Count": 4,
+    "Name": "ShutterCount",
+    "Notes": "\n            Note: May be reset by servicing!  Also, does not include shutter actuations\n            for live view or video recording\n        ",
+    "RawConv": "length($val) == 4 ? unpack(\"N\",$val) : undef",
+    "RawConvInv": "\n            my $val = Image::ExifTool::Pentax::CryptShutterCount($val,$self);\n            return pack('N', $val);\n        ",
+    "ValueConv": {"@sub": "Image::ExifTool::Pentax::CryptShutterCount"},
+    "ValueConvInv": "$val",
+    "Writable": "undef"
+   },
+   "96": {
+    "Format": "undef",
+    "Name": "FaceInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::FaceInfo"}
+   },
+   "98": {
+    "Condition": "$$self{Make} =~ /^(PENTAX|RICOH)/",
+    "Name": "RawDevelopmentProcess",
+    "PrintConv": {
+     "1": "1 (K10D,K200D,K2000,K-m)",
+     "10": "10 (K-01,K-30,K-50,K-500)",
+     "11": "11 (Q10)",
+     "12": "12 (MX-1,Q-S1,Q7)",
+     "13": "13 (K-3,K-3II)",
+     "14": "14 (645Z)",
+     "15": "15 (K-S1,K-S2)",
+     "16": "16 (K-1)",
+     "17": "17 (K-70)",
+     "18": "18 (KP)",
+     "19": "19 (GR III)",
+     "20": "20 (K-3III)",
+     "21": "21 (K-3IIIMonochrome)",
+     "3": "3 (K20D)",
+     "4": "4 (K-7)",
+     "5": "5 (K-x)",
+     "6": "6 (645D)",
+     "7": "7 (K-r)",
+     "8": "8 (K-5,K-5II,K-5IIs)",
+     "9": "9 (Q)"
+    },
+    "Writable": "int16u"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Pentax::PENT": {
+   "0": {"Format": "string[24]", "Name": "Make"},
+   "113": {"Format": "string[24]", "Groups": {"2": "Time"}, "Name": "DateTime1"},
+   "139": {"Format": "string[24]", "Groups": {"2": "Time"}, "Name": "DateTime2"},
+   "167": {"Format": "int32u", "Name": "ISO"},
+   "199": {
+    "DataMember": "GPSVersionID",
+    "Format": "undef[8]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSVersionID",
+    "PrintConv": "$val =~ tr/ /./; $val",
+    "RawConv": "$$self{GPSVersionID} = ($val=~s/GPS_// ? join(\" \",unpack(\"C*\",$val)) : undef)"
+   },
+   "2003": {
+    "Format": "undef[$size-0x7d3]",
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "Notes": "640x480 JPEG preview image",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "207": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[2]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLatitudeRef",
+    "PrintConv": {"N": "North", "S": "South"}
+   },
+   "209": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "rational64u[3]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)"
+   },
+   "233": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[2]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLongitudeRef",
+    "PrintConv": {"E": "East", "W": "West"}
+   },
+   "235": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "rational64u[3]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)"
+   },
+   "259": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "int8u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSAltitudeRef",
+    "PrintConv": {"0": "Above Sea Level", "1": "Below Sea Level"}
+   },
+   "26": {"Description": "Camera Model Name", "Format": "string[24]", "Name": "Model"},
+   "260": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "rational64u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSAltitude",
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"$val m\""
+   },
+   "284": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "rational64u[3]",
+    "Groups": {"1": "GPS", "2": "Time"},
+    "Name": "GPSTimeStamp",
+    "PrintConv": "Image::ExifTool::GPS::PrintTimeStamp($val)",
+    "ValueConv": "Image::ExifTool::GPS::ConvertTimeStamp($val)"
+   },
+   "308": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[3]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSSatellites"
+   },
+   "311": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[2]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSStatus",
+    "PrintConv": {"A": "Measurement Active", "V": "Measurement Void"}
+   },
+   "313": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[2]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSMeasureMode",
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"}
+   },
+   "315": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[7]",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSMapDatum"
+   },
+   "322": {
+    "Condition": "$$self{GPSVersionID}",
+    "Format": "string[11]",
+    "Groups": {"1": "GPS", "2": "Time"},
+    "Name": "GPSDateStamp",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)"
+   },
+   "371": {"Format": "string[4]", "Name": "AudioCodecID"},
+   "56": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val ? 10 / $val : 0"
+   },
+   "60": {"Format": "rational64u", "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "68": {
+    "Format": "rational64s",
+    "Name": "ExposureCompensation",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0"
+   },
+   "84": {"Format": "int32u", "Name": "FocalLength", "PrintConv": "\"$val mm\""},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags found in the PENT atom of MOV videos from the Optio WG-2 GPS.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::PXTH": {
+   "0": {"Format": "int32u", "Name": "PreviewImageLength"},
+   "4": {
+    "Format": "undef[$val{0}]",
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "Notes": "640-pixel-wide JPEG preview",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags found in the PXTH atom of MOV videos from the K-01.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::PixelShiftInfo": {
+   "0": {"Name": "PixelShiftResolution", "PrintConv": {"0": "Off", "1": "On"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Pixel shift information stored by the K-3 II.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::S1": {
+   "0": {"Count": 4, "Name": "MakerNoteVersion", "Writable": "undef"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Tags extracted from the maker notes of AVI videos from the Optio S1."
+  },
+  "%Image::ExifTool::Pentax::SRInfo": {
+   "0": {
+    "Name": "SRResult",
+    "PrintConv": {"0": "Not stabilized", "BITMASK": {"0": "Stabilized", "6": "Not ready"}}
+   },
+   "1": {
+    "Name": "ShakeReduction",
+    "PrintConv": {
+     "0": "Off",
+     "1": "On",
+     "135": "On (135)",
+     "15": "On (15)",
+     "167": "On (mode 1)",
+     "39": "On (mode 2)",
+     "4": "Off (4)",
+     "5": "On but Disabled",
+     "6": "On (Video)",
+     "7": "On (7)"
+    }
+   },
+   "2": {
+    "Name": "SRHalfPressTime",
+    "Notes": "\n            time from when the shutter button was half pressed to when the shutter was\n            released, including time for focusing.  Not valid for some models\n        ",
+    "PrintConv": "sprintf(\"%.2f s\",$val) . ($val > 254.5/60 ? \" or longer\" : \"\")",
+    "PrintConvInv": "$val=~tr/0-9.//dc; $val",
+    "ValueConv": "$val / 60",
+    "ValueConvInv": "my $v=$val*60; $v < 255 ? int($v + 0.5) : 255"
+   },
+   "3": {
+    "Name": "SRFocalLength",
+    "PrintConv": "\"$val mm\"",
+    "PrintConvInv": "$val=~s/\\s*mm//;$val",
+    "ValueConv": "$val & 0x01 ? $val * 4 : $val / 2",
+    "ValueConvInv": "$val <= 127 ? int($val) * 2 : int($val / 4) | 0x01"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Shake reduction information.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::SRInfo2": {
+   "0": {"Name": "SRResult", "PrintConv": {"BITMASK": {}}, "Unknown": 1},
+   "1": {
+    "Name": "ShakeReduction",
+    "PrintConv": {
+     "0": "Off",
+     "1": "On",
+     "12": "Off (AA simulation type 1)",
+     "15": "On (AA simulation type 1)",
+     "16": "Off (AA simulation type 2) (16)",
+     "20": "Off (AA simulation type 2)",
+     "23": "On (AA simulation type 2)",
+     "4": "Off (AA simulation off)",
+     "5": "On but Disabled",
+     "6": "On (Video)",
+     "7": "On (AA simulation off)",
+     "8": "Off (AA simulation type 1) (8)"
+    }
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Shake reduction information for the K-3.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::ShotInfo": {
+   "1": {
+    "Condition": "$$self{Model} =~ /K-(5|7|r|x)\\b/",
+    "Name": "CameraOrientation",
+    "Notes": "K-5, K-7, K-r and K-x",
+    "PrintConv": {
+     "16": "Horizontal (normal)",
+     "32": "Rotate 180",
+     "48": "Rotate 90 CW",
+     "64": "Rotate 270 CW",
+     "80": "Upwards",
+     "96": "Downwards"
+    },
+    "PrintHex": 1
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::TempInfo": {
+   "10": {"Condition": "$$self{Model} =~ /K-3 Mark III/", "Name": "ShotNumber", "ValueConv": "$val+1"},
+   "12": {
+    "Condition": "$$self{Model} !~ /K-3 Mark III/",
+    "Format": "int16s",
+    "Name": "SensorTemperature",
+    "PrintConv": "sprintf(\"%.1f C\", $val)",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val",
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10"
+   },
+   "14": {
+    "Condition": "$$self{Model} !~ /K-3 Mark III/",
+    "Format": "int16s",
+    "Name": "SensorTemperature2",
+    "PrintConv": "sprintf(\"%.1f C\", $val)",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val",
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10"
+   },
+   "20": {
+    "Condition": "$$self{Model} =~ /K-5\\b/",
+    "Format": "int16s",
+    "Name": "CameraTemperature4",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val"
+   },
+   "22": {
+    "Condition": "$$self{Model} =~ /K-5\\b/",
+    "Format": "int16s",
+    "Name": "CameraTemperature5",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val"
+   },
+   "42": {
+    "Condition": "$$self{Model} =~ /K-3 Mark III/",
+    "Format": "int16s",
+    "Name": "SensorTemperature",
+    "PrintConv": "sprintf(\"%.1f C\", $val)",
+    "PrintConvInv": "$val=~s/ ?c$//i; $val",
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        A number of additional temperature readings are extracted from this 256-byte\n        binary-data block in images from models such as the K-01, K-3, K-5, K-50 and\n        K-500.  It is currently not known where the corresponding temperature\n        sensors are located in the camera.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::TimeInfo": {
+   "0.1": {"Mask": 1, "Name": "WorldTimeLocation", "PrintConv": {"0": "Hometown", "1": "Destination"}},
+   "0.2": {
+    "Mask": 2,
+    "Name": "HometownDST",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::CameraSettings{17.1}{PrintConv}"}
+   },
+   "0.3": {
+    "Mask": 4,
+    "Name": "DestinationDST",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::CameraSettings{17.1}{PrintConv}"}
+   },
+   "2": {
+    "Name": "HometownCity",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::Main{35}{PrintConv}"},
+    "SeparateTable": "City"
+   },
+   "3": {
+    "Name": "DestinationCity",
+    "PrintConv": {"@ref": "%Image::ExifTool::Pentax::Main{35}{PrintConv}"},
+    "SeparateTable": "City"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Time"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::Type2": {
+   "1": {"Name": "RecordingMode", "PrintConv": {"0": "Auto", "1": "Night Scene", "2": "Manual"}},
+   "10": {"Name": "DigitalZoom", "Writable": "int32u"},
+   "11": {"Name": "Sharpness", "PrintConv": {"0": "Normal", "1": "Soft", "2": "Hard"}},
+   "12": {"Name": "Contrast", "PrintConv": {"0": "Normal", "1": "Low", "2": "High"}},
+   "13": {"Name": "Saturation", "PrintConv": {"0": "Normal", "1": "Low", "2": "High"}},
+   "2": {"Name": "Quality", "PrintConv": {"0": "Good", "1": "Better", "2": "Best"}},
+   "20": {
+    "Name": "ISO",
+    "PrintConv": {
+     "10": 100,
+     "100": 100,
+     "16": 200,
+     "1600": 1600,
+     "200": 200,
+     "3200": 3200,
+     "400": 400,
+     "50": 50,
+     "65534": "Auto 2",
+     "65535": "Auto",
+     "800": 800
+    },
+    "Priority": 0
+   },
+   "23": {"Name": "ColorFilter", "PrintConv": {"1": "Full", "2": "Black & White", "3": "Sepia"}},
+   "3": {"Name": "FocusMode", "PrintConv": {"2": "Custom", "3": "Auto"}},
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": 0
+   },
+   "4": {
+    "Name": "FlashMode",
+    "PrintConv": {"1": "Auto", "2": "On", "4": "Off", "6": "Red-eye reduction"}
+   },
+   "4096": {"Count": 4, "Name": "HometownCityCode", "Writable": "undef"},
+   "4097": {"Count": 4, "Name": "DestinationCityCode", "Writable": "undef"},
+   "7": {
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Daylight", "2": "Shade", "3": "Tungsten", "4": "Fluorescent", "5": "Manual"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        These tags are used by the Pentax Optio 330 and 430, and are similar to the\n        tags used by Casio.\n    ",
+   "WRITABLE": "int16u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Pentax::Type4": {
+   "F/W Version": "FirmwareVersion",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        The following few tags are extracted from the wealth of information\n        available in maker notes of the Optio E20 and E25.  These maker notes are\n        stored as ASCII text in a format very similar to some HP models.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::HP::ProcessHP"}
+  },
+  "%Image::ExifTool::Pentax::UnknownInfo": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::Pentax::VERSION": "3.63",
+  "%Image::ExifTool::Pentax::WBLevels": {
+   "11": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsShade"},
+   "2": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsDaylight"},
+   "20": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsCloudy"},
+   "29": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsTungsten"},
+   "38": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsFluorescentD"},
+   "47": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsFluorescentN"},
+   "56": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsFluorescentW"},
+   "65": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsFlash"},
+   "74": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsFluorescentL"},
+   "83": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsUnknown", "Unknown": 1},
+   "92": {"Format": "int16u[4]", "Name": "WB_RGGBLevelsUserSelected"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Pentax::pentaxLensTypes": {
+   "0 0": "M-42 or No Lens",
+   "1 0": "K or M Lens",
+   "10 0": "645 A Series Lens",
+   "11 1": "smc PENTAX-FA 645 75mm F2.8",
+   "11 10": "smc PENTAX-FA 645 150mm F2.8 [IF]",
+   "11 11": "smc PENTAX-FA 645 35mm F3.5 AL [IF]",
+   "11 12": "smc PENTAX-FA 645 300mm F5.6 ED [IF]",
+   "11 14": "smc PENTAX-FA 645 55-110mm F5.6",
+   "11 16": "smc PENTAX-FA 645 33-55mm F4.5 AL",
+   "11 17": "smc PENTAX-FA 645 150-300mm F5.6 ED [IF]",
+   "11 2": "smc PENTAX-FA 645 45mm F2.8",
+   "11 21": "HD PENTAX-D FA 645 35mm F3.5 AL [IF]",
+   "11 3": "smc PENTAX-FA* 645 300mm F4 ED [IF]",
+   "11 4": "smc PENTAX-FA 645 45-85mm F4.5",
+   "11 5": "smc PENTAX-FA 645 400mm F5.6 ED [IF]",
+   "11 7": "smc PENTAX-FA 645 Macro 120mm F4",
+   "11 8": "smc PENTAX-FA 645 80-160mm F4.5",
+   "11 9": "smc PENTAX-FA 645 200mm F4 [IF]",
+   "13 18": "smc PENTAX-D FA 645 55mm F2.8 AL [IF] SDM AW",
+   "13 19": "smc PENTAX-D FA 645 25mm F4 AL [IF] SDM AW",
+   "13 20": "HD PENTAX-D FA 645 90mm F2.8 ED AW SR",
+   "13 253": "HD PENTAX-DA 645 28-45mm F4.5 ED AW SR",
+   "13 254": "smc PENTAX-DA 645 25mm F4 AL [IF] SDM AW",
+   "2 0": "A Series Lens",
+   "20 0": "Pentax Q Manual Lens (Q, Q10)",
+   "21 0": "Pentax Q Manual Lens",
+   "21 1": "01 Standard Prime 8.5mm F1.9",
+   "21 2": "02 Standard Zoom 5-15mm F2.8-4.5",
+   "21 233": "Adapter Q for K-mount Lens",
+   "21 6": "06 Telephoto Zoom 15-45mm F2.8",
+   "21 7": "07 Mount Shield 11.5mm F9",
+   "21 8": "08 Wide Zoom 3.8-5.9mm F3.7-4",
+   "22 3": "03 Fish-eye 3.2mm F5.6",
+   "22 4": "04 Toy Lens Wide 6.3mm F7.1",
+   "22 5": "05 Toy Lens Telephoto 18mm F8",
+   "3 0": "Sigma",
+   "3 17": "smc PENTAX-FA SOFT 85mm F2.8",
+   "3 18": "smc PENTAX-F 1.7X AF ADAPTER",
+   "3 19": "smc PENTAX-F 24-50mm F4",
+   "3 20": "smc PENTAX-F 35-80mm F4-5.6",
+   "3 21": "smc PENTAX-F 80-200mm F4.7-5.6",
+   "3 22": "smc PENTAX-F FISH-EYE 17-28mm F3.5-4.5",
+   "3 23": "smc PENTAX-F 100-300mm F4.5-5.6 or Sigma Lens",
+   "3 23.1": "Sigma AF 28-300mm F3.5-5.6 DL IF",
+   "3 23.2": "Sigma AF 28-300mm F3.5-6.3 DG IF Macro",
+   "3 23.3": "Tokina 80-200mm F2.8 ATX-Pro",
+   "3 24": "smc PENTAX-F 35-135mm F3.5-4.5",
+   "3 247": "smc PENTAX-DA FISH-EYE 10-17mm F3.5-4.5 ED[IF]",
+   "3 248": "smc PENTAX-DA 12-24mm F4 ED AL[IF]",
+   "3 25": "smc PENTAX-F 35-105mm F4-5.6 or Sigma or Tokina Lens",
+   "3 25.1": "Sigma 55-200mm F4-5.6 DC",
+   "3 25.2": "Sigma AF 28-300mm F3.5-5.6 DL IF",
+   "3 25.3": "Sigma AF 28-300mm F3.5-6.3 DL IF",
+   "3 25.4": "Sigma AF 28-300mm F3.5-6.3 DG IF Macro",
+   "3 25.5": "Tokina 80-200mm F2.8 ATX-Pro",
+   "3 250": "smc PENTAX-DA 50-200mm F4-5.6 ED",
+   "3 251": "smc PENTAX-DA 40mm F2.8 Limited",
+   "3 252": "smc PENTAX-DA 18-55mm F3.5-5.6 AL",
+   "3 253": "smc PENTAX-DA 14mm F2.8 ED[IF]",
+   "3 254": "smc PENTAX-DA 16-45mm F4 ED AL",
+   "3 255": "Sigma Lens (3 255)",
+   "3 255.1": "Sigma 18-200mm F3.5-6.3 DC",
+   "3 255.2": "Sigma DL-II 35-80mm F4-5.6",
+   "3 255.3": "Sigma DL Zoom 75-300mm F4-5.6",
+   "3 255.4": "Sigma DF EX Aspherical 28-70mm F2.8",
+   "3 255.5": "Sigma AF Tele 400mm F5.6 Multi-coated",
+   "3 255.6": "Sigma 24-60mm F2.8 EX DG",
+   "3 255.7": "Sigma 70-300mm F4-5.6 Macro",
+   "3 255.8": "Sigma 55-200mm F4-5.6 DC",
+   "3 255.9": "Sigma 18-50mm F2.8 EX DC",
+   "3 26": "smc PENTAX-F* 250-600mm F5.6 ED[IF]",
+   "3 27": "smc PENTAX-F 28-80mm F3.5-4.5 or Tokina Lens",
+   "3 27.1": "Tokina AT-X Pro AF 28-70mm F2.6-2.8",
+   "3 28": "smc PENTAX-F 35-70mm F3.5-4.5 or Tokina Lens",
+   "3 28.1": "Tokina 19-35mm F3.5-4.5 AF",
+   "3 28.2": "Tokina AT-X AF 400mm F5.6",
+   "3 29": "PENTAX-F 28-80mm F3.5-4.5 or Sigma or Tokina Lens",
+   "3 29.1": "Sigma AF 18-125mm F3.5-5.6 DC",
+   "3 29.2": "Tokina AT-X PRO 28-70mm F2.6-2.8",
+   "3 30": "PENTAX-F 70-200mm F4-5.6",
+   "3 31": "smc PENTAX-F 70-210mm F4-5.6 or Tokina or Takumar Lens",
+   "3 31.1": "Tokina AF 730 75-300mm F4.5-5.6",
+   "3 31.2": "Takumar-F 70-210mm F4-5.6",
+   "3 32": "smc PENTAX-F 50mm F1.4",
+   "3 33": "smc PENTAX-F 50mm F1.7",
+   "3 34": "smc PENTAX-F 135mm F2.8 [IF]",
+   "3 35": "smc PENTAX-F 28mm F2.8",
+   "3 36": "Sigma 20mm F1.8 EX DG Aspherical RF",
+   "3 38": "smc PENTAX-F* 300mm F4.5 ED[IF]",
+   "3 39": "smc PENTAX-F* 600mm F4 ED[IF]",
+   "3 40": "smc PENTAX-F Macro 100mm F2.8",
+   "3 41": "smc PENTAX-F Macro 50mm F2.8 or Sigma Lens",
+   "3 41.1": "Sigma 50mm F2.8 Macro",
+   "3 42": "Sigma 300mm F2.8 EX DG APO IF",
+   "3 44": "Sigma or Tamron Lens (3 44)",
+   "3 44.1": "Sigma AF 10-20mm F4-5.6 EX DC",
+   "3 44.2": "Sigma 12-24mm F4.5-5.6 EX DG",
+   "3 44.3": "Sigma 17-70mm F2.8-4.5 DC Macro",
+   "3 44.4": "Sigma 18-50mm F3.5-5.6 DC",
+   "3 44.5": "Sigma 17-35mm F2.8-4 EX DG",
+   "3 44.6": "Tamron 35-90mm F4-5.6 AF",
+   "3 44.7": "Sigma AF 18-35mm F3.5-4.5 Aspherical",
+   "3 46": "Sigma or Samsung Lens (3 46)",
+   "3 46.1": "Sigma APO 70-200mm F2.8 EX",
+   "3 46.2": "Sigma EX APO 100-300mm F4 IF",
+   "3 46.3": "Samsung/Schneider D-XENON 50-200mm F4-5.6 ED",
+   "3 50": "smc PENTAX-FA 28-70mm F4 AL",
+   "3 51": "Sigma 28mm F1.8 EX DG Aspherical Macro",
+   "3 52": "smc PENTAX-FA 28-200mm F3.8-5.6 AL[IF] or Tamron Lens",
+   "3 52.1": "Tamron AF LD 28-200mm F3.8-5.6 [IF] Aspherical (171D)",
+   "3 53": "smc PENTAX-FA 28-80mm F3.5-5.6 AL",
+   "31 1": "18.3mm F2.8",
+   "31 4": "26.1mm F2.8",
+   "31 5": "26.1mm F2.8 GT-2 TC",
+   "31 8": "18.3mm F2.8",
+   "4 1": "smc PENTAX-FA SOFT 28mm F2.8",
+   "4 10": "Irix 15mm F2.4",
+   "4 12": "smc PENTAX-FA 50mm F1.4",
+   "4 15": "smc PENTAX-FA 28-105mm F4-5.6 [IF]",
+   "4 16": "Tamron AF 80-210mm F4-5.6 (178D)",
+   "4 19": "Tamron SP AF 90mm F2.8 (172E)",
+   "4 2": "smc PENTAX-FA 80-320mm F4.5-5.6",
+   "4 20": "smc PENTAX-FA 28-80mm F3.5-5.6",
+   "4 21": "Cosina AF 100-300mm F5.6-6.7",
+   "4 214": "smc PENTAX-DA 35mm F2.4 AL",
+   "4 22": "Tokina 28-80mm F3.5-5.6",
+   "4 229": "smc PENTAX-DA 18-55mm F3.5-5.6 AL II",
+   "4 23": "smc PENTAX-FA 20-35mm F4 AL",
+   "4 230": "Tamron SP AF 17-50mm F2.8 XR Di II",
+   "4 231": "smc PENTAX-DA 18-250mm F3.5-6.3 ED AL [IF]",
+   "4 237": "Samsung/Schneider D-XENOGON 10-17mm F3.5-4.5",
+   "4 239": "Samsung/Schneider D-XENON 12-24mm F4 ED AL [IF]",
+   "4 24": "smc PENTAX-FA 77mm F1.8 Limited",
+   "4 242": "smc PENTAX-DA* 16-50mm F2.8 ED AL [IF] SDM (SDM unused)",
+   "4 243": "smc PENTAX-DA 70mm F2.4 Limited",
+   "4 244": "smc PENTAX-DA 21mm F3.2 AL Limited",
+   "4 245": "Samsung/Schneider D-XENON 50-200mm F4-5.6",
+   "4 246": "Samsung/Schneider D-XENON 18-55mm F3.5-5.6",
+   "4 247": "smc PENTAX-DA FISH-EYE 10-17mm F3.5-4.5 ED[IF]",
+   "4 248": "smc PENTAX-DA 12-24mm F4 ED AL [IF]",
+   "4 249": "Tamron XR DiII 18-200mm F3.5-6.3 (A14)",
+   "4 25": "Tamron SP AF 14mm F2.8",
+   "4 250": "smc PENTAX-DA 50-200mm F4-5.6 ED",
+   "4 251": "smc PENTAX-DA 40mm F2.8 Limited",
+   "4 252": "smc PENTAX-DA 18-55mm F3.5-5.6 AL",
+   "4 253": "smc PENTAX-DA 14mm F2.8 ED[IF]",
+   "4 254": "smc PENTAX-DA 16-45mm F4 ED AL",
+   "4 26": "smc PENTAX-FA Macro 100mm F3.5 or Cosina Lens",
+   "4 26.1": "Cosina 100mm F3.5 Macro",
+   "4 27": "Tamron AF 28-300mm F3.5-6.3 LD Aspherical[IF] Macro (185D/285D)",
+   "4 28": "smc PENTAX-FA 35mm F2 AL",
+   "4 29": "Tamron AF 28-200mm F3.8-5.6 LD Super II Macro (371D)",
+   "4 3": "smc PENTAX-FA 43mm F1.9 Limited",
+   "4 34": "smc PENTAX-FA 24-90mm F3.5-4.5 AL[IF]",
+   "4 35": "smc PENTAX-FA 100-300mm F4.7-5.8",
+   "4 36": "Tamron AF 70-300mm F4-5.6 LD Macro 1:2",
+   "4 37": "Tamron SP AF 24-135mm F3.5-5.6 AD AL (190D)",
+   "4 38": "smc PENTAX-FA 28-105mm F3.2-4.5 AL[IF]",
+   "4 39": "smc PENTAX-FA 31mm F1.8 AL Limited",
+   "4 41": "Tamron AF 28-200mm Super Zoom F3.8-5.6 Aspherical XR [IF] Macro (A03)",
+   "4 43": "smc PENTAX-FA 28-90mm F3.5-5.6",
+   "4 44": "smc PENTAX-FA J 75-300mm F4.5-5.8 AL",
+   "4 45": "Tamron Lens (4 45)",
+   "4 45.1": "Tamron 28-300mm F3.5-6.3 Ultra zoom XR",
+   "4 45.2": "Tamron AF 28-300mm F3.5-6.3 XR Di LD Aspherical [IF] Macro",
+   "4 46": "smc PENTAX-FA J 28-80mm F3.5-5.6 AL",
+   "4 47": "smc PENTAX-FA J 18-35mm F4-5.6 AL",
+   "4 49": "Tamron SP AF 28-75mm F2.8 XR Di LD Aspherical [IF] Macro",
+   "4 51": "smc PENTAX-D FA 50mm F2.8 Macro",
+   "4 52": "smc PENTAX-D FA 100mm F2.8 Macro",
+   "4 55": "Samsung/Schneider D-XENOGON 35mm F2",
+   "4 56": "Samsung/Schneider D-XENON 100mm F2.8 Macro",
+   "4 6": "smc PENTAX-FA 35-80mm F4-5.6",
+   "4 7": "Irix 45mm F1.4",
+   "4 75": "Tamron SP AF 70-200mm F2.8 Di LD [IF] Macro (A001)",
+   "4 8": "Irix 150mm F2.8 Macro",
+   "4 9": "Irix 11mm F4 Firefly",
+   "5 1": "smc PENTAX-FA* 24mm F2 AL[IF]",
+   "5 10": "smc PENTAX-FA* 85mm F1.4 [IF]",
+   "5 11": "smc PENTAX-FA* 200mm F2.8 ED[IF]",
+   "5 12": "smc PENTAX-FA 28-80mm F3.5-4.7",
+   "5 13": "smc PENTAX-FA 70-200mm F4-5.6",
+   "5 14": "smc PENTAX-FA* 250-600mm F5.6 ED[IF]",
+   "5 15": "smc PENTAX-FA 28-105mm F4-5.6",
+   "5 16": "smc PENTAX-FA 100-300mm F4.5-5.6",
+   "5 2": "smc PENTAX-FA 28mm F2.8 AL",
+   "5 3": "smc PENTAX-FA 50mm F1.7",
+   "5 4": "smc PENTAX-FA 50mm F1.4",
+   "5 5": "smc PENTAX-FA* 600mm F4 ED[IF]",
+   "5 6": "smc PENTAX-FA* 300mm F4.5 ED[IF]",
+   "5 7": "smc PENTAX-FA 135mm F2.8 [IF]",
+   "5 8": "smc PENTAX-FA Macro 50mm F2.8",
+   "5 9": "smc PENTAX-FA Macro 100mm F2.8",
+   "5 98": "smc PENTAX-FA 100-300mm F4.5-5.6",
+   "6 1": "smc PENTAX-FA* 85mm F1.4 [IF]",
+   "6 10": "smc PENTAX-FA* 400mm F5.6 ED[IF]",
+   "6 13": "smc PENTAX-FA* 400mm F5.6 ED[IF]",
+   "6 14": "smc PENTAX-FA* Macro 200mm F4 ED[IF]",
+   "6 2": "smc PENTAX-FA* 200mm F2.8 ED[IF]",
+   "6 3": "smc PENTAX-FA* 300mm F2.8 ED[IF]",
+   "6 4": "smc PENTAX-FA* 28-70mm F2.8 AL",
+   "6 5": "smc PENTAX-FA* 80-200mm F2.8 ED[IF]",
+   "6 6": "smc PENTAX-FA* 28-70mm F2.8 AL",
+   "6 7": "smc PENTAX-FA* 80-200mm F2.8 ED[IF]",
+   "6 8": "smc PENTAX-FA 28-70mm F4AL",
+   "6 9": "smc PENTAX-FA 20mm F2.8",
+   "7 0": "smc PENTAX-DA 21mm F3.2 AL Limited",
+   "7 201": "smc Pentax-DA L 50-200mm F4-5.6 ED WR",
+   "7 202": "smc PENTAX-DA L 18-55mm F3.5-5.6 AL WR",
+   "7 203": "HD PENTAX-DA 55-300mm F4-5.8 ED WR",
+   "7 204": "HD PENTAX-DA 15mm F4 ED AL Limited",
+   "7 205": "HD PENTAX-DA 35mm F2.8 Macro Limited",
+   "7 206": "HD PENTAX-DA 70mm F2.4 Limited",
+   "7 207": "HD PENTAX-DA 21mm F3.2 ED AL Limited",
+   "7 208": "HD PENTAX-DA 40mm F2.8 Limited",
+   "7 212": "smc PENTAX-DA 50mm F1.8",
+   "7 213": "smc PENTAX-DA 40mm F2.8 XS",
+   "7 214": "smc PENTAX-DA 35mm F2.4 AL",
+   "7 216": "smc PENTAX-DA L 55-300mm F4-5.8 ED",
+   "7 217": "smc PENTAX-DA 50-200mm F4-5.6 ED WR",
+   "7 218": "smc PENTAX-DA 18-55mm F3.5-5.6 AL WR",
+   "7 220": "Tamron SP AF 10-24mm F3.5-4.5 Di II LD Aspherical [IF]",
+   "7 221": "smc PENTAX-DA L 50-200mm F4-5.6 ED",
+   "7 222": "smc PENTAX-DA L 18-55mm F3.5-5.6",
+   "7 223": "Samsung/Schneider D-XENON 18-55mm F3.5-5.6 II",
+   "7 224": "smc PENTAX-DA 15mm F4 ED AL Limited",
+   "7 225": "Samsung/Schneider D-XENON 18-250mm F3.5-6.3",
+   "7 226": "smc PENTAX-DA* 55mm F1.4 SDM (SDM unused)",
+   "7 227": "smc PENTAX-DA* 60-250mm F4 [IF] SDM (SDM unused)",
+   "7 228": "Samsung 16-45mm F4 ED",
+   "7 229": "smc PENTAX-DA 18-55mm F3.5-5.6 AL II",
+   "7 230": "Tamron AF 17-50mm F2.8 XR Di-II LD (Model A16)",
+   "7 231": "smc PENTAX-DA 18-250mm F3.5-6.3 ED AL [IF]",
+   "7 233": "smc PENTAX-DA 35mm F2.8 Macro Limited",
+   "7 234": "smc PENTAX-DA* 300mm F4 ED [IF] SDM (SDM unused)",
+   "7 235": "smc PENTAX-DA* 200mm F2.8 ED [IF] SDM (SDM unused)",
+   "7 236": "smc PENTAX-DA 55-300mm F4-5.8 ED",
+   "7 238": "Tamron AF 18-250mm F3.5-6.3 Di II LD Aspherical [IF] Macro",
+   "7 241": "smc PENTAX-DA* 50-135mm F2.8 ED [IF] SDM (SDM unused)",
+   "7 242": "smc PENTAX-DA* 16-50mm F2.8 ED AL [IF] SDM (SDM unused)",
+   "7 243": "smc PENTAX-DA 70mm F2.4 Limited",
+   "7 244": "smc PENTAX-DA 21mm F3.2 AL Limited",
+   "7 58": "smc PENTAX-D FA Macro 100mm F2.8 WR",
+   "7 75": "Tamron SP AF 70-200mm F2.8 Di LD [IF] Macro (A001)",
+   "8 0": "Sigma 50-150mm F2.8 II APO EX DC HSM",
+   "8 11": "Sigma 10-20mm F3.5 EX DC HSM",
+   "8 12": "Sigma 70-300mm F4-5.6 DG OS",
+   "8 13": "Sigma 120-400mm F4.5-5.6 APO DG OS HSM",
+   "8 14": "Sigma 17-70mm F2.8-4.0 DC Macro OS HSM",
+   "8 15": "Sigma 150-500mm F5-6.3 APO DG OS HSM",
+   "8 16": "Sigma 70-200mm F2.8 EX DG Macro HSM II",
+   "8 17": "Sigma 50-500mm F4.5-6.3 DG OS HSM",
+   "8 18": "Sigma 8-16mm F4.5-5.6 DC HSM",
+   "8 195": "HD PENTAX DA* 16-50mm F2.8 ED PLM AW",
+   "8 196": "HD PENTAX-DA* 11-18mm F2.8 ED DC AW",
+   "8 197": "HD PENTAX-DA 55-300mm F4.5-6.3 ED PLM WR RE",
+   "8 198": "smc PENTAX-DA L 18-50mm F4-5.6 DC WR RE",
+   "8 199": "HD PENTAX-DA 18-50mm F4-5.6 DC WR RE",
+   "8 20": "Sigma 18-50mm F2.8-4.5 DC HSM",
+   "8 200": "HD PENTAX-DA 16-85mm F3.5-5.6 ED DC WR",
+   "8 209": "HD PENTAX-DA 20-40mm F2.8-4 ED Limited DC WR",
+   "8 21": "Sigma 17-50mm F2.8 EX DC OS HSM",
+   "8 210": "smc PENTAX-DA 18-270mm F3.5-6.3 ED SDM",
+   "8 211": "HD PENTAX-DA 560mm F5.6 ED AW",
+   "8 215": "smc PENTAX-DA 18-135mm F3.5-5.6 ED AL [IF] DC WR",
+   "8 22": "Sigma 85mm F1.4 EX DG HSM",
+   "8 226": "smc PENTAX-DA* 55mm F1.4 SDM",
+   "8 227": "smc PENTAX-DA* 60-250mm F4 [IF] SDM",
+   "8 23": "Sigma 70-200mm F2.8 APO EX DG OS HSM",
+   "8 232": "smc PENTAX-DA 17-70mm F4 AL [IF] SDM",
+   "8 234": "smc PENTAX-DA* 300mm F4 ED [IF] SDM",
+   "8 235": "smc PENTAX-DA* 200mm F2.8 ED [IF] SDM",
+   "8 24": "Sigma 17-70mm F2.8-4 DC Macro OS HSM",
+   "8 241": "smc PENTAX-DA* 50-135mm F2.8 ED [IF] SDM",
+   "8 242": "smc PENTAX-DA* 16-50mm F2.8 ED AL [IF] SDM",
+   "8 25": "Sigma 17-50mm F2.8 EX DC HSM",
+   "8 255": "Sigma Lens (8 255)",
+   "8 255.1": "Sigma 70-200mm F2.8 EX DG Macro HSM II",
+   "8 255.2": "Sigma 150-500mm F5-6.3 DG APO [OS] HSM",
+   "8 255.3": "Sigma 50-150mm F2.8 II APO EX DC HSM",
+   "8 255.4": "Sigma 4.5mm F2.8 EX DC HSM Circular Fisheye",
+   "8 255.5": "Sigma 50-200mm F4-5.6 DC OS",
+   "8 255.6": "Sigma 24-70mm F2.8 EX DG HSM",
+   "8 27": "Sigma 18-200mm F3.5-6.3 II DC HSM",
+   "8 28": "Sigma 18-250mm F3.5-6.3 DC Macro HSM",
+   "8 29": "Sigma 35mm F1.4 DG HSM",
+   "8 3": "Sigma 18-125mm F3.8-5.6 DC HSM",
+   "8 30": "Sigma 17-70mm F2.8-4 DC Macro HSM | C",
+   "8 31": "Sigma 18-35mm F1.8 DC HSM",
+   "8 32": "Sigma 30mm F1.4 DC HSM | A",
+   "8 33": "Sigma 18-200mm F3.5-6.3 DC Macro HSM",
+   "8 34": "Sigma 18-300mm F3.5-6.3 DC Macro HSM",
+   "8 4": "Sigma 50mm F1.4 EX DG HSM",
+   "8 59": "HD PENTAX-D FA 150-450mm F4.5-5.6 ED DC AW",
+   "8 6": "Sigma 4.5mm F2.8 EX DC Fisheye",
+   "8 60": "HD PENTAX-D FA* 70-200mm F2.8 ED DC AW",
+   "8 61": "HD PENTAX-D FA 28-105mm F3.5-5.6 ED DC WR",
+   "8 62": "HD PENTAX-D FA 24-70mm F2.8 ED SDM WR",
+   "8 63": "HD PENTAX-D FA 15-30mm F2.8 ED SDM WR",
+   "8 64": "HD PENTAX-D FA* 50mm F1.4 SDM AW",
+   "8 65": "HD PENTAX-D FA 70-210mm F4 ED SDM WR",
+   "8 66": "HD PENTAX-D FA 85mm F1.4 ED SDM AW",
+   "8 67": "HD PENTAX-D FA 21mm F2.4 ED Limited DC WR",
+   "8 7": "Sigma 24-70mm F2.8 IF EX DG HSM",
+   "8 8": "Sigma 18-250mm F3.5-6.3 DC OS HSM",
+   "9 0": "645 Manual Lens",
+   "9 24": "HD PENTAX-FA 77mm F1.8 Limited",
+   "9 247": "HD PENTAX-DA FISH-EYE 10-17mm F3.5-4.5 ED [IF]",
+   "9 3": "HD PENTAX-FA 43mm F1.9 Limited",
+   "9 39": "HD PENTAX-FA 31mm F1.8 AL Limited",
+   "Notes": "\n        The first number gives the series of the lens, and the second identifies the\n        lens model.  Note that newer series numbers may not always be properly\n        identified by cameras running older firmware versions.\n    ",
+   "OTHER": {"@anon_sub": "Image/ExifTool/Pentax.pm:82"}
+  },
+  "my %Image::ExifTool::Pentax::filterSettings": {
+   "1": ["Brightness", "%+d"],
+   "10": ["Density", {"1": "Light", "2": "Standard", "3": "Dark"}],
+   "11": [
+    "ExtractedColor",
+    {"0": "Off", "1": "Red", "2": "Magenta", "3": "Blue", "4": "Cyan", "5": "Green", "6": "Yellow"}
+   ],
+   "12": ["ColorRange", "%+d"],
+   "13": ["FilterEffect", {"0": "Off", "1": "Red", "2": "Green", "3": "Blue", "4": "Infrared"}],
+   "14": ["ToningBA", "%+d"],
+   "15": ["InvertColor", {"0": "Off", "1": "On"}],
+   "16": ["Slim", "%+d"],
+   "17": ["EffectDensity", {"1": "Sparse", "2": "Normal", "3": "Dense"}],
+   "18": ["Size", {"1": "Small", "2": "Medium", "3": "Large"}],
+   "19": ["Angle", {"0": "0deg", "2": "30deg", "3": "45deg", "4": "60deg"}],
+   "2": ["Saturation", "%+d"],
+   "20": ["Fisheye", {"1": "Weak", "2": "Medium", "3": "Strong"}],
+   "21": ["DistortionType", "%d"],
+   "22": ["DistortionLevel", {"0": "Off", "1": "Weak", "2": "Medium", "3": "Strong"}],
+   "23": ["ShadingType", "%d"],
+   "24": ["ShadingLevel", "%+d"],
+   "25": ["Shading", "%d"],
+   "26": ["Blur", "%d"],
+   "27": ["ToneBreak", {"0": "Off", "1": "Red", "2": "Green", "3": "Blue", "4": "Yellow"}],
+   "28": ["Toning", "%+d"],
+   "29": ["FrameComposite", {"0": "None", "1": "Thin", "2": "Medium", "3": "Thick"}],
+   "3": ["Hue", "%+d"],
+   "30": ["PastelStrength", {"1": "Weak", "2": "Medium", "3": "Strong"}],
+   "31": ["Intensity", "%d"],
+   "32": ["Saturation2", {"0": "Off", "1": "Low", "2": "Medium", "3": "High"}],
+   "33": ["HDR", {"1": "Weak", "2": "Medium", "3": "Strong"}],
+   "35": ["FocusPlane", "%+d"],
+   "36": ["FocusWidth", {"1": "Narrow", "2": "Middle", "3": "Wide"}],
+   "37": [
+    "PlaneAngle",
+    {"0": "Horizontal", "1": "Vertical", "2": "Positive slope", "3": "Negative slope"}
+   ],
+   "38": ["Blur2", "%d"],
+   "39": ["Shape", {"1": "Cross", "2": "Star", "3": "Snowflake", "4": "Heart", "5": "Note"}],
+   "4": ["Contrast", "%+d"],
+   "40": ["Posterization", "%d"],
+   "41": ["Contrast2", {"1": "Low", "2": "Medium", "3": "High"}],
+   "42": ["ScratchEffect", {"0": "Off", "1": "On"}],
+   "45": ["ToneExpansion", {"1": "Low", "2": "Medium", "3": "High"}],
+   "47": [
+    "UnicolorBold",
+    {"1": "Red", "2": "Magenta", "3": "Blue", "4": "Cyan", "5": "Green", "6": "Yellow"}
+   ],
+   "48": ["BoldMonochrome", "%d"],
+   "49": [
+    "OriginalColor",
+    {"1": "Red", "2": "Magenta", "3": "Blue", "4": "Cyan", "5": "Green", "6": "Yellow"}
+   ],
+   "5": ["Sharpness", "%+d"],
+   "50": ["NewColor", {"1": "Red", "2": "Magenta", "3": "Blue", "4": "Cyan", "5": "Green", "6": "Yellow"}],
+   "51": ["ColorScale", "%d"],
+   "52": ["Toning2", "%+d"],
+   "6": ["SoftFocus", "%d"],
+   "7": ["ShadowBlur", {"0": "Off", "1": "On"}],
+   "8": ["HighContrast", "%d"],
+   "9": ["Color", {"1": "Red", "2": "Magenta", "3": "Blue", "4": "Cyan", "5": "Green", "6": "Yellow"}]
+  },
+  "my @Image::ExifTool::Pentax::k3iiiAF": [
+   "C1",
+   "E1",
+   "G1",
+   "I1",
+   "K1",
+   "C3",
+   "E3",
+   "G3",
+   "I3",
+   "K3",
+   "C5",
+   "E5",
+   "G5",
+   "I5",
+   "K5",
+   "C7",
+   "E7",
+   "G7",
+   "I7",
+   "K7",
+   "C9",
+   "E9",
+   "G9",
+   "I9",
+   "K9",
+   "A5",
+   "M5",
+   "B3",
+   "L3",
+   "B5",
+   "L5",
+   "B7",
+   "L7",
+   "B1",
+   "L1",
+   "B9",
+   "L9",
+   "A3",
+   "M3",
+   "A7",
+   "M7",
+   "D1",
+   "F1",
+   "H1",
+   "J1",
+   "D3",
+   "F3",
+   "H3",
+   "J3",
+   "D5",
+   "F5",
+   "H5",
+   "J5",
+   "D7",
+   "F7",
+   "H7",
+   "J7",
+   "D9",
+   "F9",
+   "H9",
+   "J9",
+   "C2",
+   "E2",
+   "G2",
+   "I2",
+   "K2",
+   "C4",
+   "E4",
+   "G4",
+   "I4",
+   "K4",
+   "C6",
+   "E6",
+   "G6",
+   "I6",
+   "K6",
+   "C8",
+   "E8",
+   "G8",
+   "I8",
+   "K8",
+   "B2",
+   "L2",
+   "B4",
+   "L4",
+   "B6",
+   "L6",
+   "B8",
+   "L8",
+   "A1",
+   "M1",
+   "A2",
+   "M2",
+   "A4",
+   "M4",
+   "A6",
+   "M6",
+   "A8",
+   "M8",
+   "A9",
+   "M9"
+  ]
+ }
+}

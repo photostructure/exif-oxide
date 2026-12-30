@@ -15,8 +15,9 @@ use std::io::BufRead;
 /// One complete command, terminated by `-execute[N]`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Command {
-    /// The filtered argument lines, in order (without the `-execute` line).
-    pub args: Vec<String>,
+    /// The filtered argument lines, in order (without the `-execute` line),
+    /// as the bytes they arrived as: a file name need not be UTF-8.
+    pub args: Vec<Vec<u8>>,
     /// The digits captured from `-execute<id>` (empty for a bare `-execute`).
     /// Echoed back in the `{ready<id>}` token (exiftool:629-631, :438).
     pub execute_id: String,
@@ -43,7 +44,7 @@ pub enum ArgfileEvent {
 pub struct CommandReader<R: BufRead> {
     input: R,
     /// Args accumulated for the command in progress.
-    pending: Vec<String>,
+    pending: Vec<Vec<u8>>,
     /// `Some(last_opt)` when the NEXT line is the value of `last_opt`
     /// (lower-cased), mirroring ExifTool's `$optArgs`/`$lastOpt` pair
     /// (exiftool:4934, :4950-4963).
@@ -67,7 +68,7 @@ impl<R: BufRead> CommandReader<R> {
     /// (ExifTool prepends leftover @ARGV to the first command). They run
     /// through the same state machine as argfile lines, so a value-taking
     /// option at the end correctly consumes the first stdin line.
-    pub fn seed_args(&mut self, args: Vec<String>) {
+    pub fn seed_args(&mut self, args: Vec<Vec<u8>>) {
         for arg in args {
             self.accept(arg);
         }
@@ -80,8 +81,7 @@ impl<R: BufRead> CommandReader<R> {
                 return event;
             }
             let mut raw = Vec::new();
-            // Blocking read of one line; lossy UTF-8 (documented limitation:
-            // the consumer always writes UTF-8 paths).
+            // Blocking read of one line.
             match self.input.read_until(b'\n', &mut raw) {
                 Ok(0) => return ArgfileEvent::Eof,
                 Ok(_) => {}
@@ -99,8 +99,7 @@ impl<R: BufRead> CommandReader<R> {
             if raw.last() != Some(&b'\n') {
                 return ArgfileEvent::Eof;
             }
-            let line = String::from_utf8_lossy(&raw);
-            let Some(arg) = filter_argfile_line(&line) else {
+            let Some(arg) = filter_argfile_line(&raw) else {
                 continue; // comment or blank line
             };
             self.accept(arg);
@@ -112,12 +111,12 @@ impl<R: BufRead> CommandReader<R> {
     /// yet). Used to drain ExifTool's @moreArgs equivalent after the argfile
     /// closes, where a trailing partial command still runs like a normal CLI
     /// invocation.
-    pub fn drain(self) -> (Vec<ArgfileEvent>, Vec<String>) {
+    pub fn drain(self) -> (Vec<ArgfileEvent>, Vec<Vec<u8>>) {
         (self.queued.into_iter().collect(), self.pending)
     }
 
     /// Feed one filtered argument through the ReadStayOpen state machine.
-    fn accept(&mut self, arg: String) {
+    fn accept(&mut self, arg: Vec<u8>) {
         // Is this the value of the previous option? (checked FIRST, exactly
         // like ExifTool's `if ($optArgs)` branch, :4950-4954 - this is what
         // keeps a value line spelled `-execute` from terminating a command).
@@ -125,7 +124,7 @@ impl<R: BufRead> CommandReader<R> {
             if last_opt == "-stay_open" {
                 // Processed immediately (exiftool:4954 triggers argument
                 // processing; the main loop handles the value, :1268-1293).
-                if arg.eq_ignore_ascii_case("false") || arg == "0" {
+                if arg.eq_ignore_ascii_case(b"false") || arg == b"0" {
                     // Divergence: ExifTool first processes any buffered
                     // partial command (:1283-1288); we exit immediately. The
                     // consumer only ever sends the pair on its own
@@ -147,7 +146,13 @@ impl<R: BufRead> CommandReader<R> {
             return;
         }
 
-        let lower = arg.to_ascii_lowercase();
+        // Every option this reader looks for is ASCII, so an argument that
+        // isn't UTF-8 is none of them.
+        let Ok(option) = std::str::from_utf8(&arg) else {
+            self.pending.push(arg);
+            return;
+        };
+        let lower = option.to_ascii_lowercase();
         if is_execute(&lower) {
             // The id excludes any Perl-`$`-tolerated trailing newline.
             let execute_id = strip_one_trailing_newline(&lower)["-execute".len()..].to_string();
@@ -162,7 +167,7 @@ impl<R: BufRead> CommandReader<R> {
             self.awaiting_value_for = Some(lower);
             return;
         }
-        if takes_value(&arg) {
+        if takes_value(option) {
             self.awaiting_value_for = Some(lower);
         }
         self.pending.push(arg);
@@ -289,16 +294,16 @@ fn opt_args_exact(key: &str) -> Option<bool> {
 /// - `  -Tag  \r\n` => `-Tag  ` (leading whitespace stripped, trailing spaces
 ///   KEPT, CR/LF stripped)
 /// - `-Comment = x` => `-Comment=x` (whitespace around assignment collapsed)
-pub fn filter_argfile_line(line: &str) -> Option<String> {
-    if let Some(rest) = line.strip_prefix('#') {
+pub fn filter_argfile_line(line: &[u8]) -> Option<Vec<u8>> {
+    // $arg =~ s/[\x0d\x0a]+$//s;
+    let end = line.iter().rposition(|b| !b"\r\n".contains(b));
+    let text = &line[..end.map_or(0, |last| last + 1)];
+    if line.starts_with(b"#") {
         // Comment lines begin with '#' unless tagged #[CSTR]
-        let cstr = rest.strip_prefix("[CSTR]")?;
-        let cstr = cstr.trim_end_matches(['\r', '\n']);
-        Some(unescape_cstr(cstr))
+        Some(unescape_cstr(text.strip_prefix(b"#[CSTR]")?))
     } else {
-        let arg = line.trim_start_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
-        let arg = arg.trim_end_matches(['\r', '\n']);
-        let arg = normalize_assignment(arg);
+        let start = text.iter().position(|b| !b" \t\n\r\x0b\x0c".contains(b));
+        let arg = normalize_assignment(&text[start.unwrap_or(text.len())..]);
         if arg.is_empty() {
             None
         } else {
@@ -310,30 +315,30 @@ pub fn filter_argfile_line(line: &str) -> Option<String> {
 /// The combined effect of ExifTool's two-pass C-string processing
 /// (exiftool:4903-4912): known escapes are decoded, unknown escapes are kept
 /// verbatim, and bare `"`, `$`, `@` behave as probed above.
-fn unescape_cstr(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    let mut chars = s.chars();
-    while let Some(c) = chars.next() {
-        if c == '\\' {
-            match chars.next() {
-                Some('a') => out.push('\x07'),
-                Some('b') => out.push('\x08'),
-                Some('f') => out.push('\x0c'),
-                Some('n') => out.push('\n'),
-                Some('r') => out.push('\r'),
-                Some('t') => out.push('\t'),
-                Some('"') => out.push('"'),
-                Some('\\') => out.push('\\'),
+fn unescape_cstr(s: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(s.len());
+    let mut bytes = s.iter().copied();
+    while let Some(c) = bytes.next() {
+        if c == b'\\' {
+            match bytes.next() {
+                Some(b'a') => out.push(b'\x07'),
+                Some(b'b') => out.push(b'\x08'),
+                Some(b'f') => out.push(b'\x0c'),
+                Some(b'n') => out.push(b'\n'),
+                Some(b'r') => out.push(b'\r'),
+                Some(b't') => out.push(b'\t'),
+                Some(b'"') => out.push(b'"'),
+                Some(b'\\') => out.push(b'\\'),
                 Some(other) => {
                     // Unknown escape: kept verbatim ($esc{$1}||'\\'.$1)
-                    out.push('\\');
+                    out.push(b'\\');
                     out.push(other);
                 }
-                None => out.push('\\'), // trailing backslash survives
+                None => out.push(b'\\'), // trailing backslash survives
             }
-        } else if c == '$' || c == '@' {
+        } else if c == b'$' || c == b'@' {
             // Escaped in pass 1, never unescaped in pass 2 (no %esc entry).
-            out.push('\\');
+            out.push(b'\\');
             out.push(c);
         } else {
             out.push(c);
@@ -345,10 +350,9 @@ fn unescape_cstr(s: &str) -> String {
 /// `s/^(-[-_0-9A-Z:]+#?)\s*([-+<]?=) ?/$1$2/i` (exiftool:4915): remove
 /// whitespace before, and a single space after, `=`, `+=`, `-=` or `<=` in a
 /// tag assignment argument.
-fn normalize_assignment(arg: &str) -> String {
-    let bytes = arg.as_bytes();
+fn normalize_assignment(bytes: &[u8]) -> Vec<u8> {
     if bytes.first() != Some(&b'-') {
-        return arg.to_string();
+        return bytes.to_vec();
     }
     // (-[-_0-9A-Z:]+#?) - the tag-name part, case-insensitive
     let mut i = 1;
@@ -358,7 +362,7 @@ fn normalize_assignment(arg: &str) -> String {
         i += 1;
     }
     if i == 1 {
-        return arg.to_string(); // no tag chars after '-'
+        return bytes.to_vec(); // no tag chars after '-'
     }
     if i < bytes.len() && bytes[i] == b'#' {
         i += 1;
@@ -374,15 +378,15 @@ fn normalize_assignment(arg: &str) -> String {
         i += 1;
     }
     if i >= bytes.len() || bytes[i] != b'=' {
-        return arg.to_string(); // not an assignment; leave untouched
+        return bytes.to_vec(); // not an assignment; leave untouched
     }
     i += 1;
-    let op = &arg[op_start..i];
+    let op = &bytes[op_start..i];
     // a single optional space after the operator
     if i < bytes.len() && bytes[i] == b' ' {
         i += 1;
     }
-    format!("{}{}{}", &arg[..name_end], op, &arg[i..])
+    [&bytes[..name_end], op, &bytes[i..]].concat()
 }
 
 #[cfg(test)]
@@ -394,7 +398,35 @@ mod tests {
         CommandReader::new(Cursor::new(input.as_bytes().to_vec()))
     }
 
+    /// A command's arguments as text.
+    fn text(command: &Command) -> Vec<&str> {
+        let args = command.args.iter();
+        args.map(|a| std::str::from_utf8(a).expect("UTF-8"))
+            .collect()
+    }
+
+    /// [`super::filter_argfile_line`] on text.
+    fn filter_argfile_line(line: &str) -> Option<String> {
+        super::filter_argfile_line(line.as_bytes()).map(|a| String::from_utf8(a).expect("UTF-8"))
+    }
+
     // ---- filter_argfile_line (all cases probed against the Perl) ----------
+
+    /// Lines that aren't UTF-8: every byte is kept, and 0x85 and 0xa0 aren't
+    /// white space. (Expected values from calling the script's
+    /// FilterArgfileLine on each line.)
+    #[test]
+    fn test_filter_keeps_bytes_that_are_not_utf8() {
+        for (line, arg) in [
+            (&b"\xa0caf\xe9 .jpg\r\n"[..], &b"\xa0caf\xe9 .jpg"[..]),
+            (b"  \x85caf\xe9\t\n", b"\x85caf\xe9\t"),
+            (b"#[CSTR]caf\xe9\\n$\\\xe9\n", b"caf\xe9\n\\$\\\xe9"),
+            (b"-Comment\xe9 = x\n", b"-Comment\xe9 = x"),
+            (b"-Comment = caf\xe9\n", b"-Comment=caf\xe9"),
+        ] {
+            assert_eq!(super::filter_argfile_line(line).as_deref(), Some(arg));
+        }
+    }
 
     #[test]
     fn test_filter_comments_and_blanks() {
@@ -486,7 +518,7 @@ mod tests {
         assert_eq!(
             r.next_event(),
             ArgfileEvent::Command(Command {
-                args: vec!["-ver".to_string()],
+                args: vec![b"-ver".to_vec()],
                 execute_id: String::new(),
             })
         );
@@ -517,10 +549,14 @@ mod tests {
             ArgfileEvent::Command(cmd) => {
                 assert_eq!(cmd.execute_id, "");
                 assert_eq!(cmd.args.len(), 20);
-                assert_eq!(cmd.args[2], "-api");
-                assert_eq!(cmd.args[3], filter, "filter value passed through verbatim");
-                assert_eq!(cmd.args[18], "/tmp/photo.jpg");
-                assert_eq!(cmd.args[19], "-ignoreMinorErrors");
+                assert_eq!(cmd.args[2], b"-api");
+                assert_eq!(
+                    cmd.args[3],
+                    filter.as_bytes(),
+                    "filter value passed through verbatim"
+                );
+                assert_eq!(cmd.args[18], b"/tmp/photo.jpg");
+                assert_eq!(cmd.args[19], b"-ignoreMinorErrors");
             }
             other => panic!("expected command, got {other:?}"),
         }
@@ -533,7 +569,7 @@ mod tests {
         let mut r = reader("-if\n-execute\n-ver\n-execute2\n");
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
-                assert_eq!(cmd.args, vec!["-if", "-execute", "-ver"]);
+                assert_eq!(text(&cmd), ["-if", "-execute", "-ver"]);
                 assert_eq!(cmd.execute_id, "2");
             }
             other => panic!("expected command, got {other:?}"),
@@ -547,7 +583,7 @@ mod tests {
     fn test_charset_does_not_consume_next_line() {
         let mut r = reader("-charset\n-execute\n");
         match r.next_event() {
-            ArgfileEvent::Command(cmd) => assert_eq!(cmd.args, vec!["-charset"]),
+            ArgfileEvent::Command(cmd) => assert_eq!(text(&cmd), ["-charset"]),
             other => panic!("expected command, got {other:?}"),
         }
     }
@@ -560,8 +596,8 @@ mod tests {
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
                 assert_eq!(
-                    cmd.args,
-                    vec!["-echo2", "-execute"],
+                    text(&cmd),
+                    ["-echo2", "-execute"],
                     "the -execute line is -echo2's value"
                 );
                 assert_eq!(cmd.execute_id, "3");
@@ -576,7 +612,7 @@ mod tests {
         let mut r = reader("-d\n-execute\n-execute4\n");
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
-                assert_eq!(cmd.args, vec!["-d", "-execute"]);
+                assert_eq!(text(&cmd), ["-d", "-execute"]);
                 assert_eq!(cmd.execute_id, "4");
             }
             other => panic!("expected command, got {other:?}"),
@@ -584,7 +620,7 @@ mod tests {
         let mut r = reader("-D\n-execute5\n");
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
-                assert_eq!(cmd.args, vec!["-D"], "-D takes no value");
+                assert_eq!(text(&cmd), ["-D"], "-D takes no value");
                 assert_eq!(cmd.execute_id, "5");
             }
             other => panic!("expected command, got {other:?}"),
@@ -611,7 +647,7 @@ mod tests {
         assert_eq!(
             r.next_event(),
             ArgfileEvent::Command(Command {
-                args: vec!["-ver".to_string()],
+                args: vec![b"-ver".to_vec()],
                 execute_id: String::new(),
             })
         );
@@ -633,7 +669,7 @@ mod tests {
         assert_eq!(
             r.next_event(),
             ArgfileEvent::Command(Command {
-                args: vec!["-ver".to_string()],
+                args: vec![b"-ver".to_vec()],
                 execute_id: String::new(),
             })
         );
@@ -642,11 +678,11 @@ mod tests {
     #[test]
     fn test_seed_args_prepend_to_first_command() {
         let mut r = reader("-execute\n");
-        r.seed_args(vec!["-ver".to_string()]);
+        r.seed_args(vec![b"-ver".to_vec()]);
         assert_eq!(
             r.next_event(),
             ArgfileEvent::Command(Command {
-                args: vec!["-ver".to_string()],
+                args: vec![b"-ver".to_vec()],
                 execute_id: String::new(),
             })
         );
@@ -673,7 +709,7 @@ mod codex_review_tests {
         assert_eq!(
             r.next_event(),
             ArgfileEvent::Command(Command {
-                args: vec!["-ver".to_string()],
+                args: vec![b"-ver".to_vec()],
                 execute_id: String::new(),
             })
         );
@@ -693,7 +729,7 @@ mod codex_review_tests {
             ArgfileEvent::Command(cmd) => {
                 assert_eq!(
                     cmd.args,
-                    vec!["-echo2\n".to_string(), "-execute".to_string()],
+                    vec![b"-echo2\n".to_vec(), b"-execute".to_vec()],
                     "the -execute line is -echo2's value even with the trailing newline"
                 );
                 assert_eq!(cmd.execute_id, "3");
@@ -708,7 +744,7 @@ mod codex_review_tests {
         let mut r = reader("#[CSTR]-execute\\n\\n\n-execute4\n");
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
-                assert_eq!(cmd.args, vec!["-execute\n\n".to_string()]);
+                assert_eq!(cmd.args, vec![b"-execute\n\n".to_vec()]);
                 assert_eq!(cmd.execute_id, "4");
             }
             other => panic!("expected command, got {other:?}"),
@@ -723,7 +759,7 @@ mod codex_review_tests {
         let mut r = reader("#[CSTR]-echo\\n\n-execute5\n");
         match r.next_event() {
             ArgfileEvent::Command(cmd) => {
-                assert_eq!(cmd.args, vec!["-echo\n".to_string()]);
+                assert_eq!(cmd.args, vec![b"-echo\n".to_vec()]);
                 assert_eq!(cmd.execute_id, "5");
             }
             other => panic!("expected command, got {other:?}"),

@@ -1,0 +1,66 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::APE",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::APE"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::APE::Composite": {
+   "Duration": {
+    "PrintConv": "ConvertDuration($val)",
+    "RawConv": "($val[0] && $val[1]) ? (($val[1] - 1) * $val[2] + $val[3]) / $val[0]: undef",
+    "Require": {
+     "0": "APE:SampleRate",
+     "1": "APE:TotalFrames",
+     "2": "APE:BlocksPerFrame",
+     "3": "APE:FinalFrameBlocks"
+    }
+   },
+   "GROUPS": {"2": "Audio"}
+  },
+  "%Image::ExifTool::APE::Main": {
+   "Album": {},
+   "Artist": {},
+   "DURATION": {
+    "Name": "Duration",
+    "PrintConv": "ConvertDuration($val)",
+    "ValueConv": "$val += 4294967296 if $val < 0 and $val >= -2147483648; $val * 1e-7"
+   },
+   "GROUPS": {"2": "Audio"},
+   "Genre": {},
+   "NOTES": "\n        Tags found in Monkey's Audio (APE) information.  Only a few common tags are\n        listed below, but ExifTool will extract any tag found.  ExifTool supports\n        APEv1 and APEv2 tags, as well as ID3 information in APE files, and will also\n        read APE metadata from MP3 and MPC files.\n    ",
+   "Title": {},
+   "Tool Name": {"Name": "ToolName"},
+   "Tool Version": {"Name": "ToolVersion"},
+   "Track": {},
+   "Year": {}
+  },
+  "%Image::ExifTool::APE::NewHeader": {
+   "0": "CompressionLevel",
+   "10": {"Format": "int32u", "Name": "SampleRate"},
+   "2": {"Format": "int32u", "Name": "BlocksPerFrame"},
+   "4": {"Format": "int32u", "Name": "FinalFrameBlocks"},
+   "6": {"Format": "int32u", "Name": "TotalFrames"},
+   "8": "BitsPerSample",
+   "9": "Channels",
+   "FORMAT": "int16u",
+   "GROUPS": {"1": "MAC", "2": "Audio"},
+   "NOTES": "APE MAC audio header for version 3.98 or later.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::APE::OldHeader": {
+   "0": {"Name": "APEVersion", "ValueConv": "$val / 1000"},
+   "1": "CompressionLevel",
+   "10": {"Format": "int32u", "Name": "TotalFrames"},
+   "12": {"Format": "int32u", "Name": "FinalFrameBlocks"},
+   "3": "Channels",
+   "4": {"Format": "int32u", "Name": "SampleRate"},
+   "FORMAT": "int16u",
+   "GROUPS": {"1": "MAC", "2": "Audio"},
+   "NOTES": "APE MAC audio header for version 3.97 or earlier.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::APE::VERSION": "1.07"
+ }
+}

@@ -1,0 +1,527 @@
+# Every regex literal without interpolated variables in the milestone-1
+# tag tables (Exif, GPS, Canon, CanonCustom, MakerNotes, and ExifTool.pm's
+# Composite, Extra, JFIF and JPEG tables) and in the subs the milestone ports,
+# extracted from ExifTool 13.59 on 2026-11-24 by the regex measurement for
+# question 56-13 (it loaded the modules, walked the tables, lexed the subs and
+# cross-checked each pattern against Perl's compiled op tree).
+# Columns: id, op (match/qr/subst/split), flags, hex pattern, hex replacement
+# or -, replacement kind (template/literal/interp/code or -), split limit or -,
+# awk (1 for split ' '), and where the pattern occurs.
+R0023	match		20285c642b285c2e3f5c642a293f2924	-	-	-	0	1:sub:Exif:CalcScaleFactor35efl
+R0024	match		205c2b202e2a3f20285c642b285c2e5c642b293f297828207c2429	-	-	-	0	1:sub:Exif:PrintLensID
+R0025	match		206f7220	-	-	-	0	1:sub:Exif:PrintLensID
+R0026	match		25282d3f295c2e3f285c642a2966	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0027	match		253a3f5b737a5d	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0028	match		2573	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0029	match	g	282528257c5b5e255d2a3f5b64696f757858444f5565456646674763735d2929	-	-	-	0	1:sub:GPS:ToDMS
+R0030	match		28283f3a5b2b2d5d3f29283f3d5c647c5c2e5c64295c642a283f3a5c2e5c642a293f283f3a5b45655d283f3a5b2b2d5d3f5c642b29293f29	-	-	-	0	1:sub:ExifTool:ToFloat
+R0031	match	g	28283f3a5b2b2d5d3f29283f3d5c647c5c2e5c64295c642a283f3a5c2e5c642a293f283f3a5b45655d5b2b2d5d5c642b293f29	-	-	-	0	1:sub:GPS:ToDegrees
+R0032	match		28285c642b2d293f5c642b6d6d29	-	-	-	0	1:sub:Exif:MatchLensModel
+R0033	match		282e2a293a20282e2a29	-	-	-	0	1:sub:Exif:ProcessExif
+R0034	match		282e2a295c2e	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0035	match		282e2a295c5b282e2a295c5d	-	-	-	0	2:sub:Canon:ProcessSerialData ; sub:ExifTool:ProcessBinaryData
+R0036	match	s	282e2a3f2920617420	-	-	-	0	1:sub:ExifTool:CleanWarning
+R0037	match	i	283f3a462f3f7c313a29285c642b285c2e5c642b293f29	-	-	-	0	1:sub:Exif:MatchLensModel
+R0038	match	i	284d696e6f6c74617c536f6e7929	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0039	match		285b2b2d5d3f283f3d5c647c5c2e5c64295c642a285c2e5c642a293f285b45655d285b2b2d5d3f5c642b29293f29	-	-	-	0	1:sub:Exif:CalculateLV
+R0040	match	g	285b5c7838302d5c7866665d29	-	-	-	0	3:sub:ExifTool:IsUTF8 ; sub:XMP:FixUTF8
+R0041	match		285c2e5c642b29	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0042	match	g	285c7866665c7864385c7866667c4d4d5c305c7832617c49495c7832615c3029	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0043	match	gs	2866696c7465723a202e2a3f3b205c6e295c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0044	match	g	2e5c7864385c7866665c786462	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0045	match	s	386462343264363934636363343138373930656466663433396665303236626624	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0046	match		3c28657869663a7c5c3f787061636b657429	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0047	match	s	41585328217c5c2a292e7b387d24	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0048	match		436f6e766572744461746554696d65	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0049	match		454f5320343044	-	-	-	0	1:sub:MakerNotes:LocateIFD
+R0050	match		4e45587c494c4345	-	-	-	0	1:sub:Exif:PrintLensID
+R0051	match		524157	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0052	match	i	536f6e79	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0053	match		5b3a2e2f5c5c5d24	-	-	-	0	1:sub:ExifTool:WindowsLongPath
+R0054	match		5b5c7838302d5c7866665d	-	-	-	0	3:sub:ExifTool:ConvertDateTime ; sub:ExifTool:Decode ; sub:ExifTool:EncodeFileName
+R0055	match	i	5b5e412d5a5d2853286f757468293f7c5728657374293f295c732a24	-	-	-	0	1:sub:GPS:ToDegrees
+R0056	match		5b5e412d5a612d7a302d395d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0057	match		5b5e5c305d	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0058	match		5b5e5c645d	-	-	-	0	1:sub:ExifTool:GetGroup
+R0059	match		5b5e5c7830395c7830615c7830645c7832302d5c7837655c7838302d5c7866375d	-	-	-	0	1:sub:script:ConvertBinary
+R0060	match		5b612d7a412d5a302d395d	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0061	match		5b612d7a5d	-	-	-	0	1:sub:ExifTool:Init
+R0062	match		5c24	-	-	-	0	1:sub:ExifTool:ProcessBinaryData
+R0063	match		5c242876616c50747c666f726d61747c636f756e74295c62	-	-	-	0	1:sub:ExifTool:GetTagInfo
+R0064	match		5c2473746172745c62	-	-	-	0	1:sub:MakerNotes:LocateIFD
+R0065	match		5c28285c642b295c2924	-	-	-	0	1:sub:ExifTool:GetGroup
+R0066	match		5c2e	-	-	-	0	1:sub:ExifTool:ProcessBinaryData
+R0067	match	g	5c30	-	-	-	0	1:sub:ExifTool:ProcessBinaryData
+R0068	match		5c305c30285144494f42537c534546542924	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0069	match		5c307b367d2f4e494b4f4e2041505024	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0070	match	gs	5c47282e2e292a3f5c305c30	-	-	-	0	1:sub:ExifTool:ProcessBinaryData
+R0071	match		5c622846565c627c4f505455524129	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0072	match	i	5c622846696c655c642b293a	-	-	-	0	1:sub:ExifTool:BuildCompositeTags
+R0073	match		5c6228696e667c756e646566295c62	-	-	-	0	1:sub:GPS:ToDegrees
+R0074	match		5c624436305c62	-	-	-	0	1:sub:CanonCustom:ProcessCanonCustom
+R0075	match		5c6e24	-	-	-	0	1:sub:ExifTool:VPrint
+R0076	match		5c7861315c7862325c7863335c78643424	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0077	match	g	5c7866665c7864385c7866662e	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0078	match		5c7866667b347d5c7831625c2a39485766755c7838345c7839335c7861325c78623124	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0079	match		5c7c24	-	-	-	0	3:sub:ExifTool:ExtractInfo ; sub:ExifTool:Open
+R0080	match	i	5e282e2a283f3a4e283f3a6f727468293f7c53283f3a6f757468293f29292c5c732a282e2a283f3a45283f3a617374293f7c57283f3a657374293f292924	-	-	-	0	1:sub:GPS:ToDegrees
+R0081	match		5e282e2a293a282e2b29	-	-	-	0	2:sub:ExifTool:BuildCompositeTags ; sub:ExifTool:GetValue
+R0082	match		5e282e2a3f29285c642b2924	-	-	-	0	1:sub:Exif:ProcessExif
+R0083	match	is	5e282e7b302c347d29457869665c302e	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0084	match	s	5e282e7b33327d293f2e7b33327d5c7832635c7830315c7832305c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0085	match		5e28317c357c377c397c31357c34357c35332924	-	-	-	0	1:sub:Canon:ValidateAFInfo
+R0086	match		5e284153434949293f285c307c5b5c30205d2b2429	-	-	-	0	1:sub:Exif:ConvertExifText
+R0087	match		5e2841534349497c554e49434f44457c4a4953293f5c302a205c302a24	-	-	-	0	1:sub:Exif:ConvertExifText
+R0088	match		5e28415649317c4f63616429	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0089	match		5e2842696e61727920646174617c5c7866665c7864385c78666629	-	-	-	0	2:sub:Exif:ExtractImage ; sub:ExifTool:ValidateImage
+R0090	match		5e2843323530304c7c432d315a3f7c432d353030305a7c582d327c43373230555a7c43373235555a7c433135307c43325a7c452d31307c452d32307c466572726172694d4f44454c323030337c753230447c75313044295c62	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0091	match		5e2843525c7830325c307c5c7862615c7862305c7861635c7862627c457869664d65746129	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0092	match		5e28444e477c4750522924	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0093	match		5e2844534c522d2e2a7c534c542d412833337c33357c353556297c4e45582d28337c357c43337c5647313045292924	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0094	match		5e28457869664946447c4750532924	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0095	match	i	5e2847656e6572616c20496d6167696e6720436f2e7c474544534320494d4147494e4720434f52502e29	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0096	match		5e28494644307c5375624946442924	-	-	-	0	1:sub:Exif:ProcessExif
+R0097	match		5e2849495c7832615c307c4d4d5c305c78326129	-	-	-	0	2:sub:MakerNotes:FixBase ; sub:MakerNotes:ProcessCanon
+R0098	match	s	5e2849497c4d4d292e7b347d484541504a50474d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0099	match		5e284a4953295b5c30205d7b357d24	-	-	-	0	1:sub:Exif:ConvertExifText
+R0100	match	s	5e284a502e2e29	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0101	match		5e284a5045472d415050312d494644307c544946462d494644307c5053442d45584946496e666f2d494644302924	-	-	-	0	1:sub:Exif:ProcessExif
+R0102	match		5e284a5045477c4a50322924	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0103	match		5e284a5045477c544946467c5053442924	-	-	-	0	1:sub:Exif:ProcessExif
+R0104	match		5e284d6574617c4d4554417c45786966295c305c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0105	match		5e2850454e544158207c5249434f48295c302849497c4d4d29	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0106	match		5e2850616e61736f6e69637c4a5643295c62	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0107	match		5e2852387c52397c4d38295c62	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0108	match		5e285241577c5257327c52574c7c544946462924	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0109	match		5e28554e49434f4445295b5c30205d24	-	-	-	0	1:sub:Exif:ConvertExifText
+R0110	match		5e285b412d5a5d2b295c642b24	-	-	-	0	1:sub:ExifTool:JpegMarkerName
+R0111	match		5e285b5c7832302d5c7837655d7b312c32307d295c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0112	match		5e285c532b29	-	-	-	0	1:sub:ExifTool:GetTagName
+R0113	match		5e285c642b2920285c642b29	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0114	match		5e285c642b29283f3a20283f3a746f20293f285c642b29293f24	-	-	-	0	1:sub:Exif:PrintLensID
+R0115	match		5e28687474707c584d505c3029	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0116	match		5e28737472696e677c756e6465667c62696e61727929	-	-	-	0	1:sub:Exif:ProcessExif
+R0117	match	i	5e28747275657c66616c73652924	-	-	-	0	1:sub:script:EscapeJSON
+R0118	match		5e28756e6465667c737472696e677c62696e6172792924	-	-	-	0	2:sub:Exif:ProcessExif
+R0119	match		5e287c515647415c307c42475448295c7866665c7864385c7866665b5c7864625c7865305c7865315d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0120	match	i	5e2d3f285c647c5b312d395d5c647b312c31347d29285c2e5c647b312c31367d293f28655b2d2b5d3f5c647b312c337d293f24	-	-	-	0	1:sub:script:EscapeJSON
+R0121	match	s	5e2e2a5c2e285b5e2e5d2b2924	-	-	-	0	1:sub:ExifTool:GetFileExtension
+R0122	match	s	5e2e2e2e2e494a5045475c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0123	match		5e2e5c7864385c7866665b5c7863345c7864625c7865302d5c7865665d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0124	match	s	5e2e7b33327d5c7861615c7835355c7833385c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0125	match	s	5e2e7b347d66747970	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0126	match		5e3a	-	-	-	0	1:sub:ExifTool:GetGroup
+R0127	match		5e4150505c642b24	-	-	-	0	1:sub:ExifTool:ProcessDirectory
+R0128	match	s	5e41524f545c305c302e7b347d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0129	match		5e41646f6265	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0130	match		5e41646f62655f434d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0131	match	i	5e426967	-	-	-	0	3:sub:Exif:ProcessExif ; sub:ExifTool:SetByteOrder ; sub:MakerNotes:LocateIFD
+R0132	match		5e42696e6172792064617461205c642b20627974657324	-	-	-	0	1:sub:script:ConvertBinary
+R0133	match		5e43414e4f4e204f5054494f4e414c20444154415c30	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0134	match		5e4352	-	-	-	0	1:sub:ExifTool:DoProcessTIFF
+R0135	match		5e444a492d4442475c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0136	match	s	5e445441545c305c302e5c7b	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0137	match		5e4475636b79	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0138	match		5e452d28317c3330307c333330295c62	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0139	match		5e455050494d5c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0140	match		5e457869665c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0141	match		5e464c49525c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0142	match		5e465058525c30	-	-	-	0	4:sub:ExifTool:ProcessJPEG
+R0143	match		5e476f50726f5c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0144	match		5e4844525f524920	-	-	-	0	2:sub:ExifTool:ProcessJPEG
+R0145	match		5e4855415745495c305c302849497c4d4d29	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0146	match		5e4943435f50524f46494c455c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0147	match		5e494c4345	-	-	-	0	1:sub:Exif:ProcessExif
+R0148	match		5e4a4649465c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0149	match		5e4a4658585c30285c7831307c5c7831317c5c78313329	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0150	match	i	5e4b6f6e696361204d696e6f6c7461	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0151	match	i	5e4c6974746c65	-	-	-	0	3:sub:Exif:ProcessExif ; sub:ExifTool:SetByteOrder ; sub:MakerNotes:LocateIFD
+R0152	match		5e4d4945285c642a292d282e2b3f29285c642a2924	-	-	-	0	1:sub:ExifTool:GetGroup
+R0153	match		5e4d50465c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0154	match		5e4d616b65724e6f7465	-	-	-	0	1:sub:Exif:ProcessExif
+R0155	match		5e4d65646961204a756b65626f785c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0156	match		5e4d696e6f6c7461	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0157	match		5e4e4954465c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0158	match		5e4f4c594d505553	-	-	-	0	2:sub:MakerNotes:GetMakerNoteOffset
+R0159	match		5e504152524f545c302849495c7832615c307c4d4d5c305c78326129	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0160	match		5e515643495c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0161	match		5e515c732a285c642b29	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0162	match		5e5175616c636f6d6d204475616c2043616d6572612041747472696275746573	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0163	match		5e524d4554415c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0164	match		5e5343414c41444f5c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0165	match		5e5345414c5c30	-	-	-	0	2:sub:ExifTool:ProcessJPEG
+R0166	match	i	5e534841283235367c3531322924	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0167	match		5e53504946465c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0168	match		5e536f6e7920	-	-	-	0	1:sub:Exif:PrintLensID
+R0169	match		5e5374696d5c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0170	match		5e54414d524f4e2e2a2d5c642b6d6d	-	-	-	0	1:sub:Exif:PrintLensID
+R0171	match		5e544448445c7830315c305c305c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0172	match		5e544f5348494241	-	-	-	0	1:sub:MakerNotes:GetMakerNoteOffset
+R0173	match		5e554e49434f44455c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0174	match		5e5b2b2d5d3f283f3d5c647c2c5c64295c642a282c5c642a293f285b45655d285b2b2d5d3f5c642b29293f24	-	-	-	0	1:sub:ExifTool:IsFloat
+R0175	match		5e5b2b2d5d3f283f3d5c647c5c2e5c64295c642a285c2e5c642a293f285b45655d285b2b2d5d3f5c642b29293f24	-	-	-	0	1:sub:ExifTool:IsFloat
+R0176	match		5e5b2b2d5d3f5c642b24	-	-	-	0	1:sub:ExifTool:IsInt
+R0177	match		5e5b2d2b5d5c647b327d3a5c647b327d24	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0178	match		5e5b2d302d395d	-	-	-	0	2:sub:ExifTool:HandleTag ; sub:ExifTool:MakeTagName
+R0179	match		5e5b302d365d2b24	-	-	-	0	1:sub:Exif:DecodeCFAPattern
+R0180	match	i	5e5b412d5a5d	-	-	-	0	1:sub:ExifTool:AddTagToTable
+R0181	match		5e5c2b282e2a29	-	-	-	0	1:sub:ExifTool:GetGroup
+R0182	match		5e5c5c5c5c	-	-	-	0	1:sub:ExifTool:WindowsLongPath
+R0183	match		5e5c5c5c5c5c3f5c5c	-	-	-	0	1:sub:ExifTool:WindowsLongPath
+R0184	match		5e5c642b5c2e5c642b24	-	-	-	0	1:sub:script:FormatJSON
+R0185	match		5e5c772b20285b412d5a5d7b337d2920436f6d7072657373656424	-	-	-	0	1:sub:Exif:IdentifyRawFile
+R0186	match		5e5c7831615175616c636f6d6d2043616d6572612041747472696275746573	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0187	match		5e5c7861615c7835355c7831325c783036	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0188	match		5e5c7866665b5c7864385c7834665c7830315d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0189	match		5e5c7866665b5c7865302d5c7865665d	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0190	match		5e5c7866665c7864385c786666	-	-	-	0	1:sub:Exif:ExtractImage
+R0191	match		5e5c7866665c7864385c7866665c786462	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0192	match	s	5e5c7866667b347d2e5c305c30	-	-	-	0	1:sub:Canon:ReadODD
+R0193	match		5e5f4a50534a50535f	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0194	match		5e66696c7465723a	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0195	match		5e6d646974656d	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0196	match		5e7373756e6971756569645c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0197	match		5e75726e3a	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0198	match		5e7661725f	-	-	-	0	1:sub:ExifTool:ProcessBinaryData
+R0199	match		5e7861747472	-	-	-	0	1:sub:ExifTool:ExtractInfo
+R0200	match		636269706362626c24	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0201	match	i	64617465	-	-	-	0	1:sub:ExifTool:ConvertDateTime
+R0202	match	s	6a7872732e2e2e5c3024	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0203	match		6d6d	-	-	-	0	1:sub:Exif:PrintLensID
+R0204	match	g	7e5c30	-	-	-	0	1:sub:ExifTool:ProcessJPEG
+R0205	match	s	7e5c305c7830345c307a6d69657e5c305c305c7830362e7b347d5b5c7831305c7831385d5c78303424	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0206	match	s	7e5c305c7830345c307a6d69657e5c305c305c7830612e7b387d5b5c7831305c7831385d5c78303824	-	-	-	0	1:sub:ExifTool:IdentifyTrailer
+R0207	split			-	-	-	0	2:sub:Canon:PrintAFPoints1D
+R0208	split		2c20	-	-	-	0	1:sub:ExifTool:GetValue
+R0209	split		3a	-	-	-	0	1:sub:ExifTool:GroupMatches
+R0210	split		5c30	-	-	$n+1	0	1:sub:Exif:PrintSFR
+R0211	subst		202024		template	-	0	1:sub:ExifTool:ProcessJPEG
+R0212	subst	i	202830785b5c64612d665d2b2924		template	-	0	1:sub:ExifTool:MakeDescription
+R0213	subst		202e2a		template	-	0	1:sub:Exif:PrintLensID
+R0214	subst		205c28282e2a295c2924		template	-	0	1:sub:ExifTool:GetFileType
+R0215	subst		206f72202e2a		template	-	0	1:sub:Exif:PrintLensID
+R0216	subst	s	206f72202e2a		template	-	0	1:sub:Exif:PrintLensID
+R0217	subst	g	252d	246d696e757325	interp	-	0	1:sub:GPS:ToDMS
+R0218	subst	g	255c2b	247369676e25	interp	-	0	1:sub:GPS:ToDMS
+R0219	subst	g	255c2b	25	template	-	0	1:sub:GPS:ToDMS
+R0220	subst		2773		template	-	0	1:sub:Exif:ProcessExif
+R0221	subst		28207c2429	20235b2467385d	interp	-	0	1:sub:ExifTool:CopyAltInfo
+R0222	subst		282e2a292f		template	-	0	1:sub:ExifTool:SplitFileName
+R0223	subst		2849495c7832615c307c4d4d5c305c783261295c307b342c31307d24		template	-	0	1:sub:Canon:ProcessCMT3
+R0224	subst	gs	285b225c745c6e5c725c5c5d29	5c5c246a736f6e436861727b24317d	interp	-	0	1:sub:script:EscapeJSON
+R0225	subst		285b2d2b5d5c647b327d3a5c647b327d7c5a2924		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0226	subst	g	285b412d5a5d2920285b412d5a5d5b20412d5a5d29	247b317d5f2432	template	-	0	1:sub:ExifTool:HandleTag
+R0227	subst	g	285b412d5a5d29285b412d5a5d5b612d7a5d29	2431202432	template	-	0	1:sub:ExifTool:MakeDescription
+R0228	subst	egs	285b5c302d5c7831665c7837665d29	737072696e746628225c5c75252e3458222c6f726420243129	code	-	0	1:sub:script:EscapeJSON
+R0229	subst	egs	285b5c302d5c7831665c7837665d29	737072696e746628225c5c78252e3258222c6f726420243129	code	-	0	1:sub:script:EscapeJSON
+R0230	subst	eg	285b5e2d5f412d5a612d7a302d395d29	737072696e74662827252e3278272c6f726420243129	code	-	0	2:sub:ExifTool:GetGroup ; sub:ExifTool:IsSameID
+R0231	subst	g	285b5e412d5a612d7a5d29285b612d7a5d29	24315c752432	interp	-	0	1:sub:ExifTool:HandleTag
+R0232	subst	g	285b612d7a5d29285b412d5a5c645d29	2431202432	template	-	0	1:sub:ExifTool:MakeDescription
+R0233	subst	g	285c6429285b412d5a5d5c5329	2431202432	template	-	0	1:sub:ExifTool:MakeDescription
+R0234	subst		285c642b2924		template	-	0	1:sub:Exif:ProcessExif
+R0235	subst		285c647b347d295b5e5c645d2a285c647b327d295b5e5c645d2a285c647b327d2924	24313a24323a2433	template	-	0	1:sub:Exif:ExifDate
+R0236	subst	g	285e7c5b5e255d2928282525292a29252d3f5c2e3f5c642a66	243124322466726163	interp	-	0	1:sub:ExifTool:ConvertDateTime
+R0237	subst	g	285e7c5b5e255d2928282525292a29253a7a	2431243224747a	interp	-	0	1:sub:ExifTool:ConvertDateTime
+R0238	subst	g	285e7c5b5e255d2928282525292a292573	243124322473	interp	-	0	1:sub:ExifTool:ConvertDateTime
+R0239	subst	g	285e7c5b5e255d2928282525292a29257a	2431243224747a	interp	-	0	1:sub:ExifTool:ConvertDateTime
+R0240	subst		285f6f726967696e616c7c5f65786966746f6f6c5f746d707c3a5a6f6e655c2e4964656e7469666965722924		template	-	0	1:sub:ExifTool:WindowsLongPath
+R0241	subst		2d2e2a		template	-	0	1:sub:ExifTool:IsSameID
+R0242	subst		2d5c642b24		template	-	0	1:sub:ExifTool:AddCompositeTags
+R0243	subst		2e2a3a		template	-	0	2:sub:ExifTool:BuildCompositeTags
+R0244	subst		2e2a3a3a		template	-	0	1:sub:ExifTool:AddCompositeTags
+R0245	subst		2e2e24		template	-	0	2:sub:Exif:ProcessExif
+R0246	subst		3a		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0247	subst		3a24		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0248	subst		3a285c647b327d5c2e5c642b2924		template	-	0	1:sub:GPS:PrintTimeStamp
+R0249	subst		3b2e2a		template	-	0	1:sub:Exif:PrintLensID
+R0250	subst		43616e6f6e437573746f6d2046756e6374696f6e73	43616e6f6e20437573746f6d2046756e6374696f6e7320	template	-	0	1:sub:CanonCustom:ProcessCanonCustom2
+R0251	subst	gs	5c24	5c5c5c24	template	-	0	1:sub:script:EscapeJSON
+R0252	subst		5c2e3024		template	-	0	1:sub:Exif:PrintExposureTime
+R0253	subst		5c2e3f302b24		template	-	0	1:sub:GPS:ConvertTimeStamp
+R0254	subst		5c3024		template	-	0	1:sub:Exif:ExifDate
+R0255	subst	s	5c302e2a		template	-	0	3:sub:Exif:ConvertExifText ; sub:ExifTool:ProcessBinaryData ; sub:ExifTool:ReadValue
+R0256	subst		5c62284d61696e7c446f63285c642b29293a		template	-	0	1:sub:ExifTool:BuildCompositeTags
+R0257	subst		5c642a24	246469724e756d	interp	-	0	1:sub:Exif:ProcessExif
+R0258	subst	s	5c732b24		template	-	0	1:sub:ExifTool:CleanWarning
+R0259	subst		5c7c2024	2020	template	-	0	1:sub:MakerNotes:ProcessUnknown
+R0260	subst	i	5e28285c643f5b412d5a5d5b2d5c775d2a5c773a292a29285b412d5a5d5b2d5c775d2a5c7729285b2d2b5d29		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0261	subst		5e282e2a293a		template	-	0	1:sub:ExifTool:BuildCompositeTags
+R0262	subst		5e285b2d2b5d29		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0263	subst		5e285b5c73265d29	2e5c2f2431	template	-	0	1:sub:ExifTool:Open
+R0264	subst		5e285c6429		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0265	subst	i	5e285c642a292869642d293f		template	-	0	1:sub:ExifTool:GroupMatches
+R0266	subst	s	5e2e285c7864385c7866665c78646229	5c7866662431	template	-	0	1:sub:ExifTool:ValidateImage
+R0267	subst	s	5e2e2a3f22282e2a3f29222e2a	2431	template	-	0	1:sub:ExifTool:ExtractInfo
+R0268	subst		5e3078302a		template	-	0	1:sub:ExifTool:IsSameID
+R0269	subst		5e5c2e		template	-	0	1:sub:ExifTool:ConvertDateTime
+R0270	subst		5e7661725f		template	-	0	1:sub:ExifTool:ProcessBinaryData
+R0279	match		20	-	-	-	0	3:table:Image::ExifTool::Exif::Composite{DateTimeOriginal}.ValueConv ; table:Image::ExifTool::Composite{Exif-DateTimeOriginal}.ValueConv ; sub:ExifTool:GetValue
+R0280	match	i	2830785b302d39612d665d2b29	-	-	-	0	1:table:Image::ExifTool::Canon::ContrastInfo{4}.PrintConv.OTHER (anon sub, deparsed)
+R0281	match		28363530447c524542454c205434697c4b69737320583669295c62	-	-	-	0	3:table:Image::ExifTool::Canon::CameraInfo650D{539}.Condition ; table:Image::ExifTool::Canon::CameraInfo650D{624}.Condition ; table:Image::ExifTool::Canon::CameraInfo650D{636}.Condition
+R0282	match		28373030447c524542454c205435697c4b69737320583769295c62	-	-	-	0	3:table:Image::ExifTool::Canon::CameraInfo650D{544}.Condition ; table:Image::ExifTool::Canon::CameraInfo650D{628}.Condition ; table:Image::ExifTool::Canon::CameraInfo650D{640}.Condition
+R0283	match		28454f537c506f77657253686f747c495855537c49585929	-	-	-	0	1:table:Image::ExifTool::Canon::ShotInfo{5}.RawConv
+R0284	match	i	284b6f64616b7c50697850726f29	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[34].Condition ; table:Image::ExifTool::Exif::Main{37500}[35].Condition
+R0285	match		28506f77657253686f747c495855537c49585929	-	-	-	0	2:table:Image::ExifTool::Canon::ShotInfo{33}.RawConv ; sub:MakerNotes:GetMakerNoteOffset
+R0286	match	g	28597c43627c43727c527c477c4229	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37121}.PrintConv.OTHER (anon sub, deparsed)
+R0287	match		285b2d2b5d3f295c642b	-	-	-	0	4:table:Image::ExifTool::GPS::Main{1}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::GPS::Main{19}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::GPS::Main{21}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::GPS::Main{3}.PrintConv.OTHER (anon sub, deparsed)
+R0288	match		285c642b29	-	-	-	0	2:table:Image::ExifTool::Canon::ContrastInfo{4}.PrintConv.OTHER (anon sub, deparsed) ; sub:ExifTool:CopyAltInfo
+R0289	match	i	285e7c5b5e412d5a5d29285b45575d29286173747c657374293f5c62	-	-	-	0	2:table:Image::ExifTool::GPS::Main{21}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::GPS::Main{3}.PrintConv.OTHER (anon sub, deparsed)
+R0290	match	i	285e7c5b5e412d5a5d29285b4e535d29286f7274687c6f757468293f5c62	-	-	-	0	2:table:Image::ExifTool::GPS::Main{1}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::GPS::Main{19}.PrintConv.OTHER (anon sub, deparsed)
+R0291	match		286d6d7c5c642f4629	-	-	-	0	8:table:Image::ExifTool::Exif::Composite{LensID}.RawConv ; table:Image::ExifTool::Exif::Composite{LensID-2}.RawConv ; table:Image::ExifTool::Exif::Composite{LensID-2}.ValueConv ; table:Image::ExifTool::Composite{Exif-LensID}.RawConv ; table:Image::ExifTool::Composite{Exif-LensID-2}.RawConv
+R0292	match		354420	-	-	-	0	1:table:Image::ExifTool::Canon::AFConfig{10}.Condition
+R0293	match		435828343230307c343233307c343330307c343331307c363230307c3632333029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[25].Condition
+R0294	match		445833323135	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[26].Condition
+R0295	match		445833373030	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[27].Condition
+R0296	match		454f53	-	-	-	0	7:table:Image::ExifTool::Canon::AFInfo{11}[0].Condition ; table:Image::ExifTool::Canon::AFInfo{11}[1].Condition ; table:Image::ExifTool::Canon::AFInfo2{13}[0].Condition ; table:Image::ExifTool::Canon::AFInfo2{14}.Condition ; table:Image::ExifTool::Canon::FocalLength{2}[0].Condition
+R0297	match		454f5320313044	-	-	-	0	1:table:Image::ExifTool::Canon::Main{15}[2].Condition
+R0298	match		454f5320323044	-	-	-	0	1:table:Image::ExifTool::Canon::Main{15}[3].Condition
+R0299	match		454f5320333044	-	-	-	0	1:table:Image::ExifTool::Canon::Main{15}[4].Condition
+R0300	match		454f532034304424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[11].Condition
+R0301	match		454f532035304424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[12].Condition
+R0302	match		454f53203544	-	-	-	0	2:table:Image::ExifTool::Canon::Main{15}[1].Condition ; table:Image::ExifTool::Canon::Main{150}[0].Condition
+R0303	match		454f53203544204d61726b20494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[7].Condition
+R0304	match		454f53203544204d61726b2049494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[8].Condition
+R0305	match		454f5320354424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[6].Condition
+R0306	match		454f532036304424	-	-	-	0	8:table:Image::ExifTool::Canon::CameraInfo60D{125}.Condition ; table:Image::ExifTool::Canon::CameraInfo60D{473}.Condition ; table:Image::ExifTool::Canon::CameraInfo60D{485}.Condition ; table:Image::ExifTool::Canon::CameraInfo60D{54}.Condition ; table:Image::ExifTool::Canon::CameraInfo60D{801}.Condition
+R0307	match		454f5320364424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[9].Condition
+R0308	match		454f532037304424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[14].Condition
+R0309	match		454f5320374424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[10].Condition
+R0310	match		454f532038304424	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[15].Condition
+R0311	match		454f53204433305c62	-	-	-	0	2:table:Image::ExifTool::Canon::Main{12}[0].Condition ; table:Image::ExifTool::Canon::Main{15}[7].Condition
+R0312	match		454f53204436305c62	-	-	-	0	2:table:Image::ExifTool::Canon::ColorBalance{29}[0].Condition ; table:Image::ExifTool::Canon::Main{15}[8].Condition
+R0313	match		454f5320525c64	-	-	-	0	1:table:Image::ExifTool::Canon::AFConfig{7}[0].Condition
+R0314	match		454f532d3144	-	-	-	0	3:table:Image::ExifTool::Canon::ColorInfo{1}.Condition ; table:Image::ExifTool::Canon::Main{12}[1].Condition ; table:Image::ExifTool::Canon::Main{15}[0].Condition
+R0315	match		454f532d3144205824	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[5].Condition
+R0316	match		454f532d314420587c454f532052	-	-	-	0	2:table:Image::ExifTool::Canon::AFConfig{18}.Condition ; table:Image::ExifTool::Canon::AFConfig{19}.Condition
+R0317	match		454f532d3144533f24	-	-	-	0	1:table:Image::ExifTool::Canon::ShotInfo{12}.Condition
+R0318	match	i	4b6f64616b	-	-	-	0	6:table:Image::ExifTool::Exif::Main{37500}[28].Condition ; table:Image::ExifTool::Exif::Main{37500}[29].Condition ; table:Image::ExifTool::Exif::Main{37500}[30].Condition ; table:Image::ExifTool::Exif::Main{37500}[31].Condition ; table:Image::ExifTool::Exif::Main{37500}[33].Condition
+R0319	match		536561	-	-	-	0	2:table:Image::ExifTool::GPS::Composite{GPSAltitude}.PrintConv ; table:Image::ExifTool::Composite{GPS-GPSAltitude}.PrintConv
+R0320	match		5b2d2b5d	-	-	-	0	6:table:Image::ExifTool::Exif::Composite{SubSecCreateDate}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecDateTimeOriginal}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecModifyDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecCreateDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecDateTimeOriginal}.RawConv
+R0321	match	i	5b612d665d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{51043}.PrintConv
+R0322	match		5c622828333030447c333530447c3430304429204449474954414c7c524542454c28205854693f293f7c4b697373204469676974616c28205b4e585d293f2924	-	-	-	0	2:table:Image::ExifTool::Canon::FocalLength{2}[0].Condition ; table:Image::ExifTool::Canon::FocalLength{3}[0].Condition
+R0323	match		5c622831303030447c524542454c2058537c4b6973732046295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[24].Condition
+R0324	match		5c622831303030447c58537c4b6973732046295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1796}[4].Condition
+R0325	match		5c622831303030447c58537c4b69737320467c353030447c5431697c4b6973732058337c353530447c5432697c4b697373205834295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1793}[0].Condition
+R0326	match		5c622831313030447c524542454c2054337c4b69737320583530295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[25].Condition
+R0327	match		5c622831313030447c54337c4b69737320583530295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1796}[3].Condition
+R0328	match		5c622831323030447c524542454c2054357c4b69737320583730295c62	-	-	-	0	3:table:Image::ExifTool::Canon::CameraInfo60D{58}.Condition ; table:Image::ExifTool::Canon::CameraInfo60D{761}.Condition ; table:Image::ExifTool::Canon::Main{13}[26].Condition
+R0329	match		5c62283144204d61726b2049567c3644295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1294}[0].Condition
+R0330	match		5c62283144533f7c35447c4433307c4436307c3130447c3230447c3330447c4b3233362924	-	-	-	0	2:table:Image::ExifTool::Canon::FocalLength{2}[0].Condition ; table:Image::ExifTool::Canon::FocalLength{3}[0].Condition
+R0331	match		5c622831447c354429	-	-	-	0	1:table:Image::ExifTool::Canon::ModifiedInfo{2}.Condition
+R0332	match		5c62283230447c333530447c524542454c2058547c4b697373204469676974616c204e295c62	-	-	-	0	4:table:Image::ExifTool::Canon::FileInfo{1}[0].Condition ; table:Image::ExifTool::Canon::Processing{2}.Condition ; table:Image::ExifTool::Canon::ShotInfo{22}[0].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0333	match		5c62283330447c343030447c524542454c205854697c4b697373204469676974616c20587c4b323336295c62	-	-	-	0	1:table:Image::ExifTool::Canon::FileInfo{1}[1].Condition
+R0334	match		5c6228333530447c524542454c2058547c4b697373204469676974616c204e295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{15}[5].Condition
+R0335	match		5c6228343030447c524542454c205854697c4b697373204469676974616c20587c4b323336295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{15}[6].Condition
+R0336	match		5c62283430447c314473204d61726b20494949295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{271}[0].Condition
+R0337	match		5c62283430447c343530447c524542454c205853697c4b697373205832295c62	-	-	-	0	1:table:Image::ExifTool::Canon::FileInfo{16}.Condition
+R0338	match		5c62283430447c3530447c3544204d61726b204949295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1796}[0].Condition
+R0339	match		5c62283430447c3530447c363044295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{2059}[0].Condition
+R0340	match		5c6228343530447c524542454c205853697c4b697373205832295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[16].Condition
+R0341	match		5c6228343530447c5853697c4b6973732058327c31303030447c58537c4b6973732046295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{271}[2].Condition
+R0342	match		5c6228343530447c5853697c4b6973732058327c353530447c5432697c4b6973732058347c363030447c5433697c4b697373205835295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1796}[2].Condition
+R0343	match		5c6228353030447c524542454c205431697c4b697373205833295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[17].Condition
+R0344	match		5c6228353030447c5431697c4b697373205833295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1796}[5].Condition
+R0345	match		5c62283530447c3544204d61726b2049497c353030447c5431697c4b6973732058337c3144204d61726b204956295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{516}[0].Condition
+R0346	match		5c62283530447c3630447c3544204d61726b2049497c37447c353030447c5431697c4b6973732058337c353530447c5432697c4b697373205834295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{514}[0].Condition
+R0347	match		5c62283530447c3630447c3744295c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{271}[1].Condition
+R0348	match		5c6228353530447c524542454c205432697c4b697373205834295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[18].Condition
+R0349	match		5c6228363030447c524542454c205433697c4b697373205835295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[19].Condition
+R0350	match		5c6228363030447c5433697c4b6973732058357c31313030447c54337c4b69737320583530295c62	-	-	-	0	2:table:Image::ExifTool::CanonCustom::Functions2{1793}[0].Condition ; table:Image::ExifTool::CanonCustom::Functions2{514}[0].Condition
+R0351	match		5c6228363530447c524542454c205434697c4b69737320583669295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[20].Condition
+R0352	match		5c6228373030447c524542454c205435697c4b69737320583769295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[21].Condition
+R0353	match		5c6228373530447c526562656c205436697c4b69737320583869295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[22].Condition
+R0354	match		5c6228373630447c526562656c205436737c3830303044295c62	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[23].Condition
+R0355	match		5c62284b282d5b35376d72785d7c2831307c32307c3130307c3131307c32303029447c32303030297c47582831307c323029295c62	-	-	-	0	1:table:Image::ExifTool::Exif::Main{50740}[2].Condition
+R0356	match		5c623144	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{259}[0].Condition
+R0357	match		5c623144204d61726b2049494924	-	-	-	0	1:table:Image::ExifTool::Canon::CameraInfo1DmkIII{1114}.Condition
+R0358	match		5c623144204d61726b20495624	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[4].Condition
+R0359	match		5c623144204d61726b2049565c62	-	-	-	0	2:table:Image::ExifTool::CanonCustom::Functions2{1289}[0].Condition ; table:Image::ExifTool::CanonCustom::Functions2{1290}[0].Condition
+R0360	match		5c62314420585c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{2059}[4].Condition
+R0361	match		5c62314424	-	-	-	0	5:table:Image::ExifTool::Canon::CameraInfo1D{65}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{66}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{68}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{72}[0].Condition ; table:Image::ExifTool::Canon::CameraInfo1D{75}.Condition
+R0362	match		5c6231445324	-	-	-	0	5:table:Image::ExifTool::Canon::CameraInfo1D{71}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{72}[1].Condition ; table:Image::ExifTool::Canon::CameraInfo1D{74}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{78}.Condition ; table:Image::ExifTool::Canon::CameraInfo1D{81}.Condition
+R0363	match		5c623144533f24	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[0].Condition
+R0364	match		5c6231445c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1292}[0].Condition
+R0365	match		5c62314473204d61726b204949495c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1288}[1].Condition
+R0366	match		5c623144733f204d61726b204949204e24	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[2].Condition
+R0367	match		5c623144733f204d61726b20494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[1].Condition
+R0368	match		5c623144733f204d61726b2049494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[3].Condition
+R0369	match		5c623144733f204d61726b204949495c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1033}[0].Condition
+R0370	match		5c623144733f204d61726b2049495c62	-	-	-	0	1:table:Image::ExifTool::Canon::FileInfo{1}[3].Condition
+R0371	match		5c623144733f5c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{257}[0].Condition
+R0372	match		5c623430445c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1297}[0].Condition
+R0373	match		5c623544204d61726b2049495c62	-	-	-	0	2:table:Image::ExifTool::CanonCustom::Functions2{1288}[0].Condition ; table:Image::ExifTool::CanonCustom::Functions2{2059}[1].Condition
+R0374	match		5c623630445c62	-	-	-	0	3:table:Image::ExifTool::CanonCustom::Functions2{1295}[0].Condition ; table:Image::ExifTool::CanonCustom::Functions2{1793}[2].Condition ; table:Image::ExifTool::CanonCustom::Functions2{1796}[1].Condition
+R0375	match		5c6236445c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{2059}[2].Condition
+R0376	match		5c623744204d61726b2049495c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{2059}[3].Condition
+R0377	match		5c6237445c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{1296}[0].Condition
+R0378	match		5c623930445c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{262}[0].Condition
+R0379	match		5c62454f53202852366d327c52387c5235302924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[28].Condition
+R0380	match		5c62454f53205236204d61726b2049494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[29].Condition
+R0381	match		5c62454f5320525b35365d24	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[27].Condition
+R0382	match		5c62454f532d3144204d61726b2049565c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{271}[4].Condition
+R0383	match		5c62454f532d3144733f204d61726b204949495c62	-	-	-	0	1:table:Image::ExifTool::CanonCustom::Functions2{271}[3].Condition
+R0384	match		5c6247352058204d61726b20494924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[30].Condition
+R0385	match	g	5c642b	-	-	-	0	4:table:Image::ExifTool::Exif::Composite{Megapixels}.ValueConv ; table:Image::ExifTool::Composite{Exif-Megapixels}.ValueConv ; sub:ExifTool:ConvertDateTime ; sub:ExifTool:GetGroup
+R0386	match		5e282e29282e29282e2e29303f282e2b29282e2e2924	-	-	-	0	1:table:Image::ExifTool::Canon::Main{30}.PrintConv
+R0387	match	s	5e282e2e2e5c40414d42417c444a4929	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[6].Condition
+R0388	match	s	5e283f214d4d7c4949292e7b31327d5c783037	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[23].Condition
+R0389	match		5e284152577c5352322924	-	-	-	0	3:table:Image::ExifTool::Exif::Main{50740}[0].Condition ; table:Image::ExifTool::Exif::Main{513}[4].Condition ; table:Image::ExifTool::Exif::Main{514}[4].Condition
+R0390	match	s	5e2842696e61727920646174617c5c7866665c7830617c5c305c305c305c7830634a584c205c7830645c7830612e2e2e2e2e2e667479706a786c2029	-	-	-	0	2:table:Image::ExifTool::Exif::Composite{PreviewJXL}.RawConv ; table:Image::ExifTool::Composite{Exif-PreviewJXL}.RawConv
+R0391	match		5e2843347c4a5c647c535c64295c62	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[80].Condition
+R0392	match		5e284352327c43616e6f6e203144205241577c4949517c4549502924	-	-	-	0	2:table:Image::ExifTool::Exif::Composite{ImageSize}.ValueConv ; table:Image::ExifTool::Composite{Exif-ImageSize}.ValueConv
+R0393	match		5e28444e477c544946462924	-	-	-	0	2:table:Image::ExifTool::Exif::Main{273}[3].Condition ; table:Image::ExifTool::Exif::Main{279}[3].Condition
+R0394	match		5e28464c49522053797374656d737c54656c6564796e6520464c495229	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[7].Condition
+R0395	match		5e2846554a4946494c4d7c47454e4552414c4529	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[8].Condition
+R0396	match		5e2848567c5374656c6c61727c4c7573736f7c4c756e617229	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[88].Condition
+R0397	match		5e284865776c6574742d5061636b6172647c5669766974617229	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[13].Condition
+R0398	match	s	5e28494949492e7761527c4d4d4d4d5261772e29	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[67].Condition
+R0399	match		5e284a56437c566963746f7229	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[19].Condition
+R0400	match	i	5e284b6f6e696361204d696e6f6c74617c4d696e6f6c746129	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[38].Condition ; table:Image::ExifTool::Exif::Main{37500}[40].Condition
+R0401	match		5e284d494e4f4c7c43414d4552295c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[39].Condition
+R0402	match		5e284d494e4f4c7c43414d45527c4d4c59307c4b437c5c2b4d5c2b4d7c5c78643729	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[38].Condition
+R0403	match		5e284d4d5c305b5c7830322d5c7837665d7c49495b5c7830322d5c7837665d5c3029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[33].Condition
+R0404	match	s	5e284d4d5c305c7832615c305c305c305c7830385c302e5c305c307c49495c7832615c305c7830385c305c305c302e5c305c305c3029	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[74].Condition ; table:Image::ExifTool::Exif::Main{37500}[75].Condition
+R0405	match		5e284d4d5c305c7832615c305c305c305c7830387c49495c7832615c305c7830385c305c305c3029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[31].Condition
+R0406	match		5e284d4d7c49497c414f4329	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[23].Condition ; table:Image::ExifTool::Exif::Main{37500}[24].Condition
+R0407	match		5e284d52577c4e52572924	-	-	-	0	2:table:Image::ExifTool::Exif::Main{513}[1].Condition ; table:Image::ExifTool::Exif::Main{514}[1].Condition
+R0408	match		5e284f4c594d507c4550534f4e295c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[45].Condition
+R0409	match		5e2850454e54415820293f5249434f48	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[74].Condition ; table:Image::ExifTool::Exif::Main{37500}[75].Condition
+R0410	match		5e2850454e544158207c53414d53554e47295c30	-	-	-	0	2:table:Image::ExifTool::Exif::Main{50740}[2].Condition ; table:Image::ExifTool::Exif::Main{50740}[3].Condition
+R0411	match		5e285052454d49295c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[86].Condition
+R0412	match		5e285156437c444349295c30	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[3].Condition ; table:Image::ExifTool::Exif::Main{37500}[4].Condition
+R0413	match		5e28524946467c4d4f562924	-	-	-	0	3:table:Image::ExifTool::Exif::Main{513}[0].Condition ; table:Image::ExifTool::Exif::Main{514}[0].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0414	match	i	5e285269636f687c2020202020207c4d4d5c305c7832617c49495c7832615c3029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[74].Condition
+R0415	match		5e285349474d417c464f56454f4e29	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[83].SubDirectory.Validate
+R0416	match	i	5e285349474d417c464f56454f4e29	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[83].Condition
+R0417	match		5e28534f4e5920284453437c43414d7c4d4f42494c45297c5c305c30534f4e59205049435c307c5648414220202020205c3029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[84].Condition
+R0418	match		5e285b2d2b302d395d29	-	-	-	0	1:table:Image::ExifTool::GPS::Main{5}.PrintConv.OTHER (anon sub, deparsed)
+R0419	match		5e285b2d2b5d29285c647b312c327d293a285c647b327d29	-	-	-	0	6:table:Image::ExifTool::Exif::Composite{SubSecCreateDate}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecDateTimeOriginal}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecModifyDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecCreateDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecDateTimeOriginal}.RawConv
+R0420	match	s	5e285c302e5c305c7830315c305c7830375c307b337d5c7830347c2e5c305c7830315c305c7830375c305c7830345c307b337d2930313030	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[79].Condition
+R0421	match		5e285c305c305c305c307c5c7830305c7834305c7864635c78303529	-	-	-	0	1:table:Image::ExifTool::Canon::Main{16405}[0].Condition
+R0422	match		5e285c305c305c305c307c5c7830325c7835305c7837635c78303429	-	-	-	0	1:table:Image::ExifTool::Canon::Main{16405}[1].Condition
+R0423	match		5e285c642b29	-	-	-	0	7:table:Image::ExifTool::Exif::Composite{SubSecCreateDate}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecDateTimeOriginal}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecModifyDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecCreateDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecDateTimeOriginal}.RawConv
+R0424	match		5e28696e667c756e6465662924	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37382}.PrintConv ; table:Image::ExifTool::GPS::Main{6}.PrintConv
+R0425	match	i	5e286f66667c6f6e2924	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37385}.PrintConv.OTHER (anon sub, deparsed) ; table:Image::ExifTool::Composite{XMP-Flash}.PrintConv.OTHER (anon sub, deparsed)
+R0426	match		5e2e2a285b45575d29	-	-	-	0	2:table:Image::ExifTool::Composite{XMP-GPSDestLongitudeRef}.ValueConv ; table:Image::ExifTool::Composite{XMP-GPSLongitudeRef}.ValueConv
+R0427	match		5e2e2a285b4e535d29	-	-	-	0	2:table:Image::ExifTool::Composite{XMP-GPSDestLatitudeRef}.ValueConv ; table:Image::ExifTool::Composite{XMP-GPSLatitudeRef}.ValueConv
+R0428	match	s	5e2e7b34317d4a5047	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[24].Condition
+R0429	match	s	5e2e7b347d285b5e5c305d2b29	-	-	-	0	1:table:Image::ExifTool::Canon::Main{56}.RawConv
+R0430	match	s	5e2e7b387d456173746d616e204b6f64616b	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[22].Condition
+R0431	match		5e3631305b5c302d5c345d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[14].Condition
+R0432	match		5e414f435c30	-	-	-	0	3:table:Image::ExifTool::Exif::Main{37500}[36].Condition ; table:Image::ExifTool::Exif::Main{37500}[61].Condition ; table:Image::ExifTool::Exif::Main{37500}[62].Condition
+R0433	match		5e41646f62655c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{50740}[1].Condition
+R0434	match		5e4170706c6520694f535c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[0].Condition
+R0435	match		5e4173616869	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[62].Condition ; table:Image::ExifTool::Exif::Main{37500}[63].Condition
+R0436	match		5e43345c62	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[81].Condition
+R0437	match		5e434153494f	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[3].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0438	match		5e43616e6f6e	-	-	-	0	3:table:Image::ExifTool::Exif::Main{37500}[2].Condition ; sub:MakerNotes:FixBase ; sub:MakerNotes:GetMakerNoteOffset
+R0439	match		5e43616e6f6e20454f5320354453	-	-	-	0	1:table:Image::ExifTool::Canon::CameraInfoUnknown{363}.Condition
+R0440	match	i	5e43616e6f6e285c777b337d29	-	-	-	0	1:table:Image::ExifTool::Canon::uuid{CNCV}.RawConv
+R0441	match		5e44694d4147452041323030	-	-	-	0	2:table:Image::ExifTool::Exif::Main{273}[0].Condition ; table:Image::ExifTool::Exif::Main{279}[0].Condition
+R0442	match		5e454153544d414e204b4f44414b	-	-	-	0	6:table:Image::ExifTool::Exif::Main{37500}[20].Condition ; table:Image::ExifTool::Exif::Main{37500}[21].Condition ; table:Image::ExifTool::Exif::Main{37500}[23].Condition ; table:Image::ExifTool::Exif::Main{37500}[25].Condition ; table:Image::ExifTool::Exif::Main{37500}[26].Condition
+R0443	match		5e456173746d616e204b6f64616b	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[24].Condition
+R0444	match		5e4745285c305c307c4e49435c3029	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[9].Condition
+R0445	match		5e47455c7830635c305c305c305c7831365c305c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[10].Condition
+R0446	match		5e48415353454c424c4144	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[88].Condition
+R0447	match		5e484452505b5c7830325c7830335d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[11].Condition
+R0448	match	s	5e494949495b5c7830325c7830335d5c302e7b31347d5c647b347d2f5c647b327d2f5c647b327d20	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[32].Condition
+R0449	match		5e494949495b5c7830347c5c7830355d5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[15].Condition
+R0450	match		5e494949495c7830365c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[16].Condition
+R0451	match	s	5e49495c7832615c305c7830385c305c305c302e5c305c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[34].Condition
+R0452	match		5e49534c4d414b45524e4f54453030305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[17].Condition
+R0453	match		5e4a564320	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[18].Condition
+R0454	match		5e4b444b	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[21].Condition
+R0455	match		5e4b444b20494e464f	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[20].Condition
+R0456	match		5e4b594f43455241	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[37].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0457	match		5e4c45494341	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[50].Condition
+R0458	match		5e4c454943412043414d4552412041475c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[57].Condition
+R0459	match		5e4c4549434130	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[51].Condition
+R0460	match		5e4c454943415c305b5c7830315c7830345c7830355c7830365c7830375c7831305c7831615d5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[52].Condition
+R0461	match		5e4c454943415c305b5c7830385c7830395c7830615d5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[55].Condition
+R0462	match		5e4c454943415c305c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[49].Condition
+R0463	match		5e4c454943415c305c7830325c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[56].Condition
+R0464	match		5e4c454943415c305c7830325c786666	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[54].Condition
+R0465	match		5e4c5349315c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[92].Condition
+R0466	match		5e4c656963612043616d657261204147	-	-	-	0	5:table:Image::ExifTool::Exif::Main{37500}[49].Condition ; table:Image::ExifTool::Exif::Main{37500}[50].Condition ; table:Image::ExifTool::Exif::Main{37500}[51].Condition ; table:Image::ExifTool::Exif::Main{37500}[56].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0467	match		5e4d4b45	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[59].Condition
+R0468	match		5e4d4d5c305c7832615c305c305c305c7830385c302e5c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[30].Condition
+R0469	match	s	5e4d4d5c305c7832615c305c305c305c7830385c305c305c302e	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[35].Condition
+R0470	match		5e4d4f545c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[41].Condition
+R0471	match	i	5e4e494b4f4e	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[43].Condition
+R0472	match		5e4e696b6f6e5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{51157}.Condition
+R0473	match		5e4e696b6f6e5c7830305c783031	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[42].Condition
+R0474	match		5e4e696b6f6e5c7830305c783032	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[1].Condition
+R0475	match		5e4f4c594d5055535c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[46].Condition
+R0476	match		5e4f4d2053595354454d5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[47].Condition
+R0477	match		5e50454e544158	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[64].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0478	match		5e50454e544158204f7074696f203f5b33345d333052535c732a24	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[61].Condition
+R0479	match		5e50454e544158205c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[65].Condition
+R0480	match		5e50616e61736f6e6963	-	-	-	0	3:table:Image::ExifTool::Exif::Main{37500}[58].Condition ; table:Image::ExifTool::Exif::Main{37500}[59].Condition ; table:Image::ExifTool::Exif::Main{37500}[60].Condition
+R0481	match		5e5245434f4e595848325c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[70].Condition
+R0482	match		5e5245434f4e59584846344b5c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[72].Condition
+R0483	match		5e5245434f4e59584d465c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[71].Condition
+R0484	match		5e5245434f4e595855465c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[69].Condition
+R0485	match		5e5249434f48	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[76].Condition
+R0486	match		5e5249434f485c302849497c4d4d29	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[73].Condition ; table:Image::ExifTool::Exif::Main{50740}[4].Condition
+R0487	match	i	5e53	-	-	-	0	4:table:Image::ExifTool::GPS::Composite{GPSDestLatitude}.ValueConv ; table:Image::ExifTool::GPS::Composite{GPSLatitude}.ValueConv ; table:Image::ExifTool::Composite{GPS-GPSDestLatitude}.ValueConv ; table:Image::ExifTool::Composite{GPS-GPSLatitude}.ValueConv
+R0488	match		5e53315c307b367d5c7830635c307b337d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[66].Condition
+R0489	match		5e53414e594f	-	-	-	0	6:table:Image::ExifTool::Exif::Main{37500}[80].Condition ; table:Image::ExifTool::Exif::Main{37500}[80].SubDirectory.Validate ; table:Image::ExifTool::Exif::Main{37500}[81].Condition ; table:Image::ExifTool::Exif::Main{37500}[81].SubDirectory.Validate ; table:Image::ExifTool::Exif::Main{37500}[82].Condition
+R0490	match		5e53454d43204d535c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[89].Condition
+R0491	match	s	5e5349474d415c305c305c302e282e29	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[83].Condition
+R0492	match		5e534f4e59	-	-	-	0	4:table:Image::ExifTool::Exif::Main{330}[0].Condition ; table:Image::ExifTool::Exif::Main{37500}[88].Condition ; table:Image::ExifTool::Exif::Main{37500}[90].Condition ; sub:MakerNotes:GetMakerNoteOffset
+R0493	match		5e534f4e59205049435c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[87].Condition
+R0494	match		5e534f4e592050495c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[85].Condition
+R0495	match		5e53544d4e5c647b337d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[78].Condition
+R0496	match	s	5e53544d4e5c647b337d2e5c307b347d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[77].Condition
+R0497	match		5e5645523a	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[19].Condition
+R0498	match	i	5e57	-	-	-	0	4:table:Image::ExifTool::GPS::Composite{GPSDestLongitude}.ValueConv ; table:Image::ExifTool::GPS::Composite{GPSLongitude}.ValueConv ; table:Image::ExifTool::Composite{GPS-GPSDestLongitude}.ValueConv ; table:Image::ExifTool::Composite{GPS-GPSLongitude}.ValueConv
+R0499	match		5e5b434b5d5b412d5a5c645d7b337d203f5b412d5a5c645d7b312c327d5c647b327d5b412d5a5c645d5c647b347d5b205c305d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[28].Condition
+R0500	match		5e5b5c302d5c7834305d	-	-	-	0	1:table:Image::ExifTool::Canon::Main{16385}[10].Condition
+R0501	match		5e5b5c7830315c7830325c7831305c7832305d	-	-	-	0	1:table:Image::ExifTool::Canon::Main{16405}[1].Condition
+R0502	match	s	5e5b5c7830322d5c7837665d5c302e2e5b5c7830312d5c7830635d5c302e2e5c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[29].Condition
+R0503	match		5e5b5c7830395c7830645c7830615c7832302d5c7837655d2b5c302a24	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[91].Condition
+R0504	match		5e5c30	-	-	-	0	1:table:Image::ExifTool::Canon::Main{16405}[0].Condition
+R0505	match		5e5c30285c7831615c7831387c5c7833615c7830387c5c7835395c7866387c5c7831345c783830295c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[25].Condition
+R0506	match	s	5e5c305b5c7830322d5c7837665d2e2e5c305b5c7830312d5c7830635d5c305c30	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[29].Condition
+R0507	match		5e5c305c30	-	-	-	0	2:table:Image::ExifTool::JFIF::Extension{17}.RawConv ; table:Image::ExifTool::JFIF::Extension{19}.RawConv
+R0508	match		5e5c305c305c305c30	-	-	-	0	4:table:Image::ExifTool::Canon::LensInfo{0}.RawConv ; table:Image::ExifTool::Canon::Main{16405}[2].Condition ; table:Image::ExifTool::Canon::Main{16416}.Condition ; table:Image::ExifTool::Canon::Main{38}.Condition
+R0509	match		5e5c5b61655f6462675f696e666f3a	-	-	-	0	2:table:Image::ExifTool::Exif::Main{37500}[5].Condition ; table:Image::ExifTool::Exif::Main{50740}[5].Condition
+R0510	match		5e5c642b24	-	-	-	0	6:table:Image::ExifTool::Canon::Composite{ISO}.ValueConv ; table:Image::ExifTool::Composite{Canon-ISO}.ValueConv ; sub:ExifTool:GetGroup ; sub:ExifTool:GetTagInfo ; sub:ExifTool:IsSameID
+R0511	match		5e5c642b5c2e5c642b5c2e5c642b	-	-	-	0	17:table:Image::ExifTool::Canon::CameraInfo1DX{0}.RawConv ; table:Image::ExifTool::Canon::CameraInfo1DmkIV{0}.RawConv ; table:Image::ExifTool::Canon::CameraInfo50D{0}.RawConv ; table:Image::ExifTool::Canon::CameraInfo5DmkII{0}.RawConv ; table:Image::ExifTool::Canon::CameraInfo5DmkIII{0}.RawConv
+R0512	match		5e5c642b5c2e5c642b5c2e5c642b5c732a24	-	-	-	0	9:table:Image::ExifTool::Canon::CameraInfo500D{400}.RawConv ; table:Image::ExifTool::Canon::CameraInfo550D{420}.RawConv ; table:Image::ExifTool::Canon::CameraInfo5DmkII{382}.RawConv ; table:Image::ExifTool::Canon::CameraInfo600D{411}.RawConv ; table:Image::ExifTool::Canon::CameraInfo650D{539}.RawConv
+R0513	match		5e5c645c2e5c645c2e5c645c30	-	-	-	0	1:table:Image::ExifTool::Canon::CameraInfoUnknown{1473}.Condition
+R0514	match		5e5c647b337d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[64].Condition
+R0515	match		5e5c777b367d	-	-	-	0	2:table:Image::ExifTool::Canon::SerialInfo{0}.RawConv ; table:Image::ExifTool::Canon::SerialInfo{9}.RawConv
+R0516	match		5e5c7830315c305b5c305c7830315d5c305c305c305c7830345c305b612d7a412d5a5d7b347d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[22].Condition
+R0517	match		5e5c7830315c783030	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[88].Condition
+R0518	match		5e5c7830315c786631285b5c7830325c7830335d5c783030293f	-	-	-	0	1:table:Image::ExifTool::Exif::Main{37500}[68].Condition
+R0519	match		5e5c7830385c305c305c30	-	-	-	0	1:table:Image::ExifTool::Canon::Main{35}.Condition
+R0520	match		5e5c7830615c30	-	-	-	0	1:table:Image::ExifTool::Canon::Main{39}.Condition
+R0521	match		5e696e743136	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[34].Condition
+R0522	match		5e696e743332	-	-	-	0	1:table:Image::ExifTool::Canon::Main{13}[33].Condition
+R0523	split		20	-	-	-	0	56:table:Image::ExifTool::Exif::Composite{CFAPattern}.ValueConv ; table:Image::ExifTool::Exif::Composite{DOF}.PrintConv ; table:Image::ExifTool::Exif::Composite{FOV}.PrintConv ; table:Image::ExifTool::Exif::Main{273}[0].ValueConv ; table:Image::ExifTool::Exif::Main{279}[0].ValueConv
+R0524	split		20	-	-	0	1	2:table:Image::ExifTool::Exif::Main{37511}.PrintConv (anon sub, deparsed) ; table:Image::ExifTool::Exif::Main{42082}.PrintConv (anon sub, deparsed)
+R0525	split		2c3f5c732b	-	-	0	0	1:table:Image::ExifTool::Exif::Main{37121}.PrintConv.OTHER (anon sub, deparsed)
+R0526	split		5b2e205d2b	-	-	-	0	1:table:Image::ExifTool::Exif::Main{51043}.PrintConv
+R0527	split		5b3a2e5d	-	-	-	0	1:table:Image::ExifTool::Exif::Main{51043}.PrintConv
+R0528	subst		20	2c20	template	-	0	1:table:Image::ExifTool::Extra{GeolocationPosition}.PrintConv
+R0529	subst		202a5c30	5c6e	template	-	0	1:table:Image::ExifTool::Exif::Main{33432}.RawConv (anon sub, deparsed)
+R0530	subst	s	202a5c302e2a		template	-	0	1:table:Image::ExifTool::Exif::Main{33432}.RawConv (anon sub, deparsed)
+R0531	subst		202b24		template	-	0	4:table:Image::ExifTool::Exif::Main{37520}.ValueConv ; table:Image::ExifTool::Exif::Main{37521}.ValueConv ; table:Image::ExifTool::Exif::Main{37522}.ValueConv ; sub:Exif:ConvertExifText
+R0532	subst		202d20	2d	template	-	0	2:table:Image::ExifTool::Exif::Composite{LensID-2}.PrintConv ; table:Image::ExifTool::Composite{Exif-LensID-2}.PrintConv
+R0533	subst		28205c647b327d3a5c647b327d3a5c647b327d29283f215c2e5c642b29	24315c2e24737562536563	interp	-	0	6:table:Image::ExifTool::Exif::Composite{SubSecCreateDate}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecDateTimeOriginal}.RawConv ; table:Image::ExifTool::Exif::Composite{SubSecModifyDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecCreateDate}.RawConv ; table:Image::ExifTool::Composite{Exif-SubSecDateTimeOriginal}.RawConv
+R0534	subst		282e7b387d29282e7b347d29282e7b347d29282e7b347d29	24312d24322d24332d24342d	template	-	0	2:table:Image::ExifTool::Extra{NewGUID}.PrintConv ; table:Image::ExifTool::Extra{NewUUID}.PrintConv
+R0535	subst		285c6429206d6d	247b317d6d6d	template	-	0	2:table:Image::ExifTool::Exif::Composite{LensID-2}.PrintConv ; table:Image::ExifTool::Composite{Exif-LensID-2}.PrintConv
+R0536	subst		285c64292f46	24316d6d2046	interp	-	0	3:table:Image::ExifTool::Exif::Composite{LensID-2}.PrintConv ; table:Image::ExifTool::Composite{Exif-LensID-2}.PrintConv ; sub:Exif:PrintLensID
+R0537	subst		285c642b29285c647b347d29	24312d2432	template	-	0	5:table:Image::ExifTool::Canon::Composite{FileNumber}.PrintConv ; table:Image::ExifTool::Canon::FileInfo{1}[0].PrintConv ; table:Image::ExifTool::Canon::FileInfo{1}[1].PrintConv ; table:Image::ExifTool::Canon::Main{8}.PrintConv ; table:Image::ExifTool::Composite{Canon-FileNumber}.PrintConv
+R0538	subst		5c302b24		template	-	0	6:table:Image::ExifTool::Exif::Main{2}.RawConv ; table:Image::ExifTool::Exif::Main{36864}.RawConv ; table:Image::ExifTool::Exif::Main{40960}.RawConv ; table:Image::ExifTool::GPS::Main{29}.RawConv ; sub:ExifTool:ProcessJPEG
+R0539	subst		5c6e24		template	-	0	1:table:Image::ExifTool::Exif::Main{33432}.RawConv (anon sub, deparsed)
+R0540	subst	g	5c732b	2c20	template	-	0	1:table:Image::ExifTool::Exif::Main{34855}.PrintConv
+R0541	subst		5c732b24		template	-	0	4:table:Image::ExifTool::Exif::Main{271}.RawConv ; table:Image::ExifTool::Exif::Main{272}.RawConv ; table:Image::ExifTool::Exif::Main{305}.RawConv ; table:Image::ExifTool::Exif::Main{315}.RawConv
+R0542	subst		5c7866662b24		template	-	0	1:table:Image::ExifTool::Canon::Main{150}[1].ValueConv
+R0543	subst		5e285c642b293a285c642b293a285c642b2920	24312d24322d247b337d54	template	-	0	1:table:Image::ExifTool::Exif::Main{51043}.PrintConv
+R0544	subst		5e2d		template	-	0	2:table:Image::ExifTool::GPS::Composite{GPSAltitude}.PrintConv ; table:Image::ExifTool::Composite{GPS-GPSAltitude}.PrintConv
+R0545	subst		5e2e2a3a20		template	-	0	14:table:Image::ExifTool::Exif::Main{65000}.ValueConv ; table:Image::ExifTool::Exif::Main{65001}.ValueConv ; table:Image::ExifTool::Exif::Main{65002}.ValueConv ; table:Image::ExifTool::Exif::Main{65100}.ValueConv ; table:Image::ExifTool::Exif::Main{65101}.ValueConv
+R0546	subst	i	5e36666464633332342d346530332d346266652d623138352d33643737373638646339		template	-	0	1:table:Image::ExifTool::Exif::Main{48129}.ValueConv
+R0547	subst		5e3820		template	-	0	1:table:Image::ExifTool::Canon::Main{35}.ValueConv
+R0548	subst		6d6d46	6d6d2046	template	-	0	2:table:Image::ExifTool::Exif::Composite{LensID-2}.PrintConv ; table:Image::ExifTool::Composite{Exif-LensID-2}.PrintConv

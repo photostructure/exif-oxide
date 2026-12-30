@@ -8,11 +8,16 @@ use anyhow::{Context, Result};
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::{Namespace, ResolveResult};
 use quick_xml::reader::NsReader;
+use regex::Regex;
 use std::collections::HashMap;
+use std::sync::LazyLock;
 
 // Import generated namespace tables
 // P07: Use the actual generated name NS_URI instead of NAMESPACE_URIS
 use crate::generated::XMP_pm::ns_uri::NS_URI as NAMESPACE_URIS;
+use crate::generated::XMP_pm::{
+    ignore_et_prop::IGNORE_ET_PROP, ignore_namespace::IGNORE_NAMESPACE,
+};
 
 /// One XMP property occurrence recorded in document order.
 #[derive(Debug)]
@@ -495,28 +500,16 @@ impl XmpProcessor {
         loop {
             match reader.read_resolved_event_into(&mut buf) {
                 Ok((ns_result, Event::Start(e))) => {
-                    let element_local_name = e.local_name();
-                    let local_name = std::str::from_utf8(element_local_name.as_ref())
-                        .context("Invalid UTF-8 in element name")?;
-
-                    // Extract namespace URI from resolved result
-                    let namespace_uri = match ns_result {
-                        ResolveResult::Bound(Namespace(ns_bytes)) => Some(
-                            std::str::from_utf8(ns_bytes)
-                                .context("Invalid UTF-8 in namespace URI")?
-                                .to_string(),
-                        ),
-                        _ => None,
-                    };
+                    let namespace_uri = bound_namespace_uri(ns_result)?;
 
                     // Process element based on context
                     self.process_start_element(
                         &e,
-                        local_name,
                         namespace_uri.as_deref(),
                         &reader,
                         &mut element_stack,
                         &mut namespace_objects,
+                        &mut property_order,
                     )?;
                 }
                 Ok((_, Event::Text(e))) => {
@@ -533,66 +526,42 @@ impl XmpProcessor {
                 Ok((_, Event::End(_))) => {
                     // Check if element has rdf:resource value but no text content
                     // Following ExifTool XMP.pm:4136-4143: use rdf:resource as value for empty elements
-                    if let Some(current) = element_stack.last() {
-                        if !current.has_text_content {
-                            if let Some(ref resource_value) = current.rdf_resource {
-                                // Emit the resource value as if it were text content
-                                self.process_rdf_resource_value(
-                                    resource_value.clone(),
-                                    &element_stack,
-                                    &mut namespace_objects,
-                                    &mut property_order,
-                                );
-                            }
-                        }
+                    let has_text_content = element_stack
+                        .last()
+                        .is_some_and(|current| current.has_text_content);
+                    if !has_text_content {
+                        self.found_empty_element_value(
+                            &mut element_stack,
+                            &mut namespace_objects,
+                            &mut property_order,
+                        );
                     }
-                    if !element_stack.is_empty() {
-                        element_stack.pop();
-                    }
+                    close_element(&mut element_stack);
                 }
                 // Handle self-closing elements like <cc:license rdf:resource="..."/>
                 // These generate Event::Empty instead of Start+End
                 Ok((ns_result, Event::Empty(e))) => {
-                    let element_local_name = e.local_name();
-                    let local_name = std::str::from_utf8(element_local_name.as_ref())
-                        .context("Invalid UTF-8 in element name")?;
-
-                    // Extract namespace URI from resolved result
-                    let namespace_uri = match ns_result {
-                        ResolveResult::Bound(Namespace(ns_bytes)) => Some(
-                            std::str::from_utf8(ns_bytes)
-                                .context("Invalid UTF-8 in namespace URI")?
-                                .to_string(),
-                        ),
-                        _ => None,
-                    };
+                    let namespace_uri = bound_namespace_uri(ns_result)?;
 
                     // Process start element to push context
                     self.process_start_element(
                         &e,
-                        local_name,
                         namespace_uri.as_deref(),
                         &reader,
                         &mut element_stack,
                         &mut namespace_objects,
+                        &mut property_order,
                     )?;
 
                     // For empty elements, immediately check for rdf:resource and emit value
-                    if let Some(current) = element_stack.last() {
-                        if let Some(ref resource_value) = current.rdf_resource {
-                            self.process_rdf_resource_value(
-                                resource_value.clone(),
-                                &element_stack,
-                                &mut namespace_objects,
-                                &mut property_order,
-                            );
-                        }
-                    }
+                    self.found_empty_element_value(
+                        &mut element_stack,
+                        &mut namespace_objects,
+                        &mut property_order,
+                    );
 
                     // Pop the element (it's self-closing)
-                    if !element_stack.is_empty() {
-                        element_stack.pop();
-                    }
+                    close_element(&mut element_stack);
                 }
                 Ok((_, Event::Eof)) => break,
                 Err(e) => return Err(anyhow::anyhow!("XML parsing error: {}", e)),
@@ -615,12 +584,16 @@ impl XmpProcessor {
     fn process_start_element(
         &mut self,
         element: &BytesStart,
-        local_name: &str,
         namespace_uri: Option<&str>,
         reader: &NsReader<&[u8]>,
         element_stack: &mut Vec<ElementContext>,
-        _namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
+        namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
+        property_order: &mut Vec<XmpPropertyRef>,
     ) -> Result<()> {
+        let element_local_name = element.local_name();
+        let local_name = std::str::from_utf8(element_local_name.as_ref())
+            .context("Invalid UTF-8 in element name")?;
+
         // Process namespace declarations from attributes
         for attr in element.attributes() {
             let attr = attr?;
@@ -635,11 +608,35 @@ impl XmpProcessor {
             }
         }
 
-        // Detect RDF containers
-        let container_type = match local_name {
-            "Bag" => Some(RdfContainerType::Bag),
-            "Seq" => Some(RdfContainerType::Seq),
-            "Alt" => Some(RdfContainerType::Alt),
+        // Determine namespace prefix from resolved URI
+        let mut property_ns = if let Some(uri) = namespace_uri {
+            self.get_namespace_prefix(uri)
+        } else {
+            None
+        };
+
+        // The element's namespace as ExifTool names it: the standard prefix
+        // for a known URI, else the prefix written in the document
+        // (ParseXMPElement's $xlatNS translation).
+        let mut element_ns = property_ns.clone().unwrap_or_else(|| {
+            element
+                .name()
+                .prefix()
+                .map(|p| String::from_utf8_lossy(p.as_ref()).into_owned())
+                .unwrap_or_default()
+        });
+
+        // "patch MicrosoftPhoto unconformity": xmp:xmpmeta is read as x:xmpmeta
+        if element_ns == "xmp" && local_name == "xmpmeta" {
+            element_ns = "x".to_string();
+            property_ns = Some(element_ns.clone());
+        }
+
+        // Detect RDF containers (FoundXMP: `$$props[-2] =~ /^rdf:(Bag|Seq|Alt)$/`)
+        let container_type = match (element_ns.as_str(), local_name) {
+            ("rdf", "Bag") => Some(RdfContainerType::Bag),
+            ("rdf", "Seq") => Some(RdfContainerType::Seq),
+            ("rdf", "Alt") => Some(RdfContainerType::Alt),
             _ => None,
         };
 
@@ -677,36 +674,97 @@ impl XmpProcessor {
         // Apply priority order: rdf:value > rdf:resource > rdf:about
         let rdf_resource_value = rdf_value.or(rdf_resource).or(rdf_about);
 
-        // Determine namespace prefix from resolved URI
-        let property_ns = if let Some(uri) = namespace_uri {
-            self.get_namespace_prefix(uri)
-        } else {
-            None
-        };
-
         // Create element context
         let context = ElementContext {
             local_name: local_name.to_string(),
-            namespace_prefix: property_ns,
+            namespace_prefix: property_ns.clone(),
+            ns: element_ns.clone(),
+            child_count: 0,
+            value_skipped: false,
             container_type,
             language: lang_attr,
             rdf_resource: rdf_resource_value,
             has_text_content: false,
+            has_shorthand: false,
             is_rdf_li: local_name == "li",
         };
 
+        let element_index = element_stack.len();
         element_stack.push(context);
+
+        // ParseXMPElement (XMP.pm, "handle properties inside element
+        // attributes (RDF shorthand format)"): every attribute outside the
+        // ignored namespaces is a property nested in this element.
+        for attr in element.attributes() {
+            let attr = attr?;
+            let key = std::str::from_utf8(attr.key.as_ref())?;
+            let value = std::str::from_utf8(&attr.value)?.to_string();
+            let (attr_std_ns, attr_ns, name) = match key.split_once(':') {
+                Some(("xmlns", name)) => (None, "xmlns".to_string(), name),
+                Some((prefix, name)) => {
+                    let attr_std_ns = match reader.resolver().resolve_attribute(attr.key).0 {
+                        ResolveResult::Bound(Namespace(uri)) => {
+                            self.get_namespace_prefix(std::str::from_utf8(uri)?)
+                        }
+                        _ => None,
+                    };
+                    let attr_ns = attr_std_ns.clone().unwrap_or_else(|| prefix.to_string());
+                    (attr_std_ns, attr_ns, name)
+                }
+                // "assume same namespace as parent"
+                None => (property_ns.clone(), element_ns.clone(), key),
+            };
+            let prop_name = format!("{attr_ns}:{name}");
+
+            if IGNORE_NAMESPACE.contains_key(attr_ns.as_str())
+                || IGNORE_ET_PROP.contains_key(prop_name.as_str())
+            {
+                // "handle special attributes (extract as tags only once if
+                // not empty)". Storing a repeated value again is a no-op, and
+                // a different value replaces it, as FoundTag would.
+                if let Some(&(ns, id)) = RECOGNIZED_ATTRS
+                    .iter()
+                    .find(|(attr, _)| *attr == prop_name)
+                    .map(|(_, target)| target)
+                {
+                    // `and $shortVal`: Perl truth, false for "" and "0"
+                    if !value.is_empty() && value != "0" {
+                        self.store_property(
+                            ns.to_string(),
+                            id.to_string(),
+                            None,
+                            value,
+                            namespace_objects,
+                            property_order,
+                        );
+                    }
+                }
+                continue;
+            }
+
+            // push @$propList, $propName; FoundXMP(...); pop @$propList
+            element_stack.push(ElementContext {
+                local_name: name.to_string(),
+                namespace_prefix: attr_std_ns,
+                ns: attr_ns,
+                child_count: 0,
+                value_skipped: false,
+                container_type: None,
+                language: None,
+                rdf_resource: None,
+                has_text_content: false,
+                has_shorthand: false,
+                is_rdf_li: false,
+            });
+            self.found_xmp(element_stack, value, namespace_objects, property_order);
+            element_stack.pop();
+            element_stack[element_index].has_shorthand = true;
+        }
 
         Ok(())
     }
 
     /// Process text content
-    ///
-    /// Following ExifTool's struct flattening approach (GetXMPTagID):
-    /// - Builds flattened tag ID by concatenating property names with ucfirst()
-    /// - Looks up the ID in generated tables to get the canonical tag name
-    /// - Example: xmpMM:History/stEvt:when → "HistoryWhen" → lookup → "HistoryWhen"
-    /// - Example: mwg-kw:Keywords/Hierarchy/Keyword → "KeywordsHierarchyKeyword" → lookup → "HierarchicalKeywords1"
     fn process_text_content(
         &self,
         text: String,
@@ -714,73 +772,8 @@ impl XmpProcessor {
         namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
         property_order: &mut Vec<XmpPropertyRef>,
     ) -> Result<()> {
-        if element_stack.len() < 2 {
-            return Ok(()); // Not enough context
-        }
-
-        // Build flattened tag ID from the full element stack
-        // This concatenates all property names: History + When = HistoryWhen
-        let Some((flattened_id, root_ns)) = Self::build_flattened_tag_id(element_stack) else {
-            return Ok(()); // No valid property path
-        };
-
-        // Look up the flattened ID in generated tables to get canonical tag name
-        // Example: "KeywordsHierarchyKeyword" → "HierarchicalKeywords1"
-        let tag_name = super::xmp_lookup::lookup_xmp_tag(&root_ns, &flattened_id)
-            .map(|info| info.name.to_string())
-            .unwrap_or_else(|| Self::ucfirst(&flattened_id));
-
-        // Find container element for array/alt handling
-        let container_element = element_stack
-            .iter()
-            .rev()
-            .find(|e| e.container_type.is_some());
-
-        // Get or create namespace object
-        let ns_object = namespace_objects.entry(root_ns.clone()).or_default();
-
-        // Record first appearance in document order (drives duplicate-name
-        // resolution during flattening)
-        if !ns_object.contains_key(&tag_name) {
-            property_order.push(XmpPropertyRef {
-                namespace: root_ns,
-                property_id: flattened_id,
-                storage_key: tag_name.clone(),
-            });
-        }
-
-        // Handle based on container type
-        if let Some(container) = container_element {
-            match container.container_type {
-                Some(RdfContainerType::Bag) | Some(RdfContainerType::Seq) => {
-                    // Add to array
-                    let array = ns_object
-                        .entry(tag_name)
-                        .or_insert_with(|| TagValue::Array(Vec::new()));
-
-                    if let Some(arr) = array.as_array_mut() {
-                        arr.push(TagValue::string(text));
-                    }
-                }
-                Some(RdfContainerType::Alt) => {
-                    // Add to language alternatives object
-                    let alt_object = ns_object
-                        .entry(tag_name)
-                        .or_insert_with(|| TagValue::Object(HashMap::new()));
-
-                    if let Some(obj) = alt_object.as_object_mut() {
-                        let current = &element_stack[element_stack.len() - 1];
-                        let lang_key = current.language.as_deref().unwrap_or("x-default");
-                        obj.insert(lang_key.to_string(), TagValue::string(text));
-                    }
-                }
-                None => {
-                    // Should not happen if we have a container_element
-                }
-            }
-        } else {
-            // Simple property without container
-            ns_object.insert(tag_name, TagValue::string(text));
+        if !skip_et_wrapper_value(element_stack) {
+            self.found_xmp(element_stack, text, namespace_objects, property_order);
         }
 
         // Mark this element as having received text content
@@ -791,14 +784,44 @@ impl XmpProcessor {
         Ok(())
     }
 
-    /// Process RDF resource value for empty elements
-    ///
-    /// Following ExifTool XMP.pm:4136-4143: when element value is empty,
-    /// use rdf:resource (or rdf:value, rdf:about) attribute as the value.
-    fn process_rdf_resource_value(
+    /// Handle the element on top of `element_stack`, which has no content.
+    /// ParseXMPElement applies its value rules (the et:desc/prt/val rule
+    /// included) when `length $val or not $shorthand`, even for an empty
+    /// value; only a value from rdf:value/resource/about is stored here.
+    fn found_empty_element_value(
         &self,
-        resource_value: String,
+        element_stack: &mut [ElementContext],
+        namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
+        property_order: &mut Vec<XmpPropertyRef>,
+    ) {
+        let current = &element_stack[element_stack.len() - 1];
+        let resource_value = current.empty_element_value();
+        if (resource_value.is_some() || !current.has_shorthand)
+            && !skip_et_wrapper_value(element_stack)
+        {
+            if let Some(resource_value) = resource_value {
+                self.found_xmp(
+                    element_stack,
+                    resource_value,
+                    namespace_objects,
+                    property_order,
+                );
+            }
+        }
+    }
+
+    /// Store one property value found at `element_stack` (the role of
+    /// ExifTool's FoundXMP, XMP.pm, for the property path `@$propList`).
+    ///
+    /// Following ExifTool's struct flattening approach (GetXMPTagID):
+    /// - Builds flattened tag ID by concatenating property names with ucfirst()
+    /// - Looks up the ID in generated tables to get the canonical tag name
+    /// - Example: xmpMM:History/stEvt:when → "HistoryWhen" → lookup → "HistoryWhen"
+    /// - Example: mwg-kw:Keywords/Hierarchy/Keyword → "KeywordsHierarchyKeyword" → lookup → "HierarchicalKeywords1"
+    fn found_xmp(
+        &self,
         element_stack: &[ElementContext],
+        value: String,
         namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
         property_order: &mut Vec<XmpPropertyRef>,
     ) {
@@ -807,20 +830,49 @@ impl XmpProcessor {
         }
 
         // Build flattened tag ID from the full element stack
+        // This concatenates all property names: History + When = HistoryWhen
         let Some((flattened_id, root_ns)) = Self::build_flattened_tag_id(element_stack) else {
             return; // No valid property path
         };
 
+        // Find container element for array/alt handling
+        let container = element_stack
+            .iter()
+            .rev()
+            .find_map(|e| e.container_type)
+            .map(|container_type| {
+                let current = &element_stack[element_stack.len() - 1];
+                (container_type, current.language.clone())
+            });
+
+        self.store_property(
+            root_ns,
+            flattened_id,
+            container,
+            value,
+            namespace_objects,
+            property_order,
+        );
+    }
+
+    /// Store `value` under namespace `root_ns` and flattened tag ID
+    /// `flattened_id`, appending to a list (Bag/Seq) or adding a language
+    /// alternative (Alt, keyed by `xml:lang`, default "x-default") when the
+    /// property sits in an RDF container.
+    fn store_property(
+        &self,
+        root_ns: String,
+        flattened_id: String,
+        container: Option<(RdfContainerType, Option<String>)>,
+        value: String,
+        namespace_objects: &mut HashMap<String, HashMap<String, TagValue>>,
+        property_order: &mut Vec<XmpPropertyRef>,
+    ) {
         // Look up the flattened ID in generated tables to get canonical tag name
+        // Example: "KeywordsHierarchyKeyword" → "HierarchicalKeywords1"
         let tag_name = super::xmp_lookup::lookup_xmp_tag(&root_ns, &flattened_id)
             .map(|info| info.name.to_string())
             .unwrap_or_else(|| Self::ucfirst(&flattened_id));
-
-        // Find container element for array/alt handling
-        let container_element = element_stack
-            .iter()
-            .rev()
-            .find(|e| e.container_type.is_some());
 
         // Get or create namespace object
         let ns_object = namespace_objects.entry(root_ns.clone()).or_default();
@@ -835,36 +887,32 @@ impl XmpProcessor {
             });
         }
 
-        // Handle based on container type (same logic as process_text_content)
-        if let Some(container) = container_element {
-            match container.container_type {
-                Some(RdfContainerType::Bag) | Some(RdfContainerType::Seq) => {
-                    // Add to array
-                    let array = ns_object
-                        .entry(tag_name)
-                        .or_insert_with(|| TagValue::Array(Vec::new()));
+        match container {
+            Some((RdfContainerType::Bag | RdfContainerType::Seq, _)) => {
+                // Add to array
+                let array = ns_object
+                    .entry(tag_name)
+                    .or_insert_with(|| TagValue::Array(Vec::new()));
 
-                    if let Some(arr) = array.as_array_mut() {
-                        arr.push(TagValue::string(resource_value));
-                    }
+                if let Some(arr) = array.as_array_mut() {
+                    arr.push(TagValue::string(value));
                 }
-                Some(RdfContainerType::Alt) => {
-                    // Add to language alternatives object
-                    let alt_object = ns_object
-                        .entry(tag_name)
-                        .or_insert_with(|| TagValue::Object(HashMap::new()));
-
-                    if let Some(obj) = alt_object.as_object_mut() {
-                        let current = &element_stack[element_stack.len() - 1];
-                        let lang_key = current.language.as_deref().unwrap_or("x-default");
-                        obj.insert(lang_key.to_string(), TagValue::string(resource_value));
-                    }
-                }
-                None => {}
             }
-        } else {
+            Some((RdfContainerType::Alt, language)) => {
+                // Add to language alternatives object
+                let alt_object = ns_object
+                    .entry(tag_name)
+                    .or_insert_with(|| TagValue::Object(HashMap::new()));
+
+                if let Some(obj) = alt_object.as_object_mut() {
+                    let lang_key = language.unwrap_or_else(|| "x-default".to_string());
+                    obj.insert(lang_key, TagValue::string(value));
+                }
+            }
             // Simple property without container
-            ns_object.insert(tag_name, TagValue::string(resource_value));
+            None => {
+                ns_object.insert(tag_name, TagValue::string(value));
+            }
         }
     }
 
@@ -878,31 +926,30 @@ impl XmpProcessor {
 
     /// Build ExifTool-style flattened tag ID from element stack
     ///
-    /// Following ExifTool's GetXMPTagID() (XMP.pm:2990-3043):
+    /// Following ExifTool's GetXMPTagID() (XMP.pm):
     /// - Concatenates property names with ucfirst() for PascalCase
-    /// - Skips RDF structural elements (li, Description, RDF, containers)
-    /// - Example: [xmpMM:History, stEvt:when] → "HistoryWhen"
+    /// - Skips properties in an `%ignoreNamespace` namespace (x, rdf, xmlns,
+    ///   xml, svg, office) or in `%ignoreEtProp`, whatever their local name,
+    ///   except RDF numbered items (`rdf:_1`), whose `_N` is appended as is
+    /// - Example: [xmpMM:History, rdf:Seq, rdf:li, stEvt:when] → "HistoryWhen"
     /// - Example: [mwg-kw:Keywords, Hierarchy, Keyword] → "KeywordsHierarchyKeyword"
     fn build_flattened_tag_id(element_stack: &[ElementContext]) -> Option<(String, String)> {
         let mut tag_id = String::new();
         let mut root_namespace = None;
 
         for elem in element_stack {
-            // Skip RDF structural elements
-            if elem.local_name == "li"
-                || elem.local_name == "Description"
-                || elem.local_name == "RDF"
-            {
-                continue;
-            }
-
-            // Skip XMP wrapper elements
-            if elem.local_name == "xmpmeta" {
-                continue;
-            }
-
-            // Skip container elements (Bag, Seq, Alt)
-            if elem.container_type.is_some() {
+            let ns = elem.ns.as_str();
+            let prop = format!("{ns}:{}", elem.local_name);
+            if IGNORE_NAMESPACE.contains_key(ns) || IGNORE_ET_PROP.contains_key(prop.as_str()) {
+                // "special case: don't ignore rdf numbered items"
+                // (`$tag .= $1 if defined $tag`; the namespace of the first
+                // contributing property is still recorded)
+                if ns == "rdf" && RDF_NUMBERED_ITEM_RE.is_match(&elem.local_name) {
+                    if !tag_id.is_empty() {
+                        tag_id.push_str(&elem.local_name);
+                    }
+                    root_namespace.get_or_insert_with(|| ns.to_string());
+                }
                 continue;
             }
 
@@ -982,7 +1029,17 @@ impl XmpProcessor {
 #[derive(Debug)]
 struct ElementContext {
     local_name: String,
+    /// Standard prefix of a namespace URI in the generated tables (`None`
+    /// for an unknown URI); the tag's namespace comes from this
     namespace_prefix: Option<String>,
+    /// The prefix ExifTool compares against its ignore lists: the standard
+    /// prefix for a known URI, else the prefix written in the document
+    ns: String,
+    /// Elements already found inside this one, ParseXMPElement's `$count`
+    child_count: usize,
+    /// This element's value was dropped by the et:desc/prt/val rule, so it
+    /// does not count toward its parent's `child_count`
+    value_skipped: bool,
     container_type: Option<RdfContainerType>,
     language: Option<String>,
     /// RDF resource URI from rdf:resource, rdf:value, or rdf:about attribute
@@ -990,10 +1047,90 @@ struct ElementContext {
     rdf_resource: Option<String>,
     /// Track whether this element has received text content
     has_text_content: bool,
+    /// Whether properties were extracted from this element's attributes
+    /// (ParseXMPElement's `$shorthand`)
+    has_shorthand: bool,
     /// TODO: Used for RDF list item context tracking in future implementation
     #[allow(dead_code)]
     is_rdf_li: bool,
 }
+
+impl ElementContext {
+    /// Value of an element with no content: its rdf:value/rdf:resource/
+    /// rdf:about attribute. ParseXMPElement (XMP.pm) stores it only when it is
+    /// non-empty or no shorthand properties came from this element's
+    /// attributes (`if (length $val or not $shorthand)`).
+    ///
+    /// "do not extract empty structure types": an rdf:type whose value came
+    /// from these attributes is not stored.
+    fn empty_element_value(&self) -> Option<String> {
+        if self.ns == "rdf" && self.local_name == "type" {
+            return None;
+        }
+        self.rdf_resource
+            .clone()
+            .filter(|value| !value.is_empty() || !self.has_shorthand)
+    }
+}
+
+/// The namespace URI an element's prefix is bound to, as an owned string so
+/// the reader can be borrowed again while the element is processed.
+fn bound_namespace_uri(ns_result: ResolveResult) -> Result<Option<String>> {
+    Ok(match ns_result {
+        ResolveResult::Bound(Namespace(ns_bytes)) => Some(
+            std::str::from_utf8(ns_bytes)
+                .context("Invalid UTF-8 in namespace URI")?
+                .to_string(),
+        ),
+        _ => None,
+    })
+}
+
+/// Pop the element that just ended. ParseXMPElement counts it as found at
+/// its level (`++$count`) unless the et:desc/prt/val rule dropped its value.
+fn close_element(element_stack: &mut Vec<ElementContext>) {
+    let finished = element_stack
+        .pop()
+        .expect("quick-xml pairs every End with a Start, and Empty was just pushed");
+    if !finished.value_skipped {
+        if let Some(parent) = element_stack.last_mut() {
+            parent.child_count += 1;
+        }
+    }
+}
+
+/// ParseXMPElement: "ignore et:desc, and et:val if preceded by et:prt"
+/// (`$lastProp =~ /^et:(desc|prt|val)$/ and ($count or $1 eq 'desc')`, where
+/// `$count` is the number of elements already found at this level). Marks the
+/// element so it is not counted either (`--$count`).
+fn skip_et_wrapper_value(element_stack: &mut [ElementContext]) -> bool {
+    let [.., parent, current] = element_stack else {
+        return false;
+    };
+    let skip = current.ns == "et"
+        && match current.local_name.as_str() {
+            "desc" => true,
+            "prt" | "val" => parent.child_count > 0,
+            _ => false,
+        };
+    current.value_skipped |= skip;
+    skip
+}
+
+/// The `%recognizedAttrs` entries (XMP.pm) that carry tag information:
+/// attribute name -> (namespace table, tag ID). These attributes are
+/// extracted as tags although their namespace is ignored. The `lastUpdate`
+/// entry is omitted: it only matches when a caller's `IgnoreProp` ignores the
+/// containing element (QuickTime.pm's Sony `nrtm` XML), and no exif-oxide
+/// caller passes `IgnoreProp` to `XmpProcessor`.
+const RECOGNIZED_ATTRS: [(&str, (&str, &str)); 3] = [
+    ("rdf:about", ("rdf", "about")),
+    ("x:xmptk", ("x", "xmptk")),
+    ("x:xaptk", ("x", "xmptk")),
+];
+
+/// GetXMPTagID's RDF numbered item, `rdf:(_\d+)` (XMP.pm)
+static RDF_NUMBERED_ITEM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^_\d+$").unwrap());
 
 /// RDF container types
 #[derive(Debug, Clone, Copy)]
@@ -1325,6 +1462,188 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// Look up one flattened tag by name, panicking with the full tag list.
+    fn tag<'a>(tags: &'a [TagEntry], name: &str) -> &'a TagEntry {
+        tags.iter().find(|t| t.name == name).unwrap_or_else(|| {
+            panic!(
+                "missing XMP:{name}; got {:?}",
+                tags.iter().map(|t| &t.name).collect::<Vec<_>>()
+            )
+        })
+    }
+
+    #[test]
+    fn test_attribute_form_properties() {
+        // RDF shorthand: properties written as attributes (ParseXMPElement
+        // XMP.pm "handle properties inside element attributes"). Taken from
+        // test-images/canon/eos_60d.jpg; ExifTool 13.59 reports every
+        // attribute below as an XMP tag, x:xmptk as XMPToolkit (a
+        // %recognizedAttrs entry), and nothing for xmlns:* or rdf:about="".
+        let xmp_data = r#"<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 4.2.2  ">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:tiff="http://ns.adobe.com/tiff/1.0/"
+    xmlns:exif="http://ns.adobe.com/exif/1.0/"
+    xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+    xmlns:stEvt="http://ns.adobe.com/xap/1.0/sType/ResourceEvent#"
+    tiff:Make="Canon" exif:FNumber="4/1">
+   <exif:Flash exif:Fired="False" exif:Mode="2"/>
+   <xmpMM:History>
+    <rdf:Seq>
+     <rdf:li stEvt:action="saved" stEvt:softwareAgent="Adobe Photoshop CS4"/>
+     <rdf:li stEvt:action="converted" stEvt:softwareAgent="Lightroom"/>
+    </rdf:Seq>
+   </xmpMM:History>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>"#;
+
+        let mut processor = XmpProcessor::new();
+        let tags = processor
+            .process_xmp_data_individual(xmp_data.as_bytes())
+            .unwrap();
+
+        assert_eq!(
+            tag(&tags, "XMPToolkit").value,
+            TagValue::string("Adobe XMP Core 4.2.2  ")
+        );
+        assert_eq!(tag(&tags, "Make").value, TagValue::string("Canon"));
+        assert_eq!(tag(&tags, "FNumber").value, TagValue::I32(4));
+        assert_eq!(tag(&tags, "FlashFired").value, TagValue::string("False"));
+        assert_eq!(tag(&tags, "FlashMode").value, TagValue::string("2"));
+        assert_eq!(
+            tag(&tags, "HistoryAction").value,
+            TagValue::Array(vec![
+                TagValue::string("saved"),
+                TagValue::string("converted")
+            ])
+        );
+        assert_eq!(
+            tag(&tags, "HistorySoftwareAgent").value,
+            TagValue::Array(vec![
+                TagValue::string("Adobe Photoshop CS4"),
+                TagValue::string("Lightroom")
+            ])
+        );
+        // rdf:about="" is empty, so no About tag (XMP.pm: recognized attrs are
+        // extracted only "if not empty"); xmlns:* never become tags.
+        assert!(!tags.iter().any(|t| t.name == "About" || t.name == "Tiff"));
+        assert_eq!(tags.len(), 7, "{tags:?}");
+    }
+
+    #[test]
+    fn test_recognized_attributes_use_perl_truth() {
+        // XMP.pm ParseXMPElement extracts %recognizedAttrs only
+        // `if (ref $recognizedAttrs{$propName} and $shortVal)`: Perl
+        // truthiness, so "0" is skipped like "". ExifTool 13.59 reports no
+        // XMPToolkit or About for this packet (`third-party/exiftool/exiftool
+        // -j -G -XMP:all` on it prints only XMP:Make).
+        let xmp_data = r#"<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="0">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="0" xmlns:tiff="http://ns.adobe.com/tiff/1.0/" tiff:Make="0"/>
+ </rdf:RDF>
+</x:xmpmeta>"#;
+
+        let mut processor = XmpProcessor::new();
+        let tags = processor
+            .process_xmp_data_individual(xmp_data.as_bytes())
+            .unwrap();
+
+        assert_eq!(tag(&tags, "Make").value, TagValue::string("0"));
+        assert_eq!(tags.len(), 1, "{tags:?}");
+    }
+
+    #[test]
+    fn test_tag_id_skips_ignored_namespaces_not_local_names() {
+        // GetXMPTagID (XMP.pm) drops path components by namespace
+        // (%ignoreNamespace: x, rdf, ...), not by local name. Expected values
+        // are ExifTool 13.59's (`third-party/exiftool/exiftool -j -G -XMP:all`
+        // on this packet): the legacy x:xapmeta wrapper contributes nothing,
+        // and crs:Description is a property, not an rdf:Description.
+        let xmp_data = r#"<x:xapmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:tiff="http://ns.adobe.com/tiff/1.0/" xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/" tiff:Model="M1"><tiff:Make>Canon</tiff:Make><crs:Description>look</crs:Description></rdf:Description></rdf:RDF></x:xapmeta>"#;
+
+        let mut processor = XmpProcessor::new();
+        let tags = processor
+            .process_xmp_data_individual(xmp_data.as_bytes())
+            .unwrap();
+
+        assert_eq!(tag(&tags, "Model").value, TagValue::string("M1"));
+        assert_eq!(tag(&tags, "Make").value, TagValue::string("Canon"));
+        assert_eq!(tag(&tags, "Description").value, TagValue::string("look"));
+        assert_eq!(tags.len(), 3, "{tags:?}");
+    }
+
+    /// Flattened tags parsed from `xmp_data`, as (name, value) pairs.
+    fn tag_values(xmp_data: &str) -> Vec<(String, TagValue)> {
+        XmpProcessor::new()
+            .process_xmp_data_individual(xmp_data.as_bytes())
+            .unwrap()
+            .into_iter()
+            .map(|t| (t.name, t.value))
+            .collect()
+    }
+
+    #[test]
+    fn test_tag_id_rules_follow_parse_xmp_element() {
+        // Expected values are ExifTool 13.59's
+        // (`third-party/exiftool/exiftool -j -G -XMP:all` on each packet).
+
+        // ParseXMPElement renames Microsoft's xmp:xmpmeta wrapper to
+        // x:xmpmeta, so it does not become part of the tag name.
+        assert_eq!(
+            tag_values(
+                r#"<xmp:xmpmeta xmlns:xmp="http://ns.adobe.com/xap/1.0/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:tiff="http://ns.adobe.com/tiff/1.0/"><tiff:Make>Canon</tiff:Make></rdf:Description></rdf:RDF></xmp:xmpmeta>"#
+            ),
+            vec![("Make".to_string(), TagValue::string("Canon"))]
+        );
+
+        // ExifTool-written RDF: et:desc is never a value, and et:prt / et:val
+        // are skipped after the first element at their level.
+        assert_eq!(
+            tag_values(
+                r#"<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:tiff="http://ns.adobe.com/tiff/1.0/" xmlns:et="http://ns.exiftool.org/1.0/"><tiff:Make><et:prt>Canon</et:prt><et:desc>Camera maker</et:desc></tiff:Make><tiff:Model><et:prt>EOS</et:prt><et:val>RAW EOS</et:val></tiff:Model><tiff:Software><et:val>raw sw</et:val></tiff:Software></rdf:Description></rdf:RDF></x:xmpmeta>"#
+            ),
+            vec![
+                ("Make".to_string(), TagValue::string("Canon")),
+                ("Model".to_string(), TagValue::string("EOS")),
+                ("Software".to_string(), TagValue::string("raw sw")),
+            ]
+        );
+
+        // An undeclared rdf: prefix is still the rdf namespace to ExifTool
+        // (GetXMPTagID and FoundXMP compare the literal prefix).
+        assert_eq!(
+            tag_values(
+                r#"<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF><rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:subject><rdf:Bag><rdf:li>a</rdf:li><rdf:li>b</rdf:li></rdf:Bag></dc:subject></rdf:Description></rdf:RDF></x:xmpmeta>"#
+            ),
+            vec![(
+                "Subject".to_string(),
+                TagValue::Array(vec![TagValue::string("a"), TagValue::string("b")])
+            )]
+        );
+
+        // An empty et:desc still counts as the description (it is not a
+        // found element), so the et:val / et:prt after it is the value.
+        assert_eq!(
+            tag_values(
+                r#"<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:tiff="http://ns.adobe.com/tiff/1.0/" xmlns:et="http://ns.exiftool.org/1.0/"><tiff:Make><et:desc/><et:val>Canon</et:val></tiff:Make><tiff:Model><et:desc></et:desc><et:prt>EOS</et:prt></tiff:Model></rdf:Description></rdf:RDF></x:xmpmeta>"#
+            ),
+            vec![
+                ("Make".to_string(), TagValue::string("Canon")),
+                ("Model".to_string(), TagValue::string("EOS")),
+            ]
+        );
+
+        // "do not extract empty structure types": an rdf:type whose value
+        // comes from rdf:resource is dropped.
+        assert_eq!(
+            tag_values(
+                r#"<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"><xmpRights:Certificate rdf:parseType="Resource"><rdf:type rdf:resource="http://example.org/SomeType"/></xmpRights:Certificate><dc:format>image/jpeg</dc:format></rdf:Description></rdf:RDF></x:xmpmeta>"#
+            ),
+            vec![("Format".to_string(), TagValue::string("image/jpeg"))]
+        );
     }
 
     #[test]

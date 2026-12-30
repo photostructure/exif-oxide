@@ -1,0 +1,525 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PNG",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::PNG::AnimationControl": {
+   "0": {"Name": "AnimationFrames", "RawConv": "$self->OverrideFileType(\"APNG\", undef, \"PNG\"); $val"},
+   "1": {"Name": "AnimationPlays", "PrintConv": "$val || \"inf\""},
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        Tags found in the Animation Control chunk.  See\n        L<https://wiki.mozilla.org/APNG_Specification> for details.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::CICodePoints": {
+   "0": {
+    "Name": "ColorPrimaries",
+    "PrintConv": {
+     "1": "BT.709",
+     "10": "SMPTE 428 (CIE 1921 XYZ)",
+     "11": "SMPTE RP 431-2",
+     "12": "SMPTE EG 432-1",
+     "2": "Unspecified",
+     "22": "EBU Tech. 3213-E",
+     "4": "BT.470 System M (historical)",
+     "5": "BT.470 System B, G (historical)",
+     "6": "BT.601",
+     "7": "SMPTE 240",
+     "8": "Generic film (color filters using illuminant C)",
+     "9": "BT.2020, BT.2100"
+    }
+   },
+   "1": {
+    "Name": "TransferCharacteristics",
+    "PrintConv": {
+     "0": "For future use (0)",
+     "1": "BT.709",
+     "10": "Logarithmic (100 * Sqrt(10) : 1 range)",
+     "11": "IEC 61966-2-4",
+     "12": "BT.1361",
+     "13": "sRGB or sYCC",
+     "14": "BT.2020 10-bit systems",
+     "15": "BT.2020 12-bit systems",
+     "16": "SMPTE ST 2084, ITU BT.2100 PQ",
+     "17": "SMPTE ST 428",
+     "18": "BT.2100 HLG, ARIB STD-B67",
+     "2": "Unspecified",
+     "3": "For future use (3)",
+     "4": "BT.470 System M (historical)",
+     "5": "BT.470 System B, G (historical)",
+     "6": "BT.601",
+     "7": "SMPTE 240 M",
+     "8": "Linear",
+     "9": "Logarithmic (100 : 1 range)"
+    }
+   },
+   "2": {
+    "Name": "MatrixCoefficients",
+    "PrintConv": {
+     "0": "Identity matrix",
+     "1": "BT.709",
+     "10": "BT.2020 constant luminance",
+     "11": "SMPTE ST 2085 YDzDx",
+     "12": "Chromaticity-derived non-constant luminance",
+     "13": "Chromaticity-derived constant luminance",
+     "14": "BT.2100 ICtCp",
+     "2": "Unspecified",
+     "3": "For future use (3)",
+     "4": "US FCC 73.628",
+     "5": "BT.470 System B, G (historical)",
+     "6": "BT.601",
+     "7": "SMPTE 240 M",
+     "8": "YCgCo",
+     "9": "BT.2020 non-constant luminance, BT.2100 YCbCr"
+    }
+   },
+   "3": "VideoFullRangeFlag",
+   "GROUPS": {"1": "PNG-cICP", "2": "Image"},
+   "NOTES": "\n        These tags are found in the PNG cICP chunk and belong to the PNG-cICP family\n        1 group.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::ImageHeader": {
+   "0": {"Format": "int32u", "Name": "ImageWidth"},
+   "10": {"Name": "Compression", "PrintConv": {"0": "Deflate/Inflate"}},
+   "11": {"Name": "Filter", "PrintConv": {"0": "Adaptive"}},
+   "12": {"Name": "Interlace", "PrintConv": {"0": "Noninterlaced", "1": "Adam7 Interlace"}},
+   "4": {"Format": "int32u", "Name": "ImageHeight"},
+   "8": "BitDepth",
+   "9": {
+    "Name": "ColorType",
+    "PrintConv": {
+     "0": "Grayscale",
+     "2": "RGB",
+     "3": "Palette",
+     "4": "Grayscale with Alpha",
+     "6": "RGB with Alpha"
+    },
+    "RawConv": "$Image::ExifTool::PNG::colorType = $val"
+   },
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::Main": {
+   "GROUPS": {"2": "Image"},
+   "IHDR": {"Name": "ImageHeader", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::ImageHeader"}},
+   "NOTES": "\n        Tags extracted from PNG images.  See\n        L<http://www.libpng.org/pub/png/spec/1.2/> for the official PNG 1.2\n        specification.\n\n        According to the specification, a PNG file should end at the IEND chunk,\n        however ExifTool will preserve any data found after this when writing unless\n        it is specifically deleted with C<-Trailer:All=>.  When reading, a minor\n        warning is issued if this trailer exists, and ExifTool will attempt to parse\n        this data as additional PNG chunks.\n\n        Also according to the PNG specification, there is no restriction on the\n        location of text-type chunks (tEXt, zTXt and iTXt).  However, certain\n        utilities (including some Apple and Adobe utilities) won't read the XMP iTXt\n        chunk if it comes after the IDAT chunk, and at least one utility won't read\n        other text chunks here.  For this reason, when writing, ExifTool 11.63 and\n        later create new text chunks (including XMP) before IDAT, and move existing\n        text chunks to before IDAT.\n\n        The PNG format contains CRC checksums that are validated when reading with\n        either the L<Verbose|../ExifTool.html#Verbose> or L<Validate|../ExifTool.html#Validate> option.  When writing, these checksums are\n        validated by default, but the L<FastScan|../ExifTool.html#FastScan> option may be used to bypass this\n        check if speed is more of a concern.\n    ",
+   "PLTE": {"Name": "Palette", "ValueConv": "length($val) <= 3 ? join(\" \",unpack(\"C*\",$val)) : \\$val"},
+   "PREFERRED": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::DummyWriteProc"},
+   "acTL": {
+    "Name": "AnimationControl",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PNG::AnimationControl"}
+   },
+   "bKGD": {
+    "Name": "BackgroundColor",
+    "ValueConv": "join(\" \",unpack(length($val) < 2 ? \"C\" : \"n*\", $val))"
+   },
+   "cHRM": {
+    "Name": "PrimaryChromaticities",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PNG::PrimaryChromaticities"}
+   },
+   "cICP": {"Name": "CICodePoints", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::CICodePoints"}},
+   "caBX": {
+    "Deletable": 1,
+    "Name": "JUMBF",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::Main"}
+   },
+   "cpIp": {
+    "Condition": "\n            # set FileType to \"PNG Plus\"\n            if ($$self{VALUE}{FileType} and $$self{VALUE}{FileType} eq \"PNG\") {\n                $$self{VALUE}{FileType} = 'PNG Plus';\n            }\n            return 1;\n        ",
+    "Name": "OLEInfo",
+    "SubDirectory": {
+     "ProcessProc": "Image::ExifTool::FlashPix::ProcessFPX",
+     "TagTable": "Image::ExifTool::FlashPix::Main"
+    }
+   },
+   "dSIG": {"Binary": 1, "Name": "DigitalSignature"},
+   "eXIf": {
+    "Name": "eXIf",
+    "Notes": "this is where ExifTool will create new EXIF",
+    "SubDirectory": {
+     "DirName": "EXIF",
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessPNG_eXIf"},
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "fRAc": {"Binary": 1, "Name": "FractalParameters"},
+   "gAMA": {
+    "Name": "Gamma",
+    "Notes": "\n            ExifTool reports the gamma for decoding the image, which is consistent with\n            the EXIF convention, but is the inverse of the stored encoding gamma\n        ",
+    "Protected": 1,
+    "ValueConv": "my $a=unpack(\"N\",$val);$a ? int(1e9/$a+0.5)/1e4 : $val",
+    "ValueConvInv": "pack(\"N\", int(1e5/$val+0.5))",
+    "Writable": 1
+   },
+   "gIFg": {"Binary": 1, "Name": "GIFGraphicControlExtension"},
+   "gIFt": {"Binary": 1, "Name": "GIFPlainTextExtension"},
+   "gIFx": {"Binary": 1, "Name": "GIFApplicationExtension"},
+   "gdAT": {"Binary": 1, "Groups": {"2": "Preview"}, "Name": "GainMapImage"},
+   "hIST": {"Binary": 1, "Name": "PaletteHistogram"},
+   "iCCP": {
+    "Name": "ICC_Profile",
+    "Notes": "\n            this is where ExifTool will write a new ICC_Profile.  When creating a new\n            ICC_Profile, the SRGBRendering tag should be deleted if it exists\n        ",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessPNG_Compressed"},
+     "TagTable": "Image::ExifTool::ICC_Profile::Main"
+    }
+   },
+   "iCCP-name": {
+    "FakeTag": 1,
+    "Name": "ProfileName",
+    "Notes": "\n            not a real tag ID, this tag represents the iCCP profile name, and may only\n            be written when the ICC_Profile is written\n        ",
+    "Writable": 1
+   },
+   "iDOT": {"Binary": 1, "Name": "AppleDataOffsets"},
+   "iTXt": {
+    "Name": "InternationalText",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessPNG_iTXt"},
+     "TagTable": "Image::ExifTool::PNG::TextualData"
+    }
+   },
+   "meTa": {"SubDirectory": {"IgnoreProp": {"meta": 1}, "TagTable": "Image::ExifTool::XMP::XML"}},
+   "oFFs": {
+    "Name": "ImageOffset",
+    "ValueConv": "\n            my @a = unpack(\"NNC\",$val);\n            $a[2] = ($a[2] ? \"microns\" : \"pixels\");\n            return \"$a[0], $a[1] ($a[2])\";\n        "
+   },
+   "pCAL": {"Binary": 1, "Name": "PixelCalibration"},
+   "pHYs": {
+    "Name": "PhysicalPixel",
+    "SubDirectory": {"DirName": "PNG-pHYs", "TagTable": "Image::ExifTool::PNG::PhysicalPixel"}
+   },
+   "sBIT": {"Name": "SignificantBits", "ValueConv": "join(\" \",unpack(\"C*\",$val))"},
+   "sCAL": {"Name": "SubjectScale", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::SubjectScale"}},
+   "sPLT": {"Binary": 1, "Name": "SuggestedPalette", "PrintConv": "split(\"\\0\",$$val,1)"},
+   "sRGB": {
+    "Name": "SRGBRendering",
+    "Notes": "this chunk should not be present if an iCCP chunk exists",
+    "PrintConv": {
+     "0": "Perceptual",
+     "1": "Relative Colorimetric",
+     "2": "Saturation",
+     "3": "Absolute Colorimetric"
+    },
+    "Protected": 1,
+    "ValueConv": "unpack(\"C\",$val)",
+    "ValueConvInv": "pack(\"C\",$val)",
+    "Writable": 1
+   },
+   "sTER": {"Name": "StereoImage", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::StereoImage"}},
+   "seAl": {"Name": "SEAL", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}},
+   "tEXt": {"Name": "TextualData", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::TextualData"}},
+   "tIME": {
+    "Groups": {"2": "Time"},
+    "Name": "ModifyDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "ValueConv": "sprintf(\"%.4d:%.2d:%.2d %.2d:%.2d:%.2d\", unpack(\"nC5\", $val))",
+    "ValueConvInv": "\n            my @a = ($val=~/^(\\d+):(\\d+):(\\d+)\\s+(\\d+):(\\d+):(\\d+)/);\n            @a == 6 or warn('Invalid date'), return undef;\n            return pack('nC5', @a);\n        ",
+    "Writable": 1
+   },
+   "tRNS": {
+    "Name": "Transparency",
+    "ValueConv": "\n            return \\$val if length($val) > 6;\n            join(\" \",unpack($Image::ExifTool::PNG::colorType == 3 ? \"C*\" : \"n*\", $val));\n        "
+   },
+   "tXMP": {
+    "Name": "XMP",
+    "NonStandard": "XMP",
+    "Notes": "obsolete location specified by a September 2001 XMP draft",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+   },
+   "vpAg": {"Name": "VirtualPage", "SubDirectory": {"TagTable": "Image::ExifTool::PNG::VirtualPage"}},
+   "zTXt": {
+    "Name": "CompressedText",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessPNG_Compressed"},
+     "TagTable": "Image::ExifTool::PNG::TextualData"
+    }
+   },
+   "zxIf": {
+    "Name": "zxIf",
+    "NonStandard": "EXIF",
+    "Notes": "a once-proposed chunk for compressed EXIF",
+    "SubDirectory": {
+     "DirName": "EXIF",
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessPNG_eXIf"},
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   }
+  },
+  "%Image::ExifTool::PNG::PhysicalPixel": {
+   "0": {"Format": "int32u", "Name": "PixelsPerUnitX", "Notes": "default 2834"},
+   "4": {"Format": "int32u", "Name": "PixelsPerUnitY", "Notes": "default 2834"},
+   "8": {"Name": "PixelUnits", "Notes": "default meters", "PrintConv": {"0": "Unknown", "1": "meters"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "GROUPS": {"1": "PNG-pHYs", "2": "Image"},
+   "NOTES": "\n        These tags are found in the PNG pHYs chunk and belong to the PNG-pHYs family\n        1 group.  They are all created together with default values if necessary\n        when any of these tags is written, and may only be deleted as a group.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_GROUP": "PNG-pHYs",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::PNG::PrimaryChromaticities": {
+   "0": {"Name": "WhitePointX", "ValueConv": "$val / 100000"},
+   "1": {"Name": "WhitePointY", "ValueConv": "$val / 100000"},
+   "2": {"Name": "RedX", "ValueConv": "$val / 100000"},
+   "3": {"Name": "RedY", "ValueConv": "$val / 100000"},
+   "4": {"Name": "GreenX", "ValueConv": "$val / 100000"},
+   "5": {"Name": "GreenY", "ValueConv": "$val / 100000"},
+   "6": {"Name": "BlueX", "ValueConv": "$val / 100000"},
+   "7": {"Name": "BlueY", "ValueConv": "$val / 100000"},
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::StereoImage": {
+   "0": {"Name": "StereoMode", "PrintConv": {"0": "Cross-fuse Layout", "1": "Diverging-fuse Layout"}},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::SubjectScale": {
+   "0": {"Name": "SubjectUnits", "PrintConv": {"1": "meters", "2": "radians"}},
+   "1": {"Format": "var_string", "Name": "SubjectPixelWidth"},
+   "2": {"Format": "var_string", "Name": "SubjectPixelHeight"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::PNG::TextualData": {
+   "Artist": {"Groups": {"2": "Author"}, "Notes": "unregistered"},
+   "Author": {"Groups": {"2": "Author"}},
+   "Collection": {},
+   "Comment": {},
+   "Copyright": {"Groups": {"2": "Author"}},
+   "Creation Time": {
+    "Groups": {"2": "Time"},
+    "Name": "CreationTime",
+    "Notes": "stored in RFC-1123 format and converted to/from EXIF format by ExifTool",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "RawConv": {"@sub": "Image::ExifTool::PNG::ConvertPNGDate"},
+    "Shift": "Time",
+    "ValueConvInv": {"@sub": "Image::ExifTool::PNG::InversePNGDate"}
+   },
+   "Description": {},
+   "Disclaimer": {},
+   "Document": {"Notes": "unregistered"},
+   "GROUPS": {"2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::PNG::GetLangInfo"},
+   "Label": {"Notes": "unregistered"},
+   "Make": {"Groups": {"2": "Camera"}, "Notes": "unregistered"},
+   "Model": {"Groups": {"2": "Camera"}, "Notes": "unregistered"},
+   "NOTES": "\n        The PNG TextualData format allows arbitrary tag names to be used.  The tags\n        listed below are the only ones that can be written (unless new user-defined\n        tags are added via the configuration file), however ExifTool will extract\n        any other TextualData tags that are found.  All TextualData tags (including\n        tags not listed below) are removed when deleting all PNG tags.\n\n        These tags may be stored as tEXt, zTXt or iTXt chunks in the PNG image.  By\n        default ExifTool writes new string-value tags as as uncompressed tEXt, or\n        compressed zTXt if the L<Compress|../ExifTool.html#Compress> (-z) option is used and Compress::Zlib is\n        available.  Alternate language tags and values containing special characters\n        (unless the Latin character set is used) are written as iTXt, and compressed\n        if the L<Compress|../ExifTool.html#Compress> option is used and Compress::Zlib is available.  Raw profile\n        information is always created as compressed zTXt if Compress::Zlib is\n        available, or tEXt otherwise.  Standard XMP is written as uncompressed iTXt.\n        User-defined tags may set an 'iTXt' flag in the tag definition to be written\n        only as iTXt.\n\n        Alternate languages are accessed by suffixing the tag name with a '-',\n        followed by an RFC 3066 language code (eg. \"PNG:Comment-fr\", or\n        \"Title-en-US\").  See L<http://www.ietf.org/rfc/rfc3066.txt> for the RFC 3066\n        specification.\n\n        Some of the tags below are not registered as part of the PNG specification,\n        but are included here because they are generated by other software such as\n        ImageMagick.\n    ",
+   "PREFERRED": 1,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PNG::ProcessPNG_tEXt"},
+   "Raw profile type 8bim": {
+    "Name": "Photoshop_Profile",
+    "Notes": "unregistered",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::Photoshop::Main"
+    }
+   },
+   "Raw profile type APP1": [
+    {
+     "Name": "APP1_Profile",
+     "NonStandard": "EXIF",
+     "Notes": "unregistered",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+      "TagTable": "Image::ExifTool::Exif::Main"
+     }
+    },
+    {
+     "Name": "APP1_Profile",
+     "NonStandard": "XMP",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+      "TagTable": "Image::ExifTool::XMP::Main"
+     }
+    }
+   ],
+   "Raw profile type exif": {
+    "Name": "EXIF_Profile",
+    "NonStandard": "EXIF",
+    "Notes": "unregistered",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "Raw profile type icc": {
+    "Name": "ICC_Profile",
+    "Notes": "unregistered",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::ICC_Profile::Main"
+    }
+   },
+   "Raw profile type icm": {
+    "Name": "ICC_Profile",
+    "Notes": "unregistered",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::ICC_Profile::Main"
+    }
+   },
+   "Raw profile type iptc": {
+    "Name": "IPTC_Profile",
+    "Notes": "\n            unregistered.  May be either IPTC IIM or Photoshop IRB format.  This is\n            where ExifTool will add new IPTC, inside a Photoshop IRB container\n        ",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::Photoshop::Main"
+    }
+   },
+   "Raw profile type xmp": {
+    "Name": "XMP_Profile",
+    "NonStandard": "XMP",
+    "Notes": "unregistered",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PNG::ProcessProfile"},
+     "TagTable": "Image::ExifTool::XMP::Main"
+    }
+   },
+   "Software": {},
+   "Source": {},
+   "TimeStamp": {"Groups": {"2": "Time"}, "Notes": "unregistered", "Shift": "Time"},
+   "Title": {},
+   "URL": {"Notes": "unregistered"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::DummyWriteProc"},
+   "Warning": {"Name": "PNGWarning"},
+   "XML:com.adobe.xmp": {
+    "Name": "XMP",
+    "Notes": "\n            unregistered, but this is the location according to the June 2002 or later\n            XMP specification, and is where ExifTool will add a new XMP chunk if the\n            image didn't already contain XMP\n        ",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+   },
+   "aesthetic_score": {"Name": "AestheticScore", "Notes": "unregistered"},
+   "create-date": {
+    "Groups": {"2": "Time"},
+    "Name": "CreateDate",
+    "Notes": "unregistered",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "ValueConv": "require Image::ExifTool::XMP; Image::ExifTool::XMP::ConvertXMPDate($val)",
+    "ValueConvInv": "require Image::ExifTool::XMP; Image::ExifTool::XMP::FormatXMPDate($val)"
+   },
+   "modify-date": {
+    "Groups": {"2": "Time"},
+    "Name": "ModDate",
+    "Notes": "unregistered",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "ValueConv": "require Image::ExifTool::XMP; Image::ExifTool::XMP::ConvertXMPDate($val)",
+    "ValueConvInv": "require Image::ExifTool::XMP; Image::ExifTool::XMP::FormatXMPDate($val)"
+   },
+   "parameters": {"Notes": "unregistered"}
+  },
+  "$Image::ExifTool::PNG::VERSION": "1.71",
+  "%Image::ExifTool::PNG::VirtualPage": {
+   "0": "VirtualImageWidth",
+   "1": "VirtualImageHeight",
+   "2": {"Format": "int8u", "Name": "VirtualPageUnits"},
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::PNG::colorType": -1,
+  "%Image::ExifTool::PNG::stdCase": {"exif": "eXIf", "zxif": "zxIf"},
+  "my %Image::ExifTool::PNG::isDatChunk": {"IDAT": 1, "JDAA": 1, "JDAT": 1},
+  "my %Image::ExifTool::PNG::isTxtChunk": {"eXIf": 1, "iTXt": 1, "tEXt": 1, "zTXt": 1},
+  "my %Image::ExifTool::PNG::monthNum": {
+   "Apr": 4,
+   "Aug": 8,
+   "Dec": 12,
+   "Feb": 2,
+   "Jan": 1,
+   "Jul": 7,
+   "Jun": 6,
+   "Mar": 3,
+   "May": 5,
+   "Nov": 11,
+   "Oct": 10,
+   "Sep": 9
+  },
+  "my %Image::ExifTool::PNG::noLeapFrog": {
+   "BASI": 1,
+   "CLON": 1,
+   "DHDR": 1,
+   "IEND": 1,
+   "IHDR": 1,
+   "JHDR": 1,
+   "MAGN": 1,
+   "MEND": 1,
+   "PAST": 1,
+   "SAVE": 1,
+   "SEEK": 1,
+   "SHOW": 1
+  },
+  "my %Image::ExifTool::PNG::pngLookup": {
+   "\u0089PNG\u000d\n\u001a\n": ["PNG", "IHDR", "IEND"],
+   "\u008aMNG\u000d\n\u001a\n": ["MNG", "MHDR", "MEND"],
+   "\u008bJNG\u000d\n\u001a\n": ["JNG", "JHDR", "IEND"]
+  },
+  "my %Image::ExifTool::PNG::pngMap": {
+   "EXIF": "IFD0",
+   "ExifIFD": "IFD0",
+   "GPS": "IFD0",
+   "GlobParamIFD": "IFD0",
+   "ICC_Profile": "PNG",
+   "IFD0": "PNG",
+   "IFD1": "IFD0",
+   "IPTC": "Photoshop",
+   "InteropIFD": "ExifIFD",
+   "JUMBF": "PNG",
+   "MakerNotes": "ExifIFD",
+   "PNG-pHYs": "PNG",
+   "Photoshop": "PNG",
+   "PrintIM": "IFD0",
+   "SubIFD": "IFD0",
+   "XMP": "PNG"
+  },
+  "my %Image::ExifTool::PNG::tzConv": {
+   "A": "-01:00",
+   "B": "-02:00",
+   "C": "-03:00",
+   "CDT": "-05:00",
+   "CST": "-06:00",
+   "D": "-04:00",
+   "E": "-05:00",
+   "EDT": "-04:00",
+   "EST": "-05:00",
+   "F": "-06:00",
+   "G": "-07:00",
+   "GMT": "+00:00",
+   "H": "-08:00",
+   "I": "-09:00",
+   "K": "-10:00",
+   "L": "-11:00",
+   "M": "-12:00",
+   "MDT": "-06:00",
+   "MST": "-07:00",
+   "N": "+01:00",
+   "O": "+02:00",
+   "P": "+03:00",
+   "PDT": "-07:00",
+   "PST": "-08:00",
+   "Q": "+04:00",
+   "R": "+05:00",
+   "S": "+06:00",
+   "T": "+07:00",
+   "U": "+08:00",
+   "UT": "+00:00",
+   "UTC": "+00:00",
+   "V": "+09:00",
+   "W": "+10:00",
+   "X": "+11:00",
+   "Y": "+12:00",
+   "Z": "+00:00"
+  }
+ }
+}

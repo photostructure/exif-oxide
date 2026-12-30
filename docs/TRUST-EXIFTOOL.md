@@ -28,8 +28,6 @@ ExifTool is the accumulation of 25 years of camera-specific quirks, edge cases, 
 - Trust that Phil Harvey had a reason
 - Use the same group names as ExifTool, **verbatim**
 - Only stray from tag names when they include invalid Rust variable characters
-- Only stray from PrintConv implementations when ExifTool itself is not consistent (like `FocalLength`)
-- Some values, notably GPS, we only render decimal values (so we're always in `-GPSLatitude#` and ``-GPSLongitude#` and `-GPSAltitude#` "mode")
 - Raise errors or warnings whenever ExifTool does -- but our errors and warnings only need to be semantically similar -- they don't have to match ExifTool errors verbatim.
 
 ### 2. Compatible `exiftool` output
@@ -48,10 +46,17 @@ Always add a comment with the source filename, line number, and if applicable, t
 
 ### 5. Allowed deviations
 
-We should limit the discrepancies between our output and ExifTool to:
+None. For a given argv, our output must equal ExifTool's, including where
+ExifTool prints a number as a string or renders the same tag differently
+depending on its source. Real ExifTool answers any request we can't (see
+`_todo/20261124-P0-read-engine-rebuild.md`), so the two engines must agree on
+every request. A caller that wants numeric values asks for them the way it
+would ask ExifTool, with `#` selectors such as `-GPSLatitude#`;
+exiftool-vendored already does this for the GPS tags.
 
-1. GPS: We should always render GPSLongitude and GPSLatitude in decimal format to minimize client parsing.
-2. Internal inconsistencies: some fields have inconsistent string and numeric rendering within ExifTool, depending on source -- if the field is clearly numeric, we don't need to return a string just to match ExifTool, for example. 
+(Earlier versions allowed decimal GPS and numeric rendering of
+inconsistently-rendered tags. Matthew retired both on 2026-11-24, question
+56-11.)
 
 ## Corollary: Chesterton's Fence
 

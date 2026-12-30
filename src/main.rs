@@ -19,7 +19,11 @@ fn main() {
     // be completely silent on stdout/stderr outside task output, because the
     // consumer kills the child on any stray bytes (batch-cluster
     // StreamHandler.ts:75-81, :95-100).
-    let raw_args: Vec<String> = std::env::args().skip(1).collect();
+    // (a file name need not be UTF-8, so arguments are bytes)
+    let raw_args: Vec<Vec<u8>> = std::env::args_os()
+        .skip(1)
+        .map(|a| a.into_encoded_bytes())
+        .collect();
     if let Some(invocation) = exif_oxide::cli::detect_stay_open(&raw_args) {
         // Debug escape hatch (M1a decision 7): EXIF_OXIDE_LOG=/path routes
         // tracing to that file - NEVER a std stream. Without it, no
@@ -57,6 +61,19 @@ fn main() {
         let stderr = std::io::stderr();
         let code =
             exif_oxide::cli::stay_open::run(stdin.lock(), stdout.lock(), stderr.lock(), invocation);
+        std::process::exit(code);
+    }
+
+    // Commands `goes_to_engine` selects go to the new engine, which answers
+    // the whole command or the Unsupported response; the code below answers
+    // the rest. exif-oxide's own help and version flags, alone, reach clap.
+    let clap_flag = matches!(raw_args.as_slice(), [a]
+        if matches!(a.as_slice(), b"-h" | b"--help" | b"-V" | b"--version"));
+    if !clap_flag && exif_oxide::cli::goes_to_engine(&raw_args) {
+        let stdout = std::io::stdout();
+        let mut out = stdout.lock();
+        let code = exif_oxide::cli::answer_with_engine(&raw_args, &mut out, &mut std::io::stderr());
+        let _ = std::io::Write::flush(&mut out);
         std::process::exit(code);
     }
 

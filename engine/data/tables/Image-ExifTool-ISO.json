@@ -1,0 +1,130 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::ISO",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::ISO"]],
+ "shared": {
+  "%Image::ExifTool::ISO::PrimaryVolume{813}{Groups}": {"2": "Time"}
+ },
+ "vars": {
+  "%Image::ExifTool::ISO::BootRecord": {
+   "39": {
+    "Format": "string[32]",
+    "Name": "BootIdentifier",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "7": {"Format": "string[32]", "Name": "BootSystem", "ValueConv": "$val=~s/ +$//; $val"},
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::ISO::Composite": {
+   "GROUPS": {"2": "Other"},
+   "VolumeSize": {
+    "PrintConv": {"@sub": "Image::ExifTool::ConvertFileSize"},
+    "Require": {"0": "ISO:VolumeBlockCount", "1": "ISO:VolumeBlockSize"},
+    "ValueConv": "$val[0] * $val[1]"
+   }
+  },
+  "%Image::ExifTool::ISO::Main": {
+   "0": {"Name": "BootRecord", "SubDirectory": {"TagTable": "Image::ExifTool::ISO::BootRecord"}},
+   "1": {"Name": "PrimaryVolume", "SubDirectory": {"TagTable": "Image::ExifTool::ISO::PrimaryVolume"}},
+   "GROUPS": {"2": "Other"},
+   "NOTES": "Tags extracted from ISO 9660 disk images."
+  },
+  "%Image::ExifTool::ISO::PrimaryVolume": {
+   "120": {"Format": "int16u", "Name": "VolumeSetDiskCount", "Unknown": 1},
+   "124": {"Format": "int16u", "Name": "VolumeSetDiskNumber", "Unknown": 1},
+   "128": {"Format": "int16u", "Name": "VolumeBlockSize"},
+   "132": {"Format": "int32u", "Name": "PathTableSize", "Unknown": 1},
+   "140": {"Format": "int32u", "Name": "PathTableLocation", "Unknown": 1},
+   "174": {
+    "Format": "undef[7]",
+    "Groups": {"2": "Time"},
+    "Name": "RootDirectoryCreateDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n            my @a = unpack('C6c', $val);\n            $a[0] += 1900;\n            $a[6] = TimeZoneString($a[6] * 15);\n            return sprintf('%.4d:%.2d:%.2d %.2d:%.2d:%.2d%s', @a);\n        "
+   },
+   "190": {
+    "Format": "string[128]",
+    "Name": "VolumeSetName",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "318": {
+    "Format": "string[128]",
+    "Name": "Publisher",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "40": {
+    "Format": "string[32]",
+    "Name": "VolumeName",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "446": {
+    "Format": "string[128]",
+    "Name": "DataPreparer",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "574": {
+    "Format": "string[128]",
+    "Name": "Software",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "702": {
+    "Format": "string[38]",
+    "Name": "CopyrightFileName",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "740": {
+    "Format": "string[36]",
+    "Name": "AbstractFileName",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "776": {
+    "Format": "string[37]",
+    "Name": "BibligraphicFileName",
+    "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}
+   },
+   "8": {"Format": "string[32]", "Name": "System", "RawConv": {"@anon_sub": "Image/ExifTool/ISO.pm:22"}},
+   "80": {"Format": "int32u", "Name": "VolumeBlockCount"},
+   "813": {
+    "Format": "undef[17]",
+    "Groups": {"@ref": "%Image::ExifTool::ISO::PrimaryVolume{813}{Groups}"},
+    "Name": "VolumeCreateDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n        return undef if $val !~ /[^0\\0 ]/; # ignore if empty\n        if ($val =~ s/(\\d{4})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(.)/$1:$2:$3 $4:$5:$6.$7/s) {\n            $val .= TimeZoneString(unpack('c', $8) * 15);\n        }\n        return $val;\n    "
+   },
+   "830": {
+    "Format": "undef[17]",
+    "Groups": {"@ref": "%Image::ExifTool::ISO::PrimaryVolume{813}{Groups}"},
+    "Name": "VolumeModifyDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n        return undef if $val !~ /[^0\\0 ]/; # ignore if empty\n        if ($val =~ s/(\\d{4})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(.)/$1:$2:$3 $4:$5:$6.$7/s) {\n            $val .= TimeZoneString(unpack('c', $8) * 15);\n        }\n        return $val;\n    "
+   },
+   "847": {
+    "Format": "undef[17]",
+    "Groups": {"@ref": "%Image::ExifTool::ISO::PrimaryVolume{813}{Groups}"},
+    "Name": "VolumeExpirationDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n        return undef if $val !~ /[^0\\0 ]/; # ignore if empty\n        if ($val =~ s/(\\d{4})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(.)/$1:$2:$3 $4:$5:$6.$7/s) {\n            $val .= TimeZoneString(unpack('c', $8) * 15);\n        }\n        return $val;\n    "
+   },
+   "864": {
+    "Format": "undef[17]",
+    "Groups": {"@ref": "%Image::ExifTool::ISO::PrimaryVolume{813}{Groups}"},
+    "Name": "VolumeEffectiveDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n        return undef if $val !~ /[^0\\0 ]/; # ignore if empty\n        if ($val =~ s/(\\d{4})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(.)/$1:$2:$3 $4:$5:$6.$7/s) {\n            $val .= TimeZoneString(unpack('c', $8) * 15);\n        }\n        return $val;\n    "
+   },
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::ISO::VERSION": "1.01",
+  "my %Image::ExifTool::ISO::volumeDescriptorType": {
+   "0": "Boot Record",
+   "1": "Primary Volume",
+   "2": "Supplementary Volume",
+   "255": "Terminator",
+   "3": "Volume Partition"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+#!/usr/bin/env perl
+# A stay_open CLI that answers every command with the typed Unsupported
+# response, as the new engine does before it supports anything: stdout
+# "{unsupported}\n", one "Error: Unsupported: <cause>" stderr line flushed
+# before the ready token, then "{readyN}\n"
+use strict;
+use warnings;
+
+die "usage: $0 -stay_open True -@ -\n" unless "@ARGV" eq '-stay_open True -@ -';
+$| = 1;
+my @args;
+while (my $line = <STDIN>) {
+    chomp $line;
+    if ($line =~ /^-execute(\d*)$/) {
+        print STDERR "Error: Unsupported: no native engine\n";
+        print "{unsupported}\n{ready$1}\n";
+        @args = ();
+    } elsif ($line eq 'False' and @args and $args[-1] eq '-stay_open') {
+        exit 0;
+    } else {
+        push @args, $line;
+    }
+}

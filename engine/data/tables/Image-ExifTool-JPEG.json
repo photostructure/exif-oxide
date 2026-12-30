@@ -1,0 +1,679 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::JPEG",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::JPEG::AVI1": {
+   "0": {"Name": "InterleavedField", "PrintConv": {"0": "Not Interleaved", "1": "Odd", "2": "Even"}},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "APP0", "1": "AVI1", "2": "Image"},
+   "NOTES": "This information may be found in APP0 of JPEG image data from AVI videos.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::Adobe": {
+   "0": "DCTEncodeVersion",
+   "1": {
+    "Name": "APP14Flags0",
+    "PrintConv": {"0": "(none)", "BITMASK": {"15": "Encoded with Blend=1 downsampling"}}
+   },
+   "2": {"Name": "APP14Flags1", "PrintConv": {"0": "(none)", "BITMASK": {}}},
+   "3": {
+    "Format": "int8u",
+    "Name": "ColorTransform",
+    "PrintConv": {"0": "Unknown (RGB or CMYK)", "1": "YCbCr", "2": "YCCK"}
+   },
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "APP14", "1": "Adobe", "2": "Image"},
+   "NOTES": "\n        The APP14 \"Adobe\" segment stores image encoding information for DCT filters.\n        This segment may be copied or deleted as a block using the Extra \"Adobe\"\n        tag, but note that it is not deleted by default when deleting all metadata\n        because it may affect the appearance of the image.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::AdobeCM": {
+   "0": "AdobeCMType",
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "APP13", "1": "AdobeCM", "2": "Image"},
+   "NOTES": "\n        The APP13 \"Adobe_CM\" segment presumably contains color management\n        information, but the meaning of the data is currently unknown.  If anyone\n        has an idea about what this means, please let me know.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::EPPIM": {
+   "50341": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": "undef"
+   },
+   "GROUPS": {"0": "APP6", "1": "EPPIM", "2": "Image"},
+   "NOTES": "\n        APP6 is used in by the Toshiba PDR-M700 to store a TIFF structure containing\n        PrintIM information.\n    "
+  },
+  "%Image::ExifTool::JPEG::GraphConv": {
+   "GROUPS": {"0": "APP15", "1": "GraphConv", "2": "Image"},
+   "NOTES": "APP15 is used by GraphicConverter to store JPEG quality.",
+   "Q": "Quality"
+  },
+  "%Image::ExifTool::JPEG::HDR": {
+   "GROUPS": {"0": "APP11", "1": "JPEG-HDR", "2": "Image"},
+   "NOTES": "Information extracted from APP11 of a JPEG-HDR image.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::JPEG::ProcessJPEG_HDR"},
+   "RatioImage": {"Binary": 1, "Groups": {"2": "Preview"}, "Notes": "the embedded JPEG-compressed ratio image"},
+   "TAG_PREFIX": "",
+   "alp": {"Name": "Alpha"},
+   "bet": {"Name": "Beta"},
+   "cor": {"Name": "CorrectionMethod"},
+   "ln0": {"Description": "Ln0"},
+   "ln1": {"Description": "Ln1"},
+   "s2n": {"Description": "S2n"},
+   "ver": "JPEG-HDRVersion"
+  },
+  "%Image::ExifTool::JPEG::HDRGainInfo": {
+   "10": {"Binary": 1, "Format": "int32uRev[$val{6}]", "Name": "HDRGainCurve"},
+   "6": {"Format": "int32u", "Name": "HDRGainCurveSize"},
+   "GROUPS": {"0": "APP10", "1": "AROT", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::JPS": {
+   "10": {
+    "Format": "int32u",
+    "Name": "JPSSeparation",
+    "Notes": "stereo only",
+    "RawConv": "\n            $$self{MediaType} = $val & 0xff;\n            return undef unless $$self{MediaType} == 1;\n            return(($val >> 24) & 0xff);\n        "
+   },
+   "11": {
+    "Name": "JPSFlags",
+    "PrintConv": {"BITMASK": {"0": "Half height", "1": "Half width", "2": "Left field first"}}
+   },
+   "12": [
+    {
+     "Condition": "$$self{MediaType} == 0",
+     "Name": "JPSLayout",
+     "Notes": "mono",
+     "PrintConv": {"0": "Both Eyes", "1": "Left Eye", "2": "Right Eye"}
+    },
+    {
+     "Condition": "$$self{MediaType} == 1",
+     "Name": "JPSLayout",
+     "Notes": "stereo",
+     "PrintConv": {"1": "Interleaved", "2": "Side By Side", "3": "Over Under", "4": "Anaglyph"}
+    }
+   ],
+   "13": {
+    "Hook": "$varSize += $$self{HdrLength} - 4",
+    "Name": "JPSType",
+    "PrintConv": {"0": "Mono", "1": "Stereo"}
+   },
+   "16": {"Format": "string", "Name": "JPSComment"},
+   "8": {
+    "Format": "int16u",
+    "Hidden": 1,
+    "Name": "HdrLength",
+    "RawConv": "$$self{HdrLength} = $val; undef"
+   },
+   "GROUPS": {"0": "APP3", "1": "JPS", "2": "Image"},
+   "NOTES": "Tags found in JPEG Stereo (JPS) images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::Main": {
+   "APP0": [
+    {
+     "Condition": "$$valPt =~ /^JFIF\\0/",
+     "Name": "JFIF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JFIF::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^JFXX\\0\\x10/",
+     "Name": "JFXX",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JFIF::Extension"}
+    },
+    {
+     "Condition": "$$valPt =~ /^(II|MM).{4}HEAPJPGM/s",
+     "Name": "CIFF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^AVI1/",
+     "Name": "AVI1",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::AVI1"}
+    },
+    {
+     "Condition": "$$valPt =~ /^Ocad/",
+     "Name": "Ocad",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::Ocad"}
+    }
+   ],
+   "APP1": [
+    {
+     "Condition": "$$valPt =~ /^Exif\\0/",
+     "Name": "EXIF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Exif::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ m{^http://ns.adobe.com/xmp/extension/\\0}",
+     "Name": "ExtendedXMP",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^http/ or $$valPt =~ /<exif:/",
+     "Name": "XMP",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^QVCI\\0/",
+     "Name": "QVCI",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Casio::QVCI"}
+    },
+    {
+     "Condition": "$$valPt =~ /^FLIR\\0/",
+     "Name": "FLIR",
+     "SubDirectory": {"TagTable": "Image::ExifTool::FLIR::FFF"}
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$valPt =~ /^PARROT\\0(II\\x2a\\0|MM\\0\\x2a)/",
+     "Groups": {"0": "APP1", "1": "Parrot", "2": "Preview"},
+     "Name": "RawThermalImage",
+     "Notes": "thermal image from Parrot Bebop-Pro Thermal drone",
+     "RawConv": "substr($val, 7)"
+    }
+   ],
+   "APP10": [
+    {
+     "Condition": "$$valPt =~ /^UNICODE\\0/",
+     "Name": "Comment",
+     "Notes": "PhotoStudio Unicode comment"
+    },
+    {
+     "Condition": "$$valPt =~ /^AROT\\0\\0.{4}/s",
+     "Name": "HDRGainInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::HDRGainInfo"}
+    }
+   ],
+   "APP11": [
+    {
+     "Condition": "$$valPt =~ /^HDR_RI /",
+     "Name": "JPEG-HDR",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::HDR"}
+    },
+    {
+     "Condition": "$$valPt =~ /^JP/",
+     "Name": "JUMBF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::Main"}
+    }
+   ],
+   "APP12": [
+    {
+     "Condition": "$$valPt =~ /(\\[picture info\\]|Type=)/",
+     "Name": "PictureInfo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::APP12::PictureInfo"}
+    },
+    {
+     "Condition": "$$valPt =~ /^Ducky/",
+     "Name": "Ducky",
+     "SubDirectory": {"TagTable": "Image::ExifTool::APP12::Ducky"}
+    }
+   ],
+   "APP13": [
+    {
+     "Condition": "$$valPt =~ /^(Photoshop 3.0\\0|Adobe_Photoshop2.5)/",
+     "Name": "Photoshop",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^Adobe_CM/",
+     "Name": "Adobe_CM",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::AdobeCM"}
+    }
+   ],
+   "APP14": {
+    "Condition": "$$valPt =~ /^Adobe/",
+    "Name": "Adobe",
+    "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::Adobe"},
+    "Writable": 2
+   },
+   "APP15": {
+    "Condition": "$$valPt =~ /^Q\\s*(\\d+)/",
+    "Name": "GraphicConverter",
+    "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::GraphConv"}
+   },
+   "APP2": [
+    {
+     "Condition": "$$valPt =~ /^ICC_PROFILE\\0/",
+     "Name": "ICC_Profile",
+     "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^FPXR\\0/",
+     "Name": "FPXR",
+     "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^MPF\\0/",
+     "Name": "MPF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::MPF::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^....IJPEG\\0/s",
+     "Name": "InfiRayVersion",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::Version"}
+    },
+    {
+     "Condition": "$$valPt =~ /^urn:/",
+     "Groups": {"1": "APP2"},
+     "Name": "UniformResourceName",
+     "Notes": "used in Apple HDR images"
+    },
+    {
+     "Condition": "$$valPt =~ /^(|QVGA\\0|BGTH)\\xff\\xd8\\xff\\xdb/",
+     "Name": "PreviewImage",
+     "Notes": "Samsung APP2 preview image"
+    }
+   ],
+   "APP3": [
+    {
+     "Condition": "$$valPt =~ /^(Meta|META|Exif)\\0\\0/",
+     "Name": "Meta",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Kodak::Meta"}
+    },
+    {
+     "Condition": "$$valPt =~ /^Stim\\0/",
+     "Name": "Stim",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Stim::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^_JPSJPS_/",
+     "Name": "JPS",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::JPS"}
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$self{Make} eq \"DJI\"",
+     "Groups": {"0": "APP3", "1": "DJI", "2": "Image"},
+     "Name": "ThermalData",
+     "Notes": "DJI raw thermal data"
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$self{HasIJPEG}",
+     "Groups": {"0": "APP3", "1": "InfiRay", "2": "Image"},
+     "Name": "ImagingData",
+     "Notes": "InfiRay IR+thermal+visible data"
+    },
+    {
+     "Condition": "$$valPt =~ /^\\xff\\xd8\\xff\\xdb/",
+     "Name": "PreviewImage",
+     "Notes": "Samsung/HP preview image"
+    }
+   ],
+   "APP4": [
+    {
+     "Condition": "$$valPt =~ /^SCALADO\\0/",
+     "Name": "Scalado",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Scalado::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^FPXR\\0/",
+     "Name": "FPXR",
+     "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^Qualcomm Dual Camera Attributes/",
+     "Name": "QualcommDualCamera",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Qualcomm::DualCamera"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}\"",
+     "Name": "InfiRayFactory",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::Factory"}
+    },
+    {
+     "Condition": "$$self{Make} eq \"DJI\" and $$valPt =~ /^\\xaa\\x55\\x12\\x06/",
+     "Name": "ThermalParams",
+     "SubDirectory": {"TagTable": "Image::ExifTool::DJI::ThermalParams"}
+    },
+    {
+     "Condition": "$$self{Make} eq \"DJI\" and $$valPt =~ /^(.{32})?.{32}\\x2c\\x01\\x20\\0/s",
+     "Name": "ThermalParams2",
+     "SubDirectory": {"TagTable": "Image::ExifTool::DJI::ThermalParams2"}
+    },
+    {
+     "Condition": "$$self{Make} eq \"DJI\" and $$valPt =~ /^.{32}\\xaa\\x55\\x38\\0/s",
+     "Name": "ThermalParams3",
+     "SubDirectory": {"TagTable": "Image::ExifTool::DJI::ThermalParams3"}
+    },
+    {"Name": "PreviewImage", "Notes": "continued from APP3"}
+   ],
+   "APP5": [
+    {
+     "Condition": "$$valPt =~ /^RMETA\\0/",
+     "Name": "RMETA",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Ricoh::RMETA"}
+    },
+    {
+     "Condition": "$$valPt =~ /ssuniqueid\\0/",
+     "Name": "SamsungUniqueID",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Samsung::APP5"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}",
+     "Name": "InfiRayPicture",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::Picture"}
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$self{Make} eq \"DJI\"",
+     "Groups": {"0": "APP5", "1": "DJI", "2": "Image"},
+     "Name": "ThermalCalibration",
+     "Notes": "DJI thermal calibration data"
+    },
+    {"Name": "PreviewImage", "Notes": "continued from APP4"}
+   ],
+   "APP6": [
+    {
+     "Condition": "$$valPt =~ /^EPPIM\\0/",
+     "Name": "EPPIM",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::EPPIM"}
+    },
+    {
+     "Condition": "$$valPt =~ /^NTIF\\0/",
+     "Name": "NITF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::NITF"}
+    },
+    {
+     "Condition": "$$valPt =~ /^TDHD\\x01\\0\\0\\0/",
+     "Name": "HP_TDHD",
+     "SubDirectory": {"TagTable": "Image::ExifTool::HP::TDHD"}
+    },
+    {
+     "Condition": "$$valPt =~ /^GoPro\\0/",
+     "Name": "GoPro",
+     "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPMF"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}",
+     "Name": "InfiRayMixMode",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::MixMode"}
+    },
+    {
+     "Condition": "$$valPt =~ /^DTAT\\0\\0.\\{/s",
+     "Groups": {"0": "APP6", "1": "DJI"},
+     "Name": "DJI_DTAT",
+     "Notes": "DJI Thermal Analysis Tool record",
+     "ValueConv": "substr($val,7)"
+    }
+   ],
+   "APP7": [
+    {
+     "Condition": "$$valPt =~ /^PENTAX \\0/",
+     "Name": "Pentax",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^RICOH\\0/",
+     "Name": "Ricoh",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^HUAWEI\\0\\0/",
+     "Name": "Huawei",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Unknown::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /^\\x1aQualcomm Camera Attributes/",
+     "Name": "Qualcomm",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Qualcomm::Main"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}",
+     "Name": "InfiRayOpMode",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::OpMode"}
+    },
+    {
+     "Condition": "$$valPt =~ /^DJI-DBG\\0/",
+     "Name": "DJI-DBG",
+     "SubDirectory": {"TagTable": "Image::ExifTool::DJI::Info"}
+    }
+   ],
+   "APP8": [
+    {
+     "Condition": "$$valPt =~ /^SPIFF\\0/",
+     "Name": "SPIFF",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::SPIFF"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}",
+     "Name": "InfiRayIsothermal",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::Isothermal"}
+    },
+    {
+     "Condition": "$$valPt =~ /^SEAL\\0/",
+     "Name": "SEAL",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}
+    }
+   ],
+   "APP9": [
+    {
+     "Condition": "$$valPt =~ /^Media Jukebox\\0/",
+     "Name": "MediaJukebox",
+     "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::MediaJukebox"}
+    },
+    {
+     "Condition": "$$self{HasIJPEG}",
+     "Name": "InfiRaySensor",
+     "SubDirectory": {"TagTable": "Image::ExifTool::InfiRay::Sensor"}
+    },
+    {
+     "Condition": "$$valPt =~ /^SEAL\\0/",
+     "Name": "SEAL",
+     "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}
+    }
+   ],
+   "COM": {"Name": "Comment", "Writable": 2},
+   "DQT": {"Name": "DefineQuantizationTable", "Notes": "used to calculate the Extra JPEGDigest tag value"},
+   "NOTES": "\n        This table lists information extracted by ExifTool from JPEG images. See\n        L<https://www.w3.org/Graphics/JPEG/jfif3.pdf> for the JPEG specification.\n    ",
+   "SOF": {"Name": "StartOfFrame", "SubDirectory": {"TagTable": "Image::ExifTool::JPEG::SOF"}},
+   "Trailer": [
+    {
+     "Condition": "$$valPt =~ /AXS(!|\\*).{8}$/s",
+     "Name": "AFCP",
+     "SubDirectory": {"TagTable": "Image::ExifTool::AFCP::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /CANON OPTIONAL DATA\\0.{44}$/s",
+     "Name": "CanonVRD",
+     "SubDirectory": {"TagTable": "Image::ExifTool::CanonVRD::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /\\xa1\\xb2\\xc3\\xd4$/",
+     "Name": "FotoStation",
+     "SubDirectory": {"TagTable": "Image::ExifTool::FotoStation::Main"}
+    },
+    {
+     "Condition": "$$valPt =~ /cbipcbbl$/",
+     "Name": "PhotoMechanic",
+     "SubDirectory": {"TagTable": "Image::ExifTool::PhotoMechanic::Main"}
+    },
+    {
+     "Condition": "\n            $$valPt =~ /~\\0\\x04\\0zmie~\\0\\0\\x06.{4}[\\x10\\x18]\\x04$/s or\n            $$valPt =~ /~\\0\\x04\\0zmie~\\0\\0\\x0a.{8}[\\x10\\x18]\\x08$/s\n        ",
+     "Name": "MIE",
+     "SubDirectory": {"TagTable": "Image::ExifTool::MIE::Main"}
+    },
+    {"Name": "MPF", "SubDirectory": {"TagTable": "Image::ExifTool::MPF::Main"}},
+    {
+     "Condition": "$$valPt =~ /QDIOBS$/",
+     "Name": "Samsung",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Samsung::Trailer"}
+    },
+    {
+     "Condition": "$$valPt =~ /^(streamdata|vivo\\{\")/",
+     "Name": "Vivo",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Trailer::Vivo"}
+    },
+    {"Name": "OnePlus", "SubDirectory": {"TagTable": "Image::ExifTool::Trailer::OnePlus"}},
+    {"Name": "Google", "SubDirectory": {"TagTable": "Image::ExifTool::Trailer::Google"}},
+    {
+     "Condition": "$$valPt =~ /^.{4}ftyp/s",
+     "Name": "EmbeddedVideo",
+     "Notes": "extracted only when ExtractEmbedded option is used"
+    },
+    {"Condition": "$$valPt =~ /8db42d694ccc418790edff439fe026bf$/", "Name": "Insta360"},
+    {
+     "Condition": "$$valPt =~ m(\\0{6}/NIKON APP$)",
+     "Name": "NikonApp",
+     "Notes": "contains editing information in XMP format"
+    },
+    {"Condition": "$$valPt =~ /^\\x55\\x26\\x11\\x05\\0/", "Name": "SonyHiddenData"},
+    {"Condition": "$$valPt =~ /^\\xff\\xd8\\xff/", "Name": "PreviewImage", "Writable": 2}
+   ]
+  },
+  "%Image::ExifTool::JPEG::MediaJukebox": {
+   "Album": {},
+   "Caption": {},
+   "Date": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "ConvertUnixTime(($val - (70 * 365 + 17 + 2)) * 24 * 3600)"
+   },
+   "GROUPS": {"0": "XML", "1": "MediaJukebox", "2": "Image"},
+   "Keywords": {},
+   "NOTES": "Tags found in the XML metadata of the APP9 \"Media Jukebox\" segment.",
+   "Name": {},
+   "People": {},
+   "Places": {},
+   "Tool_Name": {},
+   "Tool_Version": {},
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::JPEG::NITF": {
+   "0": {
+    "Format": "int8u[2]",
+    "Name": "NITFVersion",
+    "ValueConv": "sprintf(\"%d.%.2d\", split(\" \",$val))"
+   },
+   "10": {
+    "Name": "JPEGProcess",
+    "PrintConv": {
+     "1": "Baseline sequential DCT, Huffman coding, 8-bit samples",
+     "4": "Extended sequential DCT, Huffman coding, 12-bit samples"
+    }
+   },
+   "11": "Quality",
+   "12": {"Name": "StreamColor", "PrintConv": {"0": "Monochrome"}},
+   "13": "StreamBitDepth",
+   "14": {"Format": "int32u", "Name": "Flags", "PrintConv": "sprintf(\"0x%x\", $val)"},
+   "2": {"Name": "ImageFormat", "PrintConv": {"B": "IMode B"}, "ValueConv": "chr($val & 0xff)"},
+   "3": {"Format": "int16u", "Name": "BlocksPerRow"},
+   "5": {"Format": "int16u", "Name": "BlocksPerColumn"},
+   "7": {"Name": "ImageColor", "PrintConv": {"0": "Monochrome"}},
+   "8": "BitDepth",
+   "9": {"Name": "ImageClass", "PrintConv": {"0": "General Purpose", "4": "Tactical Imagery"}},
+   "GROUPS": {"0": "APP6", "1": "NITF", "2": "Image"},
+   "NOTES": "\n        Information in APP6 used by the National Imagery Transmission Format.  See\n        L<http://www.gwg.nga.mil/ntb/baseline/docs/n010697/bwcguide25aug98.pdf> for\n        the official specification.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::JPEG::Ocad": {
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "APP0", "1": "Ocad", "2": "Image"},
+   "NOTES": "\n        Tags extracted from the JPEG APP0 \"Ocad\" segment (found in Photobucket\n        images).\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::JPEG::ProcessOcad"},
+   "Rev": {"Format": "string[6]", "Name": "OcadRevision"},
+   "TAG_PREFIX": "Ocad"
+  },
+  "%Image::ExifTool::JPEG::SOF": {
+   "BitsPerSample": {},
+   "ColorComponents": {},
+   "EncodingProcess": {
+    "PrintConv": {
+     "0": "Baseline DCT, Huffman coding",
+     "1": "Extended sequential DCT, Huffman coding",
+     "10": "Progressive DCT, arithmetic coding",
+     "11": "Lossless, arithmetic coding",
+     "13": "Sequential DCT, differential arithmetic coding",
+     "14": "Progressive DCT, differential arithmetic coding",
+     "15": "Lossless, differential arithmetic coding",
+     "2": "Progressive DCT, Huffman coding",
+     "3": "Lossless, Huffman coding",
+     "5": "Sequential DCT, differential Huffman coding",
+     "6": "Progressive DCT, differential Huffman coding",
+     "7": "Lossless, Differential Huffman coding",
+     "9": "Extended sequential DCT, arithmetic coding"
+    },
+    "PrintHex": 1
+   },
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "ImageHeight": {},
+   "ImageWidth": {},
+   "NOTES": "This information is extracted from the JPEG Start Of Frame segment.",
+   "VARS": {"ID_FMT": "none"},
+   "YCbCrSubSampling": {
+    "Notes": "calculated from components table",
+    "PrintConv": {"@ref": "%Image::ExifTool::JPEG::yCbCrSubSampling"}
+   }
+  },
+  "%Image::ExifTool::JPEG::SPIFF": {
+   "0": {"Format": "int8u[2]", "Name": "SPIFFVersion", "PrintConv": "$val =~ tr/ /./; $val"},
+   "10": {"Format": "int32u", "Name": "ImageWidth"},
+   "14": {
+    "Name": "ColorSpace",
+    "PrintConv": {
+     "0": "Bi-level",
+     "1": "YCbCr, ITU-R BT 709, video",
+     "10": "RGB",
+     "11": "CMY",
+     "12": "CMYK",
+     "13": "YCCK",
+     "14": "CIELab",
+     "2": "No color space specified",
+     "3": "YCbCr, ITU-R BT 601-1, RGB",
+     "4": "YCbCr, ITU-R BT 601-1, video",
+     "8": "Gray-scale",
+     "9": "PhotoYCC"
+    }
+   },
+   "15": "BitsPerSample",
+   "16": {
+    "Name": "Compression",
+    "PrintConv": {
+     "0": "Uncompressed, interleaved, 8 bits per sample",
+     "1": "Modified Huffman",
+     "2": "Modified READ",
+     "3": "Modified Modified READ",
+     "4": "JBIG",
+     "5": "JPEG"
+    }
+   },
+   "17": {"Name": "ResolutionUnit", "PrintConv": {"0": "None", "1": "inches", "2": "cm"}},
+   "18": {"Format": "int32u", "Name": "YResolution"},
+   "2": {
+    "Name": "ProfileID",
+    "PrintConv": {
+     "0": "Not Specified",
+     "1": "Continuous-tone Base",
+     "2": "Continuous-tone Progressive",
+     "3": "Bi-level Facsimile",
+     "4": "Continuous-tone Facsimile"
+    }
+   },
+   "22": {"Format": "int32u", "Name": "XResolution"},
+   "3": "ColorComponents",
+   "6": {
+    "Format": "int32u",
+    "Name": "ImageHeight",
+    "Notes": "\n            at index 4 in specification, but there are 2 extra bytes here in my only\n            SPIFF sample, version 1.2\n        "
+   },
+   "GROUPS": {"0": "APP8", "1": "SPIFF", "2": "Image"},
+   "NOTES": "\n        This information is found in APP8 of SPIFF-style JPEG images (the \"official\"\n        yet rarely used JPEG file format standard: Still Picture Interchange File\n        Format).  See L<http://www.jpeg.org/public/spiff.pdf> for the official\n        specification.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::JPEG::VERSION": "1.40",
+  "%Image::ExifTool::JPEG::yCbCrSubSampling": {
+   "1 1": "YCbCr4:4:4 (1 1)",
+   "1 2": "YCbCr4:4:0 (1 2)",
+   "1 4": "YCbCr4:4:1 (1 4)",
+   "2 1": "YCbCr4:2:2 (2 1)",
+   "2 2": "YCbCr4:2:0 (2 2)",
+   "2 4": "YCbCr4:2:1 (2 4)",
+   "4 1": "YCbCr4:1:1 (4 1)",
+   "4 2": "YCbCr4:1:0 (4 2)"
+  }
+ }
+}

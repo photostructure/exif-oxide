@@ -1,0 +1,412 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::ASF",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::ASF::CodecList": {
+   "AudioCodecDescription": {},
+   "AudioCodecName": {},
+   "OtherCodecDescription": {},
+   "OtherCodecName": {},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessCodecList"},
+   "VideoCodecDescription": {},
+   "VideoCodecName": {}
+  },
+  "%Image::ExifTool::ASF::ContentBranding": {
+   "0": {"Name": "BannerImageType", "PrintConv": {"0": "None", "1": "Bitmap", "2": "JPEG", "3": "GIF"}},
+   "1": {"Binary": 1, "Groups": {"2": "Preview"}, "Name": "BannerImage"},
+   "2": "BannerImageURL",
+   "3": "CopyrightURL",
+   "GROUPS": {"2": "Author"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessContentBranding"}
+  },
+  "%Image::ExifTool::ASF::ContentDescr": {
+   "0": "Title",
+   "1": {"Groups": {"2": "Author"}, "Name": "Author"},
+   "2": {"Groups": {"2": "Author"}, "Name": "Copyright"},
+   "3": "Description",
+   "4": "Rating",
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessContentDescription"}
+  },
+  "%Image::ExifTool::ASF::ExtendedDescr": {
+   "ASFLeakyBucketPairs": {"Binary": 1},
+   "ASFPacketCount": {},
+   "ASFSecurityObjectsSize": {},
+   "AlbumArtist": {},
+   "AlbumCoverURL": {},
+   "AlbumTitle": {},
+   "AspectRatioX": {},
+   "AspectRatioY": {},
+   "AudioFileURL": {},
+   "AudioSourceURL": {},
+   "Author": {"Groups": {"2": "Author"}},
+   "AuthorURL": {"Groups": {"2": "Author"}},
+   "AverageLevel": {},
+   "BannerImageData": {},
+   "BannerImageType": {},
+   "BannerImageURL": {},
+   "BeatsPerMinute": {},
+   "Bitrate": {"PrintConv": "ConvertBitrate($val)"},
+   "Broadcast": {},
+   "BufferAverage": {},
+   "Can_Skip_Backward": {},
+   "Can_Skip_Forward": {},
+   "Category": {},
+   "Codec": {},
+   "Composer": {},
+   "Conductor": {},
+   "ContainerFormat": {},
+   "ContentDistributor": {},
+   "ContentGroupDescription": {},
+   "Copyright": {"Groups": {"2": "Author"}},
+   "CopyrightURL": {"Groups": {"2": "Author"}},
+   "CurrentBitrate": {"PrintConv": "ConvertBitrate($val)"},
+   "DRM": {},
+   "DRM_ContentID": {},
+   "DRM_DRMHeader": {},
+   "DRM_DRMHeader_ContentDistributor": {},
+   "DRM_DRMHeader_ContentID": {},
+   "DRM_DRMHeader_IndividualizedVersion": {},
+   "DRM_DRMHeader_KeyID": {},
+   "DRM_DRMHeader_LicenseAcqURL": {},
+   "DRM_DRMHeader_SubscriptionContentID": {},
+   "DRM_IndividualizedVersion": {},
+   "DRM_KeyID": {},
+   "DRM_LASignatureCert": {},
+   "DRM_LASignatureLicSrvCert": {},
+   "DRM_LASignaturePrivKey": {},
+   "DRM_LASignatureRootCert": {},
+   "DRM_LicenseAcqURL": {},
+   "DRM_V1LicenseAcqURL": {},
+   "DVDID": {},
+   "Description": {},
+   "Director": {},
+   "Duration": {"PrintConv": "ConvertDuration($val)"},
+   "EncodedBy": {},
+   "EncodingSettings": {},
+   "EncodingTime": {"Groups": {"2": "Time"}, "PrintConv": "$self->ConvertDateTime($val)"},
+   "FileSize": {},
+   "GROUPS": {"2": "Video"},
+   "Genre": {},
+   "GenreID": {},
+   "HasArbitraryDataStream": {},
+   "HasAttachedImages": {},
+   "HasAudio": {},
+   "HasFileTransferStream": {},
+   "HasImage": {},
+   "HasScript": {},
+   "HasVideo": {},
+   "ISRC": {},
+   "InitialKey": {},
+   "IsVBR": {},
+   "Is_Protected": {},
+   "Is_Trusted": {},
+   "Language": {},
+   "Lyrics": {},
+   "Lyrics_Synchronised": {},
+   "MCDI": {},
+   "MediaClassPrimaryID": {"ValueConv": "Image::ExifTool::ASF::GetGUID($val)"},
+   "MediaClassSecondaryID": {"ValueConv": "Image::ExifTool::ASF::GetGUID($val)"},
+   "MediaCredits": {},
+   "MediaIsDelay": {},
+   "MediaIsFinale": {},
+   "MediaIsLive": {},
+   "MediaIsPremiere": {},
+   "MediaIsRepeat": {},
+   "MediaIsSAP": {},
+   "MediaIsStereo": {},
+   "MediaIsSubtitled": {},
+   "MediaIsTape": {},
+   "MediaNetworkAffiliation": {},
+   "MediaOriginalBroadcastDateTime": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val=~tr/-T/: /; $val"
+   },
+   "MediaOriginalChannel": {},
+   "MediaStationCallSign": {},
+   "MediaStationName": {},
+   "ModifiedBy": {},
+   "Mood": {},
+   "NSC_Address": {},
+   "NSC_Description": {},
+   "NSC_Email": {},
+   "NSC_Name": {},
+   "NSC_Phone": {},
+   "NumberOfFrames": {},
+   "OptimalBitrate": {"PrintConv": "ConvertBitrate($val)"},
+   "OriginalAlbumTitle": {},
+   "OriginalArtist": {},
+   "OriginalFilename": "OriginalFileName",
+   "OriginalLyricist": {},
+   "OriginalReleaseTime": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val=~tr/-T/: /; $val"
+   },
+   "OriginalReleaseYear": {"Groups": {"2": "Time"}},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessExtendedContentDescription"},
+   "ParentalRating": {},
+   "ParentalRatingReason": {},
+   "PartOfSet": {},
+   "PeakBitrate": {"PrintConv": "ConvertBitrate($val)"},
+   "PeakValue": {},
+   "Period": {},
+   "Picture": {"SubDirectory": {"TagTable": "Image::ExifTool::ASF::Picture"}},
+   "PlaylistDelay": {},
+   "Producer": {},
+   "PromotionURL": {},
+   "ProtectionType": {},
+   "Provider": {},
+   "ProviderCopyright": {},
+   "ProviderRating": {},
+   "ProviderStyle": {},
+   "Publisher": {},
+   "RadioStationName": {},
+   "RadioStationOwner": {},
+   "Rating": {},
+   "Seekable": {},
+   "SharedUserRating": {},
+   "Signature_Name": {},
+   "StreamTypeInfo": {},
+   "Stridable": {},
+   "SubTitle": "Subtitle",
+   "SubTitleDescription": "SubtitleDescription",
+   "SubscriptionContentID": {},
+   "Text": {},
+   "Title": {},
+   "ToolName": {},
+   "ToolVersion": {},
+   "Track": {},
+   "TrackNumber": {},
+   "UniqueFileIdentifier": {},
+   "UserWebURL": {},
+   "VBRPeak": {},
+   "VideoClosedCaptioning": {},
+   "VideoFrameRate": {},
+   "VideoHeight": {},
+   "VideoWidth": {},
+   "WMADRCAverageReference": {},
+   "WMADRCAverageTarget": {},
+   "WMADRCPeakReference": {},
+   "WMADRCPeakTarget": {},
+   "WMCollectionGroupID": {},
+   "WMCollectionID": {},
+   "WMContentID": {},
+   "Writer": {"Groups": {"2": "Author"}},
+   "Year": {"Groups": {"2": "Time"}}
+  },
+  "%Image::ExifTool::ASF::FileProperties": {
+   "0": {"Format": "binary[16]", "Name": "FileID", "ValueConv": "Image::ExifTool::ASF::GetGUID($val)"},
+   "16": {"Format": "int64u", "Name": "FileLength"},
+   "24": {
+    "Format": "int64u",
+    "Groups": {"2": "Time"},
+    "Name": "CreationDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": " # (89 leap years between 1601 and 1970)\n            my $t = $val / 1e7 - (((1970-1601)*365+89)*24*3600);\n            return Image::ExifTool::ConvertUnixTime($t) . 'Z';\n        "
+   },
+   "32": {"Format": "int64u", "Name": "DataPackets"},
+   "40": {
+    "Format": "int64u",
+    "Name": "Duration",
+    "Notes": "called PlayDuration by the ASF spec",
+    "PrintConv": "ConvertDuration($val)",
+    "Priority": 0,
+    "ValueConv": "$val / 1e7"
+   },
+   "48": {
+    "Format": "int64u",
+    "Name": "SendDuration",
+    "PrintConv": "ConvertDuration($val)",
+    "ValueConv": "$val / 1e7"
+   },
+   "56": {"Format": "int64u", "Name": "Preroll"},
+   "64": {"Format": "int32u", "Name": "Flags"},
+   "68": {"Format": "int32u", "Name": "MinPacketSize"},
+   "72": {"Format": "int32u", "Name": "MaxPacketSize"},
+   "76": {"Format": "int32u", "Name": "MaxBitrate", "PrintConv": "ConvertBitrate($val)"},
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::ASF::Header": {
+   "1806D474-CADF-4509-A4BA-9AABCB96AAE8": "Padding",
+   "1EFB1A30-0B62-11D0-A39B-00A0C90348F6": "ScriptCommand",
+   "2211B3FA-BD23-11D2-B4B7-00A0C955FC6E": {
+    "Name": "ContentBranding",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ASF::ContentBranding"}
+   },
+   "2211B3FB-BD23-11D2-B4B7-00A0C955FC6E": "ContentEncryption",
+   "2211B3FC-BD23-11D2-B4B7-00A0C955FC6E": "DigitalSignature",
+   "298AE614-2622-4C17-B935-DAE07EE9289C": "ExtendedContentEncryption",
+   "5FBF03B5-A92E-11CF-8EE3-00C00C205365": {
+    "Name": "HeaderExtension",
+    "SubDirectory": {"Size": 22, "TagTable": "Image::ExifTool::ASF::HeaderExtension"}
+   },
+   "75B22633-668E-11CF-A6D9-00AA0062CE6C": {
+    "Name": "ContentDescription",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ASF::ContentDescr"}
+   },
+   "75B22635-668E-11CF-A6D9-00AA0062CE6C": "ErrorCorrection",
+   "7BF875CE-468D-11D1-8D82-006097C9A2B2": "StreamBitrateProps",
+   "86D15240-311D-11D0-A3A4-00A0C90348F6": {"Name": "CodecList", "SubDirectory": {"TagTable": "Image::ExifTool::ASF::CodecList"}},
+   "8CABDCA1-A947-11CF-8EE4-00C00C205365": {"Name": "FileProperties", "SubDirectory": {"TagTable": "Image::ExifTool::ASF::FileProperties"}},
+   "B7DC0791-A9B7-11CF-8EE6-00C00C205365": {
+    "Name": "StreamProperties",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ASF::StreamProperties"}
+   },
+   "D2D0A440-E307-11D2-97F0-00A0C95EA850": {
+    "Name": "ExtendedContentDescr",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ASF::ExtendedDescr"}
+   },
+   "D6E229DC-35DA-11D1-9034-00A0C90349BE": "BitrateMutualExclusion",
+   "F487CD01-A951-11CF-8EE6-00C00C205365": "Marker",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessASF"}
+  },
+  "%Image::ExifTool::ASF::HeaderExtension": {
+   "14E6A5CB-C672-4332-8399-A96952065B5A": "ExtendedStreamProps",
+   "43058533-6981-49E6-9B74-AD12CB86D58C": "AdvancedContentEncryption",
+   "44231C94-9498-49D1-A141-1D134E457054": {
+    "Name": "MetadataLibrary",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ASF::ProcessMetadata"},
+     "TagTable": "Image::ExifTool::ASF::ExtendedDescr"
+    }
+   },
+   "6B203BAD-3F11-48E4-ACA8-D7613DE2CFA7": "TimecodeIndexParms",
+   "75B22630-668E-11CF-A6D9-00AA0062CE6C": "Compatibility",
+   "7C4346A9-EFE0-4BFC-B229-393EDE415C85": "LanguageList",
+   "A08649CF-4775-4670-8A16-6E35357566CD": "AdvancedMutualExcl",
+   "A69609E6-517B-11D2-B6AF-00C04FD908E9": "BandwidthSharing",
+   "ABD3D211-A9BA-11cf-8EE6-00C00C205365": "Reserved1",
+   "C5F8CBEA-5BAF-4877-8467-AA8C44FA4CCA": {
+    "Name": "Metadata",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ASF::ProcessMetadata"},
+     "TagTable": "Image::ExifTool::ASF::ExtendedDescr"
+    }
+   },
+   "D1465A40-5A79-4338-B71B-E36B8FD6C249": "GroupMutualExclusion",
+   "D4FED15B-88D3-454F-81F0-ED5C45999E24": "StreamPrioritization",
+   "D6E229DF-35DA-11D1-9034-00A0C90349BE": "IndexParameters",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessASF"}
+  },
+  "%Image::ExifTool::ASF::Main": {
+   "33000890-E5B1-11CF-89F4-00A0C90349CB": "SimpleIndex",
+   "3CB73FD0-0C4A-4803-953D-EDF7B6228F0C": "TimecodeIndex",
+   "75B22630-668E-11CF-A6D9-00AA0062CE6C": {"Name": "Header", "SubDirectory": {"Size": 6, "TagTable": "Image::ExifTool::ASF::Header"}},
+   "75B22636-668E-11CF-A6D9-00AA0062CE6C": "Data",
+   "BE7ACFCB-97A9-42E8-9C71-999491E3AFAC": {"Name": "XMP", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}},
+   "D6E229D3-35DA-11D1-9034-00A0C90349BE": "Index",
+   "FEB103F8-12AD-4C64-840F-2A1D2F7AD48C": "MediaIndex",
+   "NOTES": "\n        The ASF format is used by Windows WMA and WMV files, and DIVX videos.  Tag\n        ID's aren't listed because they are huge 128-bit GUID's that would ruin the\n        formatting of this table.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessASF"}
+  },
+  "%Image::ExifTool::ASF::Picture": {
+   "0": {
+    "Name": "PictureType",
+    "PrintConv": {
+     "0": "Other",
+     "1": "32x32 PNG Icon",
+     "10": "Band",
+     "11": "Composer",
+     "12": "Lyricist",
+     "13": "Recording Studio or Location",
+     "14": "Recording Session",
+     "15": "Performance",
+     "16": "Capture from Movie or Video",
+     "17": "Bright(ly) Colored Fish",
+     "18": "Illustration",
+     "19": "Band Logo",
+     "2": "Other Icon",
+     "20": "Publisher Logo",
+     "3": "Front Cover",
+     "4": "Back Cover",
+     "5": "Leaflet",
+     "6": "Media",
+     "7": "Lead Artist",
+     "8": "Artist",
+     "9": "Conductor"
+    }
+   },
+   "1": "PictureMIMEType",
+   "2": "PictureDescription",
+   "3": {"Binary": 1, "Groups": {"2": "Preview"}, "Name": "Picture"},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ASF::ProcessPicture"}
+  },
+  "%Image::ExifTool::ASF::StreamProperties": {
+   "0": {
+    "Format": "binary[16]",
+    "Name": "StreamType",
+    "PrintConv": {"@ref": "my %Image::ExifTool::ASF::streamType"},
+    "RawConv": {"@anon_sub": "Image/ExifTool/ASF.pm:422"},
+    "ValueConv": "Image::ExifTool::ASF::GetGUID($val)"
+   },
+   "16": {
+    "Format": "binary[16]",
+    "Name": "ErrorCorrectionType",
+    "PrintConv": {
+     "20FB5700-5B55-11CF-A8FD-00805F5C442B": "No Error Correction",
+     "BFC3CD50-618F-11CF-8BB2-00AA00B4E220": "Audio Spread"
+    },
+    "ValueConv": "Image::ExifTool::ASF::GetGUID($val)"
+   },
+   "32": {"Format": "int64u", "Name": "TimeOffset", "PrintConv": "\"$val s\"", "ValueConv": "$val / 1e7"},
+   "48": {
+    "Format": "int16u",
+    "Name": "StreamNumber",
+    "PrintConv": "($val & 0x7f) . ($val & 0x8000 ? \" (encrypted)\" : \"\")"
+   },
+   "54": [
+    {
+     "Condition": "$self->{ASF_STREAM_TYPE} eq \"Audio\"",
+     "Format": "int16u",
+     "Name": "AudioCodecID",
+     "PrintConv": {"@ref": "%Image::ExifTool::RIFF::audioEncoding"},
+     "PrintHex": 1,
+     "SeparateTable": "RIFF AudioEncoding"
+    },
+    {
+     "Condition": "$self->{ASF_STREAM_TYPE} =~ /^(Video|JFIF|Degradable JPEG)$/",
+     "Format": "int32u",
+     "Name": "ImageWidth"
+    }
+   ],
+   "56": {
+    "Condition": "$self->{ASF_STREAM_TYPE} eq \"Audio\"",
+    "Format": "int16u",
+    "Name": "AudioChannels"
+   },
+   "58": [
+    {
+     "Condition": "$self->{ASF_STREAM_TYPE} eq \"Audio\"",
+     "Format": "int32u",
+     "Name": "AudioSampleRate"
+    },
+    {
+     "Condition": "$self->{ASF_STREAM_TYPE} =~ /^(Video|JFIF|Degradable JPEG)$/",
+     "Format": "int32u",
+     "Name": "ImageHeight"
+    }
+   ],
+   "GROUPS": {"2": "Video"},
+   "NOTES": "Tags with index 54 and greater are conditional based on the StreamType.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::ASF::VERSION": "1.27",
+  "my %Image::ExifTool::ASF::streamType": {
+   "35907DE0-E415-11CF-A917-00805F5C442B": "Degradable JPEG",
+   "3AFB65E2-47EF-40F2-AC2C-70A90D71D343": "Binary",
+   "59DACFC0-59E6-11D0-A3AC-00A0C90348F6": "Command",
+   "91BD222C-F21C-497A-8B6D-5AA86BFC0185": "File Transfer",
+   "B61BE100-5B4E-11CF-A8FD-00805F5C442B": "JFIF",
+   "BC19EFC0-5B4D-11CF-A8FD-00805F5C442B": "Video",
+   "F8699E40-5B4D-11CF-A8FD-00805F5C442B": "Audio"
+  }
+ }
+}

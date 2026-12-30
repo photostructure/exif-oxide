@@ -1,0 +1,671 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Matroska",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Matroska::Main{1156}{PrintConv}": {"0": "No", "1": "Yes"},
+  "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}": {"2": "Time"}
+ },
+ "vars": {
+  "%Image::ExifTool::Matroska::Main": {
+   "0": {"Name": "ChapterDisplay", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "10184": {"Name": "SimpleTag", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1029411": {"Format": "float", "Name": "Gamma"},
+   "103": {
+    "Format": "unsigned",
+    "Name": "TimeCode",
+    "PrintConv": "$$self{TimecodeScale} ? ConvertDuration($val) : $val",
+    "Unknown": 1,
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val"
+   },
+   "104": {"Name": "TimeSlice", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "10442": {
+    "Format": "unsigned",
+    "Name": "TargetTypeValue",
+    "PrintConv": {
+     "10": "Shot",
+     "20": "Scene/Subtrack",
+     "30": "Chapter/Track",
+     "40": "Session",
+     "50": "Movie/Album",
+     "60": "Season/Edition",
+     "70": "Collection"
+    }
+   },
+   "10513": {
+    "Name": "ChapterProcessCommand",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}
+   },
+   "10530": {
+    "Format": "unsigned",
+    "Name": "ChapterProcessTime",
+    "PrintConv": {"0": "For Duration of Chapter", "1": "Before Chapter", "2": "After Chapter"},
+    "Unknown": 1
+   },
+   "10532": {"Name": "ChapterTranslate", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "10547": {"Binary": 1, "Name": "ChapterProcessData", "Unknown": 1},
+   "10564": {"Name": "ChapterProcess", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "10581": {
+    "Format": "unsigned",
+    "Name": "ChapterProcessCodecID",
+    "PrintConv": {"0": "Matroska", "1": "DVD"},
+    "Unknown": 1
+   },
+   "106": {"Format": "unsigned", "Name": "CueCodecState", "Unknown": 1},
+   "106212971": {"Name": "Tracks", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "10661": {"Binary": 1, "Name": "ChapterTranslateID", "Unknown": 1},
+   "10687": {
+    "Format": "unsigned",
+    "Name": "ChapterTranslateCodec",
+    "PrintConv": {"0": "Matroska Script", "1": "DVD Menu"}
+   },
+   "107": {"Format": "unsigned", "Name": "CueRefCodecState", "Unknown": 1},
+   "10748": {
+    "Format": "string",
+    "Name": "ChapterTranslateEditionUID",
+    "Unknown": 1,
+    "ValueConv": "unpack(\"H*\",$val)"
+   },
+   "108": {"Name": "Void", "NoSave": 1, "Unknown": 1},
+   "1092": {"Binary": 1, "Name": "SegmentFamily", "Unknown": 1},
+   "110": {"Format": "unsigned", "Name": "BlockAddID", "Unknown": 1},
+   "1121": {
+    "Description": "Date/Time Original",
+    "Format": "date",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)"
+   },
+   "113": {"Format": "unsigned", "Name": "CueClusterPosition", "Unknown": 1},
+   "1146": {"Format": "string", "Name": "TagLanguageBCP47"},
+   "1156": {
+    "Format": "unsigned",
+    "Name": "TagDefault",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"}
+   },
+   "1157": {"Binary": 1, "Name": "TagBinary"},
+   "1159": {"Format": "utf8", "Name": "TagString"},
+   "1161": {
+    "Format": "float",
+    "Name": "Duration",
+    "PrintConv": "$$self{TimecodeScale} ? ConvertDuration($val) : $val",
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val / 1000"
+   },
+   "11648": {"Name": "ContentEncodings", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "11751": {"Format": "unsigned", "Name": "MinCache", "Unknown": 1},
+   "11768": {"Format": "unsigned", "Name": "MaxCache", "Unknown": 1},
+   "11879": {
+    "Format": "string",
+    "Name": "ChapterSegmentUID",
+    "Unknown": 1,
+    "ValueConv": "unpack(\"H*\",$val)"
+   },
+   "119": {"Format": "unsigned", "Name": "CueTrack", "Unknown": 1},
+   "11964": {
+    "Format": "string",
+    "Name": "ChapterSegmentEditionUID",
+    "Unknown": 1,
+    "ValueConv": "unpack(\"H*\",$val)"
+   },
+   "122": {"Format": "unsigned", "Name": "ReferencePriority", "Unknown": 1},
+   "12203": {"Format": "unsigned", "Name": "TrackOverlay", "Unknown": 1},
+   "123": {
+    "Format": "signed",
+    "Name": "ReferenceBlock",
+    "PrintConv": "$$self{TimecodeScale} ? \"$val s\" : $val",
+    "Unknown": 1,
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val"
+   },
+   "125": {"Format": "signed", "Name": "ReferenceVirtual", "Unknown": 1},
+   "1293": {"Binary": 1, "Name": "ChapterProcessPrivate", "Unknown": 1},
+   "13171": {"Name": "Tag", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "13188": {"Format": "utf8", "Name": "SegmentFileName"},
+   "13220": {"Format": "string", "Name": "SegmentUID", "Unknown": 1, "ValueConv": "unpack(\"H*\",$val)"},
+   "13252": {"Format": "string", "Name": "ChapterUID", "Unknown": 1, "ValueConv": "unpack(\"H*\",$val)"},
+   "13253": {"Format": "string", "Name": "TrackUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "13382": {"Format": "string", "Name": "TrackAttachmentUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "13729": {"Name": "BlockAdditions", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "139690087": {"Name": "SegmentHeader", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1397047628": {"Name": "SEAL", "NotEBML": 1, "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}},
+   "14": {"Name": "Slices", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1432": {"Format": "unsigned", "Name": "ChapterFlagEnabled", "Unknown": 1},
+   "1443": {"Format": "utf8", "Name": "TagName"},
+   "14517": {"Format": "float", "Groups": {"2": "Audio"}, "Name": "OutputAudioSampleRate"},
+   "1465": {"Name": "EditionEntry", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1468": {"Format": "string", "Name": "EditionUID", "Unknown": 1, "ValueConv": "unpack(\"H*\",$val)"},
+   "1469": {"Format": "unsigned", "Name": "EditionFlagHidden", "Unknown": 1},
+   "1499": {"Format": "unsigned", "Name": "EditionFlagDefault", "Unknown": 1},
+   "15": {"Name": "ChapterTrack", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1501": {"Format": "unsigned", "Name": "EditionFlagOrdered", "Unknown": 1},
+   "15273": {"Format": "utf8", "Name": "Title"},
+   "155296873": {"Name": "Attachments", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "15739": {"Binary": 1, "Groups": {"2": "Audio"}, "Name": "ChannelPositions", "Unknown": 1},
+   "15963": {"Name": "SignatureElements", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "15995": {"Name": "SignatureElementList", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "16010": {"Format": "unsigned", "Name": "SignatureAlgo"},
+   "16026": {"Format": "unsigned", "Name": "SignatureHash"},
+   "16037": {"Binary": 1, "Name": "SignaturePublicKey", "Unknown": 1},
+   "16053": {"Binary": 1, "Name": "Signature", "Unknown": 1},
+   "1628": {"Binary": 1, "Name": "AttachedFileData"},
+   "1632": {"Format": "string", "Name": "AttachedFileMIMEType"},
+   "1646": {"Format": "utf8", "Name": "AttachedFileName"},
+   "1653": {"Binary": 1, "Name": "AttachedFileReferral", "Unknown": 1},
+   "1662": {"Format": "utf8", "Name": "AttachedFileDescription"},
+   "17": {
+    "Format": "unsigned",
+    "Groups": {"1": "Chapter#"},
+    "Name": "ChapterTimeStart",
+    "PrintConv": "ConvertDuration($val)",
+    "ValueConv": "$val / 1e9"
+   },
+   "1710": {"Format": "string", "Name": "AttachedFileUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "172351395": {"Name": "EBMLHeader", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1742487": {"Format": "utf8", "Name": "CodecSettings"},
+   "177564": {"Format": "string", "Name": "TrackLanguage"},
+   "177565": {"Format": "string", "Name": "TrackLanguageIETF"},
+   "1785920": {"Format": "string", "Name": "CodecInfoURL"},
+   "18": {
+    "Format": "unsigned",
+    "Name": "ChapterTimeEnd",
+    "PrintConv": "ConvertDuration($val)",
+    "ValueConv": "$val / 1e9"
+   },
+   "1868715": {"Format": "utf8", "Name": "PrevFileName"},
+   "1882403": {"Format": "string", "Name": "PrevUID", "Unknown": 1, "ValueConv": "unpack(\"H*\",$val)"},
+   "190023271": {"Name": "SignatureSlot", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "1999803": {"Format": "utf8", "Name": "NextFileName"},
+   "2013475": {"Format": "string", "Name": "NextUID", "Unknown": 1, "ValueConv": "unpack(\"H*\",$val)"},
+   "2017": {
+    "Format": "unsigned",
+    "Name": "ContentEncryptionAlgorithm",
+    "PrintConv": {"0": "Not Encrypted", "1": "DES", "2": "3DES", "3": "Twofish", "4": "Blowfish", "5": "AES"}
+   },
+   "2018": {"Binary": 1, "Name": "ContentEncryptionKeyID", "Unknown": 1},
+   "2019": {"Binary": 1, "Name": "ContentSignature", "Unknown": 1},
+   "2020": {"Binary": 1, "Name": "ContentSignatureKeyID", "Unknown": 1},
+   "2021": {
+    "Format": "unsigned",
+    "Name": "ContentSignatureAlgorithm",
+    "PrintConv": {"0": "Not Signed", "1": "RSA"}
+   },
+   "2022": {
+    "Format": "unsigned",
+    "Name": "ContentSignatureHashAlgorithm",
+    "PrintConv": {"0": "Not Signed", "1": "SHA1-160", "2": "MD5"}
+   },
+   "206814059": {"Name": "Cues", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "209231": {"Format": "float", "Name": "TrackTimecodeScale"},
+   "21863284": {"Name": "SeekHead", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "22": {
+    "Format": "unsigned",
+    "Name": "CueRefTime",
+    "PrintConv": "$$self{TimecodeScale} ? ConvertDuration($val) : $val",
+    "Unknown": 1,
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val"
+   },
+   "23": {"Format": "unsigned", "Name": "CueRefCluster", "Unknown": 1},
+   "230371": {"Format": "float", "Name": "FrameRate"},
+   "24": {"Format": "unsigned", "Name": "ChapterFlagHidden", "Unknown": 1},
+   "254851": [
+    {
+     "Condition": "$$self{TrackType} and $$self{TrackType} == 0x01",
+     "Format": "unsigned",
+     "Name": "VideoFrameRate",
+     "PrintConv": "int($val * 1000 + 0.5) / 1000",
+     "ValueConv": "$val ? 1e9 / $val : 0"
+    },
+    {
+     "Format": "unsigned",
+     "Name": "DefaultDuration",
+     "PrintConv": "($val * 1000) . \" ms\"",
+     "ValueConv": "$val / 1e9"
+    }
+   ],
+   "256095861": {"Name": "Cluster", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "26": {
+    "Format": "unsigned",
+    "Name": "VideoScanType",
+    "PrintConv": {"0": "Undetermined", "1": "Interlaced", "2": "Progressive"}
+   },
+   "27": {
+    "Format": "unsigned",
+    "Name": "BlockDuration",
+    "PrintConv": "$$self{TimecodeScale} ? \"$val s\" : $val",
+    "Unknown": 1,
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val"
+   },
+   "28": {
+    "Format": "unsigned",
+    "Name": "TrackLacing",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"},
+    "Unknown": 1
+   },
+   "3": {
+    "Format": "unsigned",
+    "Name": "TrackType",
+    "PrintConv": {
+     "1": "Video",
+     "16": "Logo",
+     "17": "Subtitle",
+     "18": "Buttons",
+     "2": "Audio",
+     "3": "Complex",
+     "32": "Control"
+    },
+    "PrintHex": 1,
+    "RawConv": "$$self{TrackTypes}{$val} = 1; $$self{TrackType} = $val"
+   },
+   "30320": {"Name": "Projection", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Projection"}},
+   "31": {"Format": "unsigned", "Groups": {"2": "Audio"}, "Name": "AudioChannels"},
+   "32": {"Name": "BlockGroup", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "33": {"Name": "Block", "NoSave": 1, "Unknown": 1},
+   "34": {"Name": "BlockVirtual", "NoSave": 1, "Unknown": 1},
+   "3456": {"Format": "utf8", "Name": "MuxingApp"},
+   "35": {"Name": "SimpleBlock", "NoSave": 1, "Unknown": 1},
+   "3515": {"Name": "Seek", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "36": {"Binary": 1, "Name": "CodecState", "Unknown": 1},
+   "362120": [
+    {
+     "Condition": "$$self{TrackType} and $$self{TrackType} == 0x01",
+     "Format": "utf8",
+     "Name": "VideoCodecName"
+    },
+    {
+     "Condition": "$$self{TrackType} and $$self{TrackType} == 0x02",
+     "Format": "utf8",
+     "Name": "AudioCodecName"
+    },
+    {"Format": "utf8", "Name": "CodecName"}
+   ],
+   "37": {"Name": "BlockAdditional", "NoSave": 1, "Unknown": 1},
+   "38": {"Name": "BlockMore", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "39": {"Format": "unsigned", "Name": "Position"},
+   "39109479": {"Name": "Tags", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "4145": {"Format": "unsigned", "Name": "ContentEncodingOrder", "Unknown": 1},
+   "4146": {"Format": "unsigned", "Name": "ContentEncodingScope", "Unknown": 1},
+   "4147": {
+    "Format": "unsigned",
+    "Name": "ContentEncodingType",
+    "PrintConv": {"0": "Compression", "1": "Encryption"}
+   },
+   "4148": {"Name": "ContentCompression", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "4149": {"Name": "ContentEncryption", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "42": {
+    "Format": "unsigned",
+    "Name": "CodecDecodeAll",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"}
+   },
+   "43": {"Format": "unsigned", "Name": "PrevSize"},
+   "438848": {"Format": "string", "Name": "CodecDownloadURL"},
+   "4433776": {"Name": "Chapters", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "46": {
+    "Condition": "delete $$self{TrackType}; 1",
+    "Name": "TrackEntry",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}
+   },
+   "47": {"Name": "EncryptedBlock", "NoSave": 1, "Unknown": 1},
+   "48": {"Format": "unsigned", "Name": "ImageWidth"},
+   "4959": {"Format": "unsigned", "Name": "CueRefNumber", "Unknown": 1},
+   "4974": {"Format": "utf8", "Name": "TrackName"},
+   "4984": {"Format": "unsigned", "Name": "CueBlockNumber", "Unknown": 1},
+   "4991": {"Format": "signed", "Name": "TrackOffset", "Unknown": 1},
+   "5": {"Format": "utf8", "Name": "ChapterString"},
+   "5035": {
+    "Name": "SeekID",
+    "PrintConv": "\n            my $tagInfo = $Image::ExifTool::Matroska::Main{$val};\n            $val = sprintf('0x%x', $val);\n            $val .= \" ($$tagInfo{Name})\" if ref $tagInfo eq 'HASH' and $$tagInfo{Name};\n            return $val;\n        ",
+    "SeekInfo": "ID",
+    "Unknown": 1
+   },
+   "5036": {
+    "Format": "unsigned",
+    "Name": "SeekPosition",
+    "RawConv": "$val + $$self{SeekHeadOffset}",
+    "SeekInfo": "Position",
+    "Unknown": 1
+   },
+   "5048": {
+    "Format": "unsigned",
+    "Name": "Stereo3DMode",
+    "Printconv": {"0": "Mono", "1": "Right Eye", "2": "Left Eye", "3": "Both Eyes"}
+   },
+   "51": {
+    "Format": "unsigned",
+    "Name": "CueTime",
+    "PrintConv": "$$self{TimecodeScale} ? ConvertDuration($val) : $val",
+    "Unknown": 1,
+    "ValueConv": "$$self{TimecodeScale} ? $val * $$self{TimecodeScale} / 1e9 : $val"
+   },
+   "5290": {"Format": "unsigned", "Name": "CropBottom"},
+   "5296": {"Format": "unsigned", "Name": "DisplayWidth"},
+   "5298": {
+    "Format": "unsigned",
+    "Name": "DisplayUnit",
+    "PrintConv": {"0": "Pixels", "1": "cm", "2": "inches", "3": "Display Aspect Ratio", "4": "Unknown"}
+   },
+   "5299": {
+    "Format": "unsigned",
+    "Name": "AspectRatioType",
+    "PrintConv": {"0": "Free Resizing", "1": "Keep Aspect Ratio", "2": "Fixed"}
+   },
+   "53": {"Format": "float", "Groups": {"2": "Audio"}, "Name": "AudioSampleRate"},
+   "5306": {"Format": "unsigned", "Name": "DisplayHeight"},
+   "5307": {"Format": "unsigned", "Name": "CropTop"},
+   "5324": {"Format": "unsigned", "Name": "CropLeft"},
+   "5341": {"Format": "unsigned", "Name": "CropRight"},
+   "54": {"Name": "ChapterAtom", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "55": {"Name": "CueTrackPositions", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "5546": {
+    "Format": "unsigned",
+    "Name": "TrackForced",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"}
+   },
+   "5614": {"Format": "unsigned", "Name": "MaxBlockAdditionID", "Unknown": 1},
+   "57": {
+    "Format": "unsigned",
+    "Name": "TrackUsed",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"}
+   },
+   "58": {"Format": "unsigned", "Name": "ImageHeight"},
+   "59": {"Name": "CuePoint", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "5953": {"Format": "utf8", "Name": "WritingApp"},
+   "596": {
+    "Format": "unsigned",
+    "Name": "ContentCompressionAlgorithm",
+    "PrintConv": {"0": "zlib", "1": "bzlib", "2": "lzo1x", "3": "Header Stripping"}
+   },
+   "597": {"Binary": 1, "Name": "ContentCompressionSettings", "Unknown": 1},
+   "6": [
+    {
+     "Condition": "$$self{TrackType} and $$self{TrackType} == 0x01",
+     "Format": "string",
+     "Name": "VideoCodecID"
+    },
+    {
+     "Condition": "$$self{TrackType} and $$self{TrackType} == 0x02",
+     "Format": "string",
+     "Name": "AudioCodecID"
+    },
+    {"Format": "string", "Name": "CodecID"}
+   ],
+   "6228": {"Name": "SilentTracks", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "63": {"Format": "unsigned", "Name": "CRC-32", "Unknown": 1},
+   "6359": {"Format": "unsigned", "Name": "SilentTrackNumber"},
+   "642": {
+    "Format": "string",
+    "Name": "DocType",
+    "RawConv": "$self->OverrideFileType(\"WEBM\") if $val eq \"webm\"; $val"
+   },
+   "645": {"Format": "unsigned", "Name": "DocTypeReadVersion"},
+   "646": {"Format": "unsigned", "Name": "EBMLVersion"},
+   "647": {"Format": "unsigned", "Name": "DocTypeVersion"},
+   "710577": {
+    "Format": "unsigned",
+    "Name": "TimecodeScale",
+    "PrintConv": "($val * 1000) . \" ms\"",
+    "RawConv": "$$self{TimecodeScale} = $val",
+    "ValueConv": "$val / 1e9"
+   },
+   "75": {"Format": "unsigned", "Name": "BlockAdditionalID", "Unknown": 1},
+   "754": {"Format": "unsigned", "Name": "EBMLMaxIDLength", "Unknown": 1},
+   "755": {"Format": "unsigned", "Name": "EBMLMaxSizeLength", "Unknown": 1},
+   "759": {"Format": "unsigned", "Name": "EBMLReadVersion"},
+   "76": {"Format": "unsigned", "Name": "LaceNumber", "Unknown": 1},
+   "77": {"Format": "unsigned", "Name": "FrameNumber", "Unknown": 1},
+   "78": {"Format": "unsigned", "Name": "Delay", "Unknown": 1},
+   "79": {"Format": "unsigned", "Name": "ClusterDuration", "Unknown": 1},
+   "8": {
+    "Format": "unsigned",
+    "Name": "TrackDefault",
+    "PrintConv": {"@ref": "%Image::ExifTool::Matroska::Main{1156}{PrintConv}"}
+   },
+   "8615": {"Name": "AttachedFile", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "87": {"Format": "unsigned", "Name": "TrackNumber"},
+   "8768": {"Name": "ContentEncoding", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "8804": {"Format": "unsigned", "Groups": {"2": "Audio"}, "Name": "AudioBitsPerSample"},
+   "88713574": {"Name": "Info", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "892": {"Format": "string", "Name": "ChapterLanguage"},
+   "894": {"Format": "string", "Name": "ChapterCountry"},
+   "9": {"Format": "unsigned", "Name": "ChapterTrackNumber", "Unknown": 1},
+   "91": {"Name": "CueReference", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "9122": {"Binary": 1, "Name": "CodecPrivate", "Unknown": 1},
+   "9152": {"Name": "Targets", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "9155": {
+    "Format": "unsigned",
+    "Name": "ChapterPhysicalEquivalent",
+    "PrintConv": {
+     "10": "Index",
+     "20": "Track",
+     "30": "Session",
+     "40": "Layer",
+     "50": "Side",
+     "60": "CD / DVD",
+     "70": "Set / Package"
+    }
+   },
+   "9156": {"Format": "string", "Name": "TagChapterUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "9157": {"Format": "string", "Name": "TagTrackUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "9158": {"Format": "string", "Name": "TagAttachmentUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "9161": {"Format": "string", "Name": "TagEditionUID", "ValueConv": "unpack(\"H*\",$val)"},
+   "9162": {"Format": "string", "Name": "TargetType"},
+   "9522": {"Binary": 1, "Name": "SignedElement", "Unknown": 1},
+   "96": {"Name": "Video", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "963876": {"Binary": 1, "Name": "ColorSpace", "Unknown": 1},
+   "97": {"Name": "Audio", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "9764": {"Name": "TrackTranslate", "SubDirectory": {"TagTable": "Image::ExifTool::Matroska::Main"}},
+   "9893": {"Binary": 1, "Name": "TrackTranslateTrackID", "Unknown": 1},
+   "9919": {
+    "Format": "unsigned",
+    "Name": "TrackTranslateCodec",
+    "PrintConv": {"0": "Matroska Script", "1": "DVD Menu"}
+   },
+   "9980": {
+    "Format": "string",
+    "Name": "TrackTranslateEditionUID",
+    "Unknown": 1,
+    "ValueConv": "unpack(\"H*\",$val)"
+   },
+   "GROUPS": {"2": "Video"},
+   "NOTES": "\n        The following tags are extracted from Matroska multimedia container files.\n        This container format is used by file types such as MKA, MKV, MKS and WEBM.\n        For speed, by default ExifTool extracts tags only up to the first Cluster\n        unless a Seek element specifies the position of a Tags element after this.\n        However, the L<Verbose|../ExifTool.html#Verbose> (-v) and L<Unknown|../ExifTool.html#Unknown> = 2 (-U) options force processing of\n        Cluster data, and the L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded> (-ee) option skips over Clusters to\n        read subsequent tags.  See\n        L<http://www.matroska.org/technical/specs/index.html> for the official\n        Matroska specification.\n    ",
+   "VARS": {"NO_LOOKUP": 1}
+  },
+  "%Image::ExifTool::Matroska::Projection": {
+   "30321": {
+    "DataMember": "ProjectionType",
+    "Format": "unsigned",
+    "Name": "ProjectionType",
+    "PrintConv": {"0": "Rectangular", "1": "Equirectangular", "2": "Cubemap", "3": "Mesh"},
+    "RawConv": "$$self{ProjectionType} = $val"
+   },
+   "30322": [
+    {
+     "Condition": "$$self{ProjectionType} == 1",
+     "Name": "EquirectangularProj",
+     "SubDirectory": {"TagTable": "Image::ExifTool::QuickTime::equi"}
+    },
+    {
+     "Condition": "$$self{ProjectionType} == 2",
+     "Name": "CubemapProj",
+     "SubDirectory": {"TagTable": "Image::ExifTool::QuickTime::cbmp"}
+    },
+    {"Binary": 1, "Name": "ProjectionPrivate"}
+   ],
+   "30323": {"Format": "float", "Name": "ProjectionPoseYaw"},
+   "30324": {"Format": "float", "Name": "ProjectionPosePitch"},
+   "30325": {"Format": "float", "Name": "ProjectionPoseRoll"},
+   "GROUPS": {"2": "Video"},
+   "NOTES": "\n        Projection tags defined by the Spherical Video V2 specification.  See\n        L<https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md>\n        for the specification.\n    ",
+   "VARS": {"NO_LOOKUP": 1}
+  },
+  "%Image::ExifTool::Matroska::StdTag": {
+   "ACCOMPANIMENT": "Accompaniment",
+   "ACTOR": "Actor",
+   "ADDRESS": "Address",
+   "ARRANGER": "Arranger",
+   "ARTIST": "Artist",
+   "ART_DIRECTOR": "ArtDirector",
+   "ASSISTANT_DIRECTOR": "AssistantDirector",
+   "BARCODE": "Barcode",
+   "BPM": "BPM",
+   "BPS": "BPS",
+   "CATALOG_NUMBER": "CatalogNumber",
+   "CHARACTER": "Character",
+   "CHOREGRAPHER": "Choregrapher",
+   "COMMENT": "Comment",
+   "COMPOSER": "Composer",
+   "COMPOSER_NATIONALITY": "ComposerNationality",
+   "COMPOSITION_LOCATION": "CompositionLocation",
+   "CONDUCTOR": "Conductor",
+   "CONTENT_TYPE": "ContentType",
+   "COPRODUCER": "Coproducer",
+   "COPYRIGHT": "Copyright",
+   "COSTUME_DESIGNER": "CostumeDesigner",
+   "COUNTRY": "Country",
+   "DATE_DIGITIZED": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "CreateDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_ENCODED": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DateEncoded",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_PURCHASED": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DatePurchased",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_RECORDED": {
+    "Description": "Date/Time Original",
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_RELEASED": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DateReleased",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_TAGGED": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DateTagged",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DATE_WRITTEN": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "DateWritten",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "DESCRIPTION": "Description",
+   "DIRECTOR": "Director",
+   "DIRECTOR_OF_PHOTOGRAPHY": "DirectorOfPhotography",
+   "DISTRIBUTED_BY": "DistributedBy",
+   "DURATION": "Duration",
+   "EDITED_BY": "EditedBy",
+   "EMAIL": "Email",
+   "ENCODED_BY": "EncodedBy",
+   "ENCODER": "Encoder",
+   "ENCODER_SETTINGS": "EncoderSettings",
+   "EXECUTIVE_PRODUCER": "ExecutiveProducer",
+   "FAX": "FAX",
+   "FPS": "FPS",
+   "GENRE": "Genre",
+   "GROUPS": {"2": "Video"},
+   "IMDB": "IMDB",
+   "INITIAL_KEY": "InitialKey",
+   "INSTRUMENTS": {"IsList": 1, "Name": "Instruments", "ValueConv": "my @a = split /,\\s?/, $val; \\@a"},
+   "ISBN": "ISBN",
+   "ISRC": "ISRC",
+   "KEYWORDS": {"IsList": 1, "Name": "Keywords", "ValueConv": "my @a = split /,\\s?/, $val; \\@a"},
+   "LABEL": "Label",
+   "LABEL_CODE": "LabelCode",
+   "LAW_RATING": "LawRating",
+   "LCCN": "Lccn",
+   "LEAD_PERFORMER": "LeadPerformer",
+   "LICENSE": "License",
+   "LYRICIST": "Lyricist",
+   "LYRICS": "Lyrics",
+   "MASTERED_BY": "MasteredBy",
+   "MCDI": "MCDI",
+   "MEASURE": "Measure",
+   "MIXED_BY": "MixedBy",
+   "MOOD": "Mood",
+   "NOTES": "\n        Standardized Matroska tags, stored in a SimpleTag structure (see\n        L<https://www.matroska.org/technical/tagging.html>).\n    ",
+   "NUMBER_OF_BYTES": "NumberOfBytes",
+   "NUMBER_OF_FRAMES": "NumberOfFrames",
+   "ORIGINAL": "Original",
+   "ORIGINAL_MEDIA_TYPE": "OriginalMediaType",
+   "PART_NUMBER": "PartNumber",
+   "PART_OFFSET": "PartOffset",
+   "PERIOD": "Period",
+   "PHONE": "Phone",
+   "PLAY_COUNTER": "PlayCounter",
+   "PRIORITY": 0,
+   "PRODUCER": "Producer",
+   "PRODUCTION_COPYRIGHT": "ProductionCopyright",
+   "PRODUCTION_DESIGNER": "ProductionDesigner",
+   "PRODUCTION_STUDIO": "ProductionStudio",
+   "PUBLISHER": "Publisher",
+   "PURCHASE_CURRENCY": "PurchaseCurrency",
+   "PURCHASE_INFO": "PurchaseInfo",
+   "PURCHASE_ITEM": "PurchaseItem",
+   "PURCHASE_OWNER": "PurchaseOwner",
+   "PURCHASE_PRICE": "PurchasePrice",
+   "RATING": "Rating",
+   "RECORDING_LOCATION": "RecordingLocation",
+   "REMIXED_BY": "RemixedBy",
+   "REPLAYGAIN_GAIN": "ReplaygainGain",
+   "REPLAYGAIN_PEAK": "ReplaygainPeak",
+   "SAMPLE": "Sample",
+   "SCREENPLAY_BY": "ScreenplayBy",
+   "SORT_WITH": "SortWith",
+   "SOUND_ENGINEER": "SoundEngineer",
+   "SPHERICAL-VIDEO": {
+    "Name": "SphericalVideoXML",
+    "SubDirectory": {
+     "ProcessProc": "Image::ExifTool::XMP::ProcessGSpherical",
+     "TagTable": "Image::ExifTool::XMP::Main"
+    }
+   },
+   "SUBJECT": "Subject",
+   "SUBTITLE": "Subtitle",
+   "SUMMARY": "Summary",
+   "SYNOPSIS": "Synopsis",
+   "TERMS_OF_USE": "TermsOfUse",
+   "THANKS_TO": "ThanksTo",
+   "TITLE": "Title",
+   "TMDB": "TMDB",
+   "TOTAL_PARTS": "TotalParts",
+   "TUNING": "Tuning",
+   "TVDB": "TVDB",
+   "URL": "URL",
+   "VARS": {"LONG_TAGS": 3},
+   "WRITTEN_BY": "WrittenBy",
+   "_STATISTICS_TAGS": "StatisticsTags",
+   "_STATISTICS_WRITING_APP": "StatisticsWritingApp",
+   "_STATISTICS_WRITING_DATE_UTC": {
+    "Groups": {"@ref": "%Image::ExifTool::Matroska::StdTag{DATE_DIGITIZED}{Groups}"},
+    "Name": "StatisticsWritingDateUTC",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{4})-(\\d{2})-/$1:$2:/; $val"
+   },
+   "spherical-video": {
+    "Name": "SphericalVideoXML",
+    "SubDirectory": {
+     "ProcessProc": "Image::ExifTool::XMP::ProcessGSpherical",
+     "TagTable": "Image::ExifTool::XMP::Main"
+    }
+   }
+  },
+  "$Image::ExifTool::Matroska::VERSION": "1.20"
+ }
+}

@@ -174,7 +174,7 @@ fn test_unknown_short_option_still_rejected() {
 /// ErrorsAndWarnings.ts:22-29 reads only `Error`/`Warning` tag keys).
 ///
 /// Probed (vendored ExifTool 13.59): `exiftool -j -struct -G unknown.bin` =>
-/// `"ExifTool:Error": "Unknown file type"` right after ExifToolVersion
+/// `"ExifTool:Error": "Unknown file type"` right after ExifTool:ExifToolVersion
 /// (JSON key naming: exiftool:2949 `$allGroup ? "$group:$tagName" : $tagName`).
 #[test]
 fn test_unparseable_file_uses_exiftool_error_key() {
@@ -261,8 +261,9 @@ fn test_no_invented_system_or_warning_keys() {
     );
 }
 
-/// The ExifToolVersion JSON value is the emulated ExifTool version constant
-/// (decision 2), not the crate version.
+/// The ExifTool:ExifToolVersion JSON value is the emulated ExifTool version
+/// constant (decision 2), not the crate version, written as a JSON number like
+/// ExifTool's.
 #[test]
 fn test_exiftool_version_json_value() {
     let mut f = tempfile::Builder::new()
@@ -280,8 +281,8 @@ fn test_exiftool_version_json_value() {
     let json: serde_json::Value =
         serde_json::from_str(&String::from_utf8(out.stdout).unwrap()).expect("JSON stdout");
     assert_eq!(
-        json[0]["ExifToolVersion"].as_str(),
-        Some(exif_oxide::EXIFTOOL_VERSION),
+        json[0]["ExifTool:ExifToolVersion"].to_string(),
+        exif_oxide::EXIFTOOL_VERSION,
         "ExifToolVersion must report the emulated ExifTool version"
     );
 }

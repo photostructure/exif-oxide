@@ -1,0 +1,22 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Scalado",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Scalado::Main": {
+   "FORMAT": "int32s",
+   "GROUPS": {"0": "APP4", "1": "Scalado", "2": "Image"},
+   "HGHT": {"Name": "PreviewImageHeight", "ValueConv": "$val ? abs($val) : undef"},
+   "NOTES": "\n        Tags extracted from the JPEG APP4 \"SCALADO\" segment found in images from\n        HTC, LG and Samsung phones.  (Presumably written by Scalado mobile software,\n        L<http://www.scalado.com/>.)\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Scalado::ProcessScalado"},
+   "QUAL": {"Name": "PreviewQuality", "ValueConv": "$val ? abs($val) : undef"},
+   "SPMO": {"Name": "DataLength", "Unknown": 1},
+   "TAG_PREFIX": "Scalado",
+   "WDTH": {"Name": "PreviewImageWidth", "ValueConv": "$val ? abs($val) : undef"}
+  },
+  "$Image::ExifTool::Scalado::VERSION": "1.01"
+ }
+}

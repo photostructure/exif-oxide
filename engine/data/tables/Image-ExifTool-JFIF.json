@@ -1,0 +1,81 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::JFIF",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::JFIF::Extension": {
+   "16": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "Notes": "JPEG-format thumbnail image",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "17": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailTIFF",
+    "Notes": "raw palette-color thumbnail data, extracted as a TIFF image",
+    "RawConv": "(length $val > 770 and $val !~ /^\\0\\0/) ? $val : undef",
+    "ValueConv": {"@anon_sub": "Image/ExifTool.pm:2275"}
+   },
+   "19": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailTIFF",
+    "Notes": "raw RGB thumbnail data, extracted as a TIFF image",
+    "RawConv": "(length $val > 2 and $val !~ /^\\0\\0/) ? $val : undef",
+    "ValueConv": {"@anon_sub": "Image/ExifTool.pm:2289"}
+   },
+   "GROUPS": {"0": "JFIF", "1": "JFXX", "2": "Image"},
+   "NOTES": "Thumbnail images extracted from the JFXX segment."
+  },
+  "%Image::ExifTool::JFIF::Main": {
+   "0": {
+    "Format": "int8u[2]",
+    "Mandatory": 1,
+    "Name": "JFIFVersion",
+    "PrintConv": "sprintf(\"%d.%.2d\", split(\" \",$val))"
+   },
+   "2": {
+    "Mandatory": 1,
+    "Name": "ResolutionUnit",
+    "PrintConv": {"0": "None", "1": "inches", "2": "cm"},
+    "Priority": -1,
+    "RawConv": "$$self{JFIFResolutionUnit} = $val",
+    "Writable": 1
+   },
+   "3": {
+    "Format": "int16u",
+    "Mandatory": 1,
+    "Name": "XResolution",
+    "Priority": -1,
+    "RawConv": "$$self{JFIFXResolution} = $val",
+    "Writable": 1
+   },
+   "5": {
+    "Format": "int16u",
+    "Mandatory": 1,
+    "Name": "YResolution",
+    "Priority": -1,
+    "RawConv": "$$self{JFIFYResolution} = $val",
+    "Writable": 1
+   },
+   "7": {"Name": "ThumbnailWidth", "RawConv": "$val ? $$self{JFIFThumbnailWidth} = $val : undef"},
+   "8": {"Name": "ThumbnailHeight", "RawConv": "$val ? $$self{JFIFThumbnailHeight} = $val : undef"},
+   "9": {
+    "Format": "undef[3*($val{7}||0)*($val{8}||0)]",
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailTIFF",
+    "Notes": "raw RGB thumbnail data, extracted as a TIFF image",
+    "RawConv": "length($val) ? $val : undef",
+    "ValueConv": {"@anon_sub": "Image/ExifTool.pm:2252"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [2, 3, 5],
+   "GROUPS": {"0": "JFIF", "1": "JFIF", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  }
+ }
+}

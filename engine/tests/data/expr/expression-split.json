@@ -1,0 +1,2390 @@
+{
+ "dev": [
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$self->ConvertFileName($val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "2"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{JFIFResolutionUnit} = $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{JFIFXResolution} = $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{JFIFYResolution} = $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val ? $$self{JFIFThumbnailWidth} = $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val ? $$self{JFIFThumbnailHeight} = $val : undef"
+  ],
+  [
+   "Start",
+   "Image::ExifTool::Exif::ProcessExif",
+   "$val"
+  ],
+  [
+   "IsOffset",
+   "Image::ExifTool::Exif::ProcessExif",
+   "1"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{PhotoshopFormat} == 0x0101"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{Make} ? $val : $$self{Make} = $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{Model} ? $val : $$self{Model} = $val"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::ICC_Profile::ProcessICC_Profile",
+   "$type eq \"view\""
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::ICC_Profile::ProcessICC_Profile",
+   "$type eq \"meas\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "not defined $$self{VALUE}{DateTimeOriginal}"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "ConvertUnixTime($val,1)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$self->ConvertDateTime($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.3o\", $val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "IsFloat($val) && abs($val)<100 ? 2**(-$val) : 0"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "2 ** ($val / 2)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.1f\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::PrintFraction($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "join(\" \",unpack(\"C*\", $val))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val + 4"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "abs($val)<100 ? 1/(2**$val) : 0"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sqrt(2) ** $val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val == 0xffffffff ? 0xffff : $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::ICC_Profile::HexID($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val*100 . \"%\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "\\$val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.*f\", ($val >= 1 ? 1 : ($val >= 0.001 ? 3 : 6)), $val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::CalcScaleFactor35efl($self, @val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "($val[2] and $val[2]>0) ? $val[2] : (defined($val[0]) ? $val[0] : $val[1])"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val[1] ? sprintf(\"%.1f mm (35 mm equivalent: %.1f mm)\", $val[0], $val) : sprintf(\"%.1f mm\", $val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::CalculateLV($val[0],$val[1],$prt[2])"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{TIFF_TYPE} eq 'MRW' and $$self{DIR_NAME} eq 'IFD0' and\n                $$self{Model} =~ /^DiMAGE A200/\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Compression} and $$self{Compression} eq \"34892\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Compression} and $$self{Compression} eq \"52546\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{TIFF_TYPE} eq \"CR2\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt=~/^Nikon\\x00\\x02/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Make} =~ /^Canon/"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val==-1 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val == 0x7fff ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val==0 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val > 0 ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val == 127 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($val > -1000 and ($val or $$self{Model}=~/(EOS|PowerShot|IXUS|IXY)/))? $val : undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS/ and $$self{Model} !~ /EOS-1DS?$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{FocusDistanceUpper}"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(20D|350D|REBEL XT|Kiss Digital N)\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($val or $$self{FILE_TYPE} eq \"CRW\") ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val >= 0 ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($$self{Model}=~/(PowerShot|IXUS|IXY)/ or $val) ? $val : undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS D30\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS-1D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "($$self{CameraInfoCount} = $count) and $$self{Model} =~ /\\b1DS?$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds? Mark II$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 6D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 50D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 60D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 70D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(500D|REBEL T1i|Kiss X3)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS/"
+  ],
+  [
+   "IsOffset",
+   "Image::ExifTool::Exif::ProcessExif",
+   "$val and $$et{FILE_TYPE} ne \"JPEG\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(30D|400D|REBEL XTi|Kiss Digital X|K236)\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val<0 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($$self{FocusDistanceUpper2} = $val) || undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{FocusDistanceUpper2}"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds?\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(40D|1Ds Mark III)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(50D|60D|7D)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(450D|XSi|Kiss X2|1000D|XS|Kiss F)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS-1Ds? Mark III\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS-1D Mark IV\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1D Mark IV|6D)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{Model} =~ /\\b(1000D|XS|Kiss F|500D|T1i|Kiss X3|550D|T2i|Kiss X4)\\b/ or\n                $$self{Model} =~ /\\b(600D|T3i|Kiss X5|1100D|T3|Kiss X50)\\b/\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(40D|50D|5D Mark II)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b60D\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(450D|XSi|Kiss X2|550D|T2i|Kiss X4|600D|T3i|Kiss X5)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1100D|T3|Kiss X50)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /\\b(20D|350D|REBEL XT|Kiss Digital N)\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val < 0 ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 582"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 653"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $count == 692  or $count == 674  or $count == 702 or\n                $count == 1227 or $count == 1250 or $count == 1251 or\n                $count == 1337 or $count == 1338 or $count == 1346\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 6 or $$self{ColorDataVersion} == 7"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 9"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$val/mm\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/32*log(2))*100"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/32*log(2))*100/32"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.2f\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-Image::ExifTool::Canon::CanonEv($val)*log(2))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val == 8 ? \"n/a\" : $val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val - 128"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$val C\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 32"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 8 - 6"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.10u\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(4*log(2)*(1-Image::ExifTool::Canon::CanonEv($val-24)))"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "100*exp(($val/8-9)*log(2))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val > 655.345 ? \"inf\" : \"$val m\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val + 1"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::DecodeBits($val, undef, 16)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val ? sprintf(\"%.2fV\", $val * 5 / 186) : \"n/a\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0] ? 0 : ($val[1] ? 1 : 2)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0]"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Canon::PrintFocalRange(@val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val eq \"7\" ? \"Bulb\" : ($val[0] ? $prt[0] : $prt[1])"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[1] ? $val[1] : $val[($val[0] || 0) + 2]"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[3] * ($val[2] ? $val[2] : 1)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.3f mm\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.2f m\", $val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x24d"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "5"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "9"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val =~ /^\\w{6}/ ? $val : undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 1273 or $count == 1275"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 1312 or $count == 1313 or $count == 1316 or\n                          $count == 1506"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 10"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 11"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size,0x2c)"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val=~/^\\0\\0\\0\\0/ ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS R\\d/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /5D /"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "unpack(\"H*\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::TimeZoneString($val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(550D|REBEL T2i|Kiss X4)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(650D|REBEL T4i|Kiss X6i)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(750D|Rebel T6i|Kiss X8i)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1200D|REBEL T5|Kiss X70)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS (R6m2|R8|R50)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R6 Mark III$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bG5 X Mark II$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $format eq \"int32u\" and ($count == 156 or $count == 162 or\n                $count == 167 or $count == 171 or $count == 264)\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$format =~ /^int32/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$format =~ /^int16/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /^Canon EOS 5DS/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 76"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 3"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 1560 or $count == 1592 or $count == 1353 or $count == 1602"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 14"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-($val/8-7)*log(2))"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(($val/8-1)*log(2)/2)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::ExifDate($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::ExifTime($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "\"$val[0] $val[1]\""
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x1b2"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b7D\\b/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Flags 0x%x\",$val)"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val < 40 ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 10D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 30D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(400D|REBEL XTi|Kiss Digital X|K236)\\b/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val =~ /^(inf|undef)$/ ? $val : \"${val} m\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val > 0 ? \"+$val\" : $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.4x%.5d\",$val>>16,$val&0xffff)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS D60\\b/"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size-2,$size)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 4"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^[\\x01\\x02\\x10\\x20]/ and $$valPt !~ /^(\\0\\0\\0\\0|\\x02\\x50\\x7c\\x04)/"
+  ],
+  [
+   "IsOffset",
+   "Image::ExifTool::ProcessBinaryData",
+   "$val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Manual: Closed %.2g\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$prt[0]"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0]&(1<<14)? 1 : 0"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "($val[0]==3 or $val[0]==4 or $val[0]==6) ? 1 : 0"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-$val/(1600*log(2)))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Manual: Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Auto: Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 4528 or $count == 3778"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 6"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 5"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Hi $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Cont $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Soft LS $val\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 2"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{AFInfoCount} = $count"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::ValidateAFInfo($dirData,$subdirStart,$size)"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "$val{0}"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "int(($val{0}+15)/16)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{Model} !~ /EOS/ and\n                (not $$self{AFInfoCount} or $$self{AFInfoCount} != 36)\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /EOS/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 72"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 85"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 96"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 104"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} > 400"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^\\x08\\0\\0\\0/"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "int(($val{2}+15)/16)+1"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 156"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 162"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 167"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 171"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "100*exp((($val-411)/96)*log(2))"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-$val/96*log(2))"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "8"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDegrees($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDMS($self, $val, 1)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val =~ /^(inf|undef)$/ ? $val : \"$val m\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ConvertTimeStamp($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::PrintTimeStamp($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "\"$val[0] $val[1]Z\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[1] =~ /^S/i ? -$val[0] : $val[0]"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D Mark III$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds? Mark III\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b5D Mark II\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds Mark III\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(40D|50D|60D)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b6D\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D X\\b/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "ConvertUnixTime($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val < 2 ? $val : ($val < 1000 ? exp(($val/8-9)*log(2))*100 : 0)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Min %.0f\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-Image::ExifTool::Canon::CanonEv($val)*log(2))*1000/32"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "32"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "64"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b40D\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} = $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 1 ? undef: $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 2 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 3 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 4 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 9 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val > 0 ? $val : 0"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Canon::PrintAFPoints1D($val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x164"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /(650D|REBEL T4i|Kiss X6i)\\b/"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x1fd"
+  ]
+ ],
+ "held_out": [
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{DIR_NAME} eq 'IFD1' or\n                ($$self{DIR_NAME} eq 'IFD0' and $$self{FILE_TYPE} =~ /^(RIFF|MOV)$/)\n            "
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{PhotoshopFormat} = $val"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "4"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "6"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "3"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "16"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($val[0] || $val[1]) ? $val : undef"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "lc $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%d.%.2d\", split(\" \",$val))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::PrintFNumber($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.1f mm\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "unpack(\"H*\", $val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 0x10000"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "int($val * 100 + 0.5) / 100"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "unpack(\"N\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "($val >> 8).\".\".(($val & 0xf0)>>4).\".\".($val & 0x0f)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.4d:%.2d:%.2d %.2d:%.2d:%.2d\",split(\" \",$val));"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\n            ($val & 0x01 ? \"Embedded, \" : \"Not Embedded, \") .\n            ($val & 0x02 ? \"Not Independent\" : \"Independent\")\n        "
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0] || $val[1]"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                not ($$self{TIFF_TYPE} eq 'CR2' and $$self{DIR_NAME} eq 'IFD0') and\n                not ($$self{TIFF_TYPE} =~ /^(DNG|TIFF)$/ and $$self{Compression} eq '7' and $$self{SubfileType} ne '0') and\n                not ($$self{TIFF_TYPE} eq 'APP1' and $$self{DIR_NAME} eq 'IFD2')\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^Apple iOS\\0/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val ? $$self{LensType}=$val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FocalUnits} = $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{Model} !~ /EOS/ or\n                $$self{Model} =~ /\\b(1DS?|5D|D30|D60|10D|20D|30D|K236)$/ or\n                $$self{Model} =~ /\\b((300D|350D|400D) DIGITAL|REBEL( XTi?)?|Kiss Digital( [NX])?)$/\n            "
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($$self{FocusDistanceUpper} = $val) || undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds? Mark II N$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds? Mark III$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D Mark IV$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS-1D X$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 5D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 5D Mark II$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 5D Mark III$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 7D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 40D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 80D$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(450D|REBEL XSi|Kiss X2)\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val=~/^\\d+\\.\\d+\\.\\d+\\s*$/ ? $val : undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt !~ /^\\0\\0\\0\\0/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{NumAFPoints} = $val"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "$val{2}"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "int(($val{2}+15)/16)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /EOS/ and not $$self{AFInfo3}"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "GetByteOrder() eq \"MM\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds? Mark II\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val<=0 ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n            $$self{LensType} and $$self{LensType} == 124 and\n            $$self{Model} !~ /\\b(40D|450D|REBEL XSi|Kiss X2)\\b/\n        "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 5D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{Model} =~ /\\b(50D|60D|5D Mark II|7D|500D|T1i|Kiss X3|550D|T2i|Kiss X4)\\b/ or\n                $$self{Model} =~ /\\b(600D|T3i|Kiss X5|1100D|T3|Kiss X50)\\b/\n            "
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(50D|5D Mark II|500D|T1i|Kiss X3|1D Mark IV)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1000D|XS|Kiss F)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(500D|T1i|Kiss X3)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 796"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{ColorDataVersion} = $val"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "210"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 4 or $$self{ColorDataVersion} == 5"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val || undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^\\0/ and $$valPt !~ /^(\\0\\0\\0\\0|\\x00\\x40\\xdc\\x05)/"
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::Validate($dirData,$subdirStart+2,$size)"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "Image::ExifTool::Exif::ConvertExifText($self,$val,1,$tag)"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val[1] ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val[0] ? $val : undef"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "Image::ExifTool::Canon::ReadODD($self,$val[0])"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Canon::CameraISO($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / ($$self{FocalUnits} || 1)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$val mm\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(Image::ExifTool::Canon::CanonEv($val)*log(2)/2)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.2g\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.0f\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 32 + 5"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Canon::CanonEv($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 10"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(($val-8)/16*log(2))"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 100"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val - 1"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val >= 255 ? 255 : exp(($val-200)/16*log(2))"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val == 255 ? \"Strobe or Misfire\" : sprintf(\"%.0f%%\", $val * 100)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "length($val) > 32 ? \\$val : $val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0] ? (($val[0] eq \"4\" and $val[2]) ? 7 : $val[0]) : $val[1] + 10"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::RedBlueBalance(1,@val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "int($val * 1e6 + 0.5) * 1e-6"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::RedBlueBalance(0,@val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.1f\", $val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$prt[3] . ($val[2] ? sprintf(\" (35 mm equivalent: %s)\",Image::ExifTool::Canon::PrintFocalRange(@val)) : \"\")"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sqrt(24*24+36*36) / ($val * 1440)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b90D\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 1"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 5120"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS-1D X|EOS R/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(600D|REBEL T3i|Kiss X5)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(700D|REBEL T5i|Kiss X7i)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(760D|Rebel T6s|8000D)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1000D|REBEL XS|Kiss F)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(1100D|REBEL T3|Kiss X50)\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R[56]$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$format eq \"int32u\" and ($count == 138 or $count == 148)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^\\d\\.\\d\\.\\d\\0/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val=~/^.{4}([^\\0]+)/s ? $1 : undef"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} < 14 or $$self{ColorDataVersion} == 15"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Lo \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Closed %.2g\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Open %.2g\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"$val 00:00:00\") : $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"1970:01:01 $val\") : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 20D/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b(350D|REBEL XT|Kiss Digital N)\\b/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val * 25.4 / 1000"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.2f mm\",$val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /EOS D60\\b/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val eq \"\\0\" x 16 ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 1816 or $count == 1820 or $count == 1824"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 2024 or $count == 3656"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "($count == 3973 or $count == 3778) and $$valPt =~ /^[\\0-\\x40]/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/2400)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Auto: Closed %.2g\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$val shots\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "defined($val[0]) ? $val[0] : 0"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Lo $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Soft $val\""
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($val < 2000 or $val > 12000) ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 93 or $$self{CameraInfoCount} == 94"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt =~ /^\\x0a\\0/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 264"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/192*log(2))"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "(defined $val[1] or defined $val[3]) ? $val : undef"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDegrees($val, 1)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[1] =~ /^W/i ? -$val[0] : $val[0]"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "(length($val[0]) or length($val[1])) ? \"$val[0] $val[1]\" : undef"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$prt[0], $prt[1]\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensType} and $$self{LensType} == 124"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D Mark IV\\b/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b7D Mark II\\b/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.6u\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Max %.0f\",$val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"6 s: $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"16 s: $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"After release: $val\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "(($val&0xffc0)>>6)*10000+(($val>>16)&0xff)+(($val&0x3f)<<8)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{AFInfo3} = 1"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 138"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 148"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 5 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 6 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 7 ? undef : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{FacesDetected} < 8 ? undef : $val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-Image::ExifTool::Canon::CanonEv($val*4)*log(2))*1000/8"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(Image::ExifTool::Canon::CanonEv($val*4-32)*log(2)/2)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "($val>>16)|(($val&0xffff)<<16)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /\\b60D\\b/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.2fx\",$val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /(700D|REBEL T5i|Kiss X7i)\\b/"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x28b"
+  ]
+ ],
+ "new_in_13.60": [
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "$size"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "Image::ExifTool::Canon::FindFirmVer($self, \\$val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0xde"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R(\\d|P\\b|a\\b|\\b)/ and ($$self{LensType} || 0) == 61182"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R(P|\\d+)?(m\\d)?\\b/"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0xf6"
+  ],
+  [
+   "Hook",
+   "Image::ExifTool::ProcessBinaryData",
+   "$$self{LensInfoSerial} = substr($$dataPt,$pos,4) ne \"\\0\" x 4"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensInfoSerial} and ($$self{RFLensType} || 0) !~ /^(318|323|324|329|330|331)$/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val eq \"\\0\\0\\0\" ? undef : $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensInfoSerial} and $$self{Model} !~ /\\b(R6 Mark III|C50)$/ and ($$self{RFLensType} || 0) !~ /^(318|323|324|329|330|331)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensInfoSerial} and $$self{Model} !~ /\\b(R6 Mark III|C50)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensInfoSerial} and ($$self{RFLensType} || 0) =~ /^(318|323|324|329|330|331)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /\\bEOS M/ and $$valPt =~ /^\\x18\\0\\0\\0/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS (R1|R5m2)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R6 (Mark III|V)$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R50 V$/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS RP$/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "unpack(\"N\",\"\\0$val\")"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val & 0x800000 ? \"Not supported\" : $val"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%d.%d.%d\", ($val >> 16) & 0xff, ($val >> 8) & 0xff, $val & 0xff)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CanonFirmVer} and $$self{CanonFirmVer} =~ /^1\\./"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CanonFirmVer} and $$self{CanonFirmVer} =~ /^2\\./"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\bEOS R5m2$/"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{RFLensType} = $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n            $$valPt =~ /^\\x15\\0/ and substr($$valPt, 0x57, 1) eq \"\\0\" and\n            substr($$valPt, 0x78, 1) eq \"\\0\"\n        "
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "168"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$val ? \"$val Hz\" : \"n/a\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CanonFirmVer} and $$self{CanonFirmVer} eq \"1.0.1\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CanonFirmVer} and $$self{CanonFirmVer} ge \"1.6.0\""
+  ]
+ ],
+ "hand_port_sample": [
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Compression} and $$self{Compression} eq \"34892\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 96"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/2400)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "100*exp(($val/8-9)*log(2))"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS R\\d/"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS-1D X$/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[1] =~ /^S/i ? -$val[0] : $val[0]"
+  ],
+  [
+   "Format",
+   "Image::ExifTool::Canon::ProcessSerialData",
+   "int(($val{2}+15)/16)+1"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp($val/32*log(2))*100/32"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "\"$val[0] $val[1]\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$count == 5120"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val eq \"\\0\" x 16 ? undef : $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Soft $val\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "($val >> 8).\".\".(($val & 0xf0)>>4).\".\".($val & 0x0f)"
+  ],
+  [
+   "IsOffset",
+   "Image::ExifTool::Exif::ProcessExif",
+   "$val and $$et{FILE_TYPE} ne \"JPEG\""
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                not ($$self{TIFF_TYPE} eq 'CR2' and $$self{DIR_NAME} eq 'IFD0') and\n                not ($$self{TIFF_TYPE} =~ /^(DNG|TIFF)$/ and $$self{Compression} eq '7' and $$self{SubfileType} ne '0') and\n                not ($$self{TIFF_TYPE} eq 'APP1' and $$self{DIR_NAME} eq 'IFD2')\n            "
+  ],
+  [
+   "Validate",
+   "Image::ExifTool::Exif::ProcessExif",
+   "Image::ExifTool::Canon::Validate($dirData,$subdirStart+2,$size)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1Ds?\\b/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDegrees($val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{CameraInfoCount} == 171"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[3] * ($val[2] ? $val[2] : 1)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "2 ** ($val / 2)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} !~ /EOS/ and not $$self{AFInfo3}"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$val==-1 ? undef : $val"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "$prt[3] . ($val[2] ? sprintf(\" (35 mm equivalent: %s)\",Image::ExifTool::Canon::PrintFocalRange(@val)) : \"\")"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 14"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.6u\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.4d:%.2d:%.2d %.2d:%.2d:%.2d\",split(\" \",$val));"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(($val-8)/16*log(2))"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$valPt=~/^Nikon\\x00\\x02/"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "ConvertUnixTime($val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "9"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /\\b1D\\b/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"$val C\""
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "ConvertUnixTime($val,1)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val[0]&(1<<14)? 1 : 0"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "\n                $$self{TIFF_TYPE} eq 'MRW' and $$self{DIR_NAME} eq 'IFD0' and\n                $$self{Model} =~ /^DiMAGE A200/\n            "
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(($val/8-1)*log(2)/2)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "exp(-Image::ExifTool::Canon::CanonEv($val)*log(2))*1000/32"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::GPS::ToDegrees($val, 1)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.1f\",$val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x164"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "lc $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "GetByteOrder() eq \"MM\""
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"Manual: Closed %.2g\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val / 32"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Canon::CameraISO($val)"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{LensType} and $$self{LensType} == 124"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val == 0xffffffff ? 0xffff : $val"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "($val or $$self{FILE_TYPE} eq \"CRW\") ? $val : undef"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.1f\", $val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::PrintFNumber($val)"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "sprintf(\"%.0f\",$val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "$val + 1"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{Model} =~ /EOS 80D$/"
+  ],
+  [
+   "PrintConv",
+   "Image::ExifTool::GetValue",
+   "\"Lo \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+  ],
+  [
+   "ValueConv",
+   "Image::ExifTool::GetValue",
+   "Image::ExifTool::Exif::RedBlueBalance(1,@val)"
+  ],
+  [
+   "Format size",
+   "Image::ExifTool::ProcessBinaryData",
+   "0x24d"
+  ],
+  [
+   "RawConv",
+   "Image::ExifTool::FoundTag",
+   "$$self{JFIFYResolution} = $val"
+  ],
+  [
+   "Condition",
+   "Image::ExifTool::GetTagInfo",
+   "$$self{ColorDataVersion} == 11"
+  ]
+ ]
+}

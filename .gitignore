@@ -41,3 +41,4 @@ Thumbs.db
 
 # this cost too much to store in LFS on GitHub
 test-images/
+.claude/settings.local.json

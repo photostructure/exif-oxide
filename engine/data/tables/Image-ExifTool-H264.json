@@ -1,0 +1,342 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::H264",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::H264::Camera1": {
+   "0": {
+    "Name": "ApertureSetting",
+    "PrintConv": {"254": "Closed", "255": "Auto", "OTHER": {"@anon_sub": "Image/ExifTool/H264.pm:437"}},
+    "PrintHex": 1
+   },
+   "1": {
+    "Mask": 15,
+    "Name": "Gain",
+    "PrintConv": "$val==42 ? \"Out of range\" : \"$val dB\"",
+    "ValueConv": "($val - 1) * 3"
+   },
+   "1.1": {
+    "Mask": 240,
+    "Name": "ExposureProgram",
+    "PrintConv": {
+     "0": "Program AE",
+     "1": "Gain",
+     "2": "Shutter speed priority AE",
+     "3": "Aperture-priority AE",
+     "4": "Manual"
+    },
+    "ValueConv": "$val == 15 ? undef : $val"
+   },
+   "2.1": {
+    "Mask": 224,
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Hold", "2": "1-Push", "3": "Daylight"},
+    "ValueConv": "$val == 7 ? undef : $val"
+   },
+   "3": {
+    "Name": "Focus",
+    "PrintConv": "\n            my $foc = ($val & 0x7e) / (($val & 0x01) ? 40 : 400);\n            return(($val & 0x80 ? 'Manual' : 'Auto') . \" ($foc)\");\n        ",
+    "ValueConv": "$val == 0xff ? undef : $val"
+   },
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Camera"},
+   "PRINT_CONV": "sprintf(\"0x%.2x\",$val)",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Camera1"
+  },
+  "%Image::ExifTool::H264::Camera2": {
+   "1": {
+    "Name": "ImageStabilization",
+    "PrintConv": {
+     "0": "Off",
+     "191": "Off (0xbf)",
+     "255": "n/a",
+     "63": "On (0x3f)",
+     "OTHER": {"@anon_sub": "Image/ExifTool/H264.pm:497"}
+    },
+    "PrintHex": 1
+   },
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Camera"},
+   "PRINT_CONV": "sprintf(\"0x%.2x\",$val)",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Camera2"
+  },
+  "%Image::ExifTool::H264::FrameInfo": {
+   "0": "CaptureFrameRate",
+   "1": "VideoFrameRate",
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"2": "Video"},
+   "NOTES": "Frame rate information stored by some Canon video cameras.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::H264::MDPM": {
+   "112": {"Name": "Camera1", "SubDirectory": {"TagTable": "Image::ExifTool::H264::Camera1"}},
+   "113": {"Name": "Camera2", "SubDirectory": {"TagTable": "Image::ExifTool::H264::Camera2"}},
+   "127": {
+    "Name": "Shutter",
+    "SubDirectory": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::H264::Shutter"}
+   },
+   "160": {
+    "Format": "rational32u",
+    "Groups": {"2": "Image"},
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)"
+   },
+   "161": {"Format": "rational32u", "Groups": {"2": "Image"}, "Name": "FNumber"},
+   "162": {
+    "Format": "int32u",
+    "Name": "ExposureProgram",
+    "PrintConv": {
+     "0": "Not Defined",
+     "1": "Manual",
+     "2": "Program AE",
+     "3": "Aperture-priority AE",
+     "4": "Shutter speed priority AE",
+     "5": "Creative (Slow speed)",
+     "6": "Action (High speed)",
+     "7": "Portrait",
+     "8": "Landscape"
+    }
+   },
+   "163": {"Format": "rational32s", "Groups": {"2": "Image"}, "Name": "BrightnessValue"},
+   "164": {
+    "Format": "rational32s",
+    "Groups": {"2": "Image"},
+    "Name": "ExposureCompensation",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)"
+   },
+   "165": {
+    "Format": "rational32u",
+    "Name": "MaxApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "ValueConv": "2 ** ($val / 2)"
+   },
+   "166": {
+    "Flags": "PrintHex",
+    "Format": "int32u",
+    "Name": "Flash",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::flash"},
+    "SeparateTable": "EXIF Flash"
+   },
+   "167": {
+    "Format": "int32u",
+    "Groups": {"2": "Image"},
+    "Name": "CustomRendered",
+    "PrintConv": {"0": "Normal", "1": "Custom"}
+   },
+   "168": {
+    "Format": "int32u",
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Manual"},
+    "Priority": 0
+   },
+   "169": {"Format": "rational32u", "Name": "FocalLengthIn35mmFormat", "PrintConv": "\"$val mm\""},
+   "170": {
+    "Format": "int32u",
+    "Name": "SceneCaptureType",
+    "PrintConv": {"0": "Standard", "1": "Landscape", "2": "Portrait", "3": "Night"}
+   },
+   "176": {
+    "Count": 4,
+    "Format": "int8u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSVersionID",
+    "PrintConv": "$val =~ tr/ /./; $val"
+   },
+   "177": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLatitudeRef",
+    "PrintConv": {"N": "North", "S": "South"}
+   },
+   "178": {
+    "Combine": 2,
+    "Format": "rational32u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLatitude",
+    "Notes": "combined with tags 0xb3 and 0xb4",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)"
+   },
+   "181": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLongitudeRef",
+    "PrintConv": {"E": "East", "W": "West"}
+   },
+   "182": {
+    "Combine": 2,
+    "Format": "rational32u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSLongitude",
+    "Notes": "combined with tags 0xb7 and 0xb8",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)"
+   },
+   "185": {
+    "Format": "int32u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSAltitudeRef",
+    "PrintConv": {"0": "Above Sea Level", "1": "Below Sea Level"},
+    "ValueConv": "$val ? 1 : 0"
+   },
+   "186": {"Format": "rational32u", "Groups": {"1": "GPS", "2": "Location"}, "Name": "GPSAltitude"},
+   "187": {
+    "Combine": 2,
+    "Format": "rational32u",
+    "Groups": {"1": "GPS", "2": "Time"},
+    "Name": "GPSTimeStamp",
+    "Notes": "combined with tags 0xbc and 0xbd",
+    "PrintConv": "Image::ExifTool::GPS::PrintTimeStamp($val)",
+    "ValueConv": "Image::ExifTool::GPS::ConvertTimeStamp($val)"
+   },
+   "19": {
+    "Name": "TimeCode",
+    "Notes": "hours:minutes:seconds:frames",
+    "ValueConv": "sprintf(\"%.2x:%.2x:%.2x:%.2x\",reverse unpack(\"C*\",$val))"
+   },
+   "190": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSStatus",
+    "PrintConv": {"A": "Measurement Active", "V": "Measurement Void"}
+   },
+   "191": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSMeasureMode",
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"}
+   },
+   "192": {
+    "Description": "GPS Dilution Of Precision",
+    "Format": "rational32u",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSDOP"
+   },
+   "193": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSSpeedRef",
+    "PrintConv": {"K": "km/h", "M": "mph", "N": "knots"}
+   },
+   "194": {"Format": "rational32u", "Groups": {"1": "GPS", "2": "Location"}, "Name": "GPSSpeed"},
+   "195": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSTrackRef",
+    "PrintConv": {"M": "Magnetic North", "T": "True North"}
+   },
+   "196": {"Format": "rational32u", "Groups": {"1": "GPS", "2": "Location"}, "Name": "GPSTrack"},
+   "197": {
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSImgDirectionRef",
+    "PrintConv": {"M": "Magnetic North", "T": "True North"}
+   },
+   "198": {"Format": "rational32u", "Groups": {"1": "GPS", "2": "Location"}, "Name": "GPSImgDirection"},
+   "199": {
+    "Combine": 1,
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Location"},
+    "Name": "GPSMapDatum",
+    "Notes": "combined with tag 0xc8"
+   },
+   "202": {
+    "Combine": 2,
+    "Format": "string",
+    "Groups": {"1": "GPS", "2": "Time"},
+    "Name": "GPSDateStamp",
+    "Notes": "combined with tags 0xcb and 0xcc",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)"
+   },
+   "224": {"Name": "MakeModel", "SubDirectory": {"TagTable": "Image::ExifTool::H264::MakeModel"}},
+   "225": {
+    "Condition": "$$self{Make} eq \"Canon\"",
+    "Name": "RecInfo",
+    "Notes": "Canon only",
+    "SubDirectory": {"TagTable": "Image::ExifTool::H264::RecInfo"}
+   },
+   "228": {
+    "Combine": 2,
+    "Condition": "$$self{Make} eq \"Sony\"",
+    "Description": "Camera Model Name",
+    "Format": "string",
+    "Name": "Model",
+    "Notes": "Sony only, combined with tags 0xe5 and 0xe6",
+    "RawConv": "$val eq \"\" ? undef : $val"
+   },
+   "238": {
+    "Condition": "$$self{Make} eq \"Canon\"",
+    "Name": "FrameInfo",
+    "Notes": "Canon only",
+    "SubDirectory": {"TagTable": "Image::ExifTool::H264::FrameInfo"}
+   },
+   "24": {
+    "Combine": 1,
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "Notes": "combined with tag 0x19",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n            my ($tz, @a) = unpack('C*',$val);\n            return sprintf('%.2x%.2x:%.2x:%.2x %.2x:%.2x:%.2x%s%.2d:%s%s', @a,\n                           $tz & 0x20 ? '-' : '+', ($tz >> 1) & 0x0f,\n                           $tz & 0x01 ? '30' : '00',\n                           $tz & 0x40 ? ' DST' : '');\n        "
+   },
+   "GROUPS": {"2": "Camera"},
+   "NOTES": "\n        The following tags are decoded from the Modified Digital Video Pack Metadata\n        (MDPM) of the unregistered user data with UUID\n        17ee8c60f84d11d98cd60800200c9a66 in the H.264 Supplemental Enhancement\n        Information (SEI).  I<[Yes, this description is confusing, but nothing\n        compared to the challenge of actually decoding the data!]>  This information\n        may exist at regular intervals through the entire video, but only the first\n        occurrence is extracted unless the L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded> (-ee) option is used (in\n        which case subsequent occurrences are extracted as sub-documents).\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::H264::ProcessSEI"},
+   "TAG_PREFIX": "MDPM"
+  },
+  "%Image::ExifTool::H264::Main": {
+   "GROUPS": {"2": "Video"},
+   "ImageHeight": {},
+   "ImageWidth": {},
+   "MDPM": {"SubDirectory": {"TagTable": "Image::ExifTool::H264::MDPM"}},
+   "NOTES": "\n        Tags extracted from H.264 video streams.  The metadata for AVCHD videos is\n        stored in this stream.\n    ",
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::H264::MakeModel": {
+   "0": {
+    "Name": "Make",
+    "PrintConv": {"@ref": "%Image::ExifTool::H264::convMake"},
+    "PrintHex": 1,
+    "RawConv": "$$self{Make} = ($Image::ExifTool::H264::convMake{$val} || \"Unknown\"); $val"
+   },
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::H264::RecInfo": {
+   "0": {
+    "Name": "RecordingMode",
+    "PrintConv": {"2": "XP+", "4": "SP", "5": "LP", "6": "FXP", "7": "MXP"}
+   },
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"2": "Camera"},
+   "NOTES": "Recording information stored by some Canon video cameras.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::H264::Shutter": {
+   "1.1": {
+    "Mask": 32767,
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "RawConv": "$val == 0x7fff ? undef : $val",
+    "ValueConv": "$val / 28125"
+   },
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Image"},
+   "PRINT_CONV": "sprintf(\"0x%.2x\",$val)",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Shutter"
+  },
+  "$Image::ExifTool::H264::VERSION": "1.17",
+  "%Image::ExifTool::H264::convMake": {"259": "Panasonic", "264": "Sony", "4113": "Canon", "4356": "JVC"}
+ }
+}

@@ -201,9 +201,10 @@ fixed 2026-08-30 (`a7c35700`); remaining CLI request-parity gaps are in
   bug (33 allowlisted tags, `test-images/apple/IMG_9757.heic` extracts 0
   EXIF — needs a TPP/backlog entry, untriaged).
 - **Working the gate (post-#2)**: when a fix lands, the stale-entry
-  ratchet fails `make compat-test` until the tag is removed from
-  `config/compat_known_gaps.json` — that's the intended workflow, not a
-  bug. `COMPAT_DUMP_GAPS=1` dumps the machine-readable gap list.
+  ratchet fails `make compat-test` until each (file, tag) observation it
+  fixed is removed from `config/compat_known_gaps.json` — that's the
+  intended workflow, not a bug. `COMPAT_WRITE_GAPS=1 make compat-test`
+  rewrites the file (it replaced `COMPAT_DUMP_GAPS`).
   Composite:LensID snapshots for nikon/d3500* churn randomly on
   `compat-gen-force` (ExifTool Perl hash-order for tied lens candidates —
   verified both orderings from the same binary); safe to discard or

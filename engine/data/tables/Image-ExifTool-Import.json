@@ -1,0 +1,14 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Import",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "@Image::ExifTool::Import::EXPORT_OK": ["ReadCSV", "ReadJSON"],
+  "@Image::ExifTool::Import::ISA": ["Exporter"],
+  "$Image::ExifTool::Import::VERSION": "1.15",
+  "my %Image::ExifTool::Import::unescapeJSON": {"b": "\u0008", "f": "\u000c", "n": "\n", "r": "\u000d", "t": "\t"}
+ }
+}

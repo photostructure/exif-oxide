@@ -60,9 +60,10 @@ remain open; new addition:
 2. ~~Whole-number float serialization emits `4.0` where ExifTool prints
    `4`~~ RESOLVED by the R905-D float-division fix (`e30572dc`).
 3. No `Invalid TAG name` / `Invalid group name` diagnostics channel.
-4. `ExifTool:ExifToolVersion` suppressed for every filtered request
-   (`src/formats/mod.rs` keys the P12 rule on `extract_all`); ExifTool
-   includes it for `-*` / `-all#`.
+4. ~~`ExifTool:ExifToolVersion` suppressed for every filtered request~~
+   RESOLVED on branch `stream/exif-walk-defects`: `prepare_for_serialization`
+   now filters it like any ExifTool-group tag
+   (`exiftool_version_matches_vendored_for_each_request`).
 5. `-System:FileName` cannot work: the File fast path filters before any
    `TagEntry` carrying `group1: "System"` exists.
 6. Family-0-only filtering remains in the legacy-tag map

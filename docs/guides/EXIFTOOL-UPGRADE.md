@@ -195,7 +195,11 @@ bump**, even if you think nothing relevant changed: the committed
 `generated/exiftool-json/.exiftool-version` marker (checked by the §9
 version-skew guard) is only rewritten by a fully successful `--force` run,
 and incremental runs (`make compat-gen`, and therefore `make compat`) abort
-on a marker mismatch so a bump can't silently mix oracle versions.
+on a marker mismatch so a bump can't silently mix oracle versions. If the bump
+adds or changes files under `third-party/exiftool/t/images`, run
+`make compat-manifest` first: the generator and the gate read the fixture list
+and SHA-256s from `config/compat_fixtures.json`, and a changed file stops the
+run until the manifest is refreshed.
 
 ```bash
 make compat-gen-force
@@ -223,12 +227,16 @@ interesting part is the *delta*, which mixes:
 - `test_snapshot_exiftool_version_matches_submodule` fails until you've run
   `make compat-gen-force` (§8) so the `.exiftool-version` marker matches the
   pinned submodule `$VERSION`. If you skipped §8, this is what catches it.
-- `test_exiftool_compatibility` fails on any tag that diverges from the
-  snapshot without an entry in `config/compat_known_gaps.json`, and also on
-  any allowlisted tag that starts matching again (the ratchet). A legitimate
-  upstream behavior change therefore means editing the allowlist (with a
-  reason + reference) or removing a now-passing entry — not just eyeballing
-  the report.
+- `test_exiftool_compatibility` fails when any snapshot cannot be exercised
+  (missing source file, unloadable snapshot, exif-oxide error), on any
+  (file, tag) observation that diverges from the snapshot without an entry for
+  that file in `config/compat_known_gaps.json`, and on any allowlisted
+  observation that starts matching again (the ratchet). A legitimate upstream
+  behavior change therefore means editing the allowlist (with a reason +
+  reference) or removing a now-passing entry — not just eyeballing the report.
+  `COMPAT_WRITE_GAPS=1 make compat-test` rewrites the allowlist: it drops
+  entries that now match and puts new divergences in a group with an empty
+  reason, which the gate rejects until you fill in a reason and reference.
 
 ## 10. Land it
 

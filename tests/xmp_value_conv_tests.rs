@@ -12,7 +12,10 @@
 //!     FNumber/ExposureTime/FocalLength formatting.
 //!
 //! These tests assert the fully-converted values ExifTool produces, taken from the
-//! reference snapshots in generated/exiftool-json/. Ground truth for the two images:
+//! reference snapshots in generated/exiftool-json/ when they were generated with
+//! the numeric GPS selectors (`-GPSAltitude# ...`); the committed snapshots now
+//! record the literal `-j -struct -G` argv, where XMP:GPSAltitude prints as
+//! "12.3 m". Ground truth for the two images:
 //!   test-images/canon/eos_1ds_mark_ii.jpg  (rational + exif cluster + dates)
 //!   test-images/apple/iphone_x.jpg         (GPS rational + date w/ fractional secs)
 

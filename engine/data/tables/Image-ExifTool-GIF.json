@@ -1,0 +1,81 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::GIF",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::GIF::Animation": {
+   "1": {"Format": "int16u", "Name": "AnimationIterations", "PrintConv": "$val ? $val : \"Infinite\""},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "Information extracted from the \"NETSCAPE2.0\" animation extension.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::GIF::Extensions": {
+   "C2PA_GIF/": {"Name": "JUMBF", "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::Main"}},
+   "GROUPS": {"2": "Image"},
+   "ICCRGBG1/012": {
+    "Name": "ICC_Profile",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"},
+    "Writable": 2
+   },
+   "MIDICTRL/Jon": {"Name": "MIDIControl", "SubDirectory": {"TagTable": "Image::ExifTool::GIF::MIDIControl"}},
+   "MIDISONG/Dm7": {"Binary": 1, "Groups": {"2": "Audio"}, "Name": "MIDISong"},
+   "NETSCAPE/2.0": {"Name": "Animation", "SubDirectory": {"TagTable": "Image::ExifTool::GIF::Animation"}},
+   "NOTES": "Tags extracted from GIF89a application extensions.",
+   "WRITE_PROC": {"@anon_sub": "Image/ExifTool/GIF.pm:67"},
+   "XMP Data/XMP": {
+    "IncludeLengthBytes": 2,
+    "Name": "XMP",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"},
+    "Terminator": "<\\?xpacket end=['\"][wr]['\"]\\?>",
+    "Writable": 2
+   }
+  },
+  "%Image::ExifTool::GIF::MIDIControl": {
+   "0": "MIDIControlVersion",
+   "1": "SequenceNumber",
+   "2": "MelodicPolyphony",
+   "3": "PercussivePolyphony",
+   "4": {"Format": "int16u", "Name": "ChannelUsage", "PrintConv": "sprintf(\"0x%.4x\", $val)"},
+   "6": {
+    "Format": "int16u",
+    "Name": "DelayTime",
+    "PrintConv": "$val . \" s\"",
+    "ValueConv": "$val / 100"
+   },
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "Information extracted from the MIDI control block extension.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::GIF::Main": {
+   "Comment": {"Writable": 2},
+   "Duration": {"Notes": "duration of a single animation iteration", "PrintConv": "sprintf(\"%.2f s\",$val)"},
+   "Extensions": {"SubDirectory": {"TagTable": "Image::ExifTool::GIF::Extensions"}},
+   "FrameCount": {"Notes": "number of animated images"},
+   "GIFVersion": {},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        This table lists information extracted from GIF images. See\n        L<http://www.w3.org/Graphics/GIF/spec-gif89a.txt> for the official GIF89a\n        specification.\n    ",
+   "ScreenDescriptor": {"SubDirectory": {"TagTable": "Image::ExifTool::GIF::Screen"}},
+   "Text": {"Notes": "text displayed in image"},
+   "TransparentColor": {},
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::GIF::Screen": {
+   "0": {"Format": "int16u", "Name": "ImageWidth"},
+   "2": {"Format": "int16u", "Name": "ImageHeight"},
+   "4.1": {"Mask": 128, "Name": "HasColorMap", "PrintConv": {"0": "No", "1": "Yes"}},
+   "4.2": {"Mask": 112, "Name": "ColorResolutionDepth", "ValueConv": "$val + 1"},
+   "4.3": {"Mask": 7, "Name": "BitsPerPixel", "ValueConv": "$val + 1"},
+   "5": "BackgroundColor",
+   "6": {"Name": "PixelAspectRatio", "RawConv": "$val ? $val : undef", "ValueConv": "($val + 15) / 64"},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "Information extracted from the GIF logical screen descriptor.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::GIF::VERSION": "1.21",
+  "my %Image::ExifTool::GIF::gifMap": {"ICC_Profile": "GIF", "XMP": "GIF"},
+  "my @Image::ExifTool::GIF::appExtensions": ["XMP Data/XMP", "ICCRGBG1/012"]
+ }
+}

@@ -11,10 +11,12 @@
 //!   test-images/canon/eos_500d.mov         -> test_images_canon_eos_500d_mov.json
 //!   third-party/exiftool/t/images/QuickTime.mov -> third_party_exiftool_t_images_QuickTime_mov.json
 //!
-//! Snapshots were generated WITHOUT `-api QuickTimeUTC` (dates are gmtime, no TZ
-//! suffix on the binary mvhd/tkhd/mdhd dates) and in numeric GPS mode
-//! (`-GPSLatitude# ...`), so Composite GPS lat/lon/alt are JSON numbers while
-//! GPSAltitudeRef is the PrintConv string "Above Sea Level".
+//! The values below were taken from snapshots generated WITHOUT `-api
+//! QuickTimeUTC` (dates are gmtime, no TZ suffix on the binary mvhd/tkhd/mdhd
+//! dates) and in numeric GPS mode (`-GPSLatitude# ...`), so Composite GPS
+//! lat/lon/alt are JSON numbers while GPSAltitudeRef is the PrintConv string
+//! "Above Sea Level". The committed snapshots now record the literal
+//! `-j -struct -G` argv, where those GPS values print converted.
 //! See tools/generate_exiftool_json.sh and QuickTime.pm.
 
 #![cfg(feature = "integration-tests")]

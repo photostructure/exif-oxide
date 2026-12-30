@@ -142,16 +142,8 @@ fn test_main_ifd_group_assignment() {
 fn test_gps_group_assignment() {
     // Use Apple image which actually has GPS data (Canon T3i has none)
     let gps_image = "test-images/apple/IMG_3755.JPG";
-    let exif_data = match extract_metadata(std::path::Path::new(gps_image), false, false, None) {
-        Ok(data) => data,
-        Err(_) => {
-            eprintln!(
-                "Skipping GPS test - test image not available: {}",
-                gps_image
-            );
-            return; // Skip if file not available
-        }
-    };
+    let exif_data = extract_metadata(std::path::Path::new(gps_image), false, false, None)
+        .unwrap_or_else(|e| panic!("exif-oxide failed on {gps_image}: {e}"));
 
     // Look for actual GPS tags (not composite ones)
     let gps_tags: Vec<_> = exif_data

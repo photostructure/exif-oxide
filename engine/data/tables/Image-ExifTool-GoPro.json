@@ -1,0 +1,360 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::GoPro",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}": {"N": "No", "Y": "Yes"}
+ },
+ "vars": {
+  "%Image::ExifTool::GoPro::GLPI": {
+   "0": {
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": {"@sub": "Image::ExifTool::GoPro::ConvertSystemTime"}
+   },
+   "1": {"Name": "GPSLatitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"},
+   "2": {"Name": "GPSLongitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"},
+   "3": {"Name": "GPSAltitude", "PrintConv": "\"$val m\""},
+   "4": {"Hidden": 1, "Name": "GLPI_Unknown4", "PrintConv": "\"$val m\"", "Unknown": 1},
+   "5": {"Name": "GPSSpeedX", "PrintConv": "\"$val m/s\""},
+   "6": {"Name": "GPSSpeedY", "PrintConv": "\"$val m/s\""},
+   "7": {"Name": "GPSSpeedZ", "PrintConv": "\"$val m/s\""},
+   "8": {"Name": "GPSTrack"},
+   "GROUPS": {"1": "GoPro", "2": "Location"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessString"},
+   "VARS": {"ID_FMT": "dec", "ID_LABEL": "Index"}
+  },
+  "%Image::ExifTool::GoPro::GPMF": {
+   "AALP": {"Name": "AudioLevel", "Notes": "dBFS"},
+   "ABSC": "AutoBoostScore",
+   "ACCL": {"Binary": 1, "Name": "Accelerometer", "Notes": "accelerator readings in m/s2"},
+   "ALLD": "AutoLowLightDuration",
+   "APTO": "AudioProtuneOption",
+   "ARUW": "AspectRatioUnwarped",
+   "ARWA": "AspectRatioWarped",
+   "ATTD": {"Binary": 1, "Name": "Attitude"},
+   "ATTR": {"Binary": 1, "Name": "AttitudeTarget"},
+   "AUBT": {
+    "Name": "AudioBlueTooth",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "AUDO": "AudioSetting",
+   "AUPT": {"Name": "AutoProtune", "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}},
+   "BITR": "BitrateSetting",
+   "BPOS": {
+    "AddUnits": 1,
+    "Name": "Controller",
+    "PrintConv": "Image::ExifTool::GoPro::AddUnits($self, $val, $tag)",
+    "Unknown": 1
+   },
+   "CASN": "CameraSerialNumber",
+   "CDAT": {
+    "Groups": {"2": "Time"},
+    "Name": "CreationDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "RawConv": "ConvertUnixTime($val)"
+   },
+   "CDTM": "CaptureDelayTimer",
+   "CLDP": {
+    "Name": "ClassificationDataPresent",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "CORI": {"Binary": 1, "Name": "CameraOrientation", "Notes": "quaternions 0-1"},
+   "CPIN": "ChapterNumber",
+   "CSEN": {"Binary": 1, "Name": "CoyoteSense"},
+   "CTRL": "ControlLevel",
+   "CYTS": {"Binary": 1, "Name": "CoyoteStatus"},
+   "DEVC": {"Name": "DeviceContainer", "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPMF"}},
+   "DUST": "DurationSetting",
+   "DVID": {"Name": "DeviceID", "Unknown": 1},
+   "DVNM": "DeviceName",
+   "DZMX": "DigitalZoomAmount",
+   "DZOM": {
+    "Name": "DigitalZoomOn",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "DZST": "DigitalZoom",
+   "EISA": {"Name": "ElectronicImageStabilization"},
+   "EISE": {
+    "Name": "ElectronicStabilizationOn",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "EMPT": {"Name": "Empty", "Unknown": 1},
+   "ESCS": {
+    "AddUnits": 1,
+    "Name": "EscapeStatus",
+    "PrintConv": "Image::ExifTool::GoPro::AddUnits($self, $val, $tag)",
+    "Unknown": 1
+   },
+   "EXPT": "ExposureType",
+   "FACE": "FaceDetected",
+   "FCNM": "FaceNumbers",
+   "FMWR": "FirmwareVersion",
+   "FWVS": "OtherFirmware",
+   "GLPI": {
+    "Name": "GPSPos",
+    "RawConv": "$val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GLPI"}
+   },
+   "GPRI": {
+    "Name": "GPSRaw",
+    "RawConv": "$val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPRI"},
+    "Unknown": 1
+   },
+   "GPS5": {
+    "Name": "GPSInfo",
+    "RawConv": "$val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPS5"}
+   },
+   "GPS9": {
+    "Name": "GPSInfo9",
+    "RawConv": "$val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPS9"}
+   },
+   "GPSA": "GPSAltitudeSystem",
+   "GPSF": {
+    "Name": "GPSMeasureMode",
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"}
+   },
+   "GPSP": {
+    "Description": "GPS Horizontal Positioning Error",
+    "Name": "GPSHPositioningError",
+    "ValueConv": "$val / 100"
+   },
+   "GPSU": {
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val =~ s/^(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})/20$1:$2:$3 $4:$5:/; $val"
+   },
+   "GRAV": {"Binary": 1, "Name": "GravityVector"},
+   "GROUPS": {"2": "Camera"},
+   "GYRO": {"Binary": 1, "Name": "Gyroscope", "Notes": "gyroscope readings in rad/s"},
+   "HCTL": "HorizonControl",
+   "HDRV": {"Name": "HDRVideo", "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}},
+   "HSGT": "HindsightSettings",
+   "HUES": "PredominantHue",
+   "IORI": {"Binary": 1, "Name": "ImageOrientation", "Notes": "quaternions 0-1"},
+   "ISOE": "ISOSpeeds",
+   "ISOG": {"Binary": 1, "Name": "ImageSensorGain"},
+   "KBAT": {
+    "Name": "BatteryStatus",
+    "RawConv": "$val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::KBAT"}
+   },
+   "LNED": {"Binary": 1, "Name": "LocalPositionNED"},
+   "LOGS": "HealthLogs",
+   "MAGN": "Magnetometer",
+   "MAPX": "MappingXCoefficients",
+   "MAPY": "MappingYCoefficients",
+   "MINF": {"Description": "Camera Model Name", "Groups": {"2": "Camera"}, "Name": "Model"},
+   "MMOD": "MediaMode",
+   "MTRX": "AccelerometerMatrix",
+   "MUID": {
+    "Name": "MediaUniqueID",
+    "PrintConv": "\n            my @a = split ' ', $val;\n            $_ = sprintf('%.8x',$_) foreach @a;\n            return join('', @a);\n        "
+   },
+   "MWET": "MicrophoneWet",
+   "MXCF": "MappingXMode",
+   "MYCF": "MappingYMode",
+   "NOTES": "\n        Tags extracted from the GPMF box of GoPro MP4 videos, the APP6 \"GoPro\"\n        segment of JPEG files, and from the \"gpmd\" timed metadata if the\n        L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded> (-ee) option is enabled.  Many more tags exist, but are\n        currently unknown and extracted only with the L<Unknown|../ExifTool.html#Unknown> (-u) option. Please\n        let me know if you discover the meaning of any of these unknown tags. See\n        L<https://github.com/gopro/gpmf-parser> for details about this format.\n    ",
+   "ORDP": {
+    "Name": "OrientationDataPresent",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "OREN": {"Name": "AutoRotation", "PrintConv": {"A": "Auto", "D": "Down", "U": "Up"}},
+   "ORIN": "InputOrientation",
+   "ORIO": "OutputOrientation",
+   "PHDR": "HDRSetting",
+   "PIMD": "ProtuneISOMode",
+   "PIMN": "AutoISOMin",
+   "PIMX": "AutoISOMax",
+   "POLY": "PolynomialCoefficients",
+   "PRES": "PhotoResolution",
+   "PRJT": "LensProjection",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessGoPro"},
+   "PRTN": {"Name": "Protune", "PrintConv": {"N": "Off", "Y": "On"}},
+   "PTCL": "ColorMode",
+   "PTEV": "ExposureCompensation",
+   "PTSH": "Sharpness",
+   "PTWB": "WhiteBalance",
+   "PWPR": "PowerProfile",
+   "PYCF": "PolynomialPower",
+   "RAMP": "SpeedRampSetting",
+   "RATE": "Rate",
+   "RMRK": {"Name": "Comments", "ValueConv": "$self->Decode($val, \"Latin\")"},
+   "SCAL": {"Name": "ScaleFactor", "Unknown": 1},
+   "SCAP": {
+    "Name": "ScheduleCapture",
+    "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}
+   },
+   "SCEN": "SceneClassification",
+   "SCPR": {
+    "AddUnits": 1,
+    "Name": "ScaledPressure",
+    "PrintConv": "Image::ExifTool::GoPro::AddUnits($self, $val, $tag)"
+   },
+   "SCTM": "ScheduleCaptureTime",
+   "SHUT": {
+    "Name": "ExposureTimes",
+    "PrintConv": "\n            my @a = split ' ', $val;\n            $_ = Image::ExifTool::Exif::PrintExposureTime($_) foreach @a;\n            return join ' ', @a;\n        "
+   },
+   "SIMU": {
+    "AddUnits": 1,
+    "Name": "ScaledIMU",
+    "PrintConv": "Image::ExifTool::GoPro::AddUnits($self, $val, $tag)"
+   },
+   "SIUN": {"Name": "SIUnits", "Unknown": 1, "ValueConv": "$self->Decode($val, \"Latin\")"},
+   "SMTR": {"Name": "SpotMeter", "PrintConv": {"@ref": "%Image::ExifTool::GoPro::GPMF{AUBT}{PrintConv}"}},
+   "SROT": "SensorReadoutTime",
+   "STMP": {"Name": "TimeStamp", "ValueConv": "$val / 1e6"},
+   "STNM": {"Name": "StreamName", "Unknown": 1, "ValueConv": "$self->Decode($val, \"Latin\")"},
+   "STRM": {"Name": "NestedSignalStream", "SubDirectory": {"TagTable": "Image::ExifTool::GoPro::GPMF"}},
+   "SYST": {
+    "Name": "SystemTime",
+    "RawConv": "\n            my @v = split ' ', $val;\n            if (@v == 2) {\n                my $s = $$self{SystemTimeList};\n                $s or $s = $$self{SystemTimeList} = [ ];\n                push @$s, \\@v;\n            }\n            return $val;\n        "
+   },
+   "TIMO": "TimeOffset",
+   "TMPC": {"Name": "CameraTemperature", "PrintConv": "\"$val C\""},
+   "TSMP": {"Name": "TotalSamples", "Unknown": 1},
+   "TYPE": {"Name": "StructureType", "Unknown": 1},
+   "TZON": {"Name": "TimeZone", "PrintConv": "Image::ExifTool::TimeZoneString($val)"},
+   "UNIF": "InputUniformity",
+   "UNIT": {"Name": "Units", "Unknown": 1, "ValueConv": "$self->Decode($val, \"Latin\")"},
+   "VERS": {"Name": "MetadataVersion", "PrintConv": "$val =~ tr/ /./; $val"},
+   "VFOV": {"Name": "FieldOfView", "PrintConv": {"L": "Linear", "S": "Super View", "W": "Wide"}},
+   "VFPS": {"Name": "VideoFrameRate", "PrintConv": "$val=~s( )(/);$val"},
+   "VFRH": {"BinaryData": 1, "Name": "VisualFlightRulesHUD"},
+   "VRES": {"Name": "VideoFrameSize", "PrintConv": "$val=~s/ /x/;$val"},
+   "WBAL": "ColorTemperatures",
+   "WNDM": "WindProcessing",
+   "WRGB": {"Binary": 1, "Name": "WhiteBalanceRGB"},
+   "YAVG": "LumaAverage",
+   "ZFOV": "DiagonalFieldOfView",
+   "ZMPL": "ZoomScaleNormalization"
+  },
+  "%Image::ExifTool::GoPro::GPRI": {
+   "0": {
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTimeRaw",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": {"@sub": "Image::ExifTool::GoPro::ConvertSystemTime"}
+   },
+   "1": {"Name": "GPSLatitudeRaw", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"},
+   "2": {"Name": "GPSLongitudeRaw", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"},
+   "3": {"Name": "GPSAltitudeRaw", "PrintConv": "\"$val m\""},
+   "4": {"Hidden": 1, "Name": "GPRI_Unknown4", "PrintConv": "\"$val m\"", "Unknown": 1},
+   "5": {"Hidden": 1, "Name": "GPRI_Unknown5", "PrintConv": "\"$val m\"", "Unknown": 1},
+   "6": "GPSSpeedRaw",
+   "7": "GPSTrackRaw",
+   "8": {"Hidden": 1, "Name": "GPRI_Unknown8", "Unknown": 1},
+   "9": {"Hidden": 1, "Name": "GPRI_Unknown9", "Unknown": 1},
+   "GROUPS": {"1": "GoPro", "2": "Location"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessString"},
+   "VARS": {"ID_FMT": "dec", "ID_LABEL": "Index"}
+  },
+  "%Image::ExifTool::GoPro::GPS5": {
+   "0": {"Name": "GPSLatitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"},
+   "1": {"Name": "GPSLongitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"},
+   "2": {"Name": "GPSAltitude", "PrintConv": "\"$val m\""},
+   "3": {
+    "Name": "GPSSpeed",
+    "Notes": "stored as m/s but converted to km/h when extracted",
+    "ValueConv": "$val * 3.6"
+   },
+   "4": {
+    "Name": "GPSSpeed3D",
+    "Notes": "stored as m/s but converted to km/h when extracted",
+    "ValueConv": "$val * 3.6"
+   },
+   "GROUPS": {"1": "GoPro", "2": "Location"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessString"},
+   "VARS": {"ID_FMT": "dec", "ID_LABEL": "Index"}
+  },
+  "%Image::ExifTool::GoPro::GPS9": {
+   "0": {"Name": "GPSLatitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"},
+   "1": {"Name": "GPSLongitude", "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"},
+   "2": {"Name": "GPSAltitude", "PrintConv": "\"$val m\""},
+   "3": {
+    "Name": "GPSSpeed",
+    "Notes": "stored as m/s but converted to km/h when extracted",
+    "ValueConv": "$val * 3.6"
+   },
+   "4": {
+    "Name": "GPSSpeed3D",
+    "Notes": "stored as m/s but converted to km/h when extracted",
+    "ValueConv": "$val * 3.6"
+   },
+   "5": {"Hidden": 1, "Name": "GPSDays", "RawConv": "$$self{GPSDays} = $val; undef"},
+   "6": {
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "RawConv": "ConvertUnixTime(($$self{GPSDays} + 10957) * 24 * 3600 + $val, undef, 3)"
+   },
+   "7": "GPSDOP",
+   "8": {
+    "Name": "GPSMeasureMode",
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"}
+   },
+   "GROUPS": {"1": "GoPro", "2": "Location"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessString"},
+   "VARS": {"ID_FMT": "dec", "ID_LABEL": "Index"}
+  },
+  "%Image::ExifTool::GoPro::KBAT": {
+   "0": {"Name": "BatteryCurrent", "PrintConv": "\"$val A\""},
+   "1": {"Name": "BatteryCapacity", "PrintConv": "\"$val Ah\""},
+   "10": {"Hidden": 1, "Name": "KBAT_Unknown10", "Unknown": 1},
+   "11": {"Hidden": 1, "Name": "KBAT_Unknown11", "Unknown": 1},
+   "12": {"Hidden": 1, "Name": "KBAT_Unknown12", "Unknown": 1},
+   "13": {"Hidden": 1, "Name": "KBAT_Unknown13", "Unknown": 1},
+   "14": {"Name": "BatteryLevel", "PrintConv": "\"$val %\""},
+   "2": {"Hidden": 1, "Name": "KBAT_Unknown2", "PrintConv": "\"$val J\"", "Unknown": 1},
+   "3": {"Name": "BatteryTemperature", "PrintConv": "\"$val C\""},
+   "4": {"Name": "BatteryVoltage1", "PrintConv": "\"$val V\""},
+   "5": {"Name": "BatteryVoltage2", "PrintConv": "\"$val V\""},
+   "6": {"Name": "BatteryVoltage3", "PrintConv": "\"$val V\""},
+   "7": {"Name": "BatteryVoltage4", "PrintConv": "\"$val V\""},
+   "8": {"Name": "BatteryTime", "PrintConv": "ConvertDuration(int($val + 0.5))"},
+   "9": {"Hidden": 1, "Name": "KBAT_Unknown9", "PrintConv": "\"$val %\"", "Unknown": 1},
+   "GROUPS": {"1": "GoPro", "2": "Camera"},
+   "NOTES": "Battery status information found in GoPro Karma videos.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::GoPro::ProcessString"},
+   "VARS": {"ID_FMT": "dec", "ID_LABEL": "Index"}
+  },
+  "$Image::ExifTool::GoPro::VERSION": "1.15",
+  "%Image::ExifTool::GoPro::fdsc": {
+   "102": {"Description": "Camera Model Name", "Format": "string[16]", "Name": "Model"},
+   "23": {"Format": "string[16]", "Name": "SerialNumber"},
+   "8": {"Format": "string[15]", "Name": "FirmwareVersion"},
+   "87": {"Format": "string[15]", "Name": "OtherSerialNumber"},
+   "GROUPS": {"2": "Camera"},
+   "NOTES": "\n        Tags extracted from the MP4 \"fdsc\" timed metadata when the L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded>\n        (-ee) option is used.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "my %Image::ExifTool::GoPro::goProFmt": {
+   "100": "double",
+   "102": "float",
+   "106": "int64s",
+   "108": "int32s",
+   "113": "fixed32s",
+   "115": "int16s",
+   "63": "undef",
+   "66": "int8u",
+   "70": "undef",
+   "71": "undef",
+   "74": "int64u",
+   "76": "int32u",
+   "81": "fixed64s",
+   "83": "int16u",
+   "85": "undef",
+   "98": "int8s",
+   "99": "string"
+  },
+  "my %Image::ExifTool::GoPro::goProSize": {"70": 4, "71": 16, "85": 16}
+ }
+}

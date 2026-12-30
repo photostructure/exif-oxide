@@ -1,0 +1,4118 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::XMP",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::XMP"]],
+ "shared": {
+  "%Image::ExifTool::XMP::ACDSeeRegions{Regions}{Struct}{RegionList}{Struct}{ALGArea}{Struct}": {
+   "NAMESPACE": {"acdsee-stArea": "http://ns.acdsee.com/sType/Area#"},
+   "STRUCT_NAME": "ACDSeeArea",
+   "h": {"Writable": "real"},
+   "w": {"Writable": "real"},
+   "x": {"Writable": "real"},
+   "y": {"Writable": "real"}
+  },
+  "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}": {
+   "CorrectionActive": {"FlatName": "Active", "List": 0, "Writable": "boolean"},
+   "CorrectionAmount": {"FlatName": "Amount", "List": 0, "Writable": "real"},
+   "CorrectionMasks": {
+    "FlatName": "Mask",
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}"}
+   },
+   "CorrectionName": {},
+   "CorrectionRangeMask": {
+    "FlatName": "RangeMask",
+    "Name": "CorrRangeMask",
+    "Notes": "called CorrectionRangeMask by the spec",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}{CorrectionRangeMask}{Struct}"}
+   },
+   "CorrectionSyncID": {},
+   "LocalBlacks2012": {"FlatName": "Blacks2012", "List": 0, "Writable": "real"},
+   "LocalBrightness": {"FlatName": "Brightness", "List": 0, "Writable": "real"},
+   "LocalClarity": {"FlatName": "Clarity", "List": 0, "Writable": "real"},
+   "LocalClarity2012": {"FlatName": "Clarity2012", "List": 0, "Writable": "real"},
+   "LocalContrast": {"FlatName": "Contrast", "List": 0, "Writable": "real"},
+   "LocalContrast2012": {"FlatName": "Contrast2012", "List": 0, "Writable": "real"},
+   "LocalDefringe": {"FlatName": "Defringe", "List": 0, "Writable": "real"},
+   "LocalDehaze": {"FlatName": "Dehaze", "List": 0, "Writable": "real"},
+   "LocalExposure": {"FlatName": "Exposure", "List": 0, "Writable": "real"},
+   "LocalExposure2012": {"FlatName": "Exposure2012", "List": 0, "Writable": "real"},
+   "LocalHighlights2012": {"FlatName": "Highlights2012", "List": 0, "Writable": "real"},
+   "LocalHue": {"FlatName": "Hue", "List": 0, "Writable": "real"},
+   "LocalLuminanceNoise": {"FlatName": "LuminanceNoise", "List": 0, "Writable": "real"},
+   "LocalMoire": {"FlatName": "Moire", "List": 0, "Writable": "real"},
+   "LocalSaturation": {"FlatName": "Saturation", "List": 0, "Writable": "real"},
+   "LocalShadows2012": {"FlatName": "Shadows2012", "List": 0, "Writable": "real"},
+   "LocalSharpness": {"FlatName": "Sharpness", "List": 0, "Writable": "real"},
+   "LocalTemperature": {"FlatName": "Temperature", "List": 0, "Writable": "real"},
+   "LocalTexture": {"FlatName": "Texture", "List": 0, "Writable": "real"},
+   "LocalTint": {"FlatName": "Tint", "List": 0, "Writable": "real"},
+   "LocalToningHue": {"FlatName": "ToningHue", "List": 0, "Writable": "real"},
+   "LocalToningSaturation": {"FlatName": "ToningSaturation", "List": 0, "Writable": "real"},
+   "LocalWhites2012": {"FlatName": "Whites2012", "List": 0, "Writable": "real"},
+   "NAMESPACE": "crs",
+   "STRUCT_NAME": "Correction",
+   "What": {"List": 0}
+  },
+  "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}": {
+   "Alpha": {"List": 0, "Writable": "real"},
+   "Angle": {"List": 0, "Writable": "real"},
+   "Bottom": {"List": 0, "Writable": "real"},
+   "CenterValue": {"List": 0, "Writable": "real"},
+   "CenterWeight": {"List": 0, "Writable": "real"},
+   "CorrectionRangeMask": {
+    "FlatName": "Range",
+    "Name": "CorrRangeMask",
+    "Notes": "called CorrectionRangeMask by the spec",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}{CorrectionRangeMask}{Struct}"}
+   },
+   "Dabs": {"List": "Seq"},
+   "Feather": {"List": 0, "Writable": "real"},
+   "Flipped": {"List": 0, "Writable": "boolean"},
+   "Flow": {"List": 0, "Writable": "real"},
+   "FullX": {"List": 0, "Writable": "real"},
+   "FullY": {"List": 0, "Writable": "real"},
+   "InputDigest": {"List": 0},
+   "Left": {"List": 0, "Writable": "real"},
+   "MaskActive": {"List": 0, "Writable": "boolean"},
+   "MaskBlendMode": {"List": 0, "Writable": "integer"},
+   "MaskDigest": {"List": 0},
+   "MaskInverted": {"List": 0, "Writable": "boolean"},
+   "MaskName": {"List": 0},
+   "MaskSubType": {"List": 0},
+   "MaskSyncID": {"List": 0},
+   "MaskValue": {"FlatName": "Value", "List": 0, "Writable": "real"},
+   "MaskVersion": {"List": 0},
+   "Masks": {
+    "NoSubStruct": 1,
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}"}
+   },
+   "Midpoint": {"List": 0, "Writable": "real"},
+   "NAMESPACE": "crs",
+   "Origin": {"List": 0},
+   "PerimeterValue": {"List": 0, "Writable": "real"},
+   "Radius": {"List": 0, "Writable": "real"},
+   "ReferencePoint": {"List": 0},
+   "Right": {"List": 0, "Writable": "real"},
+   "Roundness": {"List": 0, "Writable": "real"},
+   "STRUCT_NAME": "CorrectionMask",
+   "SizeX": {"List": 0, "Writable": "real"},
+   "SizeY": {"List": 0, "Writable": "real"},
+   "Top": {"List": 0, "Writable": "real"},
+   "Version": {"List": 0, "Writable": "integer"},
+   "What": {"List": 0},
+   "WholeImageArea": {"List": 0},
+   "X": {"List": 0, "Writable": "real"},
+   "Y": {"List": 0, "Writable": "real"},
+   "ZeroX": {"List": 0, "Writable": "real"},
+   "ZeroY": {"List": 0, "Writable": "real"}
+  },
+  "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}{CorrectionRangeMask}{Struct}": {
+   "AreaModels": {
+    "List": "Seq",
+    "Struct": {
+     "AreaComponents": {"FlatName": "Components", "List": "Seq"},
+     "ColorRangeMaskAreaSampleInfo": {"FlatName": "ColorSampleInfo"},
+     "NAMESPACE": "crs",
+     "STRUCT_NAME": "AreaModels"
+    }
+   },
+   "ColorAmount": {"Writable": "real"},
+   "DepthFeather": {"Writable": "real"},
+   "DepthMax": {"Writable": "real"},
+   "DepthMin": {"Writable": "real"},
+   "Invert": {"Writable": "boolean"},
+   "LumFeather": {"Writable": "real"},
+   "LumMax": {"Writable": "real"},
+   "LumMin": {"Writable": "real"},
+   "LumRange": {},
+   "LuminanceDepthSampleInfo": {},
+   "NAMESPACE": "crs",
+   "NOTES": "Called CorrectionRangeMask by the spec.",
+   "STRUCT_NAME": "CorrRangeMask",
+   "SampleType": {"Writable": "integer"},
+   "Type": {},
+   "Version": {}
+  },
+  "%Image::ExifTool::XMP::exif{Flash}{Struct}{Fired}{PrintConv}": {"False": "False", "OTHER": {"@anon_sub": "Image/ExifTool/XMP.pm:249"}, "True": "True"},
+  "%Image::ExifTool::XMP::exif{OECF}{Struct}": {
+   "Columns": {"Writable": "integer"},
+   "NAMESPACE": "exif",
+   "Names": {"List": "Seq"},
+   "Rows": {"Writable": "integer"},
+   "STRUCT_NAME": "OECF",
+   "Values": {"List": "Seq", "Writable": "rational"}
+  },
+  "%Image::ExifTool::XMP::ics{TagStructure}{Struct}": {
+   "LabelName": {},
+   "NAMESPACE": "ics",
+   "ParentReference": {},
+   "Reference": {},
+   "STRUCT_NAME": "TagStructure",
+   "SubLabels": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::ics{TagStructure}{Struct}"}}
+  },
+  "%Image::ExifTool::XMP::iptcExt{AboutCvTerm}{Struct}": {
+   "CvId": {},
+   "CvTermId": {},
+   "CvTermName": {"Writable": "lang-alt"},
+   "CvTermRefinedAbout": {},
+   "NAMESPACE": "Iptc4xmpExt",
+   "STRUCT_NAME": "CVTermDetails"
+  },
+  "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}": {
+   "Identifier": {"List": "Bag", "Namespace": "xmp"},
+   "NAMESPACE": "Iptc4xmpExt",
+   "Name": {"Writable": "lang-alt"},
+   "STRUCT_NAME": "Entity"
+  },
+  "%Image::ExifTool::XMP::iptcExt{Contributor}{Struct}": {
+   "Identifier": {"List": "Bag", "Namespace": "xmp"},
+   "NAMESPACE": "Iptc4xmpExt",
+   "Name": {"Writable": "lang-alt"},
+   "Role": {"List": "Bag"},
+   "STRUCT_NAME": "EntityWithRole"
+  },
+  "%Image::ExifTool::XMP::iptcExt{DopesheetLink}{Struct}": {"Link": {}, "LinkQualifier": {}, "NAMESPACE": "Iptc4xmpExt", "STRUCT_NAME": "QualifiedLink"},
+  "%Image::ExifTool::XMP::iptcExt{Episode}{Struct}": {
+   "Identifier": {},
+   "NAMESPACE": "Iptc4xmpExt",
+   "Name": {},
+   "Number": {},
+   "STRUCT_NAME": "EpisodeOrSeason"
+  },
+  "%Image::ExifTool::XMP::iptcExt{LocationCreated}{Struct}": {
+   "City": {},
+   "CountryCode": {},
+   "CountryName": {},
+   "GPSAltitude": {
+    "Namespace": "exif",
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//;$val",
+    "Writable": "rational"
+   },
+   "GPSAltitudeRef": {
+    "Namespace": "exif",
+    "PrintConv": {
+     "0": "Above Sea Level",
+     "1": "Below Sea Level",
+     "OTHER": {"@anon_sub": "Image/ExifTool/XMP2.pl:359"}
+    },
+    "Writable": "integer"
+   },
+   "GPSLatitude": {
+    "Namespace": "exif",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"N\")"
+   },
+   "GPSLongitude": {
+    "Namespace": "exif",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"E\")"
+   },
+   "GROUPS": {"2": "Location"},
+   "Identifier": {"List": "Bag", "Namespace": "xmp"},
+   "LocationId": {"List": "Bag"},
+   "LocationName": {"Writable": "lang-alt"},
+   "NAMESPACE": "Iptc4xmpExt",
+   "NOTES": "Note that the GPS elements of this structure are in the \"exif\" namespace.",
+   "ProvinceState": {},
+   "STRUCT_NAME": "LocationDetails",
+   "Sublocation": {},
+   "WorldRegion": {}
+  },
+  "%Image::ExifTool::XMP::iptcExt{SnapshotLink}{Struct}{UsedVideoFrame}{Struct}": {
+   "NAMESPACE": "xmpDM",
+   "STRUCT_NAME": "Timecode",
+   "timeFormat": {
+    "PrintConv": {
+     "23976Timecode": "23.976 fps",
+     "24Timecode": "24 fps",
+     "25Timecode": "25 fps",
+     "2997DropTimecode": "29.97 fps (drop)",
+     "2997NonDropTimecode": "29.97 fps (non-drop)",
+     "30Timecode": "30 fps",
+     "50Timecode": "50 fps",
+     "5994DropTimecode": "59.94 fps (drop)",
+     "5994NonDropTimecode": "59.94 fps (non-drop)",
+     "60Timecode": "60 fps"
+    }
+   },
+   "timeValue": {},
+   "value": {"Notes": "only in XMP 2008 spec; an error?", "Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::prism{publicationDate}{Struct}": {
+   "NAMESPACE": "prism",
+   "STRUCT_NAME": "prismPublicationDate",
+   "a-platform": {},
+   "date": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   }
+  },
+  "%Image::ExifTool::XMP::xmpDM{Tracks}{Struct}{markers}{Struct}": {
+   "NAMESPACE": "xmpDM",
+   "STRUCT_NAME": "Marker",
+   "comment": {},
+   "cuePointParams": {
+    "List": "Seq",
+    "Struct": {"NAMESPACE": "xmpDM", "STRUCT_NAME": "CuePointParam", "key": {}, "value": {}}
+   },
+   "cuePointType": {},
+   "duration": {},
+   "location": {},
+   "name": {},
+   "probability": {"Writable": "real"},
+   "speaker": {},
+   "startTime": {},
+   "target": {},
+   "type": {}
+  },
+  "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}": {
+   "NAMESPACE": "xmpDM",
+   "STRUCT_NAME": "Time",
+   "scale": {"Writable": "rational"},
+   "value": {"Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}": {
+   "NAMESPACE": "stRef",
+   "STRUCT_NAME": "ResourceRef",
+   "alternatePaths": {"List": "Seq"},
+   "documentID": {},
+   "filePath": {},
+   "fromPart": {},
+   "instanceID": {},
+   "lastModifyDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "lastURL": {},
+   "linkCategory": {},
+   "linkForm": {},
+   "manageTo": {},
+   "manageUI": {},
+   "manager": {},
+   "managerVariant": {},
+   "maskMarkers": {"PrintConv": {"All": "All", "None": "None"}},
+   "originalDocumentID": {},
+   "partMapping": {},
+   "placedResolutionUnit": {},
+   "placedXResolution": {},
+   "placedYResolution": {},
+   "renditionClass": {},
+   "renditionParams": {},
+   "toPart": {},
+   "versionID": {}
+  },
+  "%Image::ExifTool::XMP::xmpMM{History}{Struct}": {
+   "NAMESPACE": "stEvt",
+   "STRUCT_NAME": "ResourceEvent",
+   "action": {},
+   "changed": {},
+   "instanceID": {},
+   "parameters": {},
+   "softwareAgent": {},
+   "when": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   }
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::XMP::ACDSeeRegions": {
+   "AVOID": 1,
+   "GROUPS": {"0": "XMP", "1": "XMP-acdsee-rs", "2": "Image"},
+   "NAMESPACE": "acdsee-rs",
+   "Regions": {
+    "FlatName": "ACDSee",
+    "Name": "RegionInfoACDSee",
+    "Struct": {
+     "AppliedToDimensions": {
+      "FlatName": "RegionAppliedToDimensions",
+      "Struct": {
+       "NAMESPACE": {"acdsee-stDim": "http://ns.acdsee.com/sType/Dimensions#"},
+       "STRUCT_NAME": "ACDSeeDimensions",
+       "h": {"Writable": "real"},
+       "unit": {},
+       "w": {"Writable": "real"}
+      }
+     },
+     "NAMESPACE": "acdsee-rs",
+     "RegionList": {
+      "FlatName": "Region",
+      "List": "Bag",
+      "Struct": {
+       "ALGArea": {
+        "Struct": {"@ref": "%Image::ExifTool::XMP::ACDSeeRegions{Regions}{Struct}{RegionList}{Struct}{ALGArea}{Struct}"}
+       },
+       "DLYArea": {
+        "Struct": {"@ref": "%Image::ExifTool::XMP::ACDSeeRegions{Regions}{Struct}{RegionList}{Struct}{ALGArea}{Struct}"}
+       },
+       "NAMESPACE": "acdsee-rs",
+       "Name": {},
+       "NameAssignType": {},
+       "STRUCT_NAME": "ACDSeeRegion",
+       "Type": {}
+      }
+     },
+     "STRUCT_NAME": "ACDSeeRegionInfo"
+    }
+   },
+   "WRITABLE": "string"
+  },
+  "%Image::ExifTool::XMP::Album": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-album", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "album",
+   "NOTES": "Adobe Album namespace tags.",
+   "Notes": {},
+   "TABLE_DESC": "XMP Adobe Album",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::Composite": {
+   "Flash": {
+    "Desire": {
+     "0": "XMP:FlashFired",
+     "1": "XMP:FlashReturn",
+     "2": "XMP:FlashMode",
+     "3": "XMP:FlashFunction",
+     "4": "XMP:FlashRedEyeMode",
+     "5": "XMP:Flash"
+    },
+    "Groups": {"2": "Camera"},
+    "Notes": "facilitates copying camera flash information between XMP and EXIF",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::flash"},
+    "PrintHex": 1,
+    "SeparateTable": "EXIF Flash",
+    "ValueConv": "\n            if (ref $val[5] eq 'HASH') {\n                # copy structure fields into value array\n                my $i = 0;\n                $val[$i++] = $val[5]{$_} foreach qw(Fired Return Mode Function RedEyeMode);\n            }\n            return((($val[0] and lc($val[0]) eq 'true') ? 0x01 : 0) |\n                   (($val[1] || 0) << 1) |\n                   (($val[2] || 0) << 3) |\n                   (($val[3] and lc($val[3]) eq 'true') ? 0x20 : 0) |\n                   (($val[4] and lc($val[4]) eq 'true') ? 0x40 : 0));\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "XMP:FlashFired": "$val & 0x01 ? \"True\" : \"False\"",
+     "XMP:FlashFunction": "$val & 0x20 ? \"True\" : \"False\"",
+     "XMP:FlashMode": "($val & 0x18) >> 3",
+     "XMP:FlashRedEyeMode": "$val & 0x40 ? \"True\" : \"False\"",
+     "XMP:FlashReturn": "($val & 0x06) >> 1"
+    }
+   },
+   "GPSDestLatitudeRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"N": "North", "S": "South"},
+    "Require": "XMP-exif:GPSDestLatitude",
+    "ValueConv": "\n            IsFloat($val[0]) and return $val[0] < 0 ? \"S\" : \"N\";\n            $val[0] =~ /^.*([NS])/;\n            return $1;\n        "
+   },
+   "GPSDestLongitudeRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"E": "East", "W": "West"},
+    "Require": "XMP-exif:GPSDestLongitude",
+    "ValueConv": "\n            IsFloat($val[0]) and return $val[0] < 0 ? \"W\" : \"E\";\n            $val[0] =~ /^.*([EW])/;\n            return $1;\n        "
+   },
+   "GPSLatitudeRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"N": "North", "S": "South"},
+    "Require": "XMP-exif:GPSLatitude",
+    "ValueConv": "\n            IsFloat($val[0]) and return $val[0] < 0 ? \"S\" : \"N\";\n            $val[0] =~ /^.*([NS])/;\n            return $1;\n        "
+   },
+   "GPSLongitudeRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"E": "East", "W": "West"},
+    "Require": "XMP-exif:GPSLongitude",
+    "ValueConv": "\n            IsFloat($val[0]) and return $val[0] < 0 ? \"W\" : \"E\";\n            $val[0] =~ /^.*([EW])/;\n            return $1;\n        "
+   },
+   "LensID": {
+    "Desire": {"2": "LensInfo", "3": "FocalLength", "4": "LensModel", "5": "MaxApertureValue"},
+    "Groups": {"2": "Camera"},
+    "Inhibit": {"6": "Composite:LensID"},
+    "Notes": "attempt to convert numerical XMP-aux:LensID stored by Adobe applications",
+    "PrintConv": "Image::ExifTool::XMP::PrintLensID($self, @val)",
+    "Require": {"0": "XMP-aux:LensID", "1": "Make"},
+    "ValueConv": "$val"
+   }
+  },
+  "%Image::ExifTool::XMP::DICOM": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "EquipmentInstitution": {},
+   "EquipmentManufacturer": {},
+   "GROUPS": {"1": "XMP-DICOM", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "DICOM",
+   "NOTES": "\n        DICOM namespace tags.  These XMP tags allow some DICOM information to be\n        stored in files of other than DICOM format.  See the\n        L<DICOM Tags documentation|Image::ExifTool::TagNames/DICOM Tags> for a list\n        of tags available in DICOM-format files.\n    ",
+   "PatientDOB": {
+    "Groups": {"2": "Time"},
+    "Name": "PatientBirthDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "PatientID": {},
+   "PatientName": {},
+   "PatientSex": {},
+   "SeriesDateTime": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "SeriesDescription": {},
+   "SeriesModality": {},
+   "SeriesNumber": {},
+   "StudyDateTime": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "StudyDescription": {},
+   "StudyID": {},
+   "StudyPhysician": {},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "@Image::ExifTool::XMP::EXPORT_OK": ["EscapeXML", "UnescapeXML"],
+  "%Image::ExifTool::XMP::ExifTool": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-et", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "et",
+   "OriginalImageHash": {"Notes": "used to store ExifTool ImageDataHash digest"},
+   "OriginalImageHashType": {"Notes": "ImageHashType API setting, default 'MD5'"},
+   "OriginalImageMD5": {"Notes": "deprecated"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::ExpressionMedia": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CatalogSets": {"List": "Bag"},
+   "Event": {},
+   "GROUPS": {"1": "XMP-expressionmedia", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "expressionmedia",
+   "NOTES": "\n        Microsoft Expression Media namespace tags.  These tags are avoided when\n        writing due to name conflicts with tags in other schemas.\n    ",
+   "People": {"List": "Bag"},
+   "Status": {},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::GettyImages": {
+   "AssetID": {},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CallForImage": {},
+   "CameraFilename": {},
+   "CameraMakeModel": {"Avoid": 1},
+   "CameraSerialNumber": {"Avoid": 1},
+   "Composition": {},
+   "ExclusiveCoverage": {},
+   "GIFTFtpPriority": {},
+   "GROUPS": {"1": "XMP-getty", "2": "Image"},
+   "ImageRank": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "MediaEventIdDate": {},
+   "NAMESPACE": "GettyImagesGIFT",
+   "NOTES": "\n        The actual Getty Images namespace prefix is \"GettyImagesGIFT\", which is the\n        prefix recorded in the file, but ExifTool shortens this for the family 1\n        group name.\n    ",
+   "OriginalCreateDateTime": {
+    "Avoid": 1,
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "OriginalFilename": {"Name": "OriginalFileName"},
+   "ParentMEID": {},
+   "ParentMediaEventID": {},
+   "Personality": {"List": "Bag"},
+   "PrimaryFTP": {"List": "Bag"},
+   "RoutingDestinations": {"List": "Bag"},
+   "RoutingExclusions": {"List": "Bag"},
+   "SecondaryFTP": {"List": "Bag"},
+   "TimeShot": {},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::HDRGainMap": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-HDRGainMap", "2": "Unknown"},
+   "HDRGainMapVersion": {
+    "PrintConv": "IsInt($val) ? join(\".\",unpack(\"C*\", pack \"N\", $val)) : $val",
+    "PrintConvInv": "\n            return $val unless $val =~ /^\\d+\\.\\d+\\.\\d+\\.\\d+$/;\n            return unpack('N', pack('C*', split /\\./, $val));\n        "
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "HDRGainMap",
+   "NOTES": "Used in Apple HDR GainMap images.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "@Image::ExifTool::XMP::ISA": ["Exporter"],
+  "%Image::ExifTool::XMP::LImage": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-LImage", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "MajorVersion": {},
+   "MinorVersion": {},
+   "NAMESPACE": "LImage",
+   "NOTES": "Tags written by RED smartphones.",
+   "RightAlbedo": {
+    "Groups": {"2": "Preview"},
+    "Notes": "Right stereoscopic image",
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::Lightroom": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-lr", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "lr",
+   "NOTES": "Adobe Lightroom \"lr\" namespace tags.",
+   "TABLE_DESC": "XMP Adobe Lightroom",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "hierarchicalSubject": {"List": "Bag"},
+   "privateRTKInfo": {},
+   "weightedFlatSubject": {"List": "Bag"}
+  },
+  "%Image::ExifTool::XMP::Main": {
+   "DICOM": {"Name": "DICOM", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::DICOM"}},
+   "Device": {"Name": "Device", "SubDirectory": {"TagTable": "Image::ExifTool::Google::Device"}},
+   "GAudio": {"Name": "GAudio", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GAudio"}},
+   "GCamera": {"Name": "GCamera", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GCamera"}},
+   "GContainer": {"Name": "GContainer", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GContainer"}},
+   "GCreations": {"Name": "GCreations", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GCreations"}},
+   "GDepth": {"Name": "GDepth", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GDepth"}},
+   "GFocus": {"Name": "GFocus", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GFocus"}},
+   "GImage": {"Name": "GImage", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GImage"}},
+   "GPano": {"Name": "GPano", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GPano"}},
+   "GROUPS": {"2": "Unknown"},
+   "GSpherical": {"Name": "GSpherical", "SubDirectory": {"TagTable": "Image::ExifTool::Google::GSpherical"}},
+   "HDRGainMap": {"Name": "HDRGainMap", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::HDRGainMap"}},
+   "LImage": {"Name": "LImage", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::LImage"}},
+   "MP": {"Name": "MP", "SubDirectory": {"TagTable": "Image::ExifTool::Microsoft::MP"}},
+   "MP1": {"Name": "MP1", "SubDirectory": {"TagTable": "Image::ExifTool::Microsoft::MP1"}},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::XMP::ProcessXMP"},
+   "PixelLive": {"SubDirectory": {"TagTable": "Image::ExifTool::XMP::PixelLive"}},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "aas": {"Name": "aas", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::aas"}},
+   "acdsee": {"Name": "acdsee", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::acdsee"}},
+   "acdsee-rs": {"Name": "acdsee-rs", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::ACDSeeRegions"}},
+   "album": {"Name": "album", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Album"}},
+   "apdi": {"Name": "apdi", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::apdi"}},
+   "apple-fi": {"Name": "apple-fi", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::apple_fi"}},
+   "ast": {"Name": "ast", "SubDirectory": {"TagTable": "Image::ExifTool::Nikon::ast"}},
+   "aux": {"Name": "aux", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::aux"}},
+   "cc": {"Name": "cc", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::cc"}},
+   "cell": {"Name": "cell", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::cell"}},
+   "crd": {"Name": "crd", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::crd"}},
+   "creatorAtom": {"Name": "creatorAtom", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::creatorAtom"}},
+   "crs": {"Name": "crs", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::crs"}},
+   "dc": {"Name": "dc", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::dc"}},
+   "dex": {"Name": "dex", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::dex"}},
+   "digiKam": {"Name": "digiKam", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::digiKam"}},
+   "drone-dji": {"Name": "drone-dji", "SubDirectory": {"TagTable": "Image::ExifTool::DJI::XMP"}},
+   "dwc": {"Name": "dwc", "SubDirectory": {"TagTable": "Image::ExifTool::DarwinCore::Main"}},
+   "et": {"Name": "et", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::ExifTool"}},
+   "exif": {"Name": "exif", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::exif"}},
+   "exifEX": {"Name": "exifEX", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::exifEX"}},
+   "expressionmedia": {
+    "Name": "expressionmedia",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::ExpressionMedia"}
+   },
+   "extensis": {"Name": "extensis", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::extensis"}},
+   "fpv": {"Name": "fpv", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::fpv"}},
+   "getty": {"Name": "getty", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::GettyImages"}},
+   "hdr": {"Name": "hdr", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::hdr"}},
+   "hdrgm": {"Name": "hdrgm", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::hdrgm"}},
+   "ics": {"Name": "ics", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::ics"}},
+   "iptcCore": {"Name": "iptcCore", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::iptcCore"}},
+   "iptcExt": {"Name": "iptcExt", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::iptcExt"}},
+   "lr": {"Name": "lr", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Lightroom"}},
+   "mediapro": {"Name": "mediapro", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::MediaPro"}},
+   "microsoft": {"Name": "microsoft", "SubDirectory": {"TagTable": "Image::ExifTool::Microsoft::XMP"}},
+   "mwg-coll": {"Name": "mwg-coll", "SubDirectory": {"TagTable": "Image::ExifTool::MWG::Collections"}},
+   "mwg-kw": {"Name": "mwg-kw", "SubDirectory": {"TagTable": "Image::ExifTool::MWG::Keywords"}},
+   "mwg-rs": {"Name": "mwg-rs", "SubDirectory": {"TagTable": "Image::ExifTool::MWG::Regions"}},
+   "nine": {"Name": "nine", "SubDirectory": {"TagTable": "Image::ExifTool::Nikon::nine"}},
+   "panorama": {"Name": "panorama", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::panorama"}},
+   "pdf": {"Name": "pdf", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::pdf"}},
+   "pdfx": {"Name": "pdfx", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::pdfx"}},
+   "photomech": {"Name": "photomech", "SubDirectory": {"TagTable": "Image::ExifTool::PhotoMechanic::XMP"}},
+   "photoshop": {"Name": "photoshop", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::photoshop"}},
+   "plus": {"Name": "plus", "SubDirectory": {"TagTable": "Image::ExifTool::PLUS::XMP"}},
+   "pmi": {"Name": "pmi", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::pmi"}},
+   "prism": {"Name": "prism", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::prism"}},
+   "prl": {"Name": "prl", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::prl"}},
+   "prm": {"Name": "prm", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::prm"}},
+   "pur": {"Name": "pur", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::pur"}},
+   "rdf": {"Name": "rdf", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::rdf"}},
+   "sdc": {"Name": "sdc", "SubDirectory": {"TagTable": "Image::ExifTool::Nikon::sdc"}},
+   "seal": {"Name": "seal", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::seal"}},
+   "swf": {"Name": "swf", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::swf"}},
+   "tiff": {"Name": "tiff", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::tiff"}},
+   "x": {"Name": "x", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::x"}},
+   "xmp": {"Name": "xmp", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmp"}},
+   "xmpBJ": {"Name": "xmpBJ", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpBJ"}},
+   "xmpDM": {"Name": "xmpDM", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpDM"}},
+   "xmpDSA": {"Name": "xmpDSA", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::DSA"}},
+   "xmpMM": {"Name": "xmpMM", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpMM"}},
+   "xmpNote": {"Name": "xmpNote", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpNote"}},
+   "xmpPLUS": {"Name": "xmpPLUS", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpPLUS"}},
+   "xmpRights": {"Name": "xmpRights", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpRights"}},
+   "xmpTPg": {"Name": "xmpTPg", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::xmpTPg"}}
+  },
+  "%Image::ExifTool::XMP::MediaPro": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CatalogSets": {"List": "Bag"},
+   "Event": {"Avoid": 1, "Notes": "avoided due to conflict with XMP-iptcExt:Event"},
+   "GROUPS": {"1": "XMP-mediapro", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Location": {
+    "Avoid": 1,
+    "Groups": {"2": "Location"},
+    "Notes": "avoided due to conflict with XMP-iptcCore:Location"
+   },
+   "NAMESPACE": "mediapro",
+   "NOTES": "iView MediaPro namespace tags.",
+   "People": {"List": "Bag"},
+   "Status": {},
+   "UserFields": {"List": "Bag"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::PixelLive": {
+   "AUTHOR": {"Groups": {"2": "Author"}, "Name": "Author"},
+   "AVOID": 1,
+   "COMMENTS": {"Name": "Comments"},
+   "COPYRIGHT": {"Groups": {"2": "Author"}, "Name": "Copyright"},
+   "DATE": {"Groups": {"2": "Time"}, "Name": "Date"},
+   "GENRE": {"Name": "Genre"},
+   "GROUPS": {"1": "XMP-PixelLive", "2": "Image"},
+   "NAMESPACE": "PixelLive",
+   "NOTES": "\n        PixelLive namespace tags.  These tags are not writable because they are very\n        uncommon and I haven't been able to locate a reference which gives the\n        namespace URI.\n    ",
+   "TITLE": {"Name": "Title"}
+  },
+  "%Image::ExifTool::XMP::SEAL": {
+   "GROUPS": {"0": "XML", "1": "SEAL", "2": "Document"},
+   "NOTES": "\n        These tags are used in SEAL (Secure Evidence Attribution Label) content\n        authentification, which is actually XML format, not XMP.  ExifTool has\n        read/delete support for SEAL information in JPG, TIFF, XMP, PNG, WEBP, HEIC,\n        PPM, MOV and MP4 files, and read-only support in PDF, MKV and WAV.  Use\n        C<-seal:all=> on the command line to delete SEAL information in supported\n        formats.  See L<https://github.com/hackerfactor/SEAL> for the specification.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::XMP::ProcessSEAL"},
+   "b": "ByteRange",
+   "copyright": {"Groups": {"2": "Author"}, "Name": "Copyright"},
+   "d": "Domain",
+   "da": "DigestAlgorithm",
+   "id": "Identifier",
+   "info": "SEALComment",
+   "ka": "KeyAlgorithm",
+   "kv": "KeyVersion",
+   "s": "Signature",
+   "seal": "SEALVersion",
+   "sf": "SignatureFormat",
+   "sl": "SignatureLength",
+   "uid": "UniqueIdentifier"
+  },
+  "%Image::ExifTool::XMP::SVG": {
+   "GROUPS": {"0": "SVG", "1": "SVG", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "svg",
+   "NOTES": "\n        SVG (Scalable Vector Graphics) image tags.  By default, only the top-level\n        SVG and Metadata tags are extracted from these images, but all graphics tags\n        may be extracted by setting the Unknown option to 2 (-U on the command\n        line).  The SVG tags are not part of XMP as such, but are included with the\n        XMP module for convenience.  (see L<http://www.w3.org/TR/SVG11/>)\n    ",
+   "height": {"Name": "ImageHeight", "ValueConv": "$val =~ s/px$//; $val"},
+   "id": "ID",
+   "metadataId": "MetadataID",
+   "version": "SVGVersion",
+   "width": {"Name": "ImageWidth", "ValueConv": "$val =~ s/px$//; $val"}
+  },
+  "$Image::ExifTool::XMP::VERSION": "3.79",
+  "%Image::ExifTool::XMP::XML": {
+   "GROUPS": {"0": "XML", "1": "XML", "2": "Unknown"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::XMP::ProcessXMP"},
+   "dc": {"Name": "dc", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::dc"}},
+   "lastUpdate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "Image::ExifTool::XMP::ConvertXMPDate($val)"
+   }
+  },
+  "%Image::ExifTool::XMP::aas": {
+   "AffineA": {"Writable": "real"},
+   "AffineB": {"Writable": "real"},
+   "AffineC": {"Writable": "real"},
+   "AffineD": {"Writable": "real"},
+   "AffineX": {"Writable": "real"},
+   "AffineY": {"Writable": "real"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CropH": {"Avoid": 1, "Writable": "integer"},
+   "CropW": {"Avoid": 1, "Writable": "integer"},
+   "CropX": {"Avoid": 1, "Writable": "integer"},
+   "CropY": {"Avoid": 1, "Writable": "integer"},
+   "Curve0x": {"Writable": "real"},
+   "Curve0y": {"Writable": "real"},
+   "Curve1x": {"Writable": "real"},
+   "Curve1y": {"Writable": "real"},
+   "Curve2x": {"Writable": "real"},
+   "Curve2y": {"Writable": "real"},
+   "Curve3x": {"Writable": "real"},
+   "Curve3y": {"Writable": "real"},
+   "Curve4x": {"Writable": "real"},
+   "Curve4y": {"Writable": "real"},
+   "FaceBalanceOrigI": {"Writable": "real"},
+   "FaceBalanceOrigQ": {"Writable": "real"},
+   "FaceBalanceStrength": {"Writable": "real"},
+   "FaceBalanceWarmth": {"Writable": "real"},
+   "GROUPS": {"1": "XMP-aas", "2": "Image"},
+   "Highlights": {"Avoid": 1, "Writable": "real"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "aas",
+   "NOTES": "Apple Adjustment Settings used by iPhone/iPad.",
+   "Shadows": {"Avoid": 1, "Writable": "real"},
+   "Vibrance": {"Avoid": 1, "Writable": "real"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::acdsee": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "EditStatus": {},
+   "FixtureIdentifier": {},
+   "GROUPS": {"0": "XMP", "1": "XMP-acdsee", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "acdsee",
+   "NOTES": "\n        ACD Systems ACDSee namespace tags.\n\n        (A note to software developers: Re-inventing your own private tags instead\n        of using the equivalent tags in standard XMP namespaces defeats one of the\n        most valuable features of metadata: interoperability.  Your applications\n        mumble to themselves instead of speaking out for the rest of the world to\n        hear.)\n    ",
+   "ObjectCycle": {},
+   "OriginatingProgram": {},
+   "ReleaseDate": {},
+   "ReleaseTime": {},
+   "Snapshots": {"Binary": 1, "List": "Bag"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "author": {"Groups": {"2": "Author"}},
+   "caption": {},
+   "categories": {},
+   "collections": {},
+   "datetime": {
+    "Groups": {"2": "Time"},
+    "Name": "DateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "dpp": {
+    "Binary": 1,
+    "Name": "DPP",
+    "Notes": "newer version of XML raw processing settings",
+    "Writable": "lang-alt"
+   },
+   "keywords": {"List": "Bag"},
+   "notes": {},
+   "rating": {"Writable": "real"},
+   "rawrppused": {"Writable": "boolean"},
+   "rpp": {
+    "Binary": 1,
+    "Name": "RPP",
+    "Notes": "raw processing settings in XML format",
+    "Writable": "lang-alt"
+   },
+   "tagged": {"Writable": "boolean"}
+  },
+  "%Image::ExifTool::XMP::apdi": {
+   "AuxiliaryImageType": {},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-apdi", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "apdi",
+   "NOTES": "Used in Apple HDR GainMap images.",
+   "NativeFormat": {
+    "PrintConv": "\n            return $val unless IsInt($val);\n            my $tmp = pack(\"N\", $val);\n            $tmp =~ /^\\w{4}$/ ? $tmp : $val;\n        ",
+    "PrintConvInv": "$val =~ /^\\w{4}$/ ? unpack(\"N\", $val) : $val"
+   },
+   "StoredFormat": {
+    "PrintConv": "\n            return $val unless IsInt($val);\n            my $tmp = pack(\"N\", $val);\n            $tmp =~ /^\\w{4}$/ ? $tmp : $val;\n        ",
+    "PrintConvInv": "$val =~ /^\\w{4}$/ ? unpack(\"N\", $val) : $val"
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::apple_fi": {
+   "AngleInfoRoll": {"Writable": "integer"},
+   "AngleInfoYaw": {"Writable": "integer"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "ConfidenceLevel": {"Writable": "integer"},
+   "FaceID": {"Writable": "integer"},
+   "GROUPS": {"1": "XMP-apple-fi", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "apple-fi",
+   "NOTES": "\n        Face information tags written by the Apple iPhone 5 inside the mwg-rs\n        RegionExtensions.\n    ",
+   "Timestamp": {"Name": "TimeStamp", "Writable": "integer"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::aux": {
+   "ApproximateFocusDistance": {
+    "PrintConv": {"4294967295": "infinity", "OTHER": {"@anon_sub": "Image/ExifTool/XMP.pm:2635"}},
+    "Writable": "rational"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "DistortionCorrectionAlreadyApplied": {"Writable": "boolean"},
+   "EnhanceDenoiseAlreadyApplied": {"Writable": "boolean"},
+   "EnhanceDenoiseLumaAmount": {},
+   "EnhanceDenoiseVersion": {},
+   "EnhanceDetailsAlreadyApplied": {"Writable": "boolean"},
+   "EnhanceDetailsVersion": {},
+   "EnhanceSuperResolutionAlreadyApplied": {"Writable": "boolean"},
+   "EnhanceSuperResolutionScale": {"Writable": "rational"},
+   "EnhanceSuperResolutionVersion": {},
+   "Firmware": {},
+   "FlashCompensation": {"Writable": "rational"},
+   "FujiRatingAlreadyApplied": {"Writable": "boolean"},
+   "GROUPS": {"1": "XMP-aux", "2": "Camera"},
+   "ImageNumber": {},
+   "IsMergedHDR": {"Writable": "boolean"},
+   "IsMergedPanorama": {"Writable": "boolean"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LateralChromaticAberrationCorrectionAlreadyApplied": {"Writable": "boolean"},
+   "Lens": {},
+   "LensDistortInfo": {},
+   "LensID": {
+    "Priority": 0,
+    "ValueConvInv": "\n            warn \"Expected one or more integer values\" if $val =~ /[^-\\d ]/;\n            return $val;\n        "
+   },
+   "LensInfo": {
+    "Avoid": 1,
+    "Notes": "4 rational values giving focal and aperture ranges",
+    "PrintConv": {"@sub": "Image::ExifTool::Exif::PrintLensInfo"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::ConvertLensInfo"},
+    "ValueConv": {"@sub": "Image::ExifTool::XMP::ConvertRationalList"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/XMP.pm:2602"}
+   },
+   "LensSerialNumber": {"Avoid": 1},
+   "NAMESPACE": "aux",
+   "NOTES": "\n        Adobe-defined auxiliary EXIF tags.  This namespace existed in the XMP\n        specification until it was dropped in 2012, presumably due to the\n        introduction of the EXIF 2.3 for XMP specification and the exifEX namespace\n        at this time.  For this reason, tags below with equivalents in the\n        L<exifEX namespace|/XMP exifEX Tags> are avoided when writing.\n    ",
+   "NeutralDensityFactor": {},
+   "OwnerName": {"Avoid": 1},
+   "SerialNumber": {"Avoid": 1},
+   "VignetteCorrectionAlreadyApplied": {"Writable": "boolean"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::cc": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-cc", "2": "Author"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "cc",
+   "NOTES": "\n        Creative Commons namespace tags.  Note that the CC specification for XMP is\n        non-existent, so ExifTool must make some assumptions about the format of the\n        specific properties in XMP (see L<http://creativecommons.org/ns>).\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "attributionName": {},
+   "attributionURL": {"Resource": 1},
+   "deprecatedOn": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "jurisdiction": {"Resource": 1},
+   "legalcode": {"Name": "LegalCode", "Resource": 1},
+   "license": {"Resource": 1},
+   "morePermissions": {"Resource": 1},
+   "permits": {
+    "List": "Bag",
+    "PrintConv": {
+     "cc:DerivativeWorks": "Derivative Works",
+     "cc:Distribution": "Distribution",
+     "cc:Reproduction": "Reproduction",
+     "cc:Sharing": "Sharing"
+    },
+    "Resource": 1
+   },
+   "prohibits": {
+    "List": "Bag",
+    "PrintConv": {"cc:CommercialUse": "Commercial Use", "cc:HighIncomeNationUse": "High Income Nation Use"},
+    "Resource": 1
+   },
+   "requires": {
+    "List": "Bag",
+    "PrintConv": {
+     "cc:Attribution": "Attribution",
+     "cc:Copyleft": "Copyleft",
+     "cc:LesserCopyleft": "Lesser Copyleft",
+     "cc:Notice": "Notice",
+     "cc:ShareAlike": "Share Alike",
+     "cc:SourceCode": "Source Code"
+    },
+    "Resource": 1
+   },
+   "useGuidelines": {"Resource": 1}
+  },
+  "%Image::ExifTool::XMP::cell": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-cell", "2": "Location"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "cell",
+   "NOTES": "Location tags written by some Sony Ericsson phones.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "cellid": {"Name": "CellTowerID"},
+   "cgi": {"Name": "CellGlobalID"},
+   "lac": {"Name": "LocationAreaCode"},
+   "mcc": {"Name": "MobileCountryCode"},
+   "mnc": {"Name": "MobileNetworkCode"},
+   "r": {"Name": "CellR"}
+  },
+  "%Image::ExifTool::XMP::crd": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-crd", "2": "Image"},
+   "INIT_TABLE": {"@sub": "Image::ExifTool::XMP::Init_crd"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "crd",
+   "NOTES": "Adobe Camera Raw Defaults tags.",
+   "TABLE_DESC": "Photoshop Camera Defaults namespace",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::creatorAtom": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-creatorAtom", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "creatorAtom",
+   "NOTES": "Adobe creatorAtom tags, written by After Effects.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "aeProjectLink": {
+    "Struct": {
+     "NAMESPACE": "creatorAtom",
+     "STRUCT_NAME": "AEProjectLink",
+     "compositionID": {},
+     "fullPath": {},
+     "renderOutputModuleIndex": {},
+     "renderQueueItemID": {},
+     "renderTimeStamp": {"Writable": "integer"}
+    }
+   },
+   "macAtom": {
+    "Struct": {
+     "NAMESPACE": "creatorAtom",
+     "STRUCT_NAME": "MacAtom",
+     "applicationCode": {},
+     "invocationAppleEvent": {},
+     "posixProjectPath": {}
+    }
+   },
+   "windowsAtom": {
+    "Struct": {
+     "NAMESPACE": "creatorAtom",
+     "STRUCT_NAME": "WindowsAtom",
+     "extension": {},
+     "invocationFlags": {},
+     "uncProjectPath": {}
+    }
+   }
+  },
+  "%Image::ExifTool::XMP::crs": {
+   "AlreadyApplied": {"Writable": "boolean"},
+   "AutoBrightness": {"Writable": "boolean"},
+   "AutoContrast": {"Writable": "boolean"},
+   "AutoExposure": {"Writable": "boolean"},
+   "AutoLateralCA": {"Writable": "integer"},
+   "AutoShadows": {"Writable": "boolean"},
+   "AutoTone": {"Writable": "boolean"},
+   "AutoToneDigest": {},
+   "AutoToneDigestNoSat": {},
+   "AutoWhiteVersion": {"Writable": "integer"},
+   "Blacks2012": {"Writable": "integer"},
+   "BlueHue": {"Writable": "integer"},
+   "BlueSaturation": {"Writable": "integer"},
+   "Brightness": {"Writable": "integer"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CameraModelRestriction": {},
+   "CameraProfile": {},
+   "CameraProfileDigest": {},
+   "ChromaticAberrationB": {"Writable": "integer"},
+   "ChromaticAberrationR": {"Writable": "integer"},
+   "CircularGradientBasedCorrections": {
+    "FlatName": "CircGradBasedCorr",
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}"}
+   },
+   "CircularGradientBasedCorrectionsCorrectionMasks": {"Flat": 1, "FlatName": "CircGradBasedCorrMask", "Name": "CircGradBasedCorrMasks"},
+   "CircularGradientBasedCorrectionsCorrectionMasksDabs": {"Flat": 1, "List": 0, "Name": "CircGradBasedCorrMaskDabs"},
+   "Clarity": {"Writable": "integer"},
+   "Clarity2012": {"Writable": "integer"},
+   "ClipboardAspectRatio": {"Writable": "integer"},
+   "ClipboardOrientation": {"Writable": "integer"},
+   "Cluster": {},
+   "ColorGradeBlending": {"Writable": "integer"},
+   "ColorGradeGlobalHue": {"Writable": "integer"},
+   "ColorGradeGlobalLum": {"Writable": "integer"},
+   "ColorGradeGlobalSat": {"Writable": "integer"},
+   "ColorGradeHighlightLum": {"Writable": "integer"},
+   "ColorGradeMidtoneHue": {"Writable": "integer"},
+   "ColorGradeMidtoneLum": {"Writable": "integer"},
+   "ColorGradeMidtoneSat": {"Writable": "integer"},
+   "ColorGradeShadowLum": {"Writable": "integer"},
+   "ColorNoiseReduction": {"Writable": "integer"},
+   "ColorNoiseReductionDetail": {"Writable": "integer"},
+   "ColorNoiseReductionSmoothness": {"Writable": "integer"},
+   "ColorVariance": {"List": "Seq", "Writable": "real"},
+   "CompatibleVersion": {},
+   "ContactInfo": {},
+   "Contrast": {"Avoid": 1, "Writable": "integer"},
+   "Contrast2012": {"Writable": "integer"},
+   "ConvertToGrayscale": {"Writable": "boolean"},
+   "Converter": {},
+   "Copyright": {"Avoid": 1},
+   "CropAngle": {"Writable": "real"},
+   "CropBottom": {"Writable": "real"},
+   "CropConstrainToUnitSquare": {"Writable": "integer"},
+   "CropConstrainToWarp": {"Writable": "integer"},
+   "CropHeight": {"Writable": "real"},
+   "CropLeft": {"Writable": "real"},
+   "CropRight": {"Writable": "real"},
+   "CropTop": {"Writable": "real"},
+   "CropUnit": {"PrintConv": {"0": "pixels", "1": "inches", "2": "cm"}, "Writable": "integer"},
+   "CropUnits": {"PrintConv": {"0": "pixels", "1": "inches", "2": "cm"}, "Writable": "integer"},
+   "CropWidth": {"Writable": "real"},
+   "DNGIgnoreSidecars": {"Writable": "boolean"},
+   "DefaultAutoGray": {"Writable": "boolean"},
+   "DefaultAutoTone": {"Writable": "boolean"},
+   "DefaultsSpecificToISO": {"Writable": "boolean"},
+   "DefaultsSpecificToSerial": {"Writable": "boolean"},
+   "Defringe": {"Writable": "integer"},
+   "DefringeGreenAmount": {"Writable": "integer"},
+   "DefringeGreenHueHi": {"Writable": "integer"},
+   "DefringeGreenHueLo": {"Writable": "integer"},
+   "DefringePurpleAmount": {"Writable": "integer"},
+   "DefringePurpleHueHi": {"Writable": "integer"},
+   "DefringePurpleHueLo": {"Writable": "integer"},
+   "Dehaze": {"Writable": "real"},
+   "DepthBasedCorrections": {
+    "FlatName": "DepthBasedCorr",
+    "List": "Seq",
+    "Struct": {
+     "CorrectionActive": {"Writable": "boolean"},
+     "CorrectionAmount": {"Writable": "real"},
+     "CorrectionMasks": {
+      "FlatName": "Mask",
+      "List": "Seq",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}"}
+     },
+     "CorrectionSyncID": {},
+     "LocalCorrectedDepth": {"Writable": "real"},
+     "LocalCurveRefineSaturation": {"Writable": "real"},
+     "NAMESPACE": "crs",
+     "STRUCT_NAME": "DepthBasedCorr",
+     "What": {}
+    }
+   },
+   "DepthMapInfo": {
+    "Struct": {
+     "BaseHighlightGuideInputDigest": {},
+     "BaseHighlightGuideTable": {},
+     "BaseHighlightGuideVersion": {},
+     "BaseLayeredDepthInputDigest": {},
+     "BaseLayeredDepthTable": {},
+     "BaseLayeredDepthVersion": {},
+     "BaseRawDepthInputDigest": {},
+     "BaseRawDepthTable": {},
+     "BaseRawDepthVersion": {},
+     "DepthSource": {},
+     "NAMESPACE": "crs",
+     "STRUCT_NAME": "DepthMapInfo"
+    }
+   },
+   "Description": {"Avoid": 1, "Writable": "lang-alt"},
+   "Exposure": {"Writable": "real"},
+   "Exposure2012": {"Writable": "real"},
+   "FillLight": {"Writable": "integer"},
+   "GROUPS": {"1": "XMP-crs", "2": "Image"},
+   "GradientBasedCorrections": {
+    "FlatName": "GradientBasedCorr",
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}"}
+   },
+   "GradientBasedCorrectionsCorrectionMasks": {"Flat": 1, "FlatName": "GradientBasedCorrMask", "Name": "GradientBasedCorrMasks"},
+   "GradientBasedCorrectionsCorrectionMasksDabs": {"Flat": 1, "List": 0, "Name": "GradientBasedCorrMaskDabs"},
+   "GrainAmount": {"Writable": "integer"},
+   "GrainFrequency": {"Writable": "integer"},
+   "GrainSeed": {"Writable": "integer"},
+   "GrainSize": {"Writable": "integer"},
+   "GrayMixerAqua": {"Writable": "integer"},
+   "GrayMixerBlue": {"Writable": "integer"},
+   "GrayMixerGreen": {"Writable": "integer"},
+   "GrayMixerMagenta": {"Writable": "integer"},
+   "GrayMixerOrange": {"Writable": "integer"},
+   "GrayMixerPurple": {"Writable": "integer"},
+   "GrayMixerRed": {"Writable": "integer"},
+   "GrayMixerYellow": {"Writable": "integer"},
+   "GreenHue": {"Writable": "integer"},
+   "GreenSaturation": {"Writable": "integer"},
+   "Group": {"Avoid": 1, "Writable": "lang-alt"},
+   "HDREditMode": {"Writable": "integer"},
+   "HDRMaxValue": {"Writable": "real"},
+   "HasCrop": {"Writable": "boolean"},
+   "HasSettings": {"Writable": "boolean"},
+   "Highlight2012": {"Writable": "integer"},
+   "HighlightRecovery": {"Writable": "integer"},
+   "Highlights2012": {"Writable": "integer"},
+   "HueAdjustmentAqua": {"Writable": "integer"},
+   "HueAdjustmentBlue": {"Writable": "integer"},
+   "HueAdjustmentGreen": {"Writable": "integer"},
+   "HueAdjustmentMagenta": {"Writable": "integer"},
+   "HueAdjustmentOrange": {"Writable": "integer"},
+   "HueAdjustmentPurple": {"Writable": "integer"},
+   "HueAdjustmentRed": {"Writable": "integer"},
+   "HueAdjustmentYellow": {"Writable": "integer"},
+   "IncrementalTemperature": {"Writable": "integer"},
+   "IncrementalTint": {"Writable": "integer"},
+   "JPEGHandling": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LensBlur": {
+    "Struct": {
+     "Active": {"Writable": "boolean"},
+     "BlurAmount": {"FlatName": "Amount", "Writable": "real"},
+     "BokehAspect": {"Writable": "real"},
+     "BokehRotation": {"Writable": "real"},
+     "BokehShape": {"Writable": "real"},
+     "BokehShapeDetail": {"Writable": "real"},
+     "CatEyeAmount": {"Writable": "real"},
+     "CatEyeScale": {"Writable": "real"},
+     "FocalRange": {},
+     "FocalRangeSource": {"Writable": "real"},
+     "HighlightsBoost": {"Writable": "real"},
+     "HighlightsThreshold": {"Writable": "real"},
+     "NAMESPACE": "crs",
+     "STRUCT_NAME": "LensBlur",
+     "SampledArea": {},
+     "SampledRange": {},
+     "SphericalAberration": {"Writable": "real"},
+     "SubjectRange": {},
+     "Version": {}
+    }
+   },
+   "LensManualDistortionAmount": {"Writable": "integer"},
+   "LensProfileChromaticAberrationScale": {"Writable": "integer"},
+   "LensProfileDigest": {},
+   "LensProfileDistortionScale": {"Writable": "integer"},
+   "LensProfileEnable": {"Writable": "integer"},
+   "LensProfileFilename": {},
+   "LensProfileIsEmbedded": {"Writable": "boolean"},
+   "LensProfileMatchKeyCameraModelName": {},
+   "LensProfileMatchKeyExifMake": {},
+   "LensProfileMatchKeyExifModel": {},
+   "LensProfileMatchKeyIsRaw": {"Writable": "boolean"},
+   "LensProfileMatchKeyLensID": {},
+   "LensProfileMatchKeyLensInfo": {},
+   "LensProfileMatchKeyLensName": {},
+   "LensProfileMatchKeySensorFormatFactor": {"Writable": "real"},
+   "LensProfileName": {},
+   "LensProfileSetup": {},
+   "LensProfileVignettingScale": {"Writable": "integer"},
+   "Look": {
+    "Struct": {
+     "Amount": {},
+     "Cluster": {},
+     "Copyright": {},
+     "Group": {"Writable": "lang-alt"},
+     "NAMESPACE": "crs",
+     "Name": {},
+     "Parameters": {
+      "Struct": {
+       "CameraProfile": {},
+       "Clarity2012": {},
+       "ConvertToGrayscale": {},
+       "Highlights2012": {},
+       "LookTable": {},
+       "NAMESPACE": "crs",
+       "ProcessVersion": {},
+       "STRUCT_NAME": "LookParms",
+       "Shadows2012": {},
+       "ToneCurvePV2012": {"List": "Seq"},
+       "ToneCurvePV2012Blue": {"List": "Seq"},
+       "ToneCurvePV2012Green": {"List": "Seq"},
+       "ToneCurvePV2012Red": {"List": "Seq"},
+       "Version": {}
+      }
+     },
+     "STRUCT_NAME": "Look",
+     "SupportsAmount": {},
+     "SupportsMonochrome": {},
+     "SupportsOutputReferred": {},
+     "UUID": {}
+    }
+   },
+   "LookName": {"NotFlat": 1},
+   "LuminanceAdjustmentAqua": {"Writable": "integer"},
+   "LuminanceAdjustmentBlue": {"Writable": "integer"},
+   "LuminanceAdjustmentGreen": {"Writable": "integer"},
+   "LuminanceAdjustmentMagenta": {"Writable": "integer"},
+   "LuminanceAdjustmentOrange": {"Writable": "integer"},
+   "LuminanceAdjustmentPurple": {"Writable": "integer"},
+   "LuminanceAdjustmentRed": {"Writable": "integer"},
+   "LuminanceAdjustmentYellow": {"Writable": "integer"},
+   "LuminanceNoiseReductionContrast": {"Writable": "integer"},
+   "LuminanceNoiseReductionDetail": {"Writable": "integer"},
+   "LuminanceSmoothing": {"Writable": "integer"},
+   "MaskGroupBasedCorrections": {
+    "FlatName": "MaskGroupBasedCorr",
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}"}
+   },
+   "MoireFilter": {"PrintConv": {"Off": "Off", "On": "On"}},
+   "NAMESPACE": "crs",
+   "NOTES": "\n        Photoshop Camera Raw namespace tags.  It is a shame that Adobe pollutes the\n        metadata space with these incredibly bulky image editing parameters.\n    ",
+   "Name": {"Avoid": 1, "Writable": "lang-alt"},
+   "NegativeCacheLargePreviewSize": {"Writable": "integer"},
+   "NegativeCacheMaximumSize": {"Writable": "real"},
+   "NegativeCachePath": {},
+   "OverrideLookVignette": {"Writable": "boolean"},
+   "PaintBasedCorrections": {
+    "FlatName": "PaintCorrection",
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}"}
+   },
+   "PaintBasedCorrectionsCorrectionMasks": {"Flat": 1, "FlatName": "PaintCorrectionMask", "Name": "PaintBasedCorrectionMasks"},
+   "PaintBasedCorrectionsCorrectionMasksDabs": {"Flat": 1, "List": 0, "Name": "PaintCorrectionMaskDabs"},
+   "ParametricDarks": {"Writable": "integer"},
+   "ParametricHighlightSplit": {"Writable": "integer"},
+   "ParametricHighlights": {"Writable": "integer"},
+   "ParametricLights": {"Writable": "integer"},
+   "ParametricMidtoneSplit": {"Writable": "integer"},
+   "ParametricShadowSplit": {"Writable": "integer"},
+   "ParametricShadows": {"Writable": "integer"},
+   "PerspectiveAspect": {"Writable": "integer"},
+   "PerspectiveHorizontal": {"Writable": "integer"},
+   "PerspectiveRotate": {"Writable": "real"},
+   "PerspectiveScale": {"Writable": "integer"},
+   "PerspectiveUpright": {
+    "PrintConv": {"0": "Off", "1": "Auto", "2": "Full", "3": "Level", "4": "Vertical", "5": "Guided"},
+    "Writable": "integer"
+   },
+   "PerspectiveVertical": {"Writable": "integer"},
+   "PerspectiveX": {"Writable": "real"},
+   "PerspectiveY": {"Writable": "real"},
+   "PointColors": {"List": "Seq"},
+   "PostCropVignetteAmount": {"Writable": "integer"},
+   "PostCropVignetteFeather": {"Writable": "integer"},
+   "PostCropVignetteHighlightContrast": {"Writable": "integer"},
+   "PostCropVignetteMidpoint": {"Writable": "integer"},
+   "PostCropVignetteRoundness": {"Writable": "integer"},
+   "PostCropVignetteStyle": {
+    "PrintConv": {"1": "Highlight Priority", "2": "Color Priority", "3": "Paint Overlay"},
+    "Writable": "integer"
+   },
+   "PresetType": {},
+   "ProcessVersion": {},
+   "RangeMaskMapInfo": {
+    "FlatName": "RangeMask",
+    "Name": "RangeMask",
+    "Struct": {
+     "NAMESPACE": "crs",
+     "NOTES": "\n        This structure is actually called RangeMaskMapInfo, but it only contains one\n        element which is a RangeMaskMapInfo structure (Yes, really!).  So these are\n        renamed to RangeMask and MapInfo respectively to avoid confusion and\n        redundancy in the tag names.\n    ",
+     "RangeMaskMapInfo": {
+      "FlatName": "MapInfo",
+      "Struct": {
+       "LabMax": {},
+       "LabMin": {},
+       "LumEq": {"List": "Seq"},
+       "NAMESPACE": "crs",
+       "NOTES": "\n        Called RangeMaskMapInfo by the specification, the same as the containing\n        structure.\n    ",
+       "RGBMax": {},
+       "RGBMin": {},
+       "STRUCT_NAME": "MapInfo"
+      }
+     },
+     "STRUCT_NAME": "RangeMask"
+    }
+   },
+   "RawFileName": {},
+   "RedEyeInfo": {"List": "Seq"},
+   "RedHue": {"Writable": "integer"},
+   "RedSaturation": {"Writable": "integer"},
+   "RetouchAreas": {
+    "FlatName": "RetouchArea",
+    "List": "Seq",
+    "Struct": {
+     "Feather": {"List": 0, "Writable": "real"},
+     "Masks": {
+      "FlatName": "Mask",
+      "List": "Seq",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::crs{CircularGradientBasedCorrections}{Struct}{CorrectionMasks}{Struct}"}
+     },
+     "Method": {"List": 0},
+     "NAMESPACE": "crs",
+     "OffsetY": {"List": 0, "Writable": "real"},
+     "Opacity": {"List": 0, "Writable": "real"},
+     "STRUCT_NAME": "RetouchArea",
+     "Seed": {"List": 0, "Writable": "integer"},
+     "SourceState": {"List": 0},
+     "SourceX": {"List": 0, "Writable": "real"},
+     "SpotType": {"List": 0}
+    }
+   },
+   "RetouchAreasMasks": {"Flat": 1, "FlatName": "RetouchAreaMask", "Name": "RetouchAreaMasks"},
+   "RetouchAreasMasksDabs": {"Flat": 1, "List": 0, "Name": "RetouchAreaMaskDabs"},
+   "RetouchInfo": {"List": "Seq"},
+   "SDRBlend": {"Writable": "real"},
+   "SDRBrightness": {"Writable": "real"},
+   "SDRContrast": {"Writable": "real"},
+   "SDRHighlights": {"Writable": "real"},
+   "SDRShadows": {"Writable": "real"},
+   "SDRWhites": {"Writable": "real"},
+   "Saturation": {"Avoid": 1, "Writable": "integer"},
+   "SaturationAdjustmentAqua": {"Writable": "integer"},
+   "SaturationAdjustmentBlue": {"Writable": "integer"},
+   "SaturationAdjustmentGreen": {"Writable": "integer"},
+   "SaturationAdjustmentMagenta": {"Writable": "integer"},
+   "SaturationAdjustmentOrange": {"Writable": "integer"},
+   "SaturationAdjustmentPurple": {"Writable": "integer"},
+   "SaturationAdjustmentRed": {"Writable": "integer"},
+   "SaturationAdjustmentYellow": {"Writable": "integer"},
+   "ShadowTint": {"Writable": "integer"},
+   "Shadows": {"Writable": "integer"},
+   "Shadows2012": {"Writable": "integer"},
+   "SharpenDetail": {"Writable": "integer"},
+   "SharpenEdgeMasking": {"Writable": "integer"},
+   "SharpenRadius": {"Writable": "real"},
+   "Sharpness": {"Avoid": 1, "Writable": "integer"},
+   "ShortName": {"Writable": "lang-alt"},
+   "Smoothness": {"Writable": "integer"},
+   "SortName": {"Writable": "lang-alt"},
+   "SplitToningBalance": {"Notes": "also used for newer ColorGrade settings", "Writable": "integer"},
+   "SplitToningHighlightHue": {"Notes": "also used for newer ColorGrade settings", "Writable": "integer"},
+   "SplitToningHighlightSaturation": {"Notes": "also used for newer ColorGrade settings", "Writable": "integer"},
+   "SplitToningShadowHue": {"Notes": "also used for newer ColorGrade settings", "Writable": "integer"},
+   "SplitToningShadowSaturation": {"Notes": "also used for newer ColorGrade settings", "Writable": "integer"},
+   "SupportsAmount": {"Writable": "boolean"},
+   "SupportsColor": {"Writable": "boolean"},
+   "SupportsHighDynamicRange": {"Writable": "boolean"},
+   "SupportsMonochrome": {"Writable": "boolean"},
+   "SupportsNormalDynamicRange": {"Writable": "boolean"},
+   "SupportsOutputReferred": {"Writable": "boolean"},
+   "SupportsSceneReferred": {"Writable": "boolean"},
+   "TABLE_DESC": "Photoshop Camera Raw namespace",
+   "TIFFHandling": {},
+   "Temperature": {"Name": "ColorTemperature", "Writable": "integer"},
+   "Texture": {"Writable": "integer"},
+   "Tint": {"Writable": "integer"},
+   "ToggleStyleAmount": {"Writable": "integer"},
+   "ToggleStyleDigest": {},
+   "ToneCurve": {"List": "Seq"},
+   "ToneCurveBlue": {"List": "Seq"},
+   "ToneCurveGreen": {"List": "Seq"},
+   "ToneCurveName": {
+    "PrintConv": {
+     "Custom": "Custom",
+     "Linear": "Linear",
+     "Medium Contrast": "Medium Contrast",
+     "Strong Contrast": "Strong Contrast"
+    }
+   },
+   "ToneCurveName2012": {},
+   "ToneCurvePV2012": {"List": "Seq"},
+   "ToneCurvePV2012Blue": {"List": "Seq"},
+   "ToneCurvePV2012Green": {"List": "Seq"},
+   "ToneCurvePV2012Red": {"List": "Seq"},
+   "ToneCurveRed": {"List": "Seq"},
+   "ToneMapStrength": {"Writable": "real"},
+   "UUID": {"Avoid": 1},
+   "UprightCenterMode": {"Writable": "integer"},
+   "UprightCenterNormX": {"Writable": "real"},
+   "UprightCenterNormY": {"Writable": "real"},
+   "UprightDependentDigest": {},
+   "UprightFocalLength35mm": {"Writable": "real"},
+   "UprightFocalMode": {"Writable": "integer"},
+   "UprightFourSegmentsCount": {"Writable": "integer"},
+   "UprightFourSegments_0": {},
+   "UprightFourSegments_1": {},
+   "UprightFourSegments_2": {},
+   "UprightFourSegments_3": {},
+   "UprightGuidedDependentDigest": {},
+   "UprightPreview": {"Writable": "boolean"},
+   "UprightTransformCount": {"Writable": "integer"},
+   "UprightTransform_0": {},
+   "UprightTransform_1": {},
+   "UprightTransform_2": {},
+   "UprightTransform_3": {},
+   "UprightTransform_4": {},
+   "UprightTransform_5": {},
+   "UprightVersion": {"Writable": "integer"},
+   "Version": {},
+   "Vibrance": {"Writable": "integer"},
+   "VignetteAmount": {"Writable": "integer"},
+   "VignetteMidpoint": {"Writable": "integer"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "What": {},
+   "WhiteBalance": {
+    "Avoid": 1,
+    "PrintConv": {
+     "As Shot": "As Shot",
+     "Auto": "Auto",
+     "Cloudy": "Cloudy",
+     "Custom": "Custom",
+     "Daylight": "Daylight",
+     "Flash": "Flash",
+     "Fluorescent": "Fluorescent",
+     "Shade": "Shade",
+     "Tungsten": "Tungsten"
+    }
+   },
+   "Whites2012": {"Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::dateTimeInfo": {
+   "PrintConv": "$self->ConvertDateTime($val)",
+   "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+   "Shift": "Time",
+   "Validate": "ValidateXMPDate($val)",
+   "Writable": "date"
+  },
+  "%Image::ExifTool::XMP::dc": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-dc", "2": "Other"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "dc",
+   "NOTES": "Dublin Core namespace tags.",
+   "TABLE_DESC": "XMP Dublin Core",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "contributor": {"Groups": {"2": "Author"}, "List": "Bag"},
+   "coverage": {},
+   "creator": {"Groups": {"2": "Author"}, "List": "Seq"},
+   "date": {
+    "Groups": {"2": "Time"},
+    "List": "Seq",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "description": {"Groups": {"2": "Image"}, "Writable": "lang-alt"},
+   "format": {"Groups": {"2": "Image"}},
+   "identifier": {"Groups": {"2": "Image"}},
+   "language": {"List": "Bag"},
+   "publisher": {"Groups": {"2": "Author"}, "List": "Bag"},
+   "relation": {"List": "Bag"},
+   "rights": {"Groups": {"2": "Author"}, "Writable": "lang-alt"},
+   "source": {"Avoid": 1, "Groups": {"2": "Author"}},
+   "subject": {"Groups": {"2": "Image"}, "List": "Bag"},
+   "title": {"Groups": {"2": "Image"}, "Writable": "lang-alt"},
+   "type": {"Groups": {"2": "Image"}, "List": "Bag"}
+  },
+  "%Image::ExifTool::XMP::dex": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-dex", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "dex",
+   "NOTES": "\n        Description Explorer namespace tags.  These tags are not very common.  The\n        Source and Rating tags are avoided when writing due to name conflicts with\n        other XMP tags.  (see L<http://www.optimasc.com/products/fileid/>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "crc32": {"Name": "CRC32", "Writable": "integer"},
+   "ffid": {"Name": "FFID"},
+   "licensetype": {
+    "Name": "LicenseType",
+    "PrintConv": {
+     "adware": "Adware",
+     "commercial": "Commercial",
+     "demo": "Demo",
+     "freeware": "Freeware",
+     "open source": "Open Source",
+     "public domain": "Public Domain",
+     "shareware": "Shareware",
+     "unknown": "Unknown"
+    }
+   },
+   "os": {"Name": "OS", "Writable": "integer"},
+   "rating": {"Avoid": 1},
+   "revision": {},
+   "shortdescription": {"Name": "ShortDescription", "Writable": "lang-alt"},
+   "source": {"Avoid": 1}
+  },
+  "%Image::ExifTool::XMP::digiKam": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CaptionsAuthorNames": {"Writable": "lang-alt"},
+   "CaptionsDateTimeStamps": {"Groups": {"2": "Time"}, "Writable": "lang-alt"},
+   "ColorLabel": {},
+   "GROUPS": {"1": "XMP-digiKam", "2": "Image"},
+   "ImageHistory": {"Avoid": 1, "Notes": "different format from EXIF:ImageHistory"},
+   "ImageUniqueID": {"Avoid": 1},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LensCorrectionSettings": {},
+   "NAMESPACE": "digiKam",
+   "NOTES": "DigiKam namespace tags.",
+   "PickLabel": {},
+   "TagsList": {"List": "Seq"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "picasawebGPhotoId": {}
+  },
+  "%Image::ExifTool::XMP::exif": {
+   "ApertureValue": {
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "sqrt(2) ** $val",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0",
+    "Writable": "rational"
+   },
+   "BrightnessValue": {"Writable": "rational"},
+   "CFAPattern": {
+    "Struct": {
+     "Columns": {"Writable": "integer"},
+     "NAMESPACE": "exif",
+     "Rows": {"Writable": "integer"},
+     "STRUCT_NAME": "CFAPattern",
+     "Values": {"List": "Seq", "Writable": "integer"}
+    }
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "ColorSpace": {
+    "PrintConv": {"1": "sRGB", "2": "Adobe RGB", "65535": "Uncalibrated"},
+    "ValueConv": "$val == 0xffffffff ? 0xffff : $val",
+    "ValueConvInv": "$val",
+    "Writable": "integer"
+   },
+   "ComponentsConfiguration": {
+    "AutoSplit": 1,
+    "List": "Seq",
+    "PrintConv": {"0": "-", "1": "Y", "2": "Cb", "3": "Cr", "4": "R", "5": "G", "6": "B"},
+    "PrintConvColumns": 2,
+    "Writable": "integer"
+   },
+   "CompressedBitsPerPixel": {"Writable": "rational"},
+   "Contrast": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Normal", "1": "Low", "2": "High"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "integer"
+   },
+   "CustomRendered": {"PrintConv": {"0": "Normal", "1": "Custom"}, "Writable": "integer"},
+   "DateTimeDigitized": {
+    "Description": "Date/Time Digitized",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "DateTimeOriginal": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "DeviceSettingDescription": {
+    "Groups": {"2": "Camera"},
+    "Struct": {
+     "Columns": {"Writable": "integer"},
+     "NAMESPACE": "exif",
+     "Rows": {"Writable": "integer"},
+     "STRUCT_NAME": "DeviceSettings",
+     "Settings": {"List": "Seq"}
+    }
+   },
+   "DigitalZoomRatio": {"Writable": "rational"},
+   "ExifVersion": {},
+   "ExposureBiasValue": {
+    "Name": "ExposureCompensation",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational"
+   },
+   "ExposureIndex": {"Writable": "rational"},
+   "ExposureMode": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Auto", "1": "Manual", "2": "Auto bracket"},
+    "Writable": "integer"
+   },
+   "ExposureProgram": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {
+     "0": "Not Defined",
+     "1": "Manual",
+     "2": "Program AE",
+     "3": "Aperture-priority AE",
+     "4": "Shutter speed priority AE",
+     "5": "Creative (Slow speed)",
+     "6": "Action (High speed)",
+     "7": "Portrait",
+     "8": "Landscape"
+    },
+    "Writable": "integer"
+   },
+   "ExposureTime": {
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational"
+   },
+   "FNumber": {
+    "PrintConv": "Image::ExifTool::Exif::PrintFNumber($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational"
+   },
+   "FileSource": {
+    "PrintConv": {"1": "Film Scanner", "2": "Reflection Print Scanner", "3": "Digital Camera"},
+    "Writable": "integer"
+   },
+   "Flash": {
+    "Groups": {"2": "Camera"},
+    "Struct": {
+     "Fired": {
+      "PrintConv": {"@ref": "%Image::ExifTool::XMP::exif{Flash}{Struct}{Fired}{PrintConv}"},
+      "Writable": "boolean"
+     },
+     "Function": {
+      "PrintConv": {"@ref": "%Image::ExifTool::XMP::exif{Flash}{Struct}{Fired}{PrintConv}"},
+      "Writable": "boolean"
+     },
+     "Mode": {"PrintConv": {"0": "Unknown", "1": "On", "2": "Off", "3": "Auto"}, "Writable": "integer"},
+     "NAMESPACE": "exif",
+     "RedEyeMode": {
+      "PrintConv": {"@ref": "%Image::ExifTool::XMP::exif{Flash}{Struct}{Fired}{PrintConv}"},
+      "Writable": "boolean"
+     },
+     "Return": {
+      "PrintConv": {"0": "No return detection", "2": "Return not detected", "3": "Return detected"},
+      "Writable": "integer"
+     },
+     "STRUCT_NAME": "Flash"
+    }
+   },
+   "FlashEnergy": {"Groups": {"2": "Camera"}, "Writable": "rational"},
+   "FlashpixVersion": {},
+   "FocalLength": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": "sprintf(\"%.1f mm\",$val)",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Writable": "rational"
+   },
+   "FocalLengthIn35mmFilm": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalLengthIn35mmFormat",
+    "PrintConv": "\"$val mm\"",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Writable": "integer"
+   },
+   "FocalPlaneResolutionUnit": {
+    "Groups": {"2": "Camera"},
+    "Notes": "values 1, 4 and 5 are not standard EXIF",
+    "PrintConv": {"1": "None", "2": "inches", "3": "cm", "4": "mm", "5": "um"},
+    "Writable": "integer"
+   },
+   "FocalPlaneXResolution": {"Groups": {"2": "Camera"}, "Writable": "rational"},
+   "FocalPlaneYResolution": {"Groups": {"2": "Camera"}, "Writable": "rational"},
+   "GPSAltitude": {
+    "Groups": {"2": "Location"},
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//;$val",
+    "ValueConvInv": "$val=~/((?=\\d|\\.\\d)\\d*(?:\\.\\d*)?)/ ? $1 : undef",
+    "Writable": "rational"
+   },
+   "GPSAltitudeRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {
+     "0": "Above Sea Level",
+     "1": "Below Sea Level",
+     "OTHER": {"@anon_sub": "Image/ExifTool/XMP.pm:2334"}
+    },
+    "Writable": "integer"
+   },
+   "GPSAreaInformation": {"Groups": {"2": "Location"}},
+   "GPSDOP": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSDestBearing": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSDestBearingRef": {"Groups": {"2": "Location"}, "PrintConv": {"M": "Magnetic North", "T": "True North"}},
+   "GPSDestDistance": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSDestDistanceRef": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"K": "Kilometers", "M": "Miles", "N": "Nautical Miles"}
+   },
+   "GPSDestLatitude": {
+    "Groups": {"2": "Location"},
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"N\")"
+   },
+   "GPSDestLongitude": {
+    "Groups": {"2": "Location"},
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"E\")"
+   },
+   "GPSDifferential": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"0": "No Correction", "1": "Differential Corrected"},
+    "Writable": "integer"
+   },
+   "GPSHPositioningError": {
+    "Description": "GPS Horizontal Positioning Error",
+    "Groups": {"2": "Location"},
+    "PrintConv": "\"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//; $val",
+    "Writable": "rational"
+   },
+   "GPSImgDirection": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSImgDirectionRef": {"Groups": {"2": "Location"}, "PrintConv": {"M": "Magnetic North", "T": "True North"}},
+   "GPSLatitude": {
+    "Groups": {"2": "Location"},
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"N\")"
+   },
+   "GPSLongitude": {
+    "Groups": {"2": "Location"},
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"E\")"
+   },
+   "GPSMapDatum": {"Groups": {"2": "Location"}},
+   "GPSMeasureMode": {
+    "Groups": {"2": "Location"},
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"},
+    "Writable": "integer"
+   },
+   "GPSProcessingMethod": {"Groups": {"2": "Location"}},
+   "GPSSatellites": {"Groups": {"2": "Location"}},
+   "GPSSpeed": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSSpeedRef": {"Groups": {"2": "Location"}, "PrintConv": {"K": "km/h", "M": "mph", "N": "knots"}},
+   "GPSStatus": {"Groups": {"2": "Location"}, "PrintConv": {"A": "Measurement Active", "V": "Measurement Void"}},
+   "GPSTimeStamp": {
+    "Description": "GPS Date/Time",
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTime",
+    "Notes": "\n            a date/time tag called GPSTimeStamp by the XMP specification.  This tag is\n            renamed here to prevent direct copy from EXIF:GPSTimeStamp which is a\n            time-only tag.  Instead, the value of this tag should be taken from\n            Composite:GPSDateTime when copying from EXIF\n        ",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "GPSTrack": {"Groups": {"2": "Location"}, "Writable": "rational"},
+   "GPSTrackRef": {"Groups": {"2": "Location"}, "PrintConv": {"M": "Magnetic North", "T": "True North"}},
+   "GPSVersionID": {"Groups": {"2": "Location"}},
+   "GROUPS": {"1": "XMP-exif", "2": "Image"},
+   "GainControl": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {
+     "0": "None",
+     "1": "Low gain up",
+     "2": "High gain up",
+     "3": "Low gain down",
+     "4": "High gain down"
+    },
+    "Writable": "integer"
+   },
+   "ISOSpeedRatings": {"AutoSplit": 1, "List": "Seq", "Name": "ISO", "Notes": "deprecated", "Writable": "integer"},
+   "ImageUniqueID": {"Avoid": 1, "Notes": "moved to exifEX namespace in 2024 spec"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LightSource": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "MakerNote": {},
+   "MaxApertureValue": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "sqrt(2) ** $val",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0",
+    "Writable": "rational"
+   },
+   "MeteringMode": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {
+     "1": "Average",
+     "2": "Center-weighted average",
+     "255": "Other",
+     "3": "Spot",
+     "4": "Multi-spot",
+     "5": "Multi-segment",
+     "6": "Partial"
+    },
+    "Writable": "integer"
+   },
+   "NAMESPACE": "exif",
+   "NOTES": "\n        EXIF namespace for EXIF tags.  See\n        L<https://web.archive.org/web/20180921145139if_/http://www.cipa.jp:80/std/documents/e/DC-010-2017_E.pdf>\n        for the specification.\n    ",
+   "NativeDigest": {},
+   "OECF": {
+    "FlatName": "OECF",
+    "Groups": {"2": "Camera"},
+    "Name": "Opto-ElectricConvFactor",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::exif{OECF}{Struct}"}
+   },
+   "PRIORITY": 0,
+   "PixelXDimension": {"Name": "ExifImageWidth", "Writable": "integer"},
+   "PixelYDimension": {"Name": "ExifImageHeight", "Writable": "integer"},
+   "RelatedSoundFile": {},
+   "Saturation": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Normal", "1": "Low", "2": "High"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "integer"
+   },
+   "SceneCaptureType": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Standard", "1": "Landscape", "2": "Portrait", "3": "Night"},
+    "Writable": "integer"
+   },
+   "SceneType": {"PrintConv": {"1": "Directly photographed"}, "Writable": "integer"},
+   "SensingMethod": {
+    "Groups": {"2": "Camera"},
+    "Notes": "values 1 and 6 are not standard EXIF",
+    "PrintConv": {
+     "1": "Monochrome area",
+     "2": "One-chip color area",
+     "3": "Two-chip color area",
+     "4": "Three-chip color area",
+     "5": "Color sequential area",
+     "6": "Monochrome linear",
+     "7": "Trilinear",
+     "8": "Color sequential linear"
+    },
+    "Writable": "integer"
+   },
+   "Sharpness": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Normal", "1": "Soft", "2": "Hard"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "integer"
+   },
+   "ShutterSpeedValue": {
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "abs($val)<100 ? 1/(2**$val) : 0",
+    "ValueConvInv": "$val>0 ? -log($val)/log(2) : 0",
+    "Writable": "rational"
+   },
+   "SpatialFrequencyResponse": {"Groups": {"2": "Camera"}, "Struct": {"@ref": "%Image::ExifTool::XMP::exif{OECF}{Struct}"}},
+   "SpectralSensitivity": {"Groups": {"2": "Camera"}},
+   "SubjectArea": {"AutoSplit": 1, "List": "Seq", "Writable": "integer"},
+   "SubjectDistance": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//;$val",
+    "Writable": "rational"
+   },
+   "SubjectDistanceRange": {
+    "Groups": {"2": "Camera"},
+    "PrintConv": {"0": "Unknown", "1": "Macro", "2": "Close", "3": "Distant"},
+    "Writable": "integer"
+   },
+   "SubjectLocation": {"AutoSplit": 1, "List": "Seq", "Writable": "integer"},
+   "UserComment": {"Writable": "lang-alt"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WhiteBalance": {"Groups": {"2": "Camera"}, "PrintConv": {"0": "Auto", "1": "Manual"}, "Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::exifEX": {
+   "Acceleration": {"Writable": "rational"},
+   "BodySerialNumber": {"Groups": {"2": "Camera"}, "Name": "SerialNumber"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CameraElevationAngle": {"Writable": "rational"},
+   "CameraFirmware": {"Groups": {"2": "Camera"}},
+   "CameraOwnerName": {"Name": "OwnerName"},
+   "CompositeImage": {
+    "PrintConv": {
+     "0": "Unknown",
+     "1": "Not a Composite Image",
+     "2": "General Composite Image",
+     "3": "Composite Image Captured While Shooting"
+    },
+    "Writable": "integer"
+   },
+   "CompositeImageCount": {"List": "Seq", "Writable": "integer"},
+   "CompositeImageExposureTimes": {
+    "FlatName": "CompImage",
+    "Struct": {
+     "MaxExposureTimesOfAll": {"FlatName": "MaxExposureAll", "Writable": "rational"},
+     "MaxExposureTimesOfUsed": {"FlatName": "MaxExposureUsed", "Writable": "rational"},
+     "MinExposureTimesOfAll": {"FlatName": "MinExposureAll", "Writable": "rational"},
+     "MinExposureTimesOfUsed": {"FlatName": "MinExposureUsed", "Writable": "rational"},
+     "NAMESPACE": "exifEX",
+     "NumberOfImagesInSequences": {"FlatName": "ImagesPerSequence", "Writable": "integer"},
+     "NumberOfSequences": {"FlatName": "NumSequences", "Writable": "integer"},
+     "STRUCT_NAME": "CompImageExp",
+     "SumOfExposureTimesOfAll": {"FlatName": "SumExposureAll", "Writable": "rational"},
+     "SumOfExposureTimesOfUsed": {"FlatName": "SumExposureUsed", "Writable": "rational"},
+     "TotalExposurePeriod": {"Writable": "rational"},
+     "Values": {"List": "Seq", "Writable": "rational"}
+    }
+   },
+   "GROUPS": {"1": "XMP-exifEX", "2": "Image"},
+   "Gamma": {"Writable": "rational"},
+   "Humidity": {"Writable": "rational"},
+   "ISOSpeed": {"Writable": "integer"},
+   "ISOSpeedLatitudeyyy": {"Description": "ISO Speed Latitude yyy", "Writable": "integer"},
+   "ISOSpeedLatitudezzz": {"Description": "ISO Speed Latitude zzz", "Writable": "integer"},
+   "ImageEditingSoftware": {},
+   "ImageEditor": {},
+   "ImageTitle": {},
+   "ImageUniqueID": {},
+   "InteroperabilityIndex": {
+    "Description": "Interoperability Index",
+    "Name": "InteropIndex",
+    "PrintConv": {
+     "R03": "R03 - DCF option file (Adobe RGB)",
+     "R98": "R98 - DCF basic file (sRGB)",
+     "THM": "THM - DCF thumbnail file"
+    }
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LensMake": {"Groups": {"2": "Camera"}},
+   "LensModel": {"Groups": {"2": "Camera"}},
+   "LensSerialNumber": {"Groups": {"2": "Camera"}},
+   "LensSpecification": {
+    "Groups": {"2": "Camera"},
+    "List": "Seq",
+    "Name": "LensInfo",
+    "Notes": "\n            unfortunately the EXIF 2.3 for XMP specification defined this new tag\n            instead of using the existing XMP-aux:LensInfo\n        ",
+    "PrintConv": {"@sub": "Image::ExifTool::Exif::PrintLensInfo"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::ConvertLensInfo"},
+    "RawJoin": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::XMP::ConvertRationalList"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/XMP.pm:2503"},
+    "Writable": "rational"
+   },
+   "MetadataEditingSoftware": {},
+   "NAMESPACE": "exifEX",
+   "NOTES": "\n        EXIF tags added by the EXIF 2.32 for XMP specification (see\n        L<https://cipa.jp/std/documents/download_e.html?DC-010-2020_E>).\n    ",
+   "PRIORITY": 0,
+   "Photographer": {"Groups": {"2": "Author"}},
+   "PhotographicSensitivity": {"Writable": "integer"},
+   "Pressure": {"Writable": "rational"},
+   "RAWDevelopingSoftware": {},
+   "RecommendedExposureIndex": {"Writable": "integer"},
+   "SensitivityType": {
+    "PrintConv": {
+     "0": "Unknown",
+     "1": "Standard Output Sensitivity",
+     "2": "Recommended Exposure Index",
+     "3": "ISO Speed",
+     "4": "Standard Output Sensitivity and Recommended Exposure Index",
+     "5": "Standard Output Sensitivity and ISO Speed",
+     "6": "Recommended Exposure Index and ISO Speed",
+     "7": "Standard Output Sensitivity, Recommended Exposure Index and ISO Speed"
+    },
+    "Writable": "integer"
+   },
+   "StandardOutputSensitivity": {"Writable": "integer"},
+   "Temperature": {"Name": "AmbientTemperature", "Writable": "rational"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WaterDepth": {"Writable": "rational"}
+  },
+  "%Image::ExifTool::XMP::extensis": {
+   "Approved": {"Writable": "boolean"},
+   "ApprovedBy": {},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "ClientName": {},
+   "GROUPS": {"1": "XMP-extensis", "2": "Image"},
+   "JobName": {},
+   "JobStatus": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "extensis",
+   "NOTES": "Tags used by Extensis Portfolio.",
+   "RoutedTo": {},
+   "RoutingNotes": {},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WorkToDo": {}
+  },
+  "%Image::ExifTool::XMP::fpv": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-fpv", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "fpv",
+   "NOTES": "\n        Fast Picture Viewer tags (see\n        L<http://www.fastpictureviewer.com/help/#rtfcomments>).\n    ",
+   "RichTextComment": {},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::hdr": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-hdr", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "hdr_metadata",
+   "NOTES": "\n        HDR metadata namespace tags written by ACR 15.1.  The actual namespace\n        prefix is \"hdr_metadata\", which is the prefix recorded in the file, but\n        ExifTool shortens this for the family 1 group name.\n    ",
+   "TABLE_DESC": "XMP HDR Metadata",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "ccv_avg_luminance_nits": {"Name": "CCVAvgLuminanceNits", "Writable": "real"},
+   "ccv_max_luminance_nits": {"Name": "CCVMaxLuminanceNits", "Writable": "real"},
+   "ccv_min_luminance_nits": {"Name": "CCVMinLuminanceNits", "Writable": "real"},
+   "ccv_primaries_xy": {"Name": "CCVPrimariesXY"},
+   "ccv_white_xy": {"Name": "CCVWhiteXY"},
+   "scene_referred": {"Name": "SceneReferred", "Writable": "boolean"}
+  },
+  "%Image::ExifTool::XMP::hdrgm": {
+   "BaseRenditionIsHDR": {"Writable": "boolean"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-hdrgm", "2": "Image"},
+   "GainMapMax": {"List": "Seq", "Writable": "real"},
+   "GainMapMin": {"List": "Seq", "Writable": "real"},
+   "Gamma": {"Avoid": 1, "List": "Seq", "Writable": "real"},
+   "HDRCapacityMax": {"Writable": "real"},
+   "HDRCapacityMin": {"Writable": "real"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "hdrgm",
+   "NOTES": "Tags used in Adobe gain map images.",
+   "OffsetHDR": {"List": "Seq", "Writable": "real"},
+   "OffsetSDR": {"List": "Seq", "Writable": "real"},
+   "TABLE_DESC": "XMP HDR Gain Map Metadata",
+   "Version": {"Avoid": 1},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::ics": {
+   "AppVersion": {"Avoid": 1},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-ics", "2": "Image"},
+   "ImageRef": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "ics",
+   "NOTES": "\n        Tags used by IDimager.  Nested TagStructure structures are unrolled to an\n        arbitrary depth of 6 to avoid infinite recursion.\n    ",
+   "SubVersions": {
+    "List": "Bag",
+    "Struct": {"FileName": {}, "NAMESPACE": "ics", "STRUCT_NAME": "SubVersion", "VersRef": {}}
+   },
+   "SubVersionsFileName": {"Flat": 1, "Name": "SubVersionFileName"},
+   "SubVersionsVersRef": {"Flat": 1, "Name": "SubVersionReference"},
+   "TagStructure": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::ics{TagStructure}{Struct}"}},
+   "TagStructureLabelName": {"Flat": 1, "Name": "LabelName1"},
+   "TagStructureParentReference": {"Flat": 1, "Name": "ParentReference1"},
+   "TagStructureReference": {"Flat": 1, "Name": "Reference1"},
+   "TagStructureSubLabels": {"Flat": 1, "Name": "SubLabels1"},
+   "TagStructureSubLabelsLabelName": {"Flat": 1, "Name": "LabelName2"},
+   "TagStructureSubLabelsParentReference": {"Flat": 1, "Name": "ParentReference2"},
+   "TagStructureSubLabelsReference": {"Flat": 1, "Name": "Reference2"},
+   "TagStructureSubLabelsSubLabels": {"Flat": 1, "Name": "SubLabels2"},
+   "TagStructureSubLabelsSubLabelsLabelName": {"Flat": 1, "Name": "LabelName3"},
+   "TagStructureSubLabelsSubLabelsParentReference": {"Flat": 1, "Name": "ParentReference3"},
+   "TagStructureSubLabelsSubLabelsReference": {"Flat": 1, "Name": "Reference3"},
+   "TagStructureSubLabelsSubLabelsSubLabels": {"Flat": 1, "Name": "SubLabels3"},
+   "TagStructureSubLabelsSubLabelsSubLabelsLabelName": {"Flat": 1, "Name": "LabelName4"},
+   "TagStructureSubLabelsSubLabelsSubLabelsParentReference": {"Flat": 1, "Name": "ParentReference4"},
+   "TagStructureSubLabelsSubLabelsSubLabelsReference": {"Flat": 1, "Name": "Reference4"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabels": {"Flat": 1, "Name": "SubLabels4"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsLabelName": {"Flat": 1, "Name": "LabelName5"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsParentReference": {"Flat": 1, "Name": "ParentReference5"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsReference": {"Flat": 1, "Name": "Reference5"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsSubLabels": {"Flat": 1, "Name": "SubLabels5", "NoSubStruct": 1},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsSubLabelsLabelName": {"Flat": 1, "Name": "LabelName6"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsSubLabelsParentReference": {"Flat": 1, "Name": "ParentReference6"},
+   "TagStructureSubLabelsSubLabelsSubLabelsSubLabelsSubLabelsReference": {"Flat": 1, "Name": "Reference6"},
+   "TimeStamp": {
+    "Avoid": 1,
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::iptcCore": {
+   "AltTextAccessibility": {"Groups": {"2": "Other"}, "Writable": "lang-alt"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CountryCode": {"Groups": {"2": "Location"}},
+   "CreatorContactInfo": {
+    "Struct": {
+     "CiAdrCity": {},
+     "CiAdrCtry": {},
+     "CiAdrExtadr": {},
+     "CiAdrPcode": {},
+     "CiAdrRegion": {},
+     "CiEmailWork": {},
+     "CiTelWork": {},
+     "CiUrlWork": {},
+     "NAMESPACE": "Iptc4xmpCore",
+     "STRUCT_NAME": "ContactInfo"
+    }
+   },
+   "CreatorContactInfoCiAdrCity": {"Flat": 1, "Name": "CreatorCity"},
+   "CreatorContactInfoCiAdrCtry": {"Flat": 1, "Name": "CreatorCountry"},
+   "CreatorContactInfoCiAdrExtadr": {"Flat": 1, "Name": "CreatorAddress"},
+   "CreatorContactInfoCiAdrPcode": {"Flat": 1, "Name": "CreatorPostalCode"},
+   "CreatorContactInfoCiAdrRegion": {"Flat": 1, "Name": "CreatorRegion"},
+   "CreatorContactInfoCiEmailWork": {"Flat": 1, "Name": "CreatorWorkEmail"},
+   "CreatorContactInfoCiTelWork": {"Flat": 1, "Name": "CreatorWorkTelephone"},
+   "CreatorContactInfoCiUrlWork": {"Flat": 1, "Name": "CreatorWorkURL"},
+   "ExtDescrAccessibility": {"Groups": {"2": "Other"}, "Writable": "lang-alt"},
+   "GROUPS": {"1": "XMP-iptcCore", "2": "Author"},
+   "IntellectualGenre": {"Groups": {"2": "Other"}},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Location": {"Groups": {"2": "Location"}},
+   "NAMESPACE": "Iptc4xmpCore",
+   "NOTES": "\n        IPTC Core namespace tags.  The actual IPTC Core namespace prefix is\n        \"Iptc4xmpCore\", which is the prefix recorded in the file, but ExifTool\n        shortens this for the family 1 group name. (see\n        L<http://www.iptc.org/IPTC4XMP/>)\n    ",
+   "Scene": {"Groups": {"2": "Other"}, "List": "Bag"},
+   "SubjectCode": {"Groups": {"2": "Other"}, "List": "Bag"},
+   "TABLE_DESC": "XMP IPTC Core",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::iptcExt": {
+   "AIPromptInformation": {},
+   "AIPromptWriterName": {},
+   "AISystemUsed": {},
+   "AISystemVersionUsed": {},
+   "AboutCvTerm": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{AboutCvTerm}{Struct}"}},
+   "AboutCvTermCvId": {"Flat": 1, "Name": "AboutCvTermCvId"},
+   "AboutCvTermCvTermId": {"Flat": 1, "Name": "AboutCvTermId"},
+   "AboutCvTermCvTermName": {"Flat": 1, "Name": "AboutCvTermName"},
+   "AboutCvTermCvTermRefinedAbout": {"Flat": 1, "Name": "AboutCvTermRefinedAbout"},
+   "AddlModelInfo": {"Name": "AdditionalModelInformation"},
+   "ArtworkOrObject": {
+    "List": "Bag",
+    "Struct": {
+     "AOCircaDateCreated": {"Groups": {"2": "Time"}, "Protected": 1},
+     "AOContentDescription": {"Writable": "lang-alt"},
+     "AOContributionDescription": {"Writable": "lang-alt"},
+     "AOCopyrightNotice": {},
+     "AOCreator": {"List": "Seq"},
+     "AOCreatorId": {"List": "Seq"},
+     "AOCurrentCopyrightOwnerId": {},
+     "AOCurrentCopyrightOwnerName": {},
+     "AOCurrentLicensorId": {},
+     "AOCurrentLicensorName": {},
+     "AODateCreated": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     },
+     "AOPhysicalDescription": {"Writable": "lang-alt"},
+     "AOSource": {},
+     "AOSourceInvNo": {},
+     "AOSourceInvURL": {},
+     "AOStylePeriod": {"List": "Bag"},
+     "AOTitle": {"Writable": "lang-alt"},
+     "NAMESPACE": "Iptc4xmpExt",
+     "STRUCT_NAME": "ArtworkOrObjectDetails"
+    }
+   },
+   "ArtworkOrObjectAOCircaDateCreated": {"Flat": 1, "Name": "ArtworkCircaDateCreated"},
+   "ArtworkOrObjectAOContentDescription": {"Flat": 1, "Name": "ArtworkContentDescription"},
+   "ArtworkOrObjectAOContributionDescription": {"Flat": 1, "Name": "ArtworkContributionDescription"},
+   "ArtworkOrObjectAOCopyrightNotice": {"Flat": 1, "Name": "ArtworkCopyrightNotice"},
+   "ArtworkOrObjectAOCreator": {"Flat": 1, "Name": "ArtworkCreator"},
+   "ArtworkOrObjectAOCreatorId": {"Flat": 1, "Name": "ArtworkCreatorID"},
+   "ArtworkOrObjectAOCurrentCopyrightOwnerId": {"Flat": 1, "Name": "ArtworkCopyrightOwnerID"},
+   "ArtworkOrObjectAOCurrentCopyrightOwnerName": {"Flat": 1, "Name": "ArtworkCopyrightOwnerName"},
+   "ArtworkOrObjectAOCurrentLicensorId": {"Flat": 1, "Name": "ArtworkLicensorID"},
+   "ArtworkOrObjectAOCurrentLicensorName": {"Flat": 1, "Name": "ArtworkLicensorName"},
+   "ArtworkOrObjectAODateCreated": {"Flat": 1, "Name": "ArtworkDateCreated"},
+   "ArtworkOrObjectAOPhysicalDescription": {"Flat": 1, "Name": "ArtworkPhysicalDescription"},
+   "ArtworkOrObjectAOSource": {"Flat": 1, "Name": "ArtworkSource"},
+   "ArtworkOrObjectAOSourceInvNo": {"Flat": 1, "Name": "ArtworkSourceInventoryNo"},
+   "ArtworkOrObjectAOSourceInvURL": {"Flat": 1, "Name": "ArtworkSourceInvURL"},
+   "ArtworkOrObjectAOStylePeriod": {"Flat": 1, "Name": "ArtworkStylePeriod"},
+   "ArtworkOrObjectAOTitle": {"Flat": 1, "Name": "ArtworkTitle"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CVterm": {"List": "Bag", "Name": "ControlledVocabularyTerm", "Notes": "deprecated by version 1.2"},
+   "CircaDateCreated": {"Groups": {"2": "Time"}},
+   "ContainerFormat": {
+    "Groups": {"2": "Video"},
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+   },
+   "Contributor": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{Contributor}{Struct}"}},
+   "CopyrightYear": {"Groups": {"2": "Time"}, "Writable": "integer"},
+   "Creator": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{Contributor}{Struct}"}},
+   "DataOnScreen": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "Region": {"Struct": {"@ref": "%Image::ExifTool::XMP::sArea"}},
+     "RegionText": {},
+     "STRUCT_NAME": "TextRegion"
+    }
+   },
+   "DigImageGUID": {"Groups": {"2": "Image"}, "Name": "DigitalImageGUID"},
+   "DigitalSourceType": {"Groups": {"2": "Image"}, "Name": "DigitalSourceType"},
+   "DigitalSourcefileType": {
+    "Groups": {"2": "Image"},
+    "Name": "DigitalSourceFileType",
+    "Notes": "now deprecated -- replaced by DigitalSourceType"
+   },
+   "Dopesheet": {"Groups": {"2": "Video"}, "Writable": "lang-alt"},
+   "DopesheetLink": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{DopesheetLink}{Struct}"}
+   },
+   "EmbdEncRightsExpr": {
+    "List": "Bag",
+    "Struct": {
+     "EncRightsExpr": {},
+     "NAMESPACE": "Iptc4xmpExt",
+     "RightsExprEncType": {},
+     "RightsExprLangId": {},
+     "STRUCT_NAME": "EEREDetails"
+    }
+   },
+   "EmbdEncRightsExprEncRightsExpr": {"Flat": 1, "Name": "EmbeddedEncodedRightsExpr"},
+   "EmbdEncRightsExprRightsExprEncType": {"Flat": 1, "Name": "EmbeddedEncodedRightsExprType"},
+   "EmbdEncRightsExprRightsExprLangId": {"Flat": 1, "Name": "EmbeddedEncodedRightsExprLangID"},
+   "Episode": {"Groups": {"2": "Video"}, "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{Episode}{Struct}"}},
+   "Event": {"Writable": "lang-alt"},
+   "EventExt": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Name": "ShownEvent",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+   },
+   "EventId": {"List": "Bag", "Name": "EventID"},
+   "ExternalMetadataLink": {"Groups": {"2": "Other"}, "List": "Bag"},
+   "FeedIdentifier": {"Groups": {"2": "Video"}},
+   "GROUPS": {"1": "XMP-iptcExt", "2": "Author"},
+   "Genre": {
+    "Groups": {"2": "Image"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{AboutCvTerm}{Struct}"}
+   },
+   "Headline": {"Avoid": 1, "Groups": {"2": "Video"}, "Writable": "lang-alt"},
+   "ImageRegion": {
+    "Groups": {"2": "Image"},
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": null,
+     "NOTES": "\n        This structure is new in the IPTC Extension version 1.5 specification.  As\n        well as the fields defined below, this structure may contain any top-level\n        XMP tags, but since they aren't pre-defined the only way to add these tags\n        is to write ImageRegion as a structure with these tags as new fields.\n    ",
+     "Name": {"Namespace": "Iptc4xmpExt", "Writable": "lang-alt"},
+     "RegionBoundary": {
+      "FlatName": "Boundary",
+      "Namespace": "Iptc4xmpExt",
+      "Struct": {
+       "NAMESPACE": "Iptc4xmpExt",
+       "STRUCT_NAME": "RegionBoundary",
+       "rbH": {"FlatName": "H", "Writable": "real"},
+       "rbRx": {"FlatName": "Rx", "Writable": "real"},
+       "rbShape": {
+        "FlatName": "Shape",
+        "PrintConv": {"circle": "Circle", "polygon": "Polygon", "rectangle": "Rectangle"}
+       },
+       "rbUnit": {"FlatName": "Unit", "PrintConv": {"pixel": "Pixel", "relative": "Relative"}},
+       "rbVertices": {
+        "FlatName": "Vertices",
+        "List": "Seq",
+        "Struct": {
+         "NAMESPACE": "Iptc4xmpExt",
+         "STRUCT_NAME": "BoundaryPoint",
+         "rbX": {"FlatName": "X", "Writable": "real"},
+         "rbY": {"FlatName": "Y", "Writable": "real"}
+        }
+       },
+       "rbW": {"FlatName": "W", "Writable": "real"},
+       "rbX": {"FlatName": "X", "Writable": "real"},
+       "rbY": {"FlatName": "Y", "Writable": "real"}
+      }
+     },
+     "STRUCT_NAME": "ImageRegion",
+     "rCtype": {
+      "FlatName": "Ctype",
+      "List": "Bag",
+      "Namespace": "Iptc4xmpExt",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+     },
+     "rId": {"FlatName": "ID", "Namespace": "Iptc4xmpExt"},
+     "rRole": {
+      "FlatName": "Role",
+      "List": "Bag",
+      "Namespace": "Iptc4xmpExt",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+     }
+    }
+   },
+   "IptcLastEdited": {
+    "Groups": {"2": "Time"},
+    "Name": "IPTCLastEdited",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LinkedEncRightsExpr": {
+    "List": "Bag",
+    "Struct": {
+     "LinkedRightsExpr": {},
+     "NAMESPACE": "Iptc4xmpExt",
+     "RightsExprEncType": {},
+     "RightsExprLangId": {},
+     "STRUCT_NAME": "LEREDetails"
+    }
+   },
+   "LinkedEncRightsExprLinkedRightsExpr": {"Flat": 1, "Name": "LinkedEncodedRightsExpr"},
+   "LinkedEncRightsExprRightsExprEncType": {"Flat": 1, "Name": "LinkedEncodedRightsExprType"},
+   "LinkedEncRightsExprRightsExprLangId": {"Flat": 1, "Name": "LinkedEncodedRightsExprLangID"},
+   "LocationCreated": {
+    "Groups": {"2": "Location"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{LocationCreated}{Struct}"}
+   },
+   "LocationShown": {
+    "Groups": {"2": "Location"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{LocationCreated}{Struct}"}
+   },
+   "MaxAvailHeight": {"Groups": {"2": "Image"}, "Writable": "integer"},
+   "MaxAvailWidth": {"Groups": {"2": "Image"}, "Writable": "integer"},
+   "ModelAge": {"List": "Bag", "Writable": "integer"},
+   "NAMESPACE": "Iptc4xmpExt",
+   "NOTES": "\nThis table contains tags defined by the IPTC Extension schema version 1.7\nand IPTC Video Metadata version 1.3, plus the AI additions.  The actual\nnamespace prefix is \"Iptc4xmpExt\", but ExifTool shortens this for the family\n1 group name. (See\nL<http://www.iptc.org/standards/photo-metadata/iptc-standard/> and\nL<https://iptc.org/standards/video-metadata-hub/>.)\n    ",
+   "OrganisationInImageCode": {"List": "Bag"},
+   "OrganisationInImageName": {"List": "Bag"},
+   "PersonHeard": {
+    "Groups": {"2": "Audio"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+   },
+   "PersonInImage": {"List": "Bag"},
+   "PersonInImageWDetails": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "PersonCharacteristic": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{AboutCvTerm}{Struct}"}},
+     "PersonDescription": {"Writable": "lang-alt"},
+     "PersonId": {"List": "Bag"},
+     "PersonName": {"Writable": "lang-alt"},
+     "STRUCT_NAME": "PersonDetails"
+    }
+   },
+   "PersonInImageWDetailsPersonCharacteristic": {"Flat": 1, "Name": "PersonInImageCharacteristic"},
+   "PersonInImageWDetailsPersonCharacteristicCvId": {"Flat": 1, "Name": "PersonInImageCvTermCvId"},
+   "PersonInImageWDetailsPersonCharacteristicCvTermId": {"Flat": 1, "Name": "PersonInImageCvTermId"},
+   "PersonInImageWDetailsPersonCharacteristicCvTermName": {"Flat": 1, "Name": "PersonInImageCvTermName"},
+   "PersonInImageWDetailsPersonCharacteristicCvTermRefinedAbout": {"Flat": 1, "Name": "PersonInImageCvTermRefinedAbout"},
+   "PersonInImageWDetailsPersonDescription": {"Flat": 1, "Name": "PersonInImageDescription"},
+   "PersonInImageWDetailsPersonId": {"Flat": 1, "Name": "PersonInImageId"},
+   "PersonInImageWDetailsPersonName": {"Flat": 1, "Name": "PersonInImageName"},
+   "PlanningRef": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{Contributor}{Struct}"}},
+   "ProductInImage": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "ProductDescription": {"Writable": "lang-alt"},
+     "ProductGTIN": {},
+     "ProductId": {},
+     "ProductName": {"Writable": "lang-alt"},
+     "STRUCT_NAME": "ProductDetails"
+    }
+   },
+   "ProductInImageProductDescription": {"Flat": 1, "Name": "ProductInImageDescription"},
+   "ProductInImageProductGTIN": {"Flat": 1, "Name": "ProductInImageGTIN"},
+   "ProductInImageProductName": {"Flat": 1, "Name": "ProductInImageName"},
+   "PublicationEvent": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Struct": {
+     "Date": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     },
+     "Identifier": {},
+     "NAMESPACE": "Iptc4xmpExt",
+     "Name": {},
+     "STRUCT_NAME": "PublicationEvent"
+    }
+   },
+   "Rating": {
+    "Groups": {"2": "Other"},
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "RatingRegion": {
+      "FlatName": "Region",
+      "List": "Bag",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{LocationCreated}{Struct}"}
+     },
+     "RatingScaleMaxValue": {"FlatName": "ScaleMaxValue"},
+     "RatingScaleMinValue": {"FlatName": "ScaleMinValue"},
+     "RatingSourceLink": {"FlatName": "SourceLink"},
+     "RatingValue": {"FlatName": "Value"},
+     "RatingValueLogoLink": {"FlatName": "ValueLogoLink"},
+     "STRUCT_NAME": "Rating"
+    }
+   },
+   "RecDevice": {
+    "Groups": {"2": "Device"},
+    "Struct": {
+     "AttLensDescription": {},
+     "Manufacturer": {},
+     "ModelName": {},
+     "NAMESPACE": "Iptc4xmpExt",
+     "OwnersDeviceId": {},
+     "STRUCT_NAME": "Device",
+     "SerialNumber": {}
+    }
+   },
+   "RegistryId": {
+    "List": "Bag",
+    "Name": "RegistryID",
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "RegEntryRole": {},
+     "RegItemId": {},
+     "RegOrgId": {},
+     "STRUCT_NAME": "RegistryEntryDetails"
+    }
+   },
+   "RegistryIdRegEntryRole": {"Flat": 1, "Name": "RegistryEntryRole"},
+   "RegistryIdRegItemId": {"Flat": 1, "Name": "RegistryItemID"},
+   "RegistryIdRegOrgId": {"Flat": 1, "Name": "RegistryOrganisationID"},
+   "ReleaseReady": {"Groups": {"2": "Other"}, "Writable": "boolean"},
+   "Season": {"Groups": {"2": "Video"}, "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{Episode}{Struct}"}},
+   "Series": {
+    "Groups": {"2": "Video"},
+    "Struct": {"Identifier": {}, "NAMESPACE": "Iptc4xmpExt", "Name": {}, "STRUCT_NAME": "Series"}
+   },
+   "SnapshotLink": {
+    "Groups": {"2": "Image"},
+    "List": "Bag",
+    "Name": "Snapshot",
+    "Struct": {
+     "HeightPixels": {"Writable": "integer"},
+     "ImageRole": {},
+     "Link": {},
+     "LinkQualifier": {"List": "Bag"},
+     "NAMESPACE": "Iptc4xmpExt",
+     "STRUCT_NAME": "LinkedImage",
+     "UsedVideoFrame": {
+      "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{SnapshotLink}{Struct}{UsedVideoFrame}{Struct}"}
+     },
+     "WidthPixels": {"Writable": "integer"},
+     "format": {"Namespace": "dc"}
+    }
+   },
+   "StorylineIdentifier": {"Groups": {"2": "Video"}, "List": "Bag"},
+   "StreamReady": {"Groups": {"2": "Video"}, "PrintConv": {"false": "False", "true": "True", "unknown": "Unknown"}},
+   "StylePeriod": {"Groups": {"2": "Video"}},
+   "SupplyChainSource": {
+    "Groups": {"2": "Other"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+   },
+   "TABLE_DESC": "XMP IPTC Extension",
+   "TemporalCoverage": {
+    "Groups": {"2": "Video"},
+    "Struct": {
+     "NAMESPACE": "Iptc4xmpExt",
+     "STRUCT_NAME": "TemporalCoverage",
+     "tempCoverageFrom": {
+      "FlatName": "From",
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     },
+     "tempCoverageTo": {
+      "FlatName": "To",
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     }
+    }
+   },
+   "Transcript": {"Groups": {"2": "Video"}, "Writable": "lang-alt"},
+   "TranscriptLink": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{DopesheetLink}{Struct}"}
+   },
+   "VideoShotType": {
+    "Groups": {"2": "Video"},
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}
+   },
+   "VisualColour": {
+    "Groups": {"2": "Video"},
+    "Name": "VisualColor",
+    "PrintConv": {"bw-monochrome": "Monochrome", "colour": "Color"}
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WorkflowTag": {
+    "Groups": {"2": "Video"},
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{AboutCvTerm}{Struct}"}
+   },
+   "audioBitRate": {"Groups": {"2": "Audio"}, "Name": "AudioBitrate", "Writable": "integer"},
+   "audioBitRateMode": {
+    "Groups": {"2": "Audio"},
+    "Name": "AudioBitrateMode",
+    "PrintConv": {"fixed": "Fixed", "variable": "Variable"}
+   },
+   "audioBitsPerSample": {"Groups": {"2": "Audio"}, "Writable": "integer"},
+   "audioChannelCount": {"Groups": {"2": "Audio"}, "Writable": "integer"},
+   "metadataAuthority": {"Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}},
+   "metadataLastEdited": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "metadataLastEditor": {"Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{ContainerFormat}{Struct}"}},
+   "parentId": {"Name": "ParentID"},
+   "videoBitRate": {"Groups": {"2": "Video"}, "Name": "VideoBitrate", "Writable": "integer"},
+   "videoBitRateMode": {
+    "Groups": {"2": "Video"},
+    "Name": "VideoBitrateMode",
+    "PrintConv": {"fixed": "Fixed", "variable": "Variable"}
+   },
+   "videoDisplayAspectRatio": {"Groups": {"2": "Audio"}, "Writable": "rational"},
+   "videoEncodingProfile": {"Groups": {"2": "Video"}},
+   "videoStreamsCount": {"Groups": {"2": "Video"}, "Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::latConv": {
+   "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+   "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+   "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+   "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"N\")"
+  },
+  "%Image::ExifTool::XMP::longConv": {
+   "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+   "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+   "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+   "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val, 2, \"E\")"
+  },
+  "%Image::ExifTool::XMP::nsURI": {
+   "DICOM": "http://ns.adobe.com/DICOM/",
+   "GAudio": "http://ns.google.com/photos/1.0/audio/",
+   "GCamera": "http://ns.google.com/photos/1.0/camera/",
+   "GContainer": "http://ns.google.com/photos/1.0/container/",
+   "GCreations": "http://ns.google.com/photos/1.0/creations/",
+   "GDepth": "http://ns.google.com/photos/1.0/depthmap/",
+   "GFocus": "http://ns.google.com/photos/1.0/focus/",
+   "GImage": "http://ns.google.com/photos/1.0/image/",
+   "GPano": "http://ns.google.com/photos/1.0/panorama/",
+   "GSpherical": "http://ns.google.com/videos/1.0/spherical/",
+   "GettyImagesGIFT": "http://xmp.gettyimages.com/gift/1.0/",
+   "HDRGainMap": "http://ns.apple.com/HDRGainMap/1.0/",
+   "Iptc4xmpCore": "http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/",
+   "Iptc4xmpExt": "http://iptc.org/std/Iptc4xmpExt/2008-02-29/",
+   "LImage": "http://ns.leiainc.com/photos/1.0/image/",
+   "MP": "http://ns.microsoft.com/photo/1.2/",
+   "MP1": "http://ns.microsoft.com/photo/1.1",
+   "MPRI": "http://ns.microsoft.com/photo/1.2/t/RegionInfo#",
+   "MPReg": "http://ns.microsoft.com/photo/1.2/t/Region#",
+   "MicrosoftPhoto": "http://ns.microsoft.com/photo/1.0",
+   "Profile": "http://ns.google.com/photos/dd/1.0/profile/",
+   "aas": "http://ns.apple.com/adjustment-settings/1.0/",
+   "acdsee": "http://ns.acdsee.com/iptc/1.0/",
+   "acdsee-rs": "http://ns.acdsee.com/regions/",
+   "album": "http://ns.adobe.com/album/1.0/",
+   "apdi": "http://ns.apple.com/pixeldatainfo/1.0/",
+   "apple-fi": "http://ns.apple.com/faceinfo/1.0/",
+   "ast": "http://ns.nikon.com/asteroid/1.0/",
+   "aux": "http://ns.adobe.com/exif/1.0/aux/",
+   "cc": "http://creativecommons.org/ns#",
+   "cell": "http://developer.sonyericsson.com/cell/1.0/",
+   "crd": "http://ns.adobe.com/camera-raw-defaults/1.0/",
+   "creatorAtom": "http://ns.adobe.com/creatorAtom/1.0/",
+   "crlcp": "http://ns.adobe.com/camera-raw-embedded-lens-profile/1.0/",
+   "crs": "http://ns.adobe.com/camera-raw-settings/1.0/",
+   "crss": "http://ns.adobe.com/camera-raw-saved-settings/1.0/",
+   "dc": "http://purl.org/dc/elements/1.1/",
+   "dex": "http://ns.optimasc.com/dex/1.0/",
+   "digiKam": "http://www.digikam.org/ns/1.0/",
+   "drone-dji": "http://www.dji.com/drone-dji/1.0/",
+   "dwc": "http://rs.tdwg.org/dwc/index.htm",
+   "et": "http://ns.exiftool.org/1.0/",
+   "exif": "http://ns.adobe.com/exif/1.0/",
+   "exifEX": "http://cipa.jp/exif/1.0/",
+   "expressionmedia": "http://ns.microsoft.com/expressionmedia/1.0/",
+   "extensis": "http://ns.extensis.com/extensis/1.0/",
+   "fpv": "http://ns.fastpictureviewer.com/fpv/1.0/",
+   "hdr_metadata": "http://ns.adobe.com/hdr-metadata/1.0/",
+   "hdrgm": "http://ns.adobe.com/hdr-gain-map/1.0/",
+   "iX": "http://ns.adobe.com/iX/1.0/",
+   "ics": "http://ns.idimager.com/ics/1.0/",
+   "lr": "http://ns.adobe.com/lightroom/1.0/",
+   "mediapro": "http://ns.iview-multimedia.com/mediapro/1.0/",
+   "mwg-coll": "http://www.metadataworkinggroup.com/schemas/collections/",
+   "mwg-kw": "http://www.metadataworkinggroup.com/schemas/keywords/",
+   "mwg-rs": "http://www.metadataworkinggroup.com/schemas/regions/",
+   "nine": "http://ns.nikon.com/nine/1.0/",
+   "panorama": "http://ns.adobe.com/photoshop/1.0/panorama-profile",
+   "pdf": "http://ns.adobe.com/pdf/1.3/",
+   "pdfx": "http://ns.adobe.com/pdfx/1.3/",
+   "photoshop": "http://ns.adobe.com/photoshop/1.0/",
+   "plus": "http://ns.useplus.org/ldf/xmp/1.0/",
+   "pmi": "http://prismstandard.org/namespaces/pmi/2.2/",
+   "prism": "http://prismstandard.org/namespaces/basic/2.0/",
+   "prl": "http://prismstandard.org/namespaces/prl/2.1/",
+   "prm": "http://prismstandard.org/namespaces/prm/3.0/",
+   "pur": "http://prismstandard.org/namespaces/prismusagerights/2.1/",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+   "sdc": "http://ns.nikon.com/sdc/1.0/",
+   "seal": "http://ns.seal/2024/1.0/",
+   "stArea": "http://ns.adobe.com/xmp/sType/Area#",
+   "stCamera": "http://ns.adobe.com/photoshop/1.0/camera-profile",
+   "stDim": "http://ns.adobe.com/xap/1.0/sType/Dimensions#",
+   "stEvt": "http://ns.adobe.com/xap/1.0/sType/ResourceEvent#",
+   "stFnt": "http://ns.adobe.com/xap/1.0/sType/Font#",
+   "stJob": "http://ns.adobe.com/xap/1.0/sType/Job#",
+   "stMfs": "http://ns.adobe.com/xap/1.0/sType/ManifestItem#",
+   "stRef": "http://ns.adobe.com/xap/1.0/sType/ResourceRef#",
+   "stVer": "http://ns.adobe.com/xap/1.0/sType/Version#",
+   "svg": "http://www.w3.org/2000/svg",
+   "swf": "http://ns.adobe.com/swf/1.0/",
+   "tiff": "http://ns.adobe.com/tiff/1.0/",
+   "x": "adobe:ns:meta/",
+   "xmp": "http://ns.adobe.com/xap/1.0/",
+   "xmpBJ": "http://ns.adobe.com/xap/1.0/bj/",
+   "xmpDM": "http://ns.adobe.com/xmp/1.0/DynamicMedia/",
+   "xmpDSA": "http://leica-camera.com/digital-shift-assistant/1.0/",
+   "xmpG": "http://ns.adobe.com/xap/1.0/g/",
+   "xmpGImg": "http://ns.adobe.com/xap/1.0/g/img/",
+   "xmpMM": "http://ns.adobe.com/xap/1.0/mm/",
+   "xmpNote": "http://ns.adobe.com/xmp/note/",
+   "xmpPLUS": "http://ns.adobe.com/xap/1.0/PLUS/",
+   "xmpRights": "http://ns.adobe.com/xap/1.0/rights/",
+   "xmpTPg": "http://ns.adobe.com/xap/1.0/t/pg/",
+   "xmpidq": "http://ns.adobe.com/xmp/Identifier/qual/1.0/"
+  },
+  "%Image::ExifTool::XMP::other": {"GROUPS": {"2": "Unknown"}, "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"}},
+  "%Image::ExifTool::XMP::otherSVG": {
+   "GROUPS": {"0": "SVG", "2": "Unknown"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": null,
+   "c2pa:manifest": {
+    "Groups": {"0": "JUMBF"},
+    "Name": "JUMBF",
+    "RawConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Jpeg2000::Main"}
+   }
+  },
+  "%Image::ExifTool::XMP::panorama": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-panorama", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "panorama",
+   "NOTES": "Adobe Photoshop Panorama-profile tags.",
+   "Transformation": {},
+   "VirtualFocalLength": {"Writable": "real"},
+   "VirtualImageXCenter": {"Writable": "real"},
+   "VirtualImageYCenter": {"Writable": "real"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::pdf": {
+   "Author": {"Groups": {"2": "Author"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Copyright": {"Avoid": 1, "Groups": {"2": "Author"}},
+   "CreationDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "Creator": {"Avoid": 1, "Groups": {"2": "Author"}},
+   "GROUPS": {"1": "XMP-pdf", "2": "Image"},
+   "Keywords": {"Priority": -1},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Marked": {"Avoid": 1, "Writable": "boolean"},
+   "ModDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "NAMESPACE": "pdf",
+   "NOTES": "\n        Adobe PDF namespace tags.  The official XMP specification defines only\n        Keywords, PDFVersion, Producer and Trapped.  The other tags are included\n        because they have been observed in PDF files, but some are avoided when\n        writing due to name conflicts with other XMP namespaces.\n    ",
+   "PDFVersion": {},
+   "Producer": {"Groups": {"2": "Author"}},
+   "Subject": {"Avoid": 1},
+   "TABLE_DESC": "XMP PDF",
+   "Title": {"Avoid": 1},
+   "Trapped": {
+    "PrintConv": {"False": "False", "True": "True", "Unknown": "Unknown"},
+    "ValueConv": "$val=~s{^/}{}; $val",
+    "ValueConvInv": "\"/$val\""
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::pdfx": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-pdfx", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "pdfx",
+   "NOTES": "\n        PDF extension tags.  This namespace is used to store application-defined PDF\n        information, so there are few pre-defined tags.  User-defined tags must be\n        created to enable writing of other XMP-pdfx information.\n    ",
+   "SourceModified": {
+    "Groups": {"2": "Time"},
+    "Name": "SourceModified",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "ValueConv": "require Image::ExifTool::PDF; $val = Image::ExifTool::PDF::ConvertPDFDate($val)",
+    "ValueConvInv": "\n            require Image::ExifTool::PDF;\n            $val = Image::ExifTool::PDF::WritePDFValue($self,$val,\"date\");\n            $val =~ tr/()//d;\n            return $val;\n        "
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::photoshop": {
+   "AuthorsPosition": {"Groups": {"2": "Author"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CameraProfiles": {
+    "List": "Seq",
+    "Struct": {
+     "ApertureValue": {"Writable": "real"},
+     "Author": {},
+     "AutoScale": {"Writable": "boolean"},
+     "CameraPrettyName": {},
+     "CameraRawProfile": {"Writable": "boolean"},
+     "FocalLength": {"Writable": "real"},
+     "FocusDistance": {"Writable": "real"},
+     "Lens": {},
+     "LensPrettyName": {},
+     "Make": {},
+     "Model": {},
+     "NAMESPACE": "stCamera",
+     "PerspectiveModel": {
+      "Namespace": "crlcp",
+      "Struct": {
+       "ImageXCenter": {"Writable": "real"},
+       "ImageYCenter": {"Writable": "real"},
+       "NAMESPACE": "stCamera",
+       "RadialDistortParam1": {"Writable": "real"},
+       "RadialDistortParam2": {"Writable": "real"},
+       "RadialDistortParam3": {"Writable": "real"},
+       "STRUCT_NAME": "PerspectiveModel",
+       "ScaleFactor": {"Writable": "real"},
+       "Version": {},
+       "VignetteModel": {
+        "Namespace": "crlcp",
+        "Struct": {
+         "ImageXCenter": {"Writable": "real"},
+         "ImageYCenter": {"Writable": "real"},
+         "NAMESPACE": "stCamera",
+         "STRUCT_NAME": "VignetteModel",
+         "VignetteModelParam1": {"Writable": "real"},
+         "VignetteModelPiecewiseParam": {"List": "Seq"}
+        }
+       }
+      }
+     },
+     "ProfileName": {},
+     "STRUCT_NAME": "Camera",
+     "SensorFormatFactor": {"Writable": "real"},
+     "UniqueCameraModel": {}
+    }
+   },
+   "CameraProfilesPerspectiveModelVignetteModelVignetteModelParam1": {"Flat": 1, "Name": "CameraProfilesPerspectiveModelVignetteModelParam1"},
+   "CameraProfilesPerspectiveModelVignetteModelVignetteModelPiecewiseParam": {"Flat": 1, "Name": "CameraProfilesPerspectiveModelVignetteModelPiecewiseParam"},
+   "CaptionWriter": {"Groups": {"2": "Author"}},
+   "Category": {},
+   "City": {"Groups": {"2": "Location"}},
+   "ColorMode": {
+    "PrintConv": {
+     "0": "Bitmap",
+     "1": "Grayscale",
+     "2": "Indexed",
+     "3": "RGB",
+     "4": "CMYK",
+     "7": "Multichannel",
+     "8": "Duotone",
+     "9": "Lab"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "integer"
+   },
+   "Country": {"Groups": {"2": "Location"}},
+   "Credit": {"Groups": {"2": "Author"}},
+   "DateCreated": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "DocumentAncestors": {"List": "Bag"},
+   "EmbeddedXMPDigest": {},
+   "GROUPS": {"1": "XMP-photoshop", "2": "Image"},
+   "Headline": {},
+   "History": {},
+   "ICCProfile": {"Name": "ICCProfileName"},
+   "Instructions": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LabelColor": {},
+   "LegacyIPTCDigest": {},
+   "NAMESPACE": "photoshop",
+   "NOTES": "Adobe Photoshop namespace tags.",
+   "SidecarForExtension": {},
+   "Source": {"Groups": {"2": "Author"}},
+   "State": {"Groups": {"2": "Location"}},
+   "SupplementalCategories": {"List": "Bag"},
+   "TABLE_DESC": "XMP Photoshop",
+   "TextLayers": {
+    "FlatName": "Text",
+    "List": "Seq",
+    "Struct": {"LayerName": {}, "LayerText": {}, "NAMESPACE": "photoshop", "STRUCT_NAME": "Layer"}
+   },
+   "TransmissionReference": {"Notes": "Now used as a job identifier"},
+   "Urgency": {
+    "Notes": "should be in the range 1-8 to conform with the XMP spec",
+    "PrintConv": {
+     "0": "0 (reserved)",
+     "1": "1 (most urgent)",
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": "5 (normal urgency)",
+     "6": 6,
+     "7": 7,
+     "8": "8 (least urgent)",
+     "9": "9 (user-defined priority)"
+    },
+    "Writable": "integer"
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::pmi": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-pmi", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "pmi",
+   "NOTES": "\n        PRISM Metadata for Images 3.0 namespace tags.  (see\n        L<http://www.prismstandard.org/>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "color": {
+    "PrintConv": {
+     "bw": "BW",
+     "color": "Color",
+     "duotone": "Duotone",
+     "quadtone": "Quadtone",
+     "sepia": "Sepia",
+     "tritone": "Tritone"
+    }
+   },
+   "contactInfo": {},
+   "displayName": {},
+   "distributorProductID": {},
+   "eventAlias": {},
+   "eventEnd": {},
+   "eventStart": {},
+   "eventSubtype": {},
+   "eventType": {},
+   "field": {},
+   "framing": {},
+   "location": {},
+   "make": {},
+   "manufacturer": {},
+   "model": {},
+   "modelYear": {},
+   "objectDescription": {},
+   "objectSubtype": {},
+   "objectType": {},
+   "orientation": {"PrintConv": {"horizontal": "Horizontal", "vertical": "Vertical"}},
+   "positionDescriptor": {},
+   "productID": {},
+   "productIDType": {},
+   "season": {"PrintConv": {"fall": "Fall", "spring": "Spring", "summer": "Summer", "winter": "Winter"}},
+   "sequenceName": {},
+   "sequenceNumber": {},
+   "sequenceTotalNumber": {},
+   "setting": {},
+   "shootID": {},
+   "slideshowName": {},
+   "slideshowNumber": {"Writable": "integer"},
+   "slideshowTotalNumber": {"Writable": "integer"},
+   "viewpoint": {},
+   "visualTechnique": {}
+  },
+  "%Image::ExifTool::XMP::prism": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-prism", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "prism",
+   "NOTES": "\n        Publishing Requirements for Industry Standard Metadata 3.0 namespace\n        tags.  (see\n        L<https://www.w3.org/Submission/2020/SUBM-prism-20200910/prism-basic.html>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "academicField": {},
+   "aggregateIssueNumber": {"Writable": "integer"},
+   "aggregationType": {"List": "Bag"},
+   "alternateTitle": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismAlternateTitle",
+     "a-lang": {},
+     "a-platform": {},
+     "text": {}
+    }
+   },
+   "blogTitle": {},
+   "blogURL": {},
+   "bookEdition": {},
+   "byteCount": {"Writable": "integer"},
+   "channel": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismChannel",
+     "a-lang": {},
+     "channel": {},
+     "subchannel1": {},
+     "subchannel2": {},
+     "subchannel3": {},
+     "subchannel4": {}
+    }
+   },
+   "complianceProfile": {"PrintConv": {"three": "Three"}},
+   "contentType": {},
+   "copyrightYear": {},
+   "corporateEntity": {"List": "Bag"},
+   "coverDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "coverDisplayDate": {},
+   "creationDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "dateRecieved": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "device": {},
+   "distributor": {},
+   "doi": {"Description": "Digital Object Identifier", "Name": "DOI"},
+   "eIssn": {},
+   "edition": {},
+   "endingPage": {},
+   "event": {"List": "Bag"},
+   "genre": {"List": "Bag"},
+   "hasAlternative": {"List": "Bag"},
+   "hasCorrection": {
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismHasCorrection",
+     "a-lang": {},
+     "a-platform": {},
+     "text": {}
+    }
+   },
+   "hasTranslation": {"List": "Bag"},
+   "industry": {"List": "Bag"},
+   "isAlternativeOf": {"List": "Bag"},
+   "isCorrectionOf": {"List": "Bag"},
+   "isTranslationOf": {},
+   "isbn": {"List": "Bag", "Name": "ISBN"},
+   "issn": {"Name": "ISSN"},
+   "issueIdentifier": {},
+   "issueName": {},
+   "issueTeaser": {},
+   "issueType": {},
+   "keyword": {"List": "Bag"},
+   "killDate": {
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismKillDate",
+     "a-platform": {},
+     "date": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     }
+    }
+   },
+   "link": {"List": "Bag"},
+   "location": {"List": "Bag"},
+   "modificationDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "nationalCatalogNumber": {},
+   "number": {},
+   "object": {"List": "Bag"},
+   "offSaleDate": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismOffSaleDate",
+     "a-platform": {},
+     "date": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     }
+    }
+   },
+   "onSaleDate": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "prism",
+     "STRUCT_NAME": "prismOnSaleDate",
+     "a-platform": {},
+     "date": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     }
+    }
+   },
+   "onSaleDay": {
+    "List": "Bag",
+    "Struct": {"NAMESPACE": "prism", "STRUCT_NAME": "prismOnSaleDay", "a-platform": {}, "day": {}}
+   },
+   "organization": {"List": "Bag"},
+   "originPlatform": {
+    "List": "Bag",
+    "PrintConv": {
+     "broadcast": "Broadcast",
+     "email": "E-Mail",
+     "mobile": "Mobile",
+     "other": "Other",
+     "print": "Print",
+     "recordableMedia": "Recordable Media",
+     "web": "Web"
+    }
+   },
+   "pageCount": {"Writable": "integer"},
+   "pageProgressionDirection": {"PrintConv": {"LTR": "Left to Right", "RTL": "Right to Left"}},
+   "pageRange": {"List": "Bag"},
+   "person": {},
+   "platform": {},
+   "productCode": {},
+   "profession": {},
+   "publicationDate": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::prism{publicationDate}{Struct}"}},
+   "publicationDisplayDate": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::prism{publicationDate}{Struct}"}},
+   "publicationName": {},
+   "publishingFrequency": {},
+   "rating": {},
+   "samplePageRange": {},
+   "section": {},
+   "sellingAgency": {},
+   "seriesNumber": {"Writable": "integer"},
+   "seriesTitle": {},
+   "sport": {},
+   "startingPage": {},
+   "subsection1": {},
+   "subsection2": {},
+   "subsection3": {},
+   "subsection4": {},
+   "subtitle": {},
+   "supplementDisplayID": {},
+   "supplementStartingPage": {},
+   "supplementTitle": {},
+   "teaser": {"List": "Bag"},
+   "ticker": {"List": "Bag"},
+   "timePeriod": {},
+   "url": {
+    "List": "Bag",
+    "Name": "URL",
+    "Struct": {"NAMESPACE": "prism", "STRUCT_NAME": "prismUrl", "a-platform": {}, "url": {}}
+   },
+   "uspsNumber": {},
+   "versionIdentifier": {},
+   "volume": {},
+   "wordCount": {"Writable": "integer"}
+  },
+  "%Image::ExifTool::XMP::prl": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-prl", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "prl",
+   "NOTES": "\n        PRISM Rights Language 2.1 namespace tags.  These tags have been deprecated\n        since the release of the PRISM Usage Rights 3.0. (see\n        L<https://www.w3.org/submissions/2020/SUBM-prism-20200910/prism-image.html>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "geography": {"List": "Bag"},
+   "industry": {"List": "Bag"},
+   "usage": {"List": "Bag"}
+  },
+  "%Image::ExifTool::XMP::prm": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-prm", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "prm",
+   "NOTES": "\n        PRISM Recipe Metadata 3.0 namespace tags.  (see\n        L<http://www.prismstandard.org/>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "cookingEquipment": {},
+   "cookingMethod": {},
+   "course": {},
+   "cuisine": {},
+   "dietaryNeeds": {},
+   "dishType": {},
+   "duration": {},
+   "ingredientExclusion": {},
+   "mainIngredient": {},
+   "meal": {},
+   "recipeEndingPage": {},
+   "recipePageRange": {},
+   "recipeSource": {},
+   "recipeStartingPage": {},
+   "recipeTitle": {},
+   "servingSize": {},
+   "skillLevel": {},
+   "specialOccasion": {},
+   "yield": {}
+  },
+  "%Image::ExifTool::XMP::pur": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-pur", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "pur",
+   "NOTES": "\n        PRISM Usage Rights 3.0 namespace tags.  (see\n        L<http://www.prismstandard.org/>)\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "adultContentWarning": {"List": "Bag"},
+   "agreement": {"List": "Bag"},
+   "copyright": {"Groups": {"2": "Author"}, "Writable": "lang-alt"},
+   "creditLine": {"List": "Bag"},
+   "embargoDate": {
+    "Groups": {"2": "Time"},
+    "List": "Bag",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "exclusivityEndDate": {
+    "Groups": {"2": "Time"},
+    "List": "Bag",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "expirationDate": {
+    "Groups": {"2": "Time"},
+    "List": "Bag",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "imageSizeRestriction": {},
+   "optionEndDate": {
+    "Groups": {"2": "Time"},
+    "List": "Bag",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "permissions": {"List": "Bag"},
+   "restrictions": {"List": "Bag"},
+   "reuseProhibited": {"Writable": "boolean"},
+   "rightsAgent": {},
+   "rightsOwner": {}
+  },
+  "%Image::ExifTool::XMP::rdf": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-rdf", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "rdf",
+   "NOTES": "\n        Most RDF attributes are handled internally, but the \"about\" attribute is\n        treated specially to allow it to be set to a specific value if required.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "about": {"Protected": 1}
+  },
+  "%Image::ExifTool::XMP::sArea": {
+   "NAMESPACE": "stArea",
+   "STRUCT_NAME": "Area",
+   "d": {"Writable": "real"},
+   "h": {"Writable": "real"},
+   "unit": {},
+   "w": {"Writable": "real"},
+   "x": {"Writable": "real"},
+   "y": {"Writable": "real"}
+  },
+  "%Image::ExifTool::XMP::sColorant": {
+   "A": {"Writable": "integer"},
+   "B": {"Writable": "integer"},
+   "L": {"Writable": "real"},
+   "NAMESPACE": "xmpG",
+   "STRUCT_NAME": "Colorant",
+   "black": {"Writable": "real"},
+   "blue": {"Writable": "integer"},
+   "cyan": {"Writable": "real"},
+   "gray": {"Writable": "integer"},
+   "green": {"Writable": "integer"},
+   "magenta": {"Writable": "real"},
+   "mode": {"PrintConv": {"CMYK": "CMYK", "LAB": "Lab", "RGB": "RGB"}},
+   "red": {"Writable": "integer"},
+   "swatchName": {},
+   "tint": {"Notes": "not part of 2010 XMP specification", "Writable": "integer"},
+   "type": {},
+   "yellow": {"Writable": "real"}
+  },
+  "%Image::ExifTool::XMP::sDimensions": {
+   "NAMESPACE": "stDim",
+   "STRUCT_NAME": "Dimensions",
+   "h": {"Writable": "real"},
+   "unit": {},
+   "w": {"Writable": "real"}
+  },
+  "%Image::ExifTool::XMP::seal": {
+   "GROUPS": {"0": "XMP", "1": "XMP-seal", "2": "Image"},
+   "NAMESPACE": "seal",
+   "NOTES": "SEAL embedded in XMP.",
+   "WRITABLE": "string",
+   "seal": {"Binary": 1, "Name": "Seal", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}}
+  },
+  "%Image::ExifTool::XMP::specialStruct": {"GROUPS": 1, "NAMESPACE": 1, "NOTES": 1, "SORT_ORDER": 1, "STRUCT_NAME": 1, "TYPE": 1},
+  "%Image::ExifTool::XMP::stdXlatNS": {
+   "GettyImagesGIFT": "getty",
+   "Iptc4xmpCore": "iptcCore",
+   "Iptc4xmpExt": "iptcExt",
+   "MicrosoftPhoto": "microsoft",
+   "hdr_metadata": "hdr",
+   "photomechanic": "photomech",
+   "prismusagerights": "pur"
+  },
+  "%Image::ExifTool::XMP::swf": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-swf", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "swf",
+   "NOTES": "Adobe SWF namespace tags.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "bgalpha": {"Name": "BackgroundAlpha", "Writable": "integer"},
+   "forwardlock": {"Name": "ForwardLock", "Writable": "boolean"},
+   "maxstorage": {"Name": "MaxStorage", "Writable": "integer"},
+   "type": {"Avoid": 1}
+  },
+  "%Image::ExifTool::XMP::tiff": {
+   "Artist": {"Groups": {"2": "Author"}},
+   "BitsPerSample": {"AutoSplit": 1, "List": "Seq", "Writable": "integer"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Compression": {
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::compression"},
+    "SeparateTable": "EXIF Compression",
+    "Writable": "integer"
+   },
+   "Copyright": {"Groups": {"2": "Author"}, "Writable": "lang-alt"},
+   "DateTime": {
+    "Description": "Date/Time Modified",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "GROUPS": {"1": "XMP-tiff", "2": "Image"},
+   "ImageDescription": {"Writable": "lang-alt"},
+   "ImageLength": {"Name": "ImageHeight", "Writable": "integer"},
+   "ImageWidth": {"Writable": "integer"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Make": {"Groups": {"2": "Camera"}, "RawConv": "$$self{Make} ? $val : $$self{Make} = $val"},
+   "Model": {
+    "Description": "Camera Model Name",
+    "Groups": {"2": "Camera"},
+    "RawConv": "$$self{Model} ? $val : $$self{Model} = $val"
+   },
+   "NAMESPACE": "tiff",
+   "NOTES": "\n        EXIF namespace for TIFF tags.  See\n        L<https://web.archive.org/web/20180921145139if_/http://www.cipa.jp:80/std/documents/e/DC-010-2017_E.pdf>\n        for the specification.\n    ",
+   "NativeDigest": {"Avoid": 1},
+   "Orientation": {"PrintConv": {"@ref": "%Image::ExifTool::Exif::orientation"}, "Writable": "integer"},
+   "PRIORITY": 0,
+   "PhotometricInterpretation": {
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::photometricInterpretation"},
+    "Writable": "integer"
+   },
+   "PlanarConfiguration": {"PrintConv": {"1": "Chunky", "2": "Planar"}, "Writable": "integer"},
+   "PrimaryChromaticities": {"AutoSplit": 1, "List": "Seq", "Writable": "rational"},
+   "ReferenceBlackWhite": {"AutoSplit": 1, "List": "Seq", "Writable": "rational"},
+   "ResolutionUnit": {
+    "Notes": "the value 1 is not standard EXIF",
+    "PrintConv": {"1": "None", "2": "inches", "3": "cm"},
+    "Writable": "integer"
+   },
+   "SamplesPerPixel": {"Writable": "integer"},
+   "Software": {},
+   "TABLE_DESC": "XMP TIFF",
+   "TransferFunction": {"AutoSplit": 1, "List": "Seq", "Writable": "integer"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WhitePoint": {"AutoSplit": 1, "List": "Seq", "Writable": "rational"},
+   "XResolution": {"Writable": "rational"},
+   "YCbCrCoefficients": {"AutoSplit": 1, "List": "Seq", "Writable": "rational"},
+   "YCbCrPositioning": {"PrintConv": {"1": "Centered", "2": "Co-sited"}, "Writable": "integer"},
+   "YCbCrSubSampling": {
+    "List": "Seq",
+    "Notes": "\n            while technically this is a list-type tag, for compatibility with its EXIF\n            counterpart it is written and read as a simple string\n        ",
+    "PrintConv": {"@ref": "%Image::ExifTool::JPEG::yCbCrSubSampling"},
+    "RawJoin": 1,
+    "Writable": "integer"
+   },
+   "YResolution": {"Writable": "rational"}
+  },
+  "%Image::ExifTool::XMP::x": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-x", "2": "Document"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "x",
+   "NOTES": "\n        The \"x\" namespace is used for the \"xmpmeta\" wrapper, and may contain an\n        \"xmptk\" attribute that is extracted as the XMPToolkit tag.  When writing,\n        the XMPToolkit tag is generated automatically by ExifTool unless\n        specifically set to another value.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "xmptk": {"Name": "XMPToolkit", "Protected": 1}
+  },
+  "%Image::ExifTool::XMP::xmp": {
+   "Advisory": {"List": "Bag", "Notes": "deprecated"},
+   "Author": {"Avoid": 1, "Groups": {"2": "Author"}, "Notes": "non-standard"},
+   "BaseURL": {},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CreateDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Priority": 0,
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "CreatorTool": {},
+   "Description": {"Avoid": 1, "Notes": "non-standard", "Writable": "lang-alt"},
+   "Format": {"Avoid": 1, "Notes": "non-standard"},
+   "GROUPS": {"1": "XMP-xmp", "2": "Image"},
+   "Identifier": {"Avoid": 1, "List": "Bag"},
+   "Keywords": {"Avoid": 1, "Notes": "non-standard"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Label": {},
+   "MetadataDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "ModifyDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Priority": 0,
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "NAMESPACE": "xmp",
+   "NOTES": "\n        XMP namespace tags.  If the older \"xap\", \"xapBJ\", \"xapMM\" or \"xapRights\"\n        namespace prefixes are found, they are translated to the newer \"xmp\",\n        \"xmpBJ\", \"xmpMM\" and \"xmpRights\" prefixes for use in family 1 group names.\n    ",
+   "Nickname": {},
+   "PageInfo": {
+    "FlatName": "PageImage",
+    "List": "Seq",
+    "Struct": {
+     "NAMESPACE": "xmpGImg",
+     "PageNumber": {"Namespace": "xmpTPg", "Writable": "integer"},
+     "STRUCT_NAME": "PageInfo",
+     "format": {},
+     "height": {"Writable": "integer"},
+     "image": {
+      "Groups": {"2": "Preview"},
+      "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+      "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+     },
+     "width": {"Writable": "integer"}
+    }
+   },
+   "PageInfoImage": {"Flat": 1, "Name": "PageImage"},
+   "Rating": {"Notes": "a value from 0 to 5, or -1 for \"rejected\"", "Writable": "real"},
+   "RatingPercent": {"Avoid": 1, "Notes": "non-standard", "Writable": "real"},
+   "Thumbnails": {
+    "FlatName": "Thumbnail",
+    "List": "Alt",
+    "Struct": {
+     "NAMESPACE": "xmpGImg",
+     "STRUCT_NAME": "Thumbnail",
+     "format": {},
+     "height": {"Writable": "integer"},
+     "image": {
+      "Avoid": 1,
+      "Groups": {"2": "Preview"},
+      "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+      "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+     },
+     "width": {"Writable": "integer"}
+    }
+   },
+   "Title": {"Avoid": 1, "Notes": "non-standard", "Writable": "lang-alt"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::xmpBJ": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-xmpBJ", "2": "Other"},
+   "JobRef": {
+    "List": "Bag",
+    "Struct": {"NAMESPACE": "stJob", "STRUCT_NAME": "JobRef", "id": {}, "name": {}, "url": {}}
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "xmpBJ",
+   "NOTES": "XMP Basic Job Ticket namespace tags.",
+   "TABLE_DESC": "XMP Basic Job Ticket",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::xmpDM": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-xmpDM", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "xmpDM",
+   "NOTES": "\n        XMP Dynamic Media namespace tags.  See\n        L<https://developer.adobe.com/xmp/docs/XMPNamespaces/xmpDM/> for the\n        specification.\n    ",
+   "Tracks": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "Track",
+     "frameRate": {},
+     "markers": {
+      "List": "Seq",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{Tracks}{Struct}{markers}{Struct}"}
+     },
+     "trackName": {},
+     "trackType": {}
+    }
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "absPeakAudioFilePath": {},
+   "album": {},
+   "altTapeName": {},
+   "altTimecode": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{SnapshotLink}{Struct}{UsedVideoFrame}{Struct}"}
+   },
+   "artist": {"Avoid": 1, "Groups": {"2": "Author"}},
+   "audioChannelType": {
+    "PrintConv": {
+     "16 Channel": "16 Channel",
+     "5.1": "5.1",
+     "7.1": "7.1",
+     "Mono": "Mono",
+     "Other": "Other",
+     "Stereo": "Stereo"
+    }
+   },
+   "audioCompressor": {},
+   "audioModDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "audioSampleRate": {"Writable": "integer"},
+   "audioSampleType": {
+    "PrintConv": {
+     "16Int": "16-bit integer",
+     "24Int": "24-bit integer",
+     "32Float": "32-bit float",
+     "32Int": "32-bit integer",
+     "8Int": "8-bit integer",
+     "Compressed": "Compressed",
+     "Other": "Other",
+     "Packed": "Packed"
+    }
+   },
+   "beatSpliceParams": {
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "BeatSpliceStretch",
+     "riseInDecibel": {"Writable": "real"},
+     "riseInTimeDuration": {
+      "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+     },
+     "useFileBeatsMarker": {"Writable": "boolean"}
+    }
+   },
+   "cameraAngle": {},
+   "cameraLabel": {},
+   "cameraModel": {},
+   "cameraMove": {},
+   "client": {},
+   "comment": {"Name": "DMComment"},
+   "composer": {"Groups": {"2": "Author"}},
+   "contributedMedia": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "Media",
+     "duration": {
+      "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+     },
+     "managed": {"Writable": "boolean"},
+     "path": {},
+     "startTime": {
+      "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+     },
+     "track": {},
+     "webStatement": {}
+    }
+   },
+   "copyright": {"Avoid": 1, "Groups": {"2": "Author"}},
+   "director": {},
+   "directorPhotography": {},
+   "discNumber": {},
+   "duration": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+   },
+   "engineer": {},
+   "fileDataRate": {"Writable": "rational"},
+   "genre": {},
+   "good": {"Writable": "boolean"},
+   "instrument": {},
+   "introTime": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+   },
+   "key": {
+    "PrintConv": {
+     "A": "A",
+     "A#": "A#",
+     "B": "B",
+     "C": "C",
+     "C#": "C#",
+     "D": "D",
+     "D#": "D#",
+     "E": "E",
+     "F": "F",
+     "F#": "F#",
+     "G": "G",
+     "G#": "G#"
+    },
+    "PrintConvColumns": 3
+   },
+   "logComment": {},
+   "loop": {"Writable": "boolean"},
+   "lyrics": {},
+   "markers": {
+    "List": "Seq",
+    "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{Tracks}{Struct}{markers}{Struct}"}
+   },
+   "metadataModDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "numberOfBeats": {"Writable": "real"},
+   "outCue": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+   },
+   "partOfCompilation": {"Writable": "boolean"},
+   "pick": {"Writable": "integer"},
+   "projectName": {},
+   "projectRef": {
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "ProjectLink",
+     "path": {},
+     "type": {"PrintConv": {"audio": "Audio", "custom": "Custom", "movie": "Movie", "still": "Still Image"}}
+    }
+   },
+   "pullDown": {
+    "PrintConv": {
+     "SSWWW": "SSWWW",
+     "SWWWS": "SWWWS",
+     "SWWWW": "SWWWW",
+     "WSSWW": "WSSWW",
+     "WSWWW": "WSWWW",
+     "WWSSW": "WWSSW",
+     "WWSWW": "WWSWW",
+     "WWWSS": "WWWSS",
+     "WWWSW": "WWWSW",
+     "WWWWS": "WWWWS"
+    },
+    "PrintConvColumns": 2
+   },
+   "relativePeakAudioFilePath": {},
+   "relativeTimestamp": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::xmpDM{beatSpliceParams}{Struct}{riseInTimeDuration}{Struct}"}
+   },
+   "releaseDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "resampleParams": {
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "ResampleStretch",
+     "quality": {"PrintConv": {"High": "High", "Low": "Low", "Medium": "Medium"}}
+    }
+   },
+   "scaleType": {"PrintConv": {"Both": "Both", "Major": "Major", "Minor": "Minor", "Neither": "Neither"}},
+   "scene": {"Avoid": 1},
+   "shotDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "shotDay": {},
+   "shotLocation": {},
+   "shotName": {},
+   "shotNumber": {},
+   "shotSize": {},
+   "speakerPlacement": {},
+   "startTimeSampleSize": {"Writable": "integer"},
+   "startTimeScale": {},
+   "startTimecode": {
+    "Struct": {"@ref": "%Image::ExifTool::XMP::iptcExt{SnapshotLink}{Struct}{UsedVideoFrame}{Struct}"}
+   },
+   "stretchMode": {
+    "PrintConv": {
+     "Beat Splice": "Beat Splice",
+     "Fixed length": "Fixed length",
+     "Hybrid": "Hybrid",
+     "Resample": "Resample",
+     "Time-Scale": "Time-Scale"
+    }
+   },
+   "takeNumber": {"Writable": "integer"},
+   "tapeName": {},
+   "tempo": {"Writable": "real"},
+   "timeScaleParams": {
+    "Struct": {
+     "NAMESPACE": "xmpDM",
+     "STRUCT_NAME": "TimeScaleStretch",
+     "frameOverlappingPercentage": {"Writable": "real"},
+     "frameSize": {"Writable": "real"},
+     "quality": {"PrintConv": {"High": "High", "Low": "Low", "Medium": "Medium"}}
+    }
+   },
+   "timeSignature": {
+    "PrintConv": {
+     "12/8": "12/8",
+     "2/4": "2/4",
+     "3/4": "3/4",
+     "4/4": "4/4",
+     "5/4": "5/4",
+     "6/8": "6/8",
+     "7/4": "7/4",
+     "9/8": "9/8",
+     "other": "other"
+    },
+    "PrintConvColumns": 3
+   },
+   "trackNumber": {"Writable": "integer"},
+   "videoAlphaMode": {"PrintConv": {"none": "None", "pre-multiplied": "Pre-multiplied", "straight": "Straight"}},
+   "videoAlphaPremultipleColor": {"Struct": {"@ref": "%Image::ExifTool::XMP::sColorant"}},
+   "videoAlphaUnityIsTransparent": {"Writable": "boolean"},
+   "videoColorSpace": {"PrintConv": {"CCIR-601": "CCIR-601", "CCIR-709": "CCIR-709", "sRGB": "sRGB"}},
+   "videoCompressor": {},
+   "videoFieldOrder": {"PrintConv": {"Lower": "Lower", "Progressive": "Progressive", "Upper": "Upper"}},
+   "videoFrameRate": {"Writable": "real"},
+   "videoFrameSize": {"Struct": {"@ref": "%Image::ExifTool::XMP::sDimensions"}},
+   "videoModDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "videoPixelAspectRatio": {"Writable": "rational"},
+   "videoPixelDepth": {
+    "PrintConv": {
+     "16Int": "16-bit integer",
+     "24Int": "24-bit integer",
+     "32Float": "32-bit float",
+     "32Int": "32-bit integer",
+     "8Int": "8-bit integer",
+     "Other": "Other"
+    }
+   }
+  },
+  "%Image::ExifTool::XMP::xmpMM": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "DerivedFrom": {"Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}"}},
+   "DocumentID": {},
+   "GROUPS": {"1": "XMP-xmpMM", "2": "Other"},
+   "History": {"List": "Seq", "Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{History}{Struct}"}},
+   "Ingredients": {"List": "Bag", "Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}"}},
+   "InstanceID": {},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LastURL": {},
+   "ManageTo": {"Groups": {"2": "Author"}},
+   "ManageUI": {},
+   "ManagedFrom": {"Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}"}},
+   "Manager": {"Groups": {"2": "Author"}},
+   "ManagerVariant": {},
+   "Manifest": {
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "stMfs",
+     "STRUCT_NAME": "ManifestItem",
+     "linkForm": {},
+     "placedResolutionUnit": {"Namespace": "xmpMM"},
+     "placedXResolution": {"Namespace": "xmpMM", "Writable": "real"},
+     "placedYResolution": {"Namespace": "xmpMM", "Writable": "real"},
+     "reference": {"Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}"}}
+    }
+   },
+   "NAMESPACE": "xmpMM",
+   "NOTES": "XMP Media Management namespace tags.",
+   "OriginalDocumentID": {},
+   "Pantry": {
+    "List": "Bag",
+    "Struct": {
+     "InstanceID": {"List": 0, "Namespace": "xmpMM"},
+     "NAMESPACE": null,
+     "NOTES": "\n        This structure must have an InstanceID field, but may also contain any other\n        XMP properties.\n    ",
+     "STRUCT_NAME": "PantryItem"
+    }
+   },
+   "PreservedFileName": {},
+   "RenditionClass": {},
+   "RenditionOf": {"Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{DerivedFrom}{Struct}"}},
+   "RenditionParams": {},
+   "SaveID": {"Writable": "integer"},
+   "TABLE_DESC": "XMP Media Management",
+   "VersionID": {},
+   "Versions": {
+    "List": "Seq",
+    "Struct": {
+     "NAMESPACE": "stVer",
+     "STRUCT_NAME": "Version",
+     "comments": {},
+     "event": {"Struct": {"@ref": "%Image::ExifTool::XMP::xmpMM{History}{Struct}"}},
+     "modifier": {},
+     "modifyDate": {
+      "Groups": {"2": "Time"},
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "Validate": "ValidateXMPDate($val)",
+      "Writable": "date"
+     },
+     "version": {}
+    }
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "subject": {"Avoid": 1, "List": "Seq", "Notes": "undocumented"}
+  },
+  "%Image::ExifTool::XMP::xmpNote": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"1": "XMP-xmpNote"},
+   "HasExtendedXMP": {
+    "Notes": "\n            this tag is protected so it is not writable directly.  Instead, it is set\n            automatically to the GUID of the extended XMP when writing extended XMP to a\n            JPEG image\n        ",
+    "Protected": 2
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "xmpNote",
+   "NOTES": "XMP Note namespace tags.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::xmpPLUS": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CreditLineReq": {"Writable": "boolean"},
+   "GROUPS": {"1": "XMP-xmpPLUS", "2": "Author"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "xmpPLUS",
+   "NOTES": "\n        XMP Picture Licensing Universal System (PLUS) tags as written by some older\n        Adobe applications.  See L<PLUS XMP Tags|Image::ExifTool::TagNames/PLUS XMP Tags>\n        for the current PLUS tags.\n    ",
+   "ReuseAllowed": {"Writable": "boolean"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::xmpRights": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Certificate": {},
+   "GROUPS": {"1": "XMP-xmpRights", "2": "Author"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Marked": {"Writable": "boolean"},
+   "NAMESPACE": "xmpRights",
+   "NOTES": "XMP Rights Management namespace tags.",
+   "Owner": {"List": "Bag"},
+   "UsageTerms": {"Writable": "lang-alt"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "WebStatement": {}
+  },
+  "%Image::ExifTool::XMP::xmpTPg": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Colorants": {"FlatName": "Colorant", "List": "Seq", "Struct": {"@ref": "%Image::ExifTool::XMP::sColorant"}},
+   "Fonts": {
+    "FlatName": "",
+    "List": "Bag",
+    "Struct": {
+     "NAMESPACE": "stFnt",
+     "STRUCT_NAME": "Font",
+     "childFontFiles": {"List": "Seq"},
+     "composite": {"Writable": "boolean"},
+     "fontFace": {},
+     "fontFamily": {},
+     "fontFileName": {},
+     "fontName": {},
+     "fontType": {},
+     "versionString": {}
+    }
+   },
+   "FontsComposite": {"Flat": 1, "Name": "FontComposite"},
+   "FontsVersionString": {"Flat": 1, "Name": "FontVersion"},
+   "GROUPS": {"1": "XMP-xmpTPg", "2": "Image"},
+   "HasVisibleOverprint": {"Writable": "boolean"},
+   "HasVisibleTransparency": {"Writable": "boolean"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "MaxPageSize": {"Struct": {"@ref": "%Image::ExifTool::XMP::sDimensions"}},
+   "NAMESPACE": "xmpTPg",
+   "NOTES": "XMP Paged-Text namespace tags.",
+   "NPages": {"Writable": "integer"},
+   "PlateNames": {"List": "Seq"},
+   "SwatchGroups": {
+    "List": "Seq",
+    "Struct": {
+     "Colorants": {
+      "FlatName": "SwatchColorant",
+      "List": "Seq",
+      "Struct": {"@ref": "%Image::ExifTool::XMP::sColorant"}
+     },
+     "NAMESPACE": "xmpG",
+     "STRUCT_NAME": "SwatchGroup",
+     "groupName": {},
+     "groupType": {"Writable": "integer"}
+    }
+   },
+   "SwatchGroupsColorants": {"Flat": 1, "Name": "SwatchGroupsColorants"},
+   "SwatchGroupsGroupName": {"Flat": 1, "Name": "SwatchGroupName"},
+   "SwatchGroupsGroupType": {"Flat": 1, "Name": "SwatchGroupType"},
+   "TABLE_DESC": "XMP Paged-Text",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::XMP::xmpTableDefaults": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "my %Image::ExifTool::XMP::charName": {"\"": "quot", "&": "amp", "'": "#39", "<": "lt", ">": "gt"},
+  "my %Image::ExifTool::XMP::charNum": {"amp": 38, "apos": 39, "gt": 62, "lt": 60, "quot": 34},
+  "my %Image::ExifTool::XMP::ignoreEtProp": {
+   "et:desc": 1,
+   "et:id": 1,
+   "et:index": 1,
+   "et:prt": 1,
+   "et:table": 1,
+   "et:tagid": 1,
+   "et:toolkit": 1,
+   "et:val": 1
+  },
+  "my %Image::ExifTool::XMP::ignoreNamespace": {"office": 1, "rdf": 1, "svg": 1, "x": 1, "xml": 1, "xmlns": 1},
+  "my %Image::ExifTool::XMP::jsonChar": {"\u0008": "b", "\t": "t", "\n": "n", "\u000c": "f", "\u000d": "r", "\"": "\"", "\\": "\\"},
+  "my %Image::ExifTool::XMP::jsonEsc": {"\"": "\"", "\\": "\\", "b": "\u0008", "f": "\u000c", "n": "\n", "r": "\u000d", "t": "\t"},
+  "my %Image::ExifTool::XMP::recognizedAttrs": {
+   "et:toolkit": 1,
+   "lastUpdate": ["Image::ExifTool::XMP::XML", "lastUpdate", "LastUpdate"],
+   "rdf:about": ["Image::ExifTool::XMP::rdf", "about", "About"],
+   "rdf:nodeID": 1,
+   "rdf:parseType": 1,
+   "rdf:xmlns": 1,
+   "x:xaptk": ["Image::ExifTool::XMP::x", "xmptk", "XMPToolkit"],
+   "x:xmptk": ["Image::ExifTool::XMP::x", "xmptk", "XMPToolkit"]
+  },
+  "my %Image::ExifTool::XMP::stdPath": {"JPEG": "JPEG-APP1-XMP", "PSD": "PSD-XMP", "TIFF": "TIFF-IFD0-XMP"},
+  "my %Image::ExifTool::XMP::uri2ns": {
+   "adobe:ns:meta/": "x",
+   "http://cipa.jp/exif/1.0/": "exifEX",
+   "http://creativecommons.org/ns#": "cc",
+   "http://developer.sonyericsson.com/cell/1.0/": "cell",
+   "http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/": "Iptc4xmpCore",
+   "http://iptc.org/std/Iptc4xmpExt/2008-02-29/": "Iptc4xmpExt",
+   "http://leica-camera.com/digital-shift-assistant/1.0/": "xmpDSA",
+   "http://ns.acdsee.com/iptc/1.0/": "acdsee",
+   "http://ns.acdsee.com/regions/": "acdsee-rs",
+   "http://ns.adobe.com/DICOM/": "DICOM",
+   "http://ns.adobe.com/album/1.0/": "album",
+   "http://ns.adobe.com/camera-raw-defaults/1.0/": "crd",
+   "http://ns.adobe.com/camera-raw-embedded-lens-profile/1.0/": "crlcp",
+   "http://ns.adobe.com/camera-raw-saved-settings/1.0/": "crss",
+   "http://ns.adobe.com/camera-raw-settings/1.0/": "crs",
+   "http://ns.adobe.com/creatorAtom/1.0/": "creatorAtom",
+   "http://ns.adobe.com/exif/1.0/": "exif",
+   "http://ns.adobe.com/exif/1.0/aux/": "aux",
+   "http://ns.adobe.com/hdr-gain-map/1.0/": "hdrgm",
+   "http://ns.adobe.com/hdr-metadata/1.0/": "hdr_metadata",
+   "http://ns.adobe.com/iX/1.0/": "iX",
+   "http://ns.adobe.com/lightroom/1.0/": "lr",
+   "http://ns.adobe.com/pdf/1.3/": "pdf",
+   "http://ns.adobe.com/pdfx/1.3/": "pdfx",
+   "http://ns.adobe.com/photoshop/1.0/": "photoshop",
+   "http://ns.adobe.com/photoshop/1.0/camera-profile": "stCamera",
+   "http://ns.adobe.com/photoshop/1.0/panorama-profile": "panorama",
+   "http://ns.adobe.com/swf/1.0/": "swf",
+   "http://ns.adobe.com/tiff/1.0/": "tiff",
+   "http://ns.adobe.com/xap/1.0/": "xmp",
+   "http://ns.adobe.com/xap/1.0/PLUS/": "xmpPLUS",
+   "http://ns.adobe.com/xap/1.0/bj/": "xmpBJ",
+   "http://ns.adobe.com/xap/1.0/g/": "xmpG",
+   "http://ns.adobe.com/xap/1.0/g/img/": "xmpGImg",
+   "http://ns.adobe.com/xap/1.0/mm/": "xmpMM",
+   "http://ns.adobe.com/xap/1.0/rights/": "xmpRights",
+   "http://ns.adobe.com/xap/1.0/sType/Dimensions#": "stDim",
+   "http://ns.adobe.com/xap/1.0/sType/Font#": "stFnt",
+   "http://ns.adobe.com/xap/1.0/sType/Job#": "stJob",
+   "http://ns.adobe.com/xap/1.0/sType/ManifestItem#": "stMfs",
+   "http://ns.adobe.com/xap/1.0/sType/ResourceEvent#": "stEvt",
+   "http://ns.adobe.com/xap/1.0/sType/ResourceRef#": "stRef",
+   "http://ns.adobe.com/xap/1.0/sType/Version#": "stVer",
+   "http://ns.adobe.com/xap/1.0/t/pg/": "xmpTPg",
+   "http://ns.adobe.com/xmp/1.0/DynamicMedia/": "xmpDM",
+   "http://ns.adobe.com/xmp/Identifier/qual/1.0/": "xmpidq",
+   "http://ns.adobe.com/xmp/note/": "xmpNote",
+   "http://ns.adobe.com/xmp/sType/Area#": "stArea",
+   "http://ns.apple.com/HDRGainMap/1.0/": "HDRGainMap",
+   "http://ns.apple.com/adjustment-settings/1.0/": "aas",
+   "http://ns.apple.com/faceinfo/1.0/": "apple-fi",
+   "http://ns.apple.com/pixeldatainfo/1.0/": "apdi",
+   "http://ns.exiftool.ca/1.0/": "et",
+   "http://ns.exiftool.org/1.0/": "et",
+   "http://ns.extensis.com/extensis/1.0/": "extensis",
+   "http://ns.fastpictureviewer.com/fpv/1.0/": "fpv",
+   "http://ns.google.com/photos/1.0/audio/": "GAudio",
+   "http://ns.google.com/photos/1.0/camera/": "GCamera",
+   "http://ns.google.com/photos/1.0/container/": "GContainer",
+   "http://ns.google.com/photos/1.0/creations/": "GCreations",
+   "http://ns.google.com/photos/1.0/depthmap/": "GDepth",
+   "http://ns.google.com/photos/1.0/focus/": "GFocus",
+   "http://ns.google.com/photos/1.0/image/": "GImage",
+   "http://ns.google.com/photos/1.0/panorama/": "GPano",
+   "http://ns.google.com/photos/dd/1.0/profile/": "Profile",
+   "http://ns.google.com/videos/1.0/spherical/": "GSpherical",
+   "http://ns.idimager.com/ics/1.0/": "ics",
+   "http://ns.iview-multimedia.com/mediapro/1.0/": "mediapro",
+   "http://ns.leiainc.com/photos/1.0/image/": "LImage",
+   "http://ns.microsoft.com/expressionmedia/1.0/": "expressionmedia",
+   "http://ns.microsoft.com/photo/1.0": "MicrosoftPhoto",
+   "http://ns.microsoft.com/photo/1.1": "MP1",
+   "http://ns.microsoft.com/photo/1.2/": "MP",
+   "http://ns.microsoft.com/photo/1.2/t/Region#": "MPReg",
+   "http://ns.microsoft.com/photo/1.2/t/RegionInfo#": "MPRI",
+   "http://ns.nikon.com/asteroid/1.0/": "ast",
+   "http://ns.nikon.com/nine/1.0/": "nine",
+   "http://ns.nikon.com/sdc/1.0/": "sdc",
+   "http://ns.optimasc.com/dex/1.0/": "dex",
+   "http://ns.seal/2024/1.0/": "seal",
+   "http://ns.useplus.org/ldf/xmp/1.0/": "plus",
+   "http://prismstandard.org/namespaces/basic/2.0/": "prism",
+   "http://prismstandard.org/namespaces/pmi/2.2/": "pmi",
+   "http://prismstandard.org/namespaces/prismusagerights/2.1/": "pur",
+   "http://prismstandard.org/namespaces/prl/2.1/": "prl",
+   "http://prismstandard.org/namespaces/prm/3.0/": "prm",
+   "http://purl.org/dc/elements/1.1/": "dc",
+   "http://rs.tdwg.org/dwc/index.htm": "dwc",
+   "http://www.digikam.org/ns/1.0/": "digiKam",
+   "http://www.dji.com/drone-dji/1.0/": "drone-dji",
+   "http://www.metadataworkinggroup.com/schemas/collections/": "mwg-coll",
+   "http://www.metadataworkinggroup.com/schemas/keywords/": "mwg-kw",
+   "http://www.metadataworkinggroup.com/schemas/regions/": "mwg-rs",
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#": "rdf",
+   "http://www.w3.org/2000/01/rdf-schema#": "rdfs",
+   "http://www.w3.org/2000/svg": "svg",
+   "http://xmp.gettyimages.com/gift/1.0/": "GettyImagesGIFT"
+  },
+  "my %Image::ExifTool::XMP::xmpNS": {
+   "getty": "GettyImagesGIFT",
+   "iptcCore": "Iptc4xmpCore",
+   "iptcExt": "Iptc4xmpExt",
+   "microsoft": "MicrosoftPhoto",
+   "photomech": "photomechanic"
+  }
+ }
+}

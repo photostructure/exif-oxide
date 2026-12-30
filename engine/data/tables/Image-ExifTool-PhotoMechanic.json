@@ -1,0 +1,135 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PhotoMechanic",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::PhotoMechanic::SoftEdit{222}{PrintConv}": {
+   "0": "0 (None)",
+   "1": "1 (Winner)",
+   "2": "2 (Winner alt)",
+   "3": "3 (Superior)",
+   "4": "4 (Superior alt)",
+   "5": "5 (Typical)",
+   "6": "6 (Typical alt)",
+   "7": "7 (Extras)",
+   "8": "8 (Trash)"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::PhotoMechanic::Main": {
+   "2": {"Name": "SoftEdit", "SubDirectory": {"TagTable": "Image::ExifTool::PhotoMechanic::SoftEdit"}},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        The Photo Mechanic trailer contains data in an IPTC-format structure, with\n        soft edit information stored under record number 2.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::IPTC::ProcessIPTC"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::PhotoMechanic::SoftEdit": {
+   "209": {
+    "Name": "RawCropLeft",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "210": {
+    "Name": "RawCropTop",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "211": {
+    "Name": "RawCropRight",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "212": {
+    "Name": "RawCropBottom",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "213": "ConstrainedCropWidth",
+   "214": "ConstrainedCropHeight",
+   "215": "FrameNum",
+   "216": {"Name": "Rotation", "PrintConv": {"0": "0", "1": "90", "2": "180", "3": "270"}},
+   "217": "CropLeft",
+   "218": "CropTop",
+   "219": "CropRight",
+   "220": "CropBottom",
+   "221": {"Name": "Tagged", "PrintConv": {"0": "No", "1": "Yes"}},
+   "222": {
+    "Name": "ColorClass",
+    "PrintConv": {"@ref": "%Image::ExifTool::PhotoMechanic::SoftEdit{222}{PrintConv}"}
+   },
+   "223": "Rating",
+   "236": {
+    "Name": "PreviewCropLeft",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "237": {
+    "Name": "PreviewCropTop",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "238": {
+    "Name": "PreviewCropRight",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "239": {
+    "Name": "PreviewCropBottom",
+    "PrintConv": "sprintf(\"%.3f%%\",$val)",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 655.36",
+    "ValueConvInv": "int($val * 655.36 + 0.5)"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::IPTC::CheckIPTC"},
+   "FORMAT": "int32s",
+   "GROUPS": {"2": "Image"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "$Image::ExifTool::PhotoMechanic::VERSION": "1.08",
+  "%Image::ExifTool::PhotoMechanic::XMP": {
+   "ColorClass": {
+    "PrintConv": {"@ref": "%Image::ExifTool::PhotoMechanic::SoftEdit{222}{PrintConv}"},
+    "Writable": "integer"
+   },
+   "CountryCode": {"Avoid": 1, "Groups": {"2": "Location"}},
+   "CreatorIdentity": {"List": "Seq"},
+   "EditStatus": {},
+   "GROUPS": {"0": "XMP", "1": "XMP-photomech", "2": "Image"},
+   "NAMESPACE": {"photomechanic": "http://ns.camerabits.com/photomechanic/1.0/"},
+   "NOTES": "\n        Below is a list of the observed PhotoMechanic XMP tags.  The actual\n        namespace prefix is \"photomechanic\" but ExifTool shortens this in\n        the family 1 group name.\n    ",
+   "PMVersion": {},
+   "Prefs": {
+    "Notes": "format is \"Tagged:0, ColorClass:1, Rating:2, FrameNum:3\"",
+    "PrintConv": "\n            $val =~ s[\\s*(\\d+):\\s*(\\d+):\\s*(\\d+):\\s*(\\S*)]\n                     [Tagged:$1, ColorClass:$2, Rating:$3, FrameNum:$4];\n            return $val;\n        ",
+    "PrintConvInv": "\n            $val =~ s[Tagged:\\s*(\\d+).*ColorClass:\\s*(\\d+).*Rating:\\s*(\\d+).*FrameNum:\\s*(\\S*)]\n                     [$1:$2:$3:$4]is;\n            return $val;\n        "
+   },
+   "Tagged": {"PrintConv": {"False": "No", "True": "Yes"}, "Writable": "boolean"},
+   "TimeCreated": {
+    "Avoid": 1,
+    "Groups": {"2": "Time"},
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  }
+ }
+}

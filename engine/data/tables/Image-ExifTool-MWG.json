@@ -1,0 +1,360 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MWG",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::MWG::Keywords{Keywords}{Struct}{Hierarchy}{Struct}": {
+   "Applied": {"Writable": "boolean"},
+   "Children": {
+    "List": "Bag",
+    "Struct": {"@ref": "%Image::ExifTool::MWG::Keywords{Keywords}{Struct}{Hierarchy}{Struct}"}
+   },
+   "Keyword": {},
+   "NAMESPACE": "mwg-kw",
+   "STRUCT_NAME": "MWG KeywordStruct"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::MWG::Collections": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Collections": {
+    "FlatName": "",
+    "List": "Bag",
+    "Struct": {
+     "CollectionName": {},
+     "CollectionURI": {},
+     "NAMESPACE": "mwg-coll",
+     "STRUCT_NAME": "MWG CollectionInfo"
+    }
+   },
+   "GROUPS": {"0": "XMP", "1": "XMP-mwg-coll", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "mwg-coll",
+   "NOTES": "\n        Collections metadata defined by the MWG 2.0 specification.  See\n        L<https://web.archive.org/web/20180919181934/http://www.metadataworkinggroup.org/pdf/mwg_guidance.pdf>\n        for the official specification.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::MWG::Composite": {
+   "City": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "IPTC:City",
+     "1": "XMP-photoshop:City",
+     "2": "XMP-iptcExt:LocationShownCity",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Location"},
+    "RawConv": "\n            my $xmpVal = $val[2] || $val[1];\n            return $xmpVal if not defined $val[3] or (defined $xmpVal and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[0], $xmpVal, 32);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "IPTC:City": "$opts{EditGroup} = 1; $val",
+     "XMP-iptcExt:LocationShownCity": "$val",
+     "XMP-photoshop:City": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "Copyright": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "EXIF:Copyright",
+     "1": "IPTC:CopyrightNotice",
+     "2": "XMP-dc:Rights",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Author"},
+    "RawConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^ *$/;\n            return $val[2] if not defined $val[3] or (defined $val[2] and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[1], $val[2], 128);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "EXIF:Copyright": "\n                # encode if necessary (not automatic because Format is 'undef')\n                my $enc = $self->Options('CharsetEXIF');\n                if ($enc) {\n                    my $v = $val;\n                    $self->Encode($v,$enc);\n                    return $v;\n                }\n                return $val;\n            ",
+     "IPTC:CopyrightNotice": "$opts{EditGroup} = 1; $val",
+     "XMP-dc:Rights": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "Country": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "IPTC:Country-PrimaryLocationName",
+     "1": "XMP-photoshop:Country",
+     "2": "XMP-iptcExt:LocationShownCountryName",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Location"},
+    "RawConv": "\n            my $xmpVal = $val[2] || $val[1];\n            return $xmpVal if not defined $val[3] or (defined $xmpVal and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[0], $xmpVal, 64);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "IPTC:Country-PrimaryLocationName": "$opts{EditGroup} = 1; $val",
+     "XMP-iptcExt:LocationShownCountryName": "$val",
+     "XMP-photoshop:Country": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "CreateDate": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "Composite:SubSecCreateDate",
+     "1": "EXIF:CreateDate",
+     "2": "IPTC:DigitalCreationDate",
+     "3": "IPTC:DigitalCreationTime",
+     "4": "XMP-xmp:CreateDate",
+     "5": "CurrentIPTCDigest",
+     "6": "IPTCDigest"
+    },
+    "Groups": {"2": "Time"},
+    "Notes": "\"specifies when an image was digitized\" - MWG",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "RawConv": "\n            (defined $val[0] or defined $val[1] or $val[2] or\n            (defined $val[4] and (not defined $val[5] or not defined $val[6]\n            or $val[5] eq $val[6]))) ? $val : undef\n        ",
+    "Shift": 0,
+    "ValueConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^[: ]*$/;\n            return $val[1] if defined $val[1] and $val[1] !~ /^[: ]*$/;\n            return $val[4] if not defined $val[5] or (defined $val[4] and\n                             (not defined $val[6] or $val[5] eq $val[6]));\n            return $val[3] ? \"$val[2] $val[3]\" : $val[2] if $val[2];\n            return undef;\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "Composite:SubSecCreateDate": "delete $opts{Type}; $val",
+     "IPTC:DigitalCreationDate": "$opts{EditGroup} = 1; $val",
+     "IPTC:DigitalCreationTime": "$opts{EditGroup} = 1; $val",
+     "XMP-xmp:CreateDate": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "Creator": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "EXIF:Artist",
+     "1": "IPTC:By-line",
+     "2": "XMP-dc:Creator",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Flags": ["Writable", "List"],
+    "Groups": {"2": "Author"},
+    "RawConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^ *$/;\n            return $val[2] if not defined $val[3] or (defined $val[2] and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[1], $val[2], 32);\n        ",
+    "WriteAlso": {"EXIF:Artist": "$val", "IPTC:By-line": "$opts{EditGroup} = 1; $val", "XMP-dc:Creator": "$val"},
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "DateTimeOriginal": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Description": "Date/Time Original",
+    "Desire": {
+     "0": "Composite:SubSecDateTimeOriginal",
+     "1": "EXIF:DateTimeOriginal",
+     "2": "IPTC:DateCreated",
+     "3": "IPTC:TimeCreated",
+     "4": "XMP-photoshop:DateCreated",
+     "5": "CurrentIPTCDigest",
+     "6": "IPTCDigest"
+    },
+    "Groups": {"2": "Time"},
+    "Notes": "\"specifies when a photo was taken\" - MWG",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "RawConv": "\n            (defined $val[0] or defined $val[1] or $val[2] or\n            (defined $val[4] and (not defined $val[5] or not defined $val[6]\n            or $val[5] eq $val[6]))) ? $val : undef\n        ",
+    "Shift": 0,
+    "ValueConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^[: ]*$/;\n            return $val[1] if defined $val[1] and $val[1] !~ /^[: ]*$/;\n            return $val[4] if not defined $val[5] or (defined $val[4] and\n                             (not defined $val[6] or $val[5] eq $val[6]));\n            return $val[3] ? \"$val[2] $val[3]\" : $val[2] if $val[2];\n            return undef;\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "Composite:SubSecDateTimeOriginal": "delete $opts{Type}; $val",
+     "IPTC:DateCreated": "$opts{EditGroup} = 1; $val",
+     "IPTC:TimeCreated": "$opts{EditGroup} = 1; $val",
+     "XMP-photoshop:DateCreated": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "Description": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "EXIF:ImageDescription",
+     "1": "IPTC:Caption-Abstract",
+     "2": "XMP-dc:Description",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "RawConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^ *$/;\n            return $val[2] if not defined $val[3] or (defined $val[2] and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[1], $val[2], 2000);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "EXIF:ImageDescription": "$val",
+     "IPTC:Caption-Abstract": "$opts{EditGroup} = 1; $val",
+     "XMP-dc:Description": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "GROUPS": {"0": "Composite", "1": "MWG", "2": "Image"},
+   "Keywords": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {"0": "IPTC:Keywords", "1": "XMP-dc:Subject", "2": "CurrentIPTCDigest", "3": "IPTCDigest"},
+    "Flags": ["Writable", "List"],
+    "RawConv": "\n            return $val[1] if not defined $val[2] or (defined $val[1] and\n                             (not defined $val[3] or $val[2] eq $val[3]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[0], $val[1], 64);\n        ",
+    "WriteAlso": {"IPTC:Keywords": "$opts{EditGroup} = 1; $val", "XMP-dc:Subject": "$val"},
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "Location": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "IPTC:Sub-location",
+     "1": "XMP-iptcCore:Location",
+     "2": "XMP-iptcExt:LocationShownSublocation",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Location"},
+    "RawConv": "\n            my $xmpVal = $val[2] || $val[1];\n            return $xmpVal if not defined $val[3] or (defined $xmpVal and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[0], $xmpVal, 32);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "IPTC:Sub-location": "$opts{EditGroup} = 1; $val",
+     "XMP-iptcCore:Location": "$val",
+     "XMP-iptcExt:LocationShownSublocation": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "ModifyDate": {
+    "DelCheck": "\"\"",
+    "Desire": {
+     "0": "Composite:SubSecModifyDate",
+     "1": "EXIF:ModifyDate",
+     "2": "XMP-xmp:ModifyDate",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Time"},
+    "Notes": "\"specifies when a file was modified by the user\" - MWG",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "RawConv": "\n            return $val[0] if defined $val[0] and $val[0] !~ /^[: ]*$/;\n            return $val[1] if defined $val[1] and $val[1] !~ /^[: ]*$/;\n            return $val[2] if not defined $val[3] or not defined $val[4] or $val[3] eq $val[4];\n            return undef;\n        ",
+    "Shift": 0,
+    "Writable": 1,
+    "WriteAlso": {"Composite:SubSecModifyDate": "delete $opts{Type}; $val", "XMP-xmp:ModifyDate": "$val"},
+    "WriteCheck": "\"\""
+   },
+   "NOTES": "\n        The table below lists special Composite tags which are used to access other\n        tags based on the MWG 2.0 recommendations.  These tags are only accessible\n        when explicitly loaded, but this is done automatically by the exiftool\n        application if MWG is specified as a group for any tag on the command line,\n        or manually with the C<-use MWG> option.  Via the API, the MWG Composite\n        tags are loaded by calling \"C<Image::ExifTool::MWG::Load()>\".\n\n        When reading, the value of each MWG tag is B<Derived From> the specified\n        tags based on the MWG guidelines.  When writing, the appropriate associated\n        tags are written.  The value of the IPTCDigest tag is updated automatically\n        when the IPTC is changed if either the IPTCDigest tag didn't exist\n        beforehand or its value agreed with the original IPTC digest (indicating\n        that the XMP is synchronized with the IPTC).  IPTC information is written\n        only if the original file contained IPTC.\n\n        Loading the MWG module activates \"strict MWG conformance mode\", which has\n        the effect of causing EXIF, IPTC and XMP in non-standard locations to be\n        ignored when reading, as per the MWG recommendations.  Instead, a \"Warning\"\n        tag is generated when non-standard metadata is encountered.  This feature\n        may be disabled by setting C<$Image::ExifTool::MWG::strict = 0> in the\n        L<ExifTool config file|../config.html> (or from your Perl script when using the API).  Note\n        that the behaviour when writing is not changed:  ExifTool always creates new\n        records only in the standard location, but writes new tags to any\n        EXIF/IPTC/XMP records that exist.\n\n        Contrary to the EXIF specification, the MWG recommends that EXIF \"ASCII\"\n        string values be stored as UTF-8.  To honour this, the exiftool application\n        sets the default internal EXIF string encoding to \"UTF8\" when the MWG module\n        is loaded, but via the API this must be done manually by setting the\n        L<CharsetEXIF|../ExifTool.html#CharsetEXIF> option.\n\n        A complication of the MWG specification is that although the MWG:Creator\n        property may consist of multiple values, the associated EXIF tag\n        (EXIF:Artist) is only a simple string.  To resolve this discrepancy the MWG\n        recommends a technique which allows a list of values to be stored in a\n        string by using a semicolon-space separator (with quotes around values if\n        necessary).  When the MWG module is loaded, ExifTool automatically\n        implements this policy and changes EXIF:Artist to a list-type tag.\n    ",
+   "Orientation": {
+    "DelCheck": "\"\"",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::orientation"},
+    "Require": "EXIF:Orientation",
+    "ValueConv": "$val",
+    "Writable": 1,
+    "WriteAlso": {"EXIF:Orientation": "$val"},
+    "WriteCheck": "\"\""
+   },
+   "Rating": {
+    "DelCheck": "\"\"",
+    "Require": "XMP-xmp:Rating",
+    "ValueConv": "$val",
+    "Writable": 1,
+    "WriteAlso": {"XMP-xmp:Rating": "$val"},
+    "WriteCheck": "\"\""
+   },
+   "State": {
+    "DelCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)",
+    "Desire": {
+     "0": "IPTC:Province-State",
+     "1": "XMP-photoshop:State",
+     "2": "XMP-iptcExt:LocationShownProvinceState",
+     "3": "CurrentIPTCDigest",
+     "4": "IPTCDigest"
+    },
+    "Groups": {"2": "Location"},
+    "RawConv": "\n            my $xmpVal = $val[2] || $val[1];\n            return $xmpVal if not defined $val[3] or (defined $xmpVal and\n                             (not defined $val[4] or $val[3] eq $val[4]));\n            return Image::ExifTool::MWG::RecoverTruncatedIPTC($val[0], $xmpVal, 32);\n        ",
+    "Writable": 1,
+    "WriteAlso": {
+     "IPTC:Province-State": "$opts{EditGroup} = 1; $val",
+     "XMP-iptcExt:LocationShownProvinceState": "$val",
+     "XMP-photoshop:State": "$val"
+    },
+    "WriteCheck": "Image::ExifTool::MWG::ReconcileIPTCDigest($self)"
+   },
+   "VARS": {"ID_FMT": "none"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::DummyWriteProc"}
+  },
+  "%Image::ExifTool::MWG::Keywords": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-mwg-kw", "2": "Image"},
+   "Keywords": {
+    "Name": "KeywordInfo",
+    "Struct": {
+     "Hierarchy": {
+      "List": "Bag",
+      "Struct": {"@ref": "%Image::ExifTool::MWG::Keywords{Keywords}{Struct}{Hierarchy}{Struct}"}
+     },
+     "NAMESPACE": "mwg-kw",
+     "STRUCT_NAME": "MWG KeywordInfo"
+    }
+   },
+   "KeywordsHierarchy": {"Flat": 1, "Name": "HierarchicalKeywords"},
+   "KeywordsHierarchyApplied": {"Flat": 1, "Name": "HierarchicalKeywords1Applied"},
+   "KeywordsHierarchyChildren": {"Flat": 1, "Name": "HierarchicalKeywords1Children"},
+   "KeywordsHierarchyChildrenApplied": {"Flat": 1, "Name": "HierarchicalKeywords2Applied"},
+   "KeywordsHierarchyChildrenChildren": {"Flat": 1, "Name": "HierarchicalKeywords2Children"},
+   "KeywordsHierarchyChildrenChildrenApplied": {"Flat": 1, "Name": "HierarchicalKeywords3Applied"},
+   "KeywordsHierarchyChildrenChildrenChildren": {"Flat": 1, "Name": "HierarchicalKeywords3Children"},
+   "KeywordsHierarchyChildrenChildrenChildrenApplied": {"Flat": 1, "Name": "HierarchicalKeywords4Applied"},
+   "KeywordsHierarchyChildrenChildrenChildrenChildren": {"Flat": 1, "Name": "HierarchicalKeywords4Children"},
+   "KeywordsHierarchyChildrenChildrenChildrenChildrenApplied": {"Flat": 1, "Name": "HierarchicalKeywords5Applied"},
+   "KeywordsHierarchyChildrenChildrenChildrenChildrenChildren": {"Flat": 1, "Name": "HierarchicalKeywords5Children", "NoSubStruct": 1},
+   "KeywordsHierarchyChildrenChildrenChildrenChildrenChildrenApplied": {"Flat": 1, "Name": "HierarchicalKeywords6Applied"},
+   "KeywordsHierarchyChildrenChildrenChildrenChildrenChildrenKeyword": {"Flat": 1, "Name": "HierarchicalKeywords6"},
+   "KeywordsHierarchyChildrenChildrenChildrenChildrenKeyword": {"Flat": 1, "Name": "HierarchicalKeywords5"},
+   "KeywordsHierarchyChildrenChildrenChildrenKeyword": {"Flat": 1, "Name": "HierarchicalKeywords4"},
+   "KeywordsHierarchyChildrenChildrenKeyword": {"Flat": 1, "Name": "HierarchicalKeywords3"},
+   "KeywordsHierarchyChildrenKeyword": {"Flat": 1, "Name": "HierarchicalKeywords2"},
+   "KeywordsHierarchyKeyword": {"Flat": 1, "Name": "HierarchicalKeywords1"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "mwg-kw",
+   "NOTES": "\n        Hierarchical keywords metadata defined by the MWG 2.0 specification.\n        ExifTool unrolls keyword structures to an arbitrary depth of 6 to allow\n        individual levels to be accessed with different tag names, and to avoid\n        infinite recursion.  See\n        L<https://web.archive.org/web/20180919181934/http://www.metadataworkinggroup.org/pdf/mwg_guidance.pdf>\n        for the official specification.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::MWG::Regions": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "GROUPS": {"0": "XMP", "1": "XMP-mwg-rs", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "mwg-rs",
+   "NOTES": "\n        Image region metadata defined by the MWG 2.0 specification.  These tags\n        may be accessed without the need to load the MWG Composite tags above.  See\n        L<https://web.archive.org/web/20180919181934/http://www.metadataworkinggroup.org/pdf/mwg_guidance.pdf>\n        for the official specification.\n    ",
+   "Regions": {
+    "FlatName": "Region",
+    "Name": "RegionInfo",
+    "Struct": {
+     "AppliedToDimensions": {"Struct": {"@ref": "%Image::ExifTool::XMP::sDimensions"}},
+     "NAMESPACE": "mwg-rs",
+     "RegionList": {
+      "FlatName": "Region",
+      "List": "Bag",
+      "Struct": {
+       "Area": {"Struct": {"@ref": "%Image::ExifTool::XMP::sArea"}},
+       "BarCodeValue": {},
+       "Description": {},
+       "Extensions": {
+        "Struct": {
+         "NAMESPACE": null,
+         "NOTES": "\n        This structure may contain any top-level XMP tags, but none have been\n        pre-defined in ExifTool.  Since no flattened tags have been pre-defined,\n        RegionExtensions is writable only as a structure (eg.\n        C<{xmp-dc:creator=me,rating=5}>).  Fields for this structure are identified\n        using the standard ExifTool tag name (with optional leading group name,\n        and/or trailing language code, and/or trailing C<#> symbol to disable print\n        conversion).\n    ",
+         "STRUCT_NAME": "MWG Extensions"
+        }
+       },
+       "FocusUsage": {
+        "PrintConv": {
+         "EvaluatedNotUsed": "Evaluated, Not Used",
+         "EvaluatedUsed": "Evaluated, Used",
+         "NotEvaluatedNotUsed": "Not Evaluated, Not Used"
+        }
+       },
+       "NAMESPACE": "mwg-rs",
+       "Name": {},
+       "Rotation": {"Notes": "not part of MWG 2.0 spec", "Writable": "real"},
+       "STRUCT_NAME": "MWG RegionStruct",
+       "Type": {"PrintConv": {"BarCode": "BarCode", "Face": "Face", "Focus": "Focus", "Pet": "Pet"}},
+       "seeAlso": {"Namespace": "rdfs", "Resource": 1}
+      }
+     },
+     "STRUCT_NAME": "MWG RegionInfo"
+    }
+   },
+   "RegionsRegionList": {"Flat": 1, "Name": "RegionList"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "$Image::ExifTool::MWG::VERSION": "1.24"
+ }
+}

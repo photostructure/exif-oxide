@@ -1,0 +1,1996 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Panasonic",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::Panasonic"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Panasonic::Composite": {
+   "AdvancedSceneMode": {
+    "PrintConv": {
+     "0 1": "Off",
+     "18 1": "High Sensitivity",
+     "2 2": "Outdoor Portrait",
+     "2 3": "Indoor Portrait",
+     "2 4": "Creative Portrait",
+     "20 1": "Fireworks",
+     "21 2": "Illuminations",
+     "21 4": "Creative Night Scenery",
+     "26 1": "High-speed Burst (shot 1)",
+     "27 1": "High-speed Burst (shot 2)",
+     "29 1": "Snow",
+     "3 2": "Nature",
+     "3 3": "Architecture",
+     "3 4": "Creative Scenery",
+     "30 1": "Starry Sky",
+     "31 1": "Beach",
+     "36 1": "High-speed Burst (shot 3)",
+     "39 1": "Aerial Photo / Underwater / Multi-aspect",
+     "4 2": "Outdoor Sports",
+     "4 3": "Indoor Sports",
+     "4 4": "Creative Sports",
+     "45 10": "Elegant",
+     "45 12": "Monochrome",
+     "45 13": "Dynamic Art",
+     "45 14": "Silhouette",
+     "45 2": "Cinema",
+     "45 7": "Expressive",
+     "45 8": "Retro",
+     "45 9": "Pure",
+     "51 2": "HDR Art",
+     "51 3": "HDR B&W",
+     "59 1": "Expressive",
+     "59 10": "Toy Effect",
+     "59 11": "Dynamic Monochrome",
+     "59 12": "Soft",
+     "59 2": "Retro",
+     "59 3": "High Key",
+     "59 4": "Sepia",
+     "59 5": "High Dynamic",
+     "59 6": "Miniature",
+     "59 9": "Low Key",
+     "66 1": "Impressive Art",
+     "66 2": "Cross Process",
+     "66 3": "Color Select",
+     "66 4": "Star",
+     "9 2": "Flower",
+     "9 3": "Objects",
+     "9 4": "Creative Macro",
+     "90 10": "Silky Monochrome",
+     "90 3": "Old Days",
+     "90 4": "Sunshine",
+     "90 5": "Bleach Bypass",
+     "90 6": "Toy Pop",
+     "90 7": "Fantasy",
+     "90 8": "Monochrome",
+     "90 9": "Rough Monochrome",
+     "92 1": "Handheld Night Shot",
+     "DMC-TZ40 90 1": "Expressive",
+     "DMC-TZ40 90 10": "Toy Effect",
+     "DMC-TZ40 90 11": "Dynamic Monochrome",
+     "DMC-TZ40 90 12": "Soft",
+     "DMC-TZ40 90 2": "Retro",
+     "DMC-TZ40 90 3": "High Key",
+     "DMC-TZ40 90 4": "Sepia",
+     "DMC-TZ40 90 5": "High Dynamic",
+     "DMC-TZ40 90 6": "Miniature",
+     "DMC-TZ40 90 9": "Low Key",
+     "Notes": "A Composite tag derived from Model, SceneMode and AdvancedSceneType.",
+     "OTHER": {"@anon_sub": "Image/ExifTool/Panasonic.pm:2613"}
+    },
+    "Require": {"0": "Model", "1": "SceneMode", "2": "AdvancedSceneType"},
+    "SeparateTable": "Panasonic AdvancedSceneMode",
+    "ValueConv": "\"$val[0] $val[1] $val[2]\""
+   },
+   "GROUPS": {"2": "Camera"}
+  },
+  "%Image::ExifTool::Panasonic::DSA": {
+   "AVOID": 1,
+   "ApplyAutomatically": {"Writable": "boolean"},
+   "CorrectionAlreadyApplied": {"Writable": "boolean"},
+   "FocalLength35mm": {"Writable": "real"},
+   "GROUPS": {"0": "XMP", "1": "XMP-xmpDSA", "2": "Image"},
+   "NAMESPACE": "xmpDSA",
+   "NOTES": "XMP Digital Shift Assistant tags written by some Leica cameras.",
+   "NormalizedCropCorners": {"List": "Seq", "Writable": "real"},
+   "PROCESS_PROC": "Image::ExifTool::XMP::ProcessXMP",
+   "PitchAngle": {"Writable": "real"},
+   "RollAngle": {"Writable": "real"},
+   "ScalingFactorHeight": {"Writable": "real"},
+   "TargetAspectRatio": {"Writable": "real"},
+   "VARS": {"ID_FMT": "none"},
+   "ValidCropCorners": {"Writable": "boolean"},
+   "Version": {},
+   "WRITABLE": "string"
+  },
+  "%Image::ExifTool::Panasonic::Data1": {
+   "22": {
+    "Format": "int32u",
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Panasonic::leicaLensTypes"},
+    "Priority": 0,
+    "SeparateTable": 1,
+    "ValueConv": "(($val >> 2) & 0xffff) . \" \" . ($val & 0x3)",
+    "ValueConvInv": {"@sub": "Image::ExifTool::Panasonic::LensTypeConvInv"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Leica_Data1",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::Data2": {
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Leica_Data2"
+  },
+  "%Image::ExifTool::Panasonic::FaceDetInfo": {
+   "0": {
+    "DataMember": "NumFacePositions",
+    "Format": "int16u",
+    "Name": "NumFacePositions",
+    "Notes": "\n            number of detected face positions stored in this record.  May be less than\n            FacesDetected\n        ",
+    "RawConv": "$$self{NumFacePositions} = $val"
+   },
+   "1": {
+    "Format": "int16u[4]",
+    "Name": "Face1Position",
+    "Notes": "\n            4 numbers: X/Y coordinates of the face center and width/height of face.\n            Coordinates are relative to an image twice the size of the thumbnail, or 320\n            pixels wide\n        ",
+    "RawConv": "$$self{NumFacePositions} < 1 ? undef : $val"
+   },
+   "13": {
+    "Format": "int16u[4]",
+    "Name": "Face4Position",
+    "RawConv": "$$self{NumFacePositions} < 4 ? undef : $val"
+   },
+   "17": {
+    "Format": "int16u[4]",
+    "Name": "Face5Position",
+    "RawConv": "$$self{NumFacePositions} < 5 ? undef : $val"
+   },
+   "5": {
+    "Format": "int16u[4]",
+    "Name": "Face2Position",
+    "RawConv": "$$self{NumFacePositions} < 2 ? undef : $val"
+   },
+   "9": {
+    "Format": "int16u[4]",
+    "Name": "Face3Position",
+    "RawConv": "$$self{NumFacePositions} < 3 ? undef : $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0],
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "Face detection position information.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::FaceRecInfo": {
+   "0": {
+    "DataMember": "FacesRecognized",
+    "Format": "int16u",
+    "Name": "FacesRecognized",
+    "RawConv": "$$self{FacesRecognized} = $val"
+   },
+   "100": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace3Name",
+    "RawConv": "$$self{FacesRecognized} < 3 ? undef : $val"
+   },
+   "120": {
+    "Format": "int16u[4]",
+    "Name": "RecognizedFace3Position",
+    "RawConv": "$$self{FacesRecognized} < 3 ? undef : $val"
+   },
+   "128": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace3Age",
+    "RawConv": "$$self{FacesRecognized} < 3 ? undef : $val"
+   },
+   "24": {
+    "Format": "int16u[4]",
+    "Name": "RecognizedFace1Position",
+    "Notes": "coordinates in same format as face detection tags above",
+    "RawConv": "$$self{FacesRecognized} < 1 ? undef : $val"
+   },
+   "32": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace1Age",
+    "RawConv": "$$self{FacesRecognized} < 1 ? undef : $val"
+   },
+   "4": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace1Name",
+    "RawConv": "$$self{FacesRecognized} < 1 ? undef : $val"
+   },
+   "52": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace2Name",
+    "RawConv": "$$self{FacesRecognized} < 2 ? undef : $val"
+   },
+   "72": {
+    "Format": "int16u[4]",
+    "Name": "RecognizedFace2Position",
+    "RawConv": "$$self{FacesRecognized} < 2 ? undef : $val"
+   },
+   "80": {
+    "Format": "string[20]",
+    "Name": "RecognizedFace2Age",
+    "RawConv": "$$self{FacesRecognized} < 2 ? undef : $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        Tags written by cameras with facial recognition.  These cameras not only\n        detect faces in an image, but also recognize specific people based a\n        user-supplied set of known faces.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::FocusInfo": {
+   "0": {
+    "Name": "FocusDistance",
+    "PrintConv": "$val < 65535 ? \"$val m\" : \"inf\"",
+    "PrintConvInv": "$val =~ s/ ?m$//; IsFloat($val) ? $val : 65535",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "1": {
+    "Name": "FocalLength",
+    "PrintConv": "sprintf(\"%.1f mm\",$val)",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Priority": 0,
+    "RawConv": "$val ? $val : undef",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Leica_FocusInfo",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::Leica2": {
+   "768": {"Name": "Quality", "PrintConv": {"1": "Fine", "2": "Basic"}, "Writable": "int16u"},
+   "770": {
+    "Name": "UserProfile",
+    "PrintConv": {
+     "1": "User Profile 1",
+     "2": "User Profile 2",
+     "3": "User Profile 3",
+     "4": "User Profile 0 (Dynamic)"
+    },
+    "Writable": "int32u"
+   },
+   "771": {
+    "Name": "SerialNumber",
+    "PrintConv": "sprintf(\"%.7d\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "int32u"
+   },
+   "772": {
+    "Name": "WhiteBalance",
+    "Notes": "values above 0x8000 are converted to Kelvin color temperatures",
+    "PrintConv": {
+     "0": "Auto or Manual",
+     "1": "Daylight",
+     "10": "Cloudy",
+     "11": "Shade",
+     "2": "Fluorescent",
+     "3": "Tungsten",
+     "4": "Flash",
+     "OTHER": {"@sub": "Image::ExifTool::Panasonic::WhiteBalanceConv"}
+    },
+    "Writable": "int16u"
+   },
+   "784": {
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Panasonic::leicaLensTypes"},
+    "SeparateTable": 1,
+    "ValueConv": "($val >> 2) . \" \" . ($val & 0x3)",
+    "ValueConvInv": {"@sub": "Image::ExifTool::Panasonic::LensTypeConvInv"},
+    "Writable": "int32u"
+   },
+   "785": {
+    "Format": "rational64s",
+    "Name": "ExternalSensorBrightnessValue",
+    "Notes": "\"blue dot\" measurement",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "786": {
+    "Format": "rational64s",
+    "Name": "MeasuredLV",
+    "Notes": "imaging sensor or TTL exposure meter measurement",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "787": {
+    "Name": "ApproximateFNumber",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64u"
+   },
+   "800": {
+    "Name": "CameraTemperature",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?C//; $val",
+    "Writable": "int32s"
+   },
+   "801": {"Name": "ColorTemperature", "Writable": "int32u"},
+   "802": {"Name": "WBRedLevel", "Writable": "rational64u"},
+   "803": {"Name": "WBGreenLevel", "Writable": "rational64u"},
+   "804": {"Name": "WBBlueLevel", "Writable": "rational64u"},
+   "805": {
+    "Description": "UV/IR Filter Correction",
+    "Name": "UV-IRFilterCorrection",
+    "PrintConv": {"0": "Not Active", "1": "Active"},
+    "Writable": "int32u"
+   },
+   "816": {"Name": "CCDVersion", "Writable": "int32u"},
+   "817": {"Name": "CCDBoardVersion", "Writable": "int32u"},
+   "818": {"Name": "ControllerBoardVersion", "Writable": "int32u"},
+   "819": {"Name": "M16CVersion", "Writable": "int32u"},
+   "832": {"Name": "ImageIDNumber", "Writable": "int32u"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "These tags are used by the Leica M8.",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Leica3": {
+   "11": {"Name": "SerialInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::SerialInfo"}},
+   "13": {"Count": 3, "Name": "WB_RGBLevels", "Writable": "int16u"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "These tags are used by the Leica R8 and R9 digital backs.",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Leica4": {
+   "12288": {
+    "Name": "Subdir3000",
+    "SubDirectory": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Panasonic::Subdir"}
+   },
+   "12544": {
+    "Name": "Subdir3100",
+    "SubDirectory": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Panasonic::Subdir"}
+   },
+   "13312": {
+    "Name": "Subdir3400",
+    "SubDirectory": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Panasonic::Subdir"}
+   },
+   "14592": {
+    "Name": "Subdir3900",
+    "SubDirectory": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Panasonic::Subdir"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "This information is written by the M9.",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Leica5": {
+   "1031": {"Name": "OriginalFileName", "Writable": "string"},
+   "1032": {"Name": "OriginalDirectory", "Writable": "string"},
+   "1034": {"Name": "FocusInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::FocusInfo"}},
+   "1037": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "ExposureMode",
+    "PrintConv": {
+     "0 0 0 0": "Program AE",
+     "1 0 0 0": "Aperture-priority AE",
+     "1 1 0 0": "Aperture-priority AE (1)",
+     "2 0 0 0": "Shutter speed priority AE",
+     "3 0 0 0": "Manual"
+    }
+   },
+   "1040": {"Name": "ShotInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::ShotInfo"}},
+   "1042": {"Name": "FilmMode", "Writable": "string"},
+   "1043": {"Count": 3, "Name": "WB_RGBLevels", "Writable": "rational64u"},
+   "1280": {
+    "Name": "InternalSerialNumber",
+    "PrintConv": "\n            return $val unless $val=~/^(.{3})(\\d{2})(\\d{2})(\\d{2})(\\d{4})/;\n            my $yr = $2 + ($2 < 70 ? 2000 : 1900);\n            return \"($1) $yr:$3:$4 no. $5\";\n        ",
+    "PrintConvInv": "$_=$val; tr/A-Z0-9//dc; s/(.{3})(19|20)/$1/; $_",
+    "Writable": "undef"
+   },
+   "1535": {
+    "Condition": "$$valPt =~ /^(II\\x2a\\0\\x08\\0\\0\\0|MM\\0\\x2a\\0\\0\\0\\x08)/",
+    "Name": "CameraIFD",
+    "SubDirectory": {
+     "Base": "$start",
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "TagTable": "Image::ExifTool::PanasonicRaw::CameraIFD"
+    }
+   },
+   "771": {
+    "Condition": "$format eq \"string\"",
+    "Name": "LensType",
+    "Notes": "Leica T only",
+    "Writable": "string"
+   },
+   "773": {"Name": "SerialNumber", "Writable": "int32u"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "This information is written by the X1, X2, X VARIO and T.",
+   "PRIORITY": 0,
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Leica6": {
+   "768": {
+    "ChangeBase": "$dirStart + $dataPos - 8",
+    "DataTag": "PreviewImage",
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "Notes": "S2 and M (Typ 240)",
+    "RawConv": "\n            return \\$val if $val =~ /^Binary/;\n            return \\$val if $val =~ /^\\xff\\xd8\\xff/;\n            $$self{PreviewError} = 1 unless $val eq 'none';\n            return undef;\n        ",
+    "ValueConvInv": "$val || \"none\"",
+    "Writable": "undef",
+    "WriteCheck": "return $val=~/^(none|\\xff\\xd8\\xff)/s ? undef : \"Not a valid image\""
+   },
+   "769": {
+    "Flags": ["Unknown", "Binary", "Drop"],
+    "Name": "UnknownBlock",
+    "Notes": "unknown 320kB block, not copied to JPEG images"
+   },
+   "771": {
+    "Name": "LensType",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "772": {
+    "Name": "FocusDistance",
+    "Notes": "focus distance in mm for most models, but cm for others",
+    "Writable": "int32u"
+   },
+   "785": {
+    "Condition": "$$self{Model} =~ /Typ 006/",
+    "Format": "rational64s",
+    "Name": "ExternalSensorBrightnessValue",
+    "Notes": "Leica S only",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "786": {
+    "Condition": "$$self{Model} =~ /Typ 006/",
+    "Format": "rational64s",
+    "Name": "MeasuredLV",
+    "Notes": "Leica S only",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "800": {
+    "Condition": "$$self{Model} =~ /Typ 006/",
+    "Count": 4,
+    "Name": "FirmwareVersion",
+    "Notes": "Leica S only",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~tr/./ /; $val",
+    "Writable": "int8u"
+   },
+   "801": {
+    "Condition": "$$self{Model} =~ /Typ 006/",
+    "Name": "LensSerialNumber",
+    "Notes": "Leica S only",
+    "PrintConv": "sprintf(\"%.10d\",$val)",
+    "PrintConvInv": "$val",
+    "Writable": "int32u"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "\n        This information is written by the S2 and M (Typ 240), as a trailer in JPEG\n        images.\n    ",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Leica9": {
+   "772": {
+    "Name": "FocusDistance",
+    "Notes": "focus distance in mm for most models, but cm for others",
+    "Writable": "int32u"
+   },
+   "785": {
+    "Format": "rational64s",
+    "Name": "ExternalSensorBrightnessValue",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "786": {
+    "Format": "rational64s",
+    "Name": "MeasuredLV",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "844": {"Name": "UserProfile", "Writable": "string"},
+   "857": {
+    "Name": "ISOSelected",
+    "PrintConv": {"0": "Auto", "OTHER": {"@anon_sub": "Image/ExifTool/Panasonic.pm:2228"}},
+    "Writable": "int32s"
+   },
+   "858": {
+    "Name": "FNumber",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000",
+    "Writable": "int32s"
+   },
+   "859": {"Name": "CorrelatedColorTemp", "Writable": "int16u"},
+   "860": {"Name": "ColorTint", "Writable": "int16s"},
+   "861": {"Count": 2, "Name": "WhitePoint", "Writable": "rational64u"},
+   "880": {"Name": "LensProfileName", "Writable": "string"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "NOTES": "This information is written by the Leica S (Typ 007) and M10 models.",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::Main": {
+   "1": {
+    "Name": "ImageQuality",
+    "Notes": "quality of the main image, which may be in a different file",
+    "PrintConv": {
+     "1": "TIFF",
+     "11": "Full HD Movie",
+     "12": "4k Movie",
+     "2": "High",
+     "3": "Normal",
+     "6": "Very High",
+     "7": "RAW",
+     "9": "Motion Picture"
+    },
+    "Writable": "int16u"
+   },
+   "101": {"Format": "string", "Name": "Title", "Writable": "undef"},
+   "102": {"Format": "string", "Name": "BabyName", "Notes": "or pet name", "Writable": "undef"},
+   "103": {"Format": "string", "Groups": {"2": "Location"}, "Name": "Location", "Writable": "undef"},
+   "105": {"Format": "string", "Groups": {"2": "Location"}, "Name": "Country", "Writable": "undef"},
+   "107": {"Format": "string", "Groups": {"2": "Location"}, "Name": "State", "Writable": "undef"},
+   "109": {
+    "Format": "string",
+    "Groups": {"2": "Location"},
+    "Name": "City",
+    "Notes": "City/Town as stored by some models, or County/Township for others",
+    "Writable": "undef"
+   },
+   "111": {"Format": "string", "Groups": {"2": "Location"}, "Name": "Landmark", "Writable": "undef"},
+   "112": {
+    "Name": "IntelligentResolution",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Standard", "3": "High", "4": "Extended"},
+    "Writable": "int8u"
+   },
+   "118": {
+    "Name": "MergedImages",
+    "Notes": "number of images in HDR or Live View Composite picture",
+    "Writable": "int16u"
+   },
+   "119": {"Name": "BurstSpeed", "Notes": "images per second", "Writable": "int16u"},
+   "121": {
+    "Name": "IntelligentD-Range",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Standard", "3": "High"},
+    "Writable": "int16u"
+   },
+   "124": {"Name": "ClearRetouch", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "128": {
+    "Format": "string",
+    "Groups": {"2": "Location"},
+    "Name": "City2",
+    "Notes": "City/Town/Village as stored by some models",
+    "Writable": "undef"
+   },
+   "134": {
+    "Name": "ManometerPressure",
+    "PrintConv": "sprintf(\"%.1f kPa\",$val)",
+    "PrintConvInv": "$val=~s/ ?kPa//i; $val",
+    "RawConv": "$val==65535 ? undef : $val",
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10",
+    "Writable": "int16u"
+   },
+   "137": {
+    "Name": "PhotoStyle",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Standard or Custom",
+     "11": "L. Monochrome",
+     "12": "Like709",
+     "15": "L. Monochrome D",
+     "17": "V-Log",
+     "18": "Cinelike D2",
+     "2": "Vivid",
+     "3": "Natural",
+     "4": "Monochrome",
+     "5": "Scenery",
+     "6": "Portrait",
+     "8": "Cinelike D",
+     "9": "Cinelike V"
+    },
+    "Writable": "int16u"
+   },
+   "138": {"Name": "ShadingCompensation", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "139": {
+    "Format": "int16s",
+    "Name": "WBShiftIntelligentAuto",
+    "Notes": "value is -9 for blue to +9 for amber.  Valid for Intelligent-Auto modes",
+    "Writable": "int16u"
+   },
+   "140": {
+    "Format": "int16s",
+    "Name": "AccelerometerZ",
+    "Notes": "positive is acceleration upwards",
+    "Writable": "int16u"
+   },
+   "141": {
+    "Format": "int16s",
+    "Name": "AccelerometerX",
+    "Notes": "positive is acceleration to the left",
+    "Writable": "int16u"
+   },
+   "142": {
+    "Format": "int16s",
+    "Name": "AccelerometerY",
+    "Notes": "positive is acceleration backwards",
+    "Writable": "int16u"
+   },
+   "143": {
+    "Name": "CameraOrientation",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Rotate CW",
+     "2": "Rotate 180",
+     "3": "Rotate CCW",
+     "4": "Tilt Upwards",
+     "5": "Tilt Downwards"
+    },
+    "Writable": "int8u"
+   },
+   "144": {
+    "Format": "int16s",
+    "Name": "RollAngle",
+    "Notes": "converted to degrees of clockwise camera rotation",
+    "ValueConv": "$val / 10",
+    "ValueConvInv": "$val * 10",
+    "Writable": "int16u"
+   },
+   "145": {
+    "Format": "int16s",
+    "Name": "PitchAngle",
+    "Notes": "converted to degrees of upward camera tilt",
+    "ValueConv": "-$val / 10",
+    "ValueConvInv": "-$val * 10",
+    "Writable": "int16u"
+   },
+   "146": {
+    "Format": "int8s",
+    "Name": "WBShiftCreativeControl",
+    "Notes": "WB shift or style strength.  Valid for Creative-Control modes",
+    "Writable": "int8u"
+   },
+   "147": {
+    "Name": "SweepPanoramaDirection",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Left to Right",
+     "2": "Right to Left",
+     "3": "Top to Bottom",
+     "4": "Bottom to Top"
+    },
+    "Writable": "int8u"
+   },
+   "148": {"Name": "SweepPanoramaFieldOfView", "Writable": "int16u"},
+   "15": [
+    {
+     "Condition": "$$self{Model} =~ /DMC-FZ10\\b/",
+     "Count": 2,
+     "Name": "AFAreaMode",
+     "Notes": "DMC-FZ10",
+     "PrintConv": {"0 1": "Spot Mode On", "0 16": "Spot Mode Off"},
+     "Writable": "int8u"
+    },
+    {
+     "Count": 2,
+     "Name": "AFAreaMode",
+     "Notes": "other models",
+     "PrintConv": {
+      "0 1": "9-area",
+      "0 16": "3-area (high speed)",
+      "0 225": "225-area",
+      "0 23": "23-area",
+      "0 49": "49-area",
+      "1 0": "Spot Focusing",
+      "1 1": "5-area",
+      "128 0": "Pinpoint focus",
+      "16": "Normal?",
+      "16 0": "1-area",
+      "16 16": "1-area (high speed)",
+      "16 225": "225-area 2",
+      "16 32": "1-area +",
+      "17 0": "Full Area",
+      "240 0": "Tracking",
+      "32 0": "Tracking",
+      "32 1": "3-area (left)?",
+      "32 16": "Zone",
+      "32 18": "Zone (horizontal/vertical)",
+      "32 2": "3-area (center)?",
+      "32 3": "3-area (right)?",
+      "64 0": "Face Detect",
+      "64 1": "Face Detect (animal detect on)",
+      "64 2": "Face Detect (animal detect off)"
+     },
+     "Writable": "int8u"
+    }
+   ],
+   "150": {
+    "Name": "TimerRecording",
+    "PrintConv": {"0": "Off", "1": "Time Lapse", "2": "Stop-motion Animation", "3": "Focus Bracketing"},
+    "Writable": "int8u"
+   },
+   "157": {"Name": "InternalNDFilter", "Writable": "rational64u"},
+   "158": {
+    "Name": "HDR",
+    "PrintConv": {
+     "0": "Off",
+     "100": "1 EV",
+     "200": "2 EV",
+     "300": "3 EV",
+     "32868": "1 EV (Auto)",
+     "32968": "2 EV (Auto)",
+     "33068": "3 EV (Auto)"
+    },
+    "Writable": "int16u"
+   },
+   "159": {
+    "Name": "ShutterType",
+    "PrintConv": {"0": "Mechanical", "1": "Electronic", "2": "Hybrid"},
+    "Writable": "int16u"
+   },
+   "161": {
+    "Format": "int32u",
+    "Name": "FilterEffect",
+    "PrintConv": {
+     "0 0": "Off",
+     "0 1": "Expressive",
+     "0 1024": "Dynamic Monochrome",
+     "0 1048576": "Sunshine",
+     "0 134217728": "Silky Monochrome",
+     "0 16": "High Dynamic",
+     "0 16384": "One Point Color",
+     "0 2": "Retro",
+     "0 2048": "Soft Focus",
+     "0 2097152": "Bleach Bypass",
+     "0 256": "Low Key",
+     "0 32": "Miniature Effect",
+     "0 32768": "Star Filter",
+     "0 33554432": "Monochrome",
+     "0 4": "High Key",
+     "0 4096": "Impressive Art",
+     "0 4194304": "Toy Pop",
+     "0 512": "Toy Effect",
+     "0 524288": "Old Days",
+     "0 67108864": "Rough Monochrome",
+     "0 8": "Sepia",
+     "0 8192": "Cross Process",
+     "0 8388608": "Fantasy"
+    },
+    "Writable": "rational64u"
+   },
+   "163": {"Name": "ClearRetouchValue", "Writable": "rational64u"},
+   "167": {
+    "Binary": 1,
+    "Name": "OutputLUT",
+    "Notes": "\n            2-column by 432-row binary lookup table of unsigned short values for\n            converting to 16-bit output (1st column) from 14 bits (2nd column) with\n            camera contrast\n        "
+   },
+   "171": {"Name": "TouchAE", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "172": {
+    "Name": "MonochromeFilterEffect",
+    "PrintConv": {"0": "Off", "1": "Yellow", "2": "Orange", "3": "Red", "4": "Green"},
+    "Writable": "int16u"
+   },
+   "173": {"Count": 2, "Format": "int16s", "Name": "HighlightShadow", "Writable": "int16u"},
+   "175": {
+    "Groups": {"2": "Time"},
+    "Name": "TimeStamp",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "179": {
+    "Name": "VideoBurstResolution",
+    "PrintConv": {"1": "Off or 4K", "4": "6K"},
+    "Writable": "int16u"
+   },
+   "180": {"Name": "MultiExposure", "PrintConv": {"0": "n/a", "1": "Off", "2": "On"}, "Writable": "int16u"},
+   "185": {"Name": "RedEyeRemoval", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "187": {
+    "Name": "VideoBurstMode",
+    "PrintConv": {
+     "1": "Off",
+     "1032": "Focus Stacking",
+     "2064": "6K Burst",
+     "2080": "6K Burst (Start/Stop)",
+     "24": "4K Burst",
+     "264": "Loop Recording",
+     "4": "Post Focus",
+     "40": "4K Burst (Start/Stop)",
+     "4097": "High Resolution Mode",
+     "72": "4K Pre-burst"
+    },
+    "PrintHex": 1,
+    "Writable": "int32u"
+   },
+   "188": {"Name": "DiffractionCorrection", "PrintConv": {"0": "Off", "1": "Auto"}, "Writable": "int16u"},
+   "189": {
+    "Format": "int16s",
+    "Name": "FocusBracket",
+    "Notes": "positive is further, negative is closer",
+    "Writable": "int16u"
+   },
+   "190": {"Name": "LongExposureNRUsed", "PrintConv": {"1": "No", "2": "Yes"}, "Writable": "int16u"},
+   "191": {
+    "Count": 2,
+    "Format": "int32u",
+    "Name": "PostFocusMerging",
+    "PrintConv": {"0 0": "Post Focus Auto Merging or None"}
+   },
+   "193": {"Name": "VideoPreburst", "PrintConv": {"0": "No", "1": "4K or 6K"}, "Writable": "int16u"},
+   "196": {
+    "Condition": "$format eq \"int16u\" and $$valPt ne \"\\xff\\xff\"",
+    "Name": "LensTypeMake",
+    "Writable": "int16u"
+   },
+   "197": {
+    "Condition": "$format eq \"int16u\"",
+    "Name": "LensTypeModel",
+    "RawConv": "\n            return undef unless $val;\n            require Image::ExifTool::Olympus; # (to load Composite LensID)\n            return $val;\n        ",
+    "ValueConv": "$_=sprintf(\"%.4x\",$val); s/(..)(..)/$2 $1/; $_",
+    "ValueConvInv": "$val =~ s/(..) (..)/$2$1/; hex($val)",
+    "Writable": "int16u"
+   },
+   "2": {
+    "Name": "FirmwareVersion",
+    "Notes": "\n            for some camera models such as the FZ30 this may be an internal production\n            reference number and not the actual firmware version\n        ",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~tr/./ /; $val",
+    "ValueConv": "$val=~/[\\0-\\x2f]/ ? join(\" \",unpack(\"C*\",$val)) : $val",
+    "ValueConvInv": "\n            $val =~ /(\\d+ ){3}\\d+/ and $val = pack('C*',split(' ', $val));\n            length($val) == 4 or warn \"Version must be 4 numbers\\n\";\n            return $val;\n        ",
+    "Writable": "undef"
+   },
+   "202": {"Name": "SensorType", "PrintConv": {"0": "Multi-aspect", "1": "Standard"}, "Writable": "int16u"},
+   "209": {"Name": "ISO", "RawConv": "$val > 0xfffffff0 ? undef : $val", "Writable": "int32u"},
+   "210": {
+    "Name": "MonochromeGrainEffect",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Standard", "3": "High"},
+    "Writable": "int16u"
+   },
+   "212": {"Name": "HybridLogGamma", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "214": {"Name": "NoiseReductionStrength", "Writable": "rational64s"},
+   "222": {
+    "Count": 2,
+    "Name": "AFAreaSize",
+    "Notes": "relative to size of image.  \"n/a\" for manual focus",
+    "PrintConv": "$val =~ /^4194303\\.9/ ? \"n/a\" : $val",
+    "PrintConvInv": "$val eq \"n/a\" ? \"4294967295/1024 4294967295/1024\" : $val",
+    "Writable": "rational64u"
+   },
+   "228": {
+    "Condition": "$format eq \"int16u\"",
+    "Name": "LensTypeModel",
+    "RawConv": "\n            return undef unless $val;\n            require Image::ExifTool::Olympus; # (to load Composite LensID)\n            return $val;\n        ",
+    "ValueConv": "$_=sprintf(\"%.4x\",$val); s/(..)(..)/$2 $1/; $_",
+    "ValueConvInv": "$val =~ s/(..) (..)/$2$1/; hex($val)",
+    "Writable": "int16u"
+   },
+   "232": {"Name": "MinimumISO", "Writable": "int32u"},
+   "233": {
+    "Name": "AFSubjectDetection",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Human Eye/Face/Body",
+     "10": "Train",
+     "11": "Train (main part priority)",
+     "12": "Airplane",
+     "13": "Airplane (nose priority)",
+     "2": "Animal",
+     "3": "Human Eye/Face",
+     "4": "Animal Body",
+     "5": "Animal Eye/Body",
+     "6": "Car",
+     "7": "Motorcycle",
+     "8": "Car (main part priority)",
+     "9": "Motorcycle (helmet priority)"
+    },
+    "Writable": "int16u"
+   },
+   "238": {"Name": "DynamicRangeBoost", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "241": {"Name": "LUT1Name", "Writable": "string"},
+   "243": {"Name": "LUT1Opacity", "Writable": "int8u"},
+   "244": {"Name": "LUT2Name", "Writable": "string"},
+   "245": {"Name": "LUT2Opacity", "Writable": "int8u"},
+   "26": {
+    "Name": "ImageStabilization",
+    "PrintConv": {
+     "10": "Dual IS Panning",
+     "11": "Dual2 IS",
+     "12": "Dual2 IS Panning",
+     "2": "On, Optical",
+     "3": "Off",
+     "4": "On, Mode 2",
+     "5": "On, Optical Panning",
+     "6": "On, Body-only",
+     "7": "On, Body-only Panning",
+     "9": "Dual IS"
+    },
+    "Writable": "int16u"
+   },
+   "28": {
+    "Name": "MacroMode",
+    "PrintConv": {"1": "On", "2": "Off", "257": "Tele-Macro", "513": "Macro Zoom"},
+    "Writable": "int16u"
+   },
+   "3": {
+    "Name": "WhiteBalance",
+    "PrintConv": {
+     "1": "Auto",
+     "10": "Black & White",
+     "11": "Manual 2",
+     "12": "Shade",
+     "13": "Kelvin",
+     "14": "Manual 3",
+     "15": "Manual 4",
+     "19": "Auto (cool)",
+     "2": "Daylight",
+     "3": "Cloudy",
+     "4": "Incandescent",
+     "5": "Manual",
+     "8": "Flash"
+    },
+    "Writable": "int16u"
+   },
+   "31": {
+    "Name": "ShootingMode",
+    "PrintConv": {"@ref": "my %Image::ExifTool::Panasonic::shootingMode"},
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "32": {"Name": "Audio", "PrintConv": {"1": "Yes", "2": "No", "3": "Stereo"}, "Writable": "int16u"},
+   "32768": {"Format": "undef", "Name": "MakerNoteVersion"},
+   "32769": {
+    "Name": "SceneMode",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Normal",
+     "10": "Spot",
+     "11": "Manual",
+     "12": "Movie Preview",
+     "13": "Panning",
+     "14": "Simple",
+     "15": "Color Effects",
+     "16": "Self Portrait",
+     "17": "Economy",
+     "18": "Fireworks",
+     "19": "Party",
+     "2": "Portrait",
+     "20": "Snow",
+     "21": "Night Scenery",
+     "22": "Food",
+     "23": "Baby",
+     "24": "Soft Skin",
+     "25": "Candlelight",
+     "26": "Starry Night",
+     "27": "High Sensitivity",
+     "28": "Panorama Assist",
+     "29": "Underwater",
+     "3": "Scenery",
+     "30": "Beach",
+     "31": "Aerial Photo",
+     "32": "Sunset",
+     "33": "Pet",
+     "34": "Intelligent ISO",
+     "35": "Clipboard",
+     "36": "High Speed Continuous Shooting",
+     "37": "Intelligent Auto",
+     "39": "Multi-aspect",
+     "4": "Sports",
+     "41": "Transform",
+     "42": "Flash Burst",
+     "43": "Pin Hole",
+     "44": "Film Grain",
+     "45": "My Color",
+     "46": "Photo Frame",
+     "48": "Movie",
+     "5": "Night Portrait",
+     "51": "HDR",
+     "52": "Peripheral Defocus",
+     "55": "Handheld Night Shot",
+     "57": "3D",
+     "59": "Creative Control",
+     "6": "Program",
+     "60": "Intelligent Auto Plus",
+     "62": "Panorama",
+     "63": "Glass Through",
+     "64": "HDR",
+     "66": "Digital Filter",
+     "67": "Clear Portrait",
+     "68": "Silky Skin",
+     "69": "Backlit Softness",
+     "7": "Aperture Priority",
+     "70": "Clear in Backlight",
+     "71": "Relaxing Tone",
+     "72": "Sweet Child's Face",
+     "73": "Distinct Scenery",
+     "74": "Bright Blue Sky",
+     "75": "Romantic Sunset Glow",
+     "76": "Vivid Sunset Glow",
+     "77": "Glistening Water",
+     "78": "Clear Nightscape",
+     "79": "Cool Night Sky",
+     "8": "Shutter Priority",
+     "80": "Warm Glowing Nightscape",
+     "81": "Artistic Nightscape",
+     "82": "Glittering Illuminations",
+     "83": "Clear Night Portrait",
+     "84": "Soft Image of a Flower",
+     "85": "Appetizing Food",
+     "86": "Cute Dessert",
+     "87": "Freeze Animal Motion",
+     "88": "Clear Sports Shot",
+     "89": "Monochrome",
+     "9": "Macro",
+     "90": "Creative Control",
+     "92": "Handheld Night Shot"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int16u"
+   },
+   "32770": {
+    "Name": "HighlightWarning",
+    "PrintConv": {"0": "Disabled", "1": "No", "2": "Yes"},
+    "Writable": "int16u"
+   },
+   "32771": {"Name": "DarkFocusEnvironment", "PrintConv": {"1": "No", "2": "Yes"}, "Writable": "int16u"},
+   "32772": {"Name": "WBRedLevel", "Writable": "int16u"},
+   "32773": {"Name": "WBGreenLevel", "Writable": "int16u"},
+   "32774": {"Name": "WBBlueLevel", "Writable": "int16u"},
+   "32776": {"Name": "TextStamp", "PrintConv": {"1": "Off", "2": "On"}, "Writable": "int16u"},
+   "32777": {"Name": "TextStamp", "PrintConv": {"1": "Off", "2": "On"}, "Writable": "int16u"},
+   "32784": {
+    "Name": "BabyAge",
+    "Notes": "or pet age",
+    "PrintConv": "$val eq \"9999:99:99 00:00:00\" ? \"(not set)\" : $val",
+    "PrintConvInv": "$val =~ /^\\d/ ? $val : \"9999:99:99 00:00:00\"",
+    "Writable": "string"
+   },
+   "32786": {
+    "Count": 2,
+    "Format": "int16s",
+    "Name": "Transform",
+    "Notes": "decoded as two 16-bit signed integers",
+    "PrintConv": {
+     "-1 1": "Slim Low",
+     "-3 2": "Slim High",
+     "0 0": "Off",
+     "1 1": "Stretch Low",
+     "3 2": "Stretch High"
+    },
+    "Writable": "undef"
+   },
+   "33": {"Binary": 1, "Name": "DataDump", "Writable": 0},
+   "35": {
+    "Format": "int16s",
+    "Name": "WhiteBalanceBias",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "$val / 3",
+    "ValueConvInv": "$val * 3",
+    "Writable": "int16s"
+   },
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": 0
+   },
+   "36": {
+    "Format": "int16s",
+    "Name": "FlashBias",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "$val / 3",
+    "ValueConvInv": "$val * 3",
+    "Writable": "int16s"
+   },
+   "37": {
+    "Count": 16,
+    "Name": "InternalSerialNumber",
+    "Notes": "\n            this number is unique, and contains the date of manufacture, but is not the\n            same as the number printed on the camera body\n        ",
+    "PrintConv": "\n            return $val unless $val=~/^([A-Z][0-9A-Z]{2})(\\d{2})(\\d{2})(\\d{2})(\\d{4})/;\n            my $yr = $2 + ($2 < 70 ? 2000 : 1900);\n            return \"($1) $yr:$3:$4 no. $5\";\n        ",
+    "PrintConvInv": "$_=$val; tr/A-Z0-9//dc; s/(.{3})(19|20)/$1/; $_",
+    "Writable": "undef"
+   },
+   "38": {"Name": "PanasonicExifVersion", "Writable": "undef"},
+   "39": {
+    "Name": "VideoFrameRate",
+    "Notes": "only valid for older models",
+    "PrintConv": {"0": "n/a", "OTHER": {"@anon_sub": "Image/ExifTool/Panasonic.pm:473"}},
+    "Writable": "int16u"
+   },
+   "40": {
+    "Name": "ColorEffect",
+    "PrintConv": {
+     "1": "Off",
+     "2": "Warm",
+     "3": "Cool",
+     "4": "Black & White",
+     "5": "Sepia",
+     "6": "Happy",
+     "8": "Vivid"
+    },
+    "Writable": "int16u"
+   },
+   "41": {
+    "Name": "TimeSincePowerOn",
+    "Notes": "\n            time in 1/100 s from when the camera was powered on to when the image is\n            written to memory card\n        ",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Panasonic.pm:501"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Panasonic.pm:520"},
+    "ValueConv": "$val / 100",
+    "ValueConvInv": "$val * 100",
+    "Writable": "int32u"
+   },
+   "42": {
+    "Name": "BurstMode",
+    "Notes": "decoding may be different for some models",
+    "PrintConv": {
+     "0": "Off",
+     "1": "On",
+     "17": "On (with flash)",
+     "18": "Aperture Bracketing",
+     "2": "Auto Exposure Bracketing (AEB)",
+     "3": "Focus Bracketing",
+     "4": "Unlimited",
+     "8": "White Balance Bracketing"
+    },
+    "Writable": "int16u"
+   },
+   "43": {"Name": "SequenceNumber", "Writable": "int32u"},
+   "44": [
+    {
+     "Condition": "\n                $$self{Model} !~ /^DMC-(FX10|G1|L1|L10|LC80|GF\\d+|G2|TZ10|ZS7)$/ and\n                # tested for DC-GH6, but rule out other DC- models just in case - PH\n                $$self{Model} !~ /^DC-/\n            ",
+     "Flags": "PrintHex",
+     "Name": "ContrastMode",
+     "Notes": "\n                this decoding seems to work for some models such as the LC1, LX2, FZ7, FZ8,\n                FZ18 and FZ50, but may not be correct for other models such as the FX10, G1, L1,\n                L10 and LC80\n            ",
+     "PrintConv": {
+      "0": "Normal",
+      "1": "Low",
+      "13": "High Dynamic",
+      "2": "High",
+      "24": "Dynamic Range (film-like)",
+      "256": "Low",
+      "272": "Normal",
+      "288": "High",
+      "46": "Match Filter Effects Toy",
+      "5": "Normal 2",
+      "55": "Match Photo Style L. Monochrome",
+      "6": "Medium Low",
+      "7": "Medium High"
+     },
+     "Writable": "int16u"
+    },
+    {
+     "Condition": "$$self{Model} =~ /^DMC-(GF\\d+|G2)$/",
+     "Name": "ContrastMode",
+     "Notes": "these values are used by the G2, GF1, GF2, GF3, GF5 and GF6",
+     "PrintConv": {
+      "0": "-2",
+      "1": "-1",
+      "100": "High Dynamic 2",
+      "101": "Retro 2",
+      "102": "High Key 2",
+      "103": "Low Key 2",
+      "104": "Toy Effect 2",
+      "107": "Expressive 2",
+      "112": "Sepia",
+      "117": "Miniature",
+      "12": "Smooth (Color Film) or Pure (My Color)",
+      "122": "Dynamic Monochrome",
+      "127": "Old Days",
+      "132": "Dynamic Monochrome 2",
+      "135": "Impressive Art 2",
+      "136": "Cross Process 2",
+      "137": "Toy Pop",
+      "138": "Fantasy",
+      "17": "Dynamic (B&W Film)",
+      "2": "Normal",
+      "22": "Smooth (B&W Film)",
+      "25": "High Dynamic",
+      "256": "Normal 3",
+      "26": "Retro",
+      "27": "Dynamic (Color Film)",
+      "272": "Standard",
+      "28": "Low Key",
+      "288": "High",
+      "29": "Toy Effect",
+      "3": "+1",
+      "32": "Vibrant (Color Film) or Expressive (My Color)",
+      "33": "Elegant (My Color)",
+      "37": "Nostalgic (Color Film)",
+      "4": "+2",
+      "41": "Dynamic Art (My Color)",
+      "42": "Retro (My Color)",
+      "45": "Cinema",
+      "47": "Dynamic Mono",
+      "5": "Normal 2",
+      "50": "Impressive Art",
+      "51": "Cross Process",
+      "7": "Nature (Color Film)",
+      "9": "Expressive"
+     },
+     "Writable": "int16u"
+    },
+    {
+     "Condition": "$$self{Model} =~ /^DMC-(TZ10|ZS7)$/",
+     "Name": "ContrastMode",
+     "Notes": "these values are used by the TZ10 and ZS7",
+     "PrintConv": {"0": "Normal", "1": "-2", "2": "+2", "5": "-1", "6": "+1"},
+     "Writable": "int16u"
+    },
+    {"Name": "ContrastMode", "Writable": "int16u"}
+   ],
+   "45": {
+    "Name": "NoiseReduction",
+    "Notes": "the encoding for this value is not consistent between models",
+    "PrintConv": {
+     "0": "Standard",
+     "1": "Low (-1)",
+     "2": "High (+1)",
+     "3": "Lowest (-2)",
+     "4": "Highest (+2)",
+     "5": "+5",
+     "6": "+6",
+     "65531": "-5",
+     "65532": "-4",
+     "65533": "-3",
+     "65534": "-2",
+     "65535": "-1"
+    },
+    "Writable": "int16u"
+   },
+   "46": {
+    "Name": "SelfTimer",
+    "PrintConv": {
+     "0": "Off (0)",
+     "1": "Off",
+     "2": "10 s",
+     "258": "2 s after shutter pressed",
+     "266": "10 s after shutter pressed",
+     "3": "2 s",
+     "4": "10 s / 3 pictures",
+     "778": "3 photos after 10 s"
+    },
+    "Writable": "int16u"
+   },
+   "48": {
+    "Name": "Rotation",
+    "PrintConv": {"1": "Horizontal (normal)", "3": "Rotate 180", "6": "Rotate 90 CW", "8": "Rotate 270 CW"},
+    "Writable": "int16u"
+   },
+   "49": {
+    "Name": "AFAssistLamp",
+    "PrintConv": {
+     "1": "Fired",
+     "2": "Enabled but Not Used",
+     "3": "Disabled but Required",
+     "4": "Disabled and Not Required"
+    },
+    "Writable": "int16u"
+   },
+   "50": {
+    "Name": "ColorMode",
+    "PrintConv": {"0": "Normal", "1": "Natural", "2": "Vivid"},
+    "Writable": "int16u"
+   },
+   "51": {
+    "Name": "BabyAge",
+    "Notes": "or pet age",
+    "PrintConv": "$val eq \"9999:99:99 00:00:00\" ? \"(not set)\" : $val",
+    "PrintConvInv": "$val =~ /^\\d/ ? $val : \"9999:99:99 00:00:00\"",
+    "Writable": "string"
+   },
+   "52": {
+    "Name": "OpticalZoomMode",
+    "PrintConv": {"1": "Standard", "2": "Extended"},
+    "Writable": "int16u"
+   },
+   "53": {
+    "Name": "ConversionLens",
+    "PrintConv": {"1": "Off", "2": "Wide", "3": "Telephoto", "4": "Macro"},
+    "Writable": "int16u"
+   },
+   "54": {
+    "Name": "TravelDay",
+    "PrintConv": "$val == 65535 ? \"n/a\" : $val",
+    "PrintConvInv": "$val =~ /(\\d+)/ ? $1 : $val",
+    "Writable": "int16u"
+   },
+   "56": {
+    "Name": "BatteryLevel",
+    "PrintConv": {
+     "1": "Full",
+     "2": "Medium",
+     "256": "n/a",
+     "3": "Low",
+     "4": "Near Empty",
+     "7": "Near Full",
+     "8": "Medium Low"
+    },
+    "Writable": "int16u"
+   },
+   "57": {
+    "Format": "int16s",
+    "Name": "Contrast",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::printParameter{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "58": {
+    "Name": "WorldTimeLocation",
+    "PrintConv": {"1": "Home", "2": "Destination"},
+    "Writable": "int16u"
+   },
+   "59": {"Name": "TextStamp", "PrintConv": {"1": "Off", "2": "On"}, "Writable": "int16u"},
+   "60": {
+    "Name": "ProgramISO",
+    "PrintConv": {
+     "-1": "n/a",
+     "65534": "Intelligent ISO",
+     "65535": "n/a",
+     "OTHER": {"@anon_sub": "Image/ExifTool/Panasonic.pm:797"}
+    },
+    "Writable": "int16u"
+   },
+   "61": {
+    "Name": "AdvancedSceneType",
+    "Notes": "used together with SceneMode to derive Composite AdvancedSceneMode",
+    "Writable": "int16u"
+   },
+   "62": {"Name": "TextStamp", "PrintConv": {"1": "Off", "2": "On"}, "Writable": "int16u"},
+   "63": {"Name": "FacesDetected", "Writable": "int16u"},
+   "64": {
+    "Format": "int16s",
+    "Name": "Saturation",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::printParameter{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "65": {
+    "Format": "int16s",
+    "Name": "Sharpness",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::printParameter{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "66": {
+    "Name": "FilmMode",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Standard (color)",
+     "10": "Nostalgic",
+     "11": "Vibrant",
+     "2": "Dynamic (color)",
+     "3": "Nature (color)",
+     "4": "Smooth (color)",
+     "5": "Standard (B&W)",
+     "6": "Dynamic (B&W)",
+     "7": "Smooth (B&W)"
+    },
+    "Writable": "int16u"
+   },
+   "67": {
+    "Name": "JPEGQuality",
+    "PrintConv": {"0": "n/a (Movie)", "2": "High", "255": "n/a (RAW only)", "3": "Standard", "6": "Very High"},
+    "Writable": "int16u"
+   },
+   "68": {"Format": "int16u", "Name": "ColorTempKelvin"},
+   "69": {
+    "Name": "BracketSettings",
+    "PrintConv": {
+     "0": "No Bracket",
+     "1": "3 Images, Sequence 0/-/+",
+     "2": "3 Images, Sequence -/0/+",
+     "3": "5 Images, Sequence 0/-/+",
+     "4": "5 Images, Sequence -/0/+",
+     "5": "7 Images, Sequence 0/-/+",
+     "6": "7 Images, Sequence -/0/+"
+    },
+    "Writable": "int16u"
+   },
+   "7": {
+    "Name": "FocusMode",
+    "PrintConv": {
+     "1": "Auto",
+     "2": "Manual",
+     "4": "Auto, Focus button",
+     "5": "Auto, Continuous",
+     "6": "AF-S",
+     "7": "AF-C",
+     "8": "AF-F"
+    },
+    "Writable": "int16u"
+   },
+   "70": {
+    "Format": "int16s",
+    "Name": "WBShiftAB",
+    "Notes": "positive is a shift toward blue",
+    "Writable": "int16u"
+   },
+   "71": {
+    "Format": "int16s",
+    "Name": "WBShiftGM",
+    "Notes": "positive is a shift toward green",
+    "Writable": "int16u"
+   },
+   "72": {"Name": "FlashCurtain", "PrintConv": {"0": "n/a", "1": "1st", "2": "2nd"}, "Writable": "int16u"},
+   "73": {
+    "Name": "LongExposureNoiseReduction",
+    "PrintConv": {"1": "Off", "2": "On"},
+    "Writable": "int16u"
+   },
+   "75": {"Name": "PanasonicImageWidth", "Writable": "int32u"},
+   "76": {"Name": "PanasonicImageHeight", "Writable": "int32u"},
+   "77": {
+    "Count": 2,
+    "Name": "AFPointPosition",
+    "Notes": "\n            X Y coordinates of primary AF area center, in the range 0.0 to 1.0, or\n            \"n/a\" or \"none\" for invalid values\n        ",
+    "PrintConv": "\n            return 'none' if $val eq '16777216 16777216';\n            return 'n/a' if $val =~ /^4194303\\.9/;\n            my @a = split ' ', $val;\n            sprintf(\"%.2g %.2g\",@a);\n        ",
+    "PrintConvInv": "\n            return '16777216 16777216' if $val eq 'none';\n            return '4294967295/1024 4294967295/1024' if $val eq 'n/a';\n            return $val;\n        ",
+    "Writable": "rational64u"
+   },
+   "78": {
+    "Name": "FaceDetInfo",
+    "PrintConv": "length $val",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::FaceDetInfo"}
+   },
+   "81": {
+    "Name": "LensType",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "8195": {"Name": "TimeInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::TimeInfo"}},
+   "82": {
+    "Name": "LensSerialNumber",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "83": {
+    "Name": "AccessoryType",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "84": {
+    "Name": "AccessorySerialNumber",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "89": {
+    "Count": 2,
+    "Format": "int16s",
+    "Name": "Transform",
+    "Notes": "decoded as two 16-bit signed integers",
+    "PrintConv": {
+     "-1 1": "Slim Low",
+     "-3 2": "Slim High",
+     "0 0": "Off",
+     "1 1": "Stretch Low",
+     "3 2": "Stretch High"
+    },
+    "Writable": "undef"
+   },
+   "93": {
+    "Name": "IntelligentExposure",
+    "Notes": "not valid for some models",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Standard", "3": "High"},
+    "Writable": "int16u"
+   },
+   "96": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "LensFirmwareVersion",
+    "PrintConv": "$val=~tr/ /./; $val",
+    "PrintConvInv": "$val=~tr/./ /; $val",
+    "Writable": "undef"
+   },
+   "97": {"Name": "FaceRecInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::FaceRecInfo"}},
+   "98": {
+    "Name": "FlashWarning",
+    "PrintConv": {"0": "No", "1": "Yes (flash required but disabled)"},
+    "Writable": "int16u"
+   },
+   "99": {"Count": 4, "Format": "int8u", "Name": "RecognizedFaceFlags", "Unknown": 1, "Writable": "undef"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::PANA": {
+   "0": {
+    "Condition": "$$valPt =~ /^(LEICA|Panasonic)/",
+    "Format": "string[22]",
+    "Groups": {"2": "Camera"},
+    "Name": "Make",
+    "RawConv": "$$self{LeicaLEIC} = 1;$$self{Make} = $val"
+   },
+   "12": {
+    "Condition": "$$valPt =~ /^[^\\0]{6}/ and not $$self{LeicaLEIC} and not $$self{Model}",
+    "Description": "Camera Model Name",
+    "Format": "string[16]",
+    "Groups": {"2": "Camera"},
+    "Name": "Model",
+    "RawConv": "$$self{Model} = $val"
+   },
+   "1334": {
+    "Condition": "$$self{ThumbType} == 2",
+    "Format": "int32uRev",
+    "Name": "ThumbnailWidth",
+    "Notes": "Leica X Vario"
+   },
+   "1338": {"Condition": "$$self{ThumbType} == 2", "Format": "int32uRev", "Name": "ThumbnailHeight"},
+   "1342": {"Condition": "$$self{ThumbType} == 2", "Format": "int32uRev", "Name": "ThumbnailLength"},
+   "1350": {
+    "Binary": 1,
+    "Condition": "$$self{ThumbType} == 2",
+    "Format": "undef[$val{0x53e}]",
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage"
+   },
+   "1358": {
+    "Condition": "$$self{ThumbType} == 3",
+    "Format": "int32uRev",
+    "Name": "ThumbnailWidth",
+    "Notes": "Leica X Vario"
+   },
+   "1362": {"Condition": "$$self{ThumbType} == 3", "Format": "int32uRev", "Name": "ThumbnailHeight"},
+   "1366": {"Condition": "$$self{ThumbType} == 3", "Format": "int32uRev", "Name": "ThumbnailLength"},
+   "1374": {
+    "Binary": 1,
+    "Condition": "$$self{ThumbType} == 3",
+    "Format": "undef[$val{0x556}]",
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage"
+   },
+   "16": {
+    "Condition": "$$valPt =~ /^\\xff\\xd8\\xff\\xe1..Exif\\0\\0/s",
+    "Format": "undef[$size-0x10]",
+    "Name": "JPEG-likeData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": 12,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "16488": {
+    "Condition": "$$valPt =~ /^\\xff\\xd8\\xff\\xe1..Exif\\0\\0/s",
+    "Name": "ExifData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": 12,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "16512": {
+    "Condition": "$$valPt =~ /^\\xff\\xd8\\xff\\xe1..Exif\\0\\0/s",
+    "Name": "ExifData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": 12,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "2097280": {
+    "Condition": "$$valPt =~ /^\\xff\\xd8\\xff\\xe1..Exif\\0\\0/s",
+    "Name": "ExifData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": 12,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "22": {
+    "Condition": "$$self{LeicaLEIC}",
+    "Description": "Camera Model Name",
+    "Format": "string[30]",
+    "Groups": {"2": "Camera"},
+    "Name": "Model",
+    "RawConv": "$$self{Model} = $val"
+   },
+   "4": {
+    "Condition": "$$valPt =~ /^[^\\0]{6}/ and not $$self{LeicaLEIC}",
+    "Description": "Camera Model Name",
+    "Format": "string[16]",
+    "Groups": {"2": "Camera"},
+    "Name": "Model",
+    "RawConv": "$$self{Model} = $val"
+   },
+   "52": {"Condition": "$$self{LeicaLEIC}", "Format": "string[14]", "Name": "Version1"},
+   "62": {"Condition": "$$self{LeicaLEIC}", "Format": "string[14]", "Name": "Version2"},
+   "64": {
+    "Format": "undef[0x600]",
+    "Hidden": 1,
+    "Name": "ThumbnailTest",
+    "RawConv": "\n            if (substr($val,0x1c,3) eq \"\\xff\\xd8\\xff\") { # offset 0x5c\n                $$self{ThumbType} = 1;\n            } elsif (substr($val,0x506,3) eq \"\\xff\\xd8\\xff\") { # offset 0x546\n                $$self{ThumbType} = 2;\n            } elsif (substr($val,0x51e,3) eq \"\\xff\\xd8\\xff\") { # offset 0x55e (Leica T)\n                $$self{ThumbType} = 3;\n            } else {\n                $$self{ThumbType} = 0;\n            }\n            return undef;\n        "
+   },
+   "80": {
+    "Condition": "$$self{LeicaLEIC}",
+    "Name": "MakerNoteLeica5",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::Panasonic::ProcessLeicaLEIC"},
+     "TagTable": "Image::ExifTool::Panasonic::Leica5"
+    }
+   },
+   "88": {
+    "Condition": "$$self{ThumbType} == 1",
+    "Format": "int16u",
+    "Name": "ThumbnailWidth",
+    "Notes": "Panasonic models"
+   },
+   "90": {"Condition": "$$self{ThumbType} == 1", "Format": "int16u", "Name": "ThumbnailHeight"},
+   "92": {
+    "Condition": "$$self{ThumbType} == 1",
+    "Format": "undef[16384]",
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "ValueConv": "$val=~s/\\0*$//; \\$val"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        Tags extracted from the PANA and LEIC user data found in MP4 videos from\n        various Panasonic and Leica models.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::SerialInfo": {
+   "4": {"Format": "string[8]", "Name": "SerialNumber"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Leica_SerialInfo"
+  },
+  "%Image::ExifTool::Panasonic::ShotInfo": {
+   "0": {"Format": "int16u", "Name": "FileIndex"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "TAG_PREFIX": "Leica_ShotInfo",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::Subdir": {
+   "12298": {
+    "Name": "Contrast",
+    "PrintConv": {"0": "Low", "1": "Medium Low", "2": "Normal", "3": "Medium High", "4": "High"},
+    "Writable": "int32u"
+   },
+   "12299": {
+    "Name": "Sharpening",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Normal", "3": "Medium High", "4": "High"},
+    "Writable": "int32u"
+   },
+   "12301": {
+    "Name": "Saturation",
+    "PrintConv": {
+     "0": "Low",
+     "1": "Medium Low",
+     "2": "Normal",
+     "3": "Medium High",
+     "4": "High",
+     "5": "Black & White",
+     "6": "Vintage B&W"
+    },
+    "Writable": "int32u"
+   },
+   "12339": {
+    "Name": "WhiteBalance",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Tungsten",
+     "2": "Fluorescent",
+     "3": "Daylight Fluorescent",
+     "4": "Daylight",
+     "5": "Flash",
+     "6": "Cloudy",
+     "7": "Shade",
+     "8": "Manual",
+     "9": "Kelvin"
+    },
+    "Writable": "int32u"
+   },
+   "12340": {"Name": "JPEGQuality", "PrintConv": {"94": "Basic", "97": "Fine"}, "Writable": "int32u"},
+   "12342": {"Count": 3, "Name": "WB_RGBLevels", "Writable": "rational64u"},
+   "12344": {"Name": "UserProfile", "Writable": "string"},
+   "12346": {
+    "Name": "JPEGSize",
+    "PrintConv": {"0": "5216x3472", "1": "3840x2592", "2": "2592x1728", "3": "1728x1152", "4": "1280x864"},
+    "Writable": "int32u"
+   },
+   "12547": {"Name": "SerialNumber", "Writable": "string"},
+   "12553": {"Name": "FirmwareVersion", "Writable": "string"},
+   "12586": {"Name": "BaseISO", "Writable": "int32u"},
+   "12587": {"Name": "SensorWidth", "Writable": "int32u"},
+   "12588": {"Name": "SensorHeight", "Writable": "int32u"},
+   "12589": {"Name": "SensorBitDepth", "Writable": "int32u"},
+   "13314": {
+    "Name": "CameraTemperature",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?C//; $val",
+    "Writable": "int32s"
+   },
+   "13317": {
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Panasonic::leicaLensTypes"},
+    "SeparateTable": 1,
+    "ValueConv": "($val >> 2) . \" \" . ($val & 0x3)",
+    "ValueConvInv": {"@sub": "Image::ExifTool::Panasonic::LensTypeConvInv"},
+    "Writable": "int32u"
+   },
+   "13318": {
+    "Name": "ApproximateFNumber",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64u"
+   },
+   "13319": {
+    "Name": "MeasuredLV",
+    "Notes": "imaging sensor or TTL exposure meter measurement",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "$val / 1e5",
+    "ValueConvInv": "$val * 1e5",
+    "Writable": "int32s"
+   },
+   "13320": {
+    "Name": "ExternalSensorBrightnessValue",
+    "Notes": "\"blue dot\" measurement",
+    "PrintConv": "sprintf(\"%.2f\", $val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "$val / 1e5",
+    "ValueConvInv": "$val * 1e5",
+    "Writable": "int32s"
+   },
+   "14593": {"Name": "Data1", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::Data1"}},
+   "14594": {"Name": "Data2", "SubDirectory": {"TagTable": "Image::ExifTool::Panasonic::Data2"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "Leica", "2": "Camera"},
+   "TAG_PREFIX": "Leica_Subdir",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Panasonic::TimeInfo": {
+   "0": {
+    "Format": "undef[8]",
+    "Groups": {"2": "Time"},
+    "Name": "PanasonicDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "RawConv": "$val =~ /^\\0/ ? undef : $val",
+    "Shift": "Time",
+    "ValueConv": "sprintf(\"%s:%s:%s %s:%s:%s.%s\", unpack \"H4H2H2H2H2H2H2\", $val)",
+    "ValueConvInv": "\n            $val =~ s/[-+].*//;     # remove time zone\n            $val =~ tr/0-9//dc;     # remove non-digits\n            $val = pack(\"H*\",$val);\n            $val .= \"\\0\" while length $val < 8;\n            return $val;\n        "
+   },
+   "16": {"Format": "int32u", "Name": "TimeLapseShotNumber"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "1": "Panasonic", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Panasonic::Type2": {
+   "0": {"Format": "string[4]", "Name": "MakerNoteType"},
+   "3": "Gain",
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        This type of maker notes is used by models such as the NV-DS65, PV-D2002,\n        PV-DC3000, PV-DV203, PV-DV401, PV-DV702, PV-L2001, PV-SD4090, PV-SD5000 and\n        iPalm.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::Panasonic::VERSION": "2.29",
+  "%Image::ExifTool::Panasonic::leicaLensTypes": {
+   "0 0": "Uncoded lens",
+   "1": "Elmarit-M 21mm f/2.8",
+   "11": "Summaron-M 28mm f/5.6",
+   "12": "Thambar-M 90mm f/2.2",
+   "16": "Tri-Elmar-M 16-18-21mm f/4 ASPH.",
+   "16 1": "Tri-Elmar-M 16-18-21mm f/4 ASPH. (at 16mm)",
+   "16 2": "Tri-Elmar-M 16-18-21mm f/4 ASPH. (at 18mm)",
+   "16 3": "Tri-Elmar-M 16-18-21mm f/4 ASPH. (at 21mm)",
+   "23": "Summicron-M 50mm f/2 (III)",
+   "24": "Elmarit-M 21mm f/2.8 ASPH.",
+   "25": "Elmarit-M 24mm f/2.8 ASPH.",
+   "26": "Summicron-M 28mm f/2 ASPH.",
+   "27": "Elmarit-M 28mm f/2.8 (IV)",
+   "28": "Elmarit-M 28mm f/2.8 ASPH.",
+   "29": "Summilux-M 35mm f/1.4 ASPH.",
+   "29 0": "Summilux-M 35mm f/1.4 ASPHERICAL",
+   "3": "Elmarit-M 28mm f/2.8 (III)",
+   "30": "Summicron-M 35mm f/2 ASPH.",
+   "31": "Noctilux-M 50mm f/1",
+   "31 0": "Noctilux-M 50mm f/1.2",
+   "32": "Summilux-M 50mm f/1.4 ASPH.",
+   "33": "Summicron-M 50mm f/2 (IV, V)",
+   "34": "Elmar-M 50mm f/2.8",
+   "35": "Summilux-M 75mm f/1.4",
+   "36": "Apo-Summicron-M 75mm f/2 ASPH.",
+   "37": "Apo-Summicron-M 90mm f/2 ASPH.",
+   "38": "Elmarit-M 90mm f/2.8",
+   "39": "Macro-Elmar-M 90mm f/4",
+   "39 0": "Tele-Elmar-M 135mm f/4 (II)",
+   "4": "Tele-Elmarit-M 90mm f/2.8 (II)",
+   "40": "Macro-Adapter M",
+   "41": "Apo-Summicron-M 50mm f/2 ASPH.",
+   "41 3": "Apo-Summicron-M 50mm f/2 ASPH.",
+   "42": "Tri-Elmar-M 28-35-50mm f/4 ASPH.",
+   "42 1": "Tri-Elmar-M 28-35-50mm f/4 ASPH. (at 28mm)",
+   "42 2": "Tri-Elmar-M 28-35-50mm f/4 ASPH. (at 35mm)",
+   "42 3": "Tri-Elmar-M 28-35-50mm f/4 ASPH. (at 50mm)",
+   "43": "Summarit-M 35mm f/2.5",
+   "44": "Summarit-M 50mm f/2.5",
+   "45": "Summarit-M 75mm f/2.5",
+   "46": "Summarit-M 90mm f/2.5",
+   "47": "Summilux-M 21mm f/1.4 ASPH.",
+   "48": "Summilux-M 24mm f/1.4 ASPH.",
+   "49": "Noctilux-M 50mm f/0.95 ASPH.",
+   "5": "Summilux-M 50mm f/1.4 (II)",
+   "50": "Elmar-M 24mm f/3.8 ASPH.",
+   "51": "Super-Elmar-M 21mm f/3.4 Asph",
+   "51 2": "Super-Elmar-M 14mm f/3.8 Asph",
+   "52": "Apo-Telyt-M 18mm f/3.8 ASPH.",
+   "53": "Apo-Telyt-M 135mm f/3.4",
+   "53 2": "Apo-Telyt-M 135mm f/3.4",
+   "53 3": "Apo-Summicron-M 50mm f/2 (VI)",
+   "58": "Noctilux-M 75mm f/1.25 ASPH.",
+   "6": "Summicron-M 35mm f/2 (IV)",
+   "6 0": "Summilux-M 35mm f/1.4",
+   "7": "Summicron-M 90mm f/2 (II)",
+   "9": "Elmarit-M 135mm f/2.8 (I/II)",
+   "9 0": "Apo-Telyt-M 135mm f/3.4",
+   "Notes": "\n        the LensType value is obtained by splitting the stored value into 2\n        integers:  The stored value divided by 4, and its lower 2 bits.  The second\n        number is used only if necessary to identify certain manually coded lenses\n        on the M9, or the focal length of some multi-focal lenses.\n    ",
+   "OTHER": {"@anon_sub": "Image/ExifTool/Panasonic.pm:48"}
+  },
+  "my %Image::ExifTool::Panasonic::frameSelectorBits": {
+   "1": 1,
+   "16": 1,
+   "23": 3,
+   "24": 1,
+   "25": 2,
+   "26": 1,
+   "27": 1,
+   "28": 1,
+   "29": 2,
+   "3": 1,
+   "30": 2,
+   "31": 3,
+   "32": 3,
+   "33": 3,
+   "34": 3,
+   "35": 3,
+   "36": 3,
+   "37": 1,
+   "38": 1,
+   "39": 1,
+   "4": 1,
+   "40": 1,
+   "42": 1,
+   "43": 2,
+   "44": 3,
+   "45": 3,
+   "46": 1,
+   "47": 1,
+   "48": 2,
+   "49": 3,
+   "5": 3,
+   "50": 2,
+   "51": 1,
+   "52": 3,
+   "53": 2,
+   "6": 2,
+   "7": 1,
+   "9": 1
+  },
+  "my %Image::ExifTool::Panasonic::shootingMode": {
+   "1": "Normal",
+   "10": "Spot",
+   "11": "Manual",
+   "12": "Movie Preview",
+   "13": "Panning",
+   "14": "Simple",
+   "15": "Color Effects",
+   "16": "Self Portrait",
+   "17": "Economy",
+   "18": "Fireworks",
+   "19": "Party",
+   "2": "Portrait",
+   "20": "Snow",
+   "21": "Night Scenery",
+   "22": "Food",
+   "23": "Baby",
+   "24": "Soft Skin",
+   "25": "Candlelight",
+   "26": "Starry Night",
+   "27": "High Sensitivity",
+   "28": "Panorama Assist",
+   "29": "Underwater",
+   "3": "Scenery",
+   "30": "Beach",
+   "31": "Aerial Photo",
+   "32": "Sunset",
+   "33": "Pet",
+   "34": "Intelligent ISO",
+   "35": "Clipboard",
+   "36": "High Speed Continuous Shooting",
+   "37": "Intelligent Auto",
+   "39": "Multi-aspect",
+   "4": "Sports",
+   "41": "Transform",
+   "42": "Flash Burst",
+   "43": "Pin Hole",
+   "44": "Film Grain",
+   "45": "My Color",
+   "46": "Photo Frame",
+   "48": "Movie",
+   "5": "Night Portrait",
+   "51": "HDR",
+   "52": "Peripheral Defocus",
+   "55": "Handheld Night Shot",
+   "57": "3D",
+   "59": "Creative Control",
+   "6": "Program",
+   "60": "Intelligent Auto Plus",
+   "62": "Panorama",
+   "63": "Glass Through",
+   "64": "HDR",
+   "66": "Digital Filter",
+   "67": "Clear Portrait",
+   "68": "Silky Skin",
+   "69": "Backlit Softness",
+   "7": "Aperture Priority",
+   "70": "Clear in Backlight",
+   "71": "Relaxing Tone",
+   "72": "Sweet Child's Face",
+   "73": "Distinct Scenery",
+   "74": "Bright Blue Sky",
+   "75": "Romantic Sunset Glow",
+   "76": "Vivid Sunset Glow",
+   "77": "Glistening Water",
+   "78": "Clear Nightscape",
+   "79": "Cool Night Sky",
+   "8": "Shutter Priority",
+   "80": "Warm Glowing Nightscape",
+   "81": "Artistic Nightscape",
+   "82": "Glittering Illuminations",
+   "83": "Clear Night Portrait",
+   "84": "Soft Image of a Flower",
+   "85": "Appetizing Food",
+   "86": "Cute Dessert",
+   "87": "Freeze Animal Motion",
+   "88": "Clear Sports Shot",
+   "89": "Monochrome",
+   "9": "Macro",
+   "90": "Creative Control",
+   "92": "Handheld Night Shot"
+  }
+ }
+}

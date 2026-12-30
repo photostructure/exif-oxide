@@ -53,8 +53,11 @@ impl ExifReader {
         // 2. Directory-specific defaults (before table-level processor)
         // ExifTool: Some directories have implicit processors
         let dir_specific = match dir_name {
-            "GPS" => Some("GPS".to_string()),
-            "ExifIFD" | "InteropIFD" => Some("Exif".to_string()),
+            // Exif::Main (IFD0, IFD1, ExifIFD, InteropIFD) and GPS::Main define no
+            // PROCESS_PROC, so ExifTool processes them with ProcessExif.
+            // ExifTool: lib/Image/ExifTool.pm ProcessDirectory
+            // `$$tagTablePtr{PROCESS_PROC} || \&Image::ExifTool::Exif::ProcessExif`
+            "IFD0" | "IFD1" | "ExifIFD" | "InteropIFD" | "GPS" => Some("Exif".to_string()),
             "MakerNotes" => {
                 // For MakerNotes, we need manufacturer-specific processing
                 // Try to detect the manufacturer from Make tag
@@ -153,22 +156,15 @@ impl ExifReader {
                 "Using standard IFD parsing for {} (Trust ExifTool)",
                 dir_info.name
             );
-            // Parse the IFD and capture the next IFD offset
-            let next_ifd_offset = self.parse_ifd(dir_info.dir_start, &dir_info.name)?;
+            return self.process_exif_ifd(dir_info.dir_start, &dir_info.name);
+        }
 
-            // Store next IFD offset when processing IFD0 for later IFD1 chain following
-            // ExifTool: lib/Image/ExifTool/Exif.pm:7108-7129 follows IFD chain
-            if dir_info.name == "IFD0" {
-                if let Some(offset) = next_ifd_offset {
-                    debug!(
-                        "IFD0 has next IFD at offset {:#x}, storing for IFD chain",
-                        offset
-                    );
-                    self.ifd0_next_offset = Some(offset);
-                }
-            }
-
-            return Ok(());
+        // MakerNotes that reach here are makes process_maker_notes_with_signature_detection
+        // does not dispatch itself. For those the registry picked a standard
+        // processor whose process_data always returns Err, then fell back to the
+        // Make-based dispatch below. Go there directly instead of failing first.
+        if dir_info.name == "MakerNotes" {
+            return self.fallback_to_existing_processing(dir_info);
         }
 
         debug!(
@@ -396,7 +392,11 @@ impl ExifReader {
             name: subdir_name.to_string(),
             dir_start: offset,
             dir_len: size.unwrap_or(0), // Use provided size for UNDEFINED subdirectories, otherwise calculate during processing
-            base: self.base,
+            // dir_start indexes self.data, which starts at the TIFF header, and
+            // ExifTool gives a standard subdirectory its parent's Base (Exif.pm
+            // ProcessExif `my $subdirBase = $base`). process_subdirectory adds
+            // self.base once when it builds the PROCESSED address.
+            base: 0,
             data_pos: 0,
             allow_reprocess: false,
         };
@@ -692,8 +692,8 @@ impl ExifReader {
         Ok(self.data[start..end].to_vec())
     }
 
-    /// Fall back to existing processing when processor registry fails
-    /// This ensures compatibility during the transition period
+    /// Process MakerNotes by Make, and any other directory as a standard IFD.
+    /// Called directly for MakerNotes, and when a registry processor fails.
     fn fallback_to_existing_processing(&mut self, dir_info: &DirectoryInfo) -> Result<()> {
         debug!("=== FALLBACK PROCESSING CALLED ===");
         debug!("Using fallback processing for directory {}", dir_info.name);

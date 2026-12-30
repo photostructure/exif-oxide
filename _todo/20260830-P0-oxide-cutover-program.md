@@ -56,8 +56,8 @@ the tracker for the 2026-07/08 workstreams; this TPP owns the cutover.
   the `-ver` cycle and replays the exact exiftool-vendored ReadTask
   payload cleanly. Release profile changed panic="abort"→"unwind" for
   per-command containment (flagged for Matthew). New consumer-visible
-  defect exposed by always-emit warnings:
-  `_todo/20260831-P2-spurious-binarydata-warning.md`. Original scope:
+  defect exposed by always-emit warnings (fixed):
+  `_done/20260831-P2-spurious-binarydata-warning.md`. Original scope:
   argfile filtering, `-execute[N]`,
   `{ready[N]}` with stderr flushed first, bare-numeric `-ver`, zero stray
   stdout/stderr (batch-cluster kills children on unexpected output; tracing

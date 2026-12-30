@@ -178,28 +178,30 @@ Two tools are available for comparing exif-oxide output with ExifTool:
 
 #### 1. Rust-based comparison tool (recommended)
 
-The `compare-with-exiftool` binary uses the same value normalization logic as our compatibility tests:
+The `compare-with-exiftool` binary uses the same comparison as our compatibility tests (every key either tool prints; `--supported` limits it to `config/supported_tags.json`):
 
 ```bash
-# Build the tool
-cargo build --bin compare-with-exiftool
+# Build the tool and the exif-oxide binary it runs (rebuild both after engine
+# changes, or the tool compares a stale exif-oxide; `make cmp FILE=image.jpg` does both)
+cargo build --bin exif-oxide --bin compare-with-exiftool
 
 # Compare all tags
-cargo run --bin compare-with-exiftool image.jpg
+./target/debug/compare-with-exiftool image.jpg
 
 # Compare only File: group tags
-cargo run --bin compare-with-exiftool image.jpg File:
+./target/debug/compare-with-exiftool image.jpg -g File:
 
 # Compare only EXIF: group tags
-cargo run --bin compare-with-exiftool image.jpg EXIF:
+./target/debug/compare-with-exiftool image.jpg -g EXIF:
 ```
 
 This tool:
 
-- Normalizes values using the same logic as our test suite (e.g., "25 MB" → "26214400")
-- Shows only actual differences, not formatting variations
+- Runs the vendored ExifTool and the exif-oxide binary (or `--engine <path>`)
+  and uses the same comparison as our test suite: values, number text
+  included, must match exactly; only ExifTool's nondeterministic
+  Composite:LensID order is normalized
 - Groups differences into: tags only in ExifTool, tags only in exif-oxide, and tags with different values
-- Handles ExifTool's inconsistent formatting across different modules
 
 ---
 

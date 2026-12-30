@@ -1,0 +1,246 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::SonyIDC",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::SonyIDC"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::SonyIDC::Composite": {
+   "GROUPS": {"2": "Image"},
+   "IDCPreviewImage": {
+    "Groups": {"2": "Preview"},
+    "RawConv": "\n            @grps = $self->GetGroup($$val{0});\n            require Image::ExifTool::SonyIDC;\n            Image::ExifTool::SonyIDC::ExtractPreviews($self);\n        ",
+    "Require": {"0": "IDCPreviewStart", "1": "IDCPreviewLength"}
+   }
+  },
+  "%Image::ExifTool::SonyIDC::Main": {
+   "32768": {
+    "Name": "IDCCreativeStyle",
+    "Permanent": 1,
+    "PrintConv": {
+     "1": "Camera Setting",
+     "10": "Clear",
+     "11": "Deep",
+     "12": "Light",
+     "13": "Sunset",
+     "14": "Night View",
+     "15": "Autumn Leaves",
+     "16": "B&W",
+     "17": "Sepia",
+     "2": "Standard",
+     "3": "Real",
+     "4": "Vivid",
+     "5": "Adobe RGB",
+     "6": "A100 Standard",
+     "7": "Neutral",
+     "8": "Portrait",
+     "9": "Landscape"
+    },
+    "PrintConvColumns": 2,
+    "Writable": "int32u"
+   },
+   "32769": {
+    "Name": "CreativeStyleWasChanged",
+    "Notes": "set if the creative style was ever changed",
+    "Permanent": 1,
+    "PrintConv": {"0": "No", "1": "Yes"},
+    "Writable": "int32u"
+   },
+   "32770": {
+    "Name": "PresetWhiteBalance",
+    "Permanent": 1,
+    "PrintConv": {
+     "1": "Camera Setting",
+     "10": "Warm White Fluorescent",
+     "11": "Tungsten",
+     "12": "Flash",
+     "13": "Auto",
+     "2": "Color Temperature",
+     "3": "Specify Gray Point",
+     "4": "Daylight",
+     "5": "Cloudy",
+     "6": "Shade",
+     "7": "Cool White Fluorescent",
+     "8": "Day Light Fluorescent",
+     "9": "Day White Fluorescent"
+    },
+    "Writable": "int32u"
+   },
+   "32787": {"Name": "ColorTemperatureAdj", "Permanent": 1, "Writable": "int16u"},
+   "32788": {"Name": "PresetWhiteBalanceAdj", "Permanent": 1, "Writable": "int32s"},
+   "32789": {"Name": "ColorCorrection", "Permanent": 1, "Writable": "int32s"},
+   "32790": {"Name": "SaturationAdj", "Permanent": 1, "Writable": "int32s"},
+   "32791": {"Name": "ContrastAdj", "Permanent": 1, "Writable": "int32s"},
+   "32792": {
+    "Name": "BrightnessAdj",
+    "Permanent": 1,
+    "PrintConv": "sprintf(\"%.2f\", $val/300)",
+    "PrintConvInv": "$val * 300",
+    "Writable": "int32s"
+   },
+   "32793": {"Name": "HueAdj", "Permanent": 1, "Writable": "int32s"},
+   "32794": {"Name": "SharpnessAdj", "Permanent": 1, "Writable": "int32s"},
+   "32795": {"Name": "SharpnessOvershoot", "Permanent": 1, "Writable": "int32s"},
+   "32796": {"Name": "SharpnessUndershoot", "Permanent": 1, "Writable": "int32s"},
+   "32797": {"Name": "SharpnessThreshold", "Permanent": 1, "Writable": "int32s"},
+   "32798": {
+    "Name": "NoiseReductionMode",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "On"},
+    "Writable": "int16u"
+   },
+   "32801": {"Count": 4, "Name": "GrayPoint", "Permanent": 1, "Writable": "int16u"},
+   "32802": {
+    "Name": "D-RangeOptimizerMode",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "Auto", "2": "Manual"},
+    "Writable": "int16u"
+   },
+   "32803": {"Name": "D-RangeOptimizerValue", "Permanent": 1, "Writable": "int32s"},
+   "32804": {"Name": "D-RangeOptimizerHighlight", "Permanent": 1, "Writable": "int32s"},
+   "32806": {
+    "Name": "HighlightColorDistortReduct",
+    "Permanent": 1,
+    "PrintConv": {"0": "Standard", "1": "Advanced"},
+    "Writable": "int16u"
+   },
+   "32807": {
+    "Name": "NoiseReductionValue",
+    "Permanent": 1,
+    "ValueConv": "($val + 100) / 2",
+    "ValueConvInv": "$val * 2 - 100",
+    "Writable": "int32s"
+   },
+   "32808": {
+    "Name": "EdgeNoiseReduction",
+    "Permanent": 1,
+    "ValueConv": "($val + 100) / 2",
+    "ValueConvInv": "$val * 2 - 100",
+    "Writable": "int32s"
+   },
+   "32809": {
+    "Name": "ColorNoiseReduction",
+    "Permanent": 1,
+    "ValueConv": "($val + 100) / 2",
+    "ValueConvInv": "$val * 2 - 100",
+    "Writable": "int32s"
+   },
+   "32813": {"Name": "D-RangeOptimizerShadow", "Permanent": 1, "Writable": "int32s"},
+   "32816": {"Name": "PeripheralIllumCentralRadius", "Permanent": 1, "Writable": "int32s"},
+   "32817": {"Name": "PeripheralIllumCentralValue", "Permanent": 1, "Writable": "int32s"},
+   "32818": {"Name": "PeripheralIllumPeriphValue", "Permanent": 1, "Writable": "int32s"},
+   "32832": {
+    "Name": "DistortionCompensation",
+    "Permanent": 1,
+    "PrintConv": {"-1": "n/a", "1": "On", "2": "Off"},
+    "Writable": "int32s"
+   },
+   "36864": {"Count": -1, "Name": "ToneCurveBrightnessX", "Permanent": 1, "Writable": "int16u"},
+   "36865": {"Count": -1, "Name": "ToneCurveRedX", "Permanent": 1, "Writable": "int16u"},
+   "36866": {"Count": -1, "Name": "ToneCurveGreenX", "Permanent": 1, "Writable": "int16u"},
+   "36867": {"Count": -1, "Name": "ToneCurveBlueX", "Permanent": 1, "Writable": "int16u"},
+   "36868": {"Count": -1, "Name": "ToneCurveBrightnessY", "Permanent": 1, "Writable": "int16u"},
+   "36869": {"Count": -1, "Name": "ToneCurveRedY", "Permanent": 1, "Writable": "int16u"},
+   "36870": {"Count": -1, "Name": "ToneCurveGreenY", "Permanent": 1, "Writable": "int16u"},
+   "36871": {"Count": -1, "Name": "ToneCurveBlueY", "Permanent": 1, "Writable": "int16u"},
+   "36877": {
+    "Name": "ChromaticAberrationCorrection",
+    "Permanent": 1,
+    "PrintConv": {"1": "On", "2": "Off"},
+    "Writable": "int32s"
+   },
+   "36878": {
+    "Name": "InclinationCorrection",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "On"},
+    "Writable": "int32u"
+   },
+   "36879": {
+    "Name": "InclinationAngle",
+    "Permanent": 1,
+    "PrintConv": "sprintf(\"%.1f deg\", $val/1000)",
+    "PrintConvInv": "ToFloat($val) * 1000",
+    "Writable": "int32s"
+   },
+   "36880": {"Name": "Cropping", "Permanent": 1, "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int32u"},
+   "36881": {"Count": 4, "Name": "CropArea", "Permanent": 1, "Writable": "int32u"},
+   "36882": {"Count": 2, "Name": "PreviewImageSize", "Permanent": 1, "Writable": "int32u"},
+   "36883": {
+    "Name": "PxShiftPeriphEdgeNR",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "On"},
+    "Writable": "int32s"
+   },
+   "36884": {
+    "Name": "PxShiftPeriphEdgeNRValue",
+    "Permanent": 1,
+    "PrintConv": "sprintf(\"%.1f\", $val/10)",
+    "PrintConvInv": "$val * 10",
+    "Writable": "int32s"
+   },
+   "36887": {"Name": "WhitesAdj", "Permanent": 1, "Writable": "int32s"},
+   "36888": {"Name": "BlacksAdj", "Permanent": 1, "Writable": "int32s"},
+   "36889": {"Name": "HighlightsAdj", "Permanent": 1, "Writable": "int32s"},
+   "36890": {"Name": "ShadowsAdj", "Permanent": 1, "Writable": "int32s"},
+   "513": {
+    "DataTag": "IDCPreview",
+    "IsOffset": 1,
+    "Name": "IDCPreviewStart",
+    "OffsetPair": 514,
+    "Permanent": 1,
+    "Protected": 2,
+    "Writable": "int32u"
+   },
+   "514": {
+    "DataTag": "IDCPreview",
+    "Name": "IDCPreviewLength",
+    "OffsetPair": 513,
+    "Permanent": 1,
+    "Protected": 2,
+    "Writable": "int32u"
+   },
+   "53248": {"Name": "CurrentVersion", "Permanent": 1, "Writable": "int32u"},
+   "53249": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "Version0"},
+    "Name": "VersionIFD",
+    "Notes": "there is one VersionIFD for each entry in the \"Version Stack\"",
+    "Permanent": 1,
+    "SubDirectory": {
+     "Base": "$start",
+     "DirName": "Version0",
+     "MaxSubdirs": 20,
+     "RelativeBase": 1,
+     "Start": "$val",
+     "TagTable": "Image::ExifTool::SonyIDC::Main"
+    }
+   },
+   "53504": {
+    "Groups": {"2": "Time"},
+    "Name": "VersionCreateDate",
+    "Notes": "date/time when this entry was created in the \"Version Stack\"",
+    "Permanent": 1,
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,0)",
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "53505": {
+    "Groups": {"2": "Time"},
+    "Name": "VersionModifyDate",
+    "Permanent": 1,
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,0)",
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "Tags written by the Sony Image Data Converter utility in ARW images.",
+   "SET_GROUP1": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::SonyIDC::VERSION": "1.08"
+ }
+}

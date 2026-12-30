@@ -1,0 +1,483 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::NikonCapture",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}": {"0": "Off", "1": "On"},
+  "%Image::ExifTool::NikonCapture::Main{1785607862}{PrintConv}": {"0": "No", "1": "Yes"},
+  "%Image::ExifTool::NikonCapture::UnsharpData{100}{PrintConv}": {"0": "RGB", "1": "Red", "2": "Green", "3": "Blue", "4": "Yellow", "5": "Magenta", "6": "Cyan"}
+ },
+ "vars": {
+  "%Image::ExifTool::NikonCapture::Brightness": {
+   "0": {
+    "Format": "double",
+    "Name": "BrightnessAdj",
+    "ValueConv": "$val * 50",
+    "ValueConvInv": "$val / 50"
+   },
+   "8": {
+    "Name": "EnhanceDarkTones",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::ColorBoost": {
+   "0": {"Name": "ColorBoostType", "PrintConv": {"0": "Nature", "1": "People"}},
+   "1": {"Format": "int32u", "Name": "ColorBoostLevel"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::CropData": {
+   "142": {"Format": "double", "Name": "CropOutputWidthInches"},
+   "150": {"Format": "double", "Name": "CropOutputHeightInches"},
+   "158": {"Format": "double", "Name": "CropScaledResolution"},
+   "174": {
+    "Format": "double",
+    "Name": "CropSourceResolution",
+    "ValueConv": "$val / 2",
+    "ValueConvInv": "$val * 2"
+   },
+   "182": {"Format": "double", "Name": "CropOutputResolution"},
+   "190": {"Format": "double", "Name": "CropOutputScale"},
+   "198": {"Format": "double", "Name": "CropOutputWidth"},
+   "206": {"Format": "double", "Name": "CropOutputHeight"},
+   "214": {"Format": "double", "Name": "CropOutputPixels"},
+   "30": {"Format": "double", "Name": "CropLeft", "ValueConv": "$val / 2", "ValueConvInv": "$val * 2"},
+   "38": {"Format": "double", "Name": "CropTop", "ValueConv": "$val / 2", "ValueConvInv": "$val * 2"},
+   "46": {"Format": "double", "Name": "CropRight", "ValueConv": "$val / 2", "ValueConvInv": "$val * 2"},
+   "54": {"Format": "double", "Name": "CropBottom", "ValueConv": "$val / 2", "ValueConvInv": "$val * 2"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::DLightingHQ": {
+   "0": "D-LightingHQShadow",
+   "1": "D-LightingHQHighlight",
+   "2": "D-LightingHQColorBoost",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::DLightingHS": {
+   "0": "D-LightingHSAdjustment",
+   "1": "D-LightingHSColorBoost",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::Exposure": {
+   "0": {
+    "Format": "int16s",
+    "Name": "ExposureAdj",
+    "ValueConv": "$val / 100",
+    "ValueConvInv": "$val * 100"
+   },
+   "18": {
+    "Format": "double",
+    "Name": "ExposureAdj2",
+    "PrintConv": "sprintf(\"%.4f\", $val)",
+    "PrintConvInv": "$val"
+   },
+   "36": {
+    "Name": "ActiveD-Lighting",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "37": {
+    "Name": "ActiveD-LightingMode",
+    "PrintConv": {
+     "0": "Unchanged",
+     "1": "Off",
+     "2": "Low",
+     "3": "Normal",
+     "4": "High",
+     "6": "Extra High",
+     "7": "Extra High 1",
+     "8": "Extra High 2"
+    }
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::HighlightData": {
+   "0": "ShadowProtection",
+   "1": "SaturationAdj",
+   "6": "HighlightProtection",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8s",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::Main": {
+   "1023177670": {"Name": "RedEyeData", "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::RedEyeData"}},
+   "1024680516": {"Name": "EditVersionName", "Writable": "string"},
+   "1097044422": {
+    "Name": "QuickFix",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "138025509": {"AdjustSize": 4, "Binary": 1, "Name": "HistogramXML", "Writable": "undef"},
+   "1453671008": {"Name": "Exposure", "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::Exposure"}},
+   "1594785059": {
+    "Name": "ColorBooster",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1785607862": {
+    "Name": "D-LightingHQSelected",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Main{1785607862}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1966984128": {
+    "Name": "NoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472192": {
+    "Name": "UnsharpMask",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472193": {
+    "Name": "Curves",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472194": {
+    "Name": "ColorBalanceAdj",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472195": {
+    "Name": "AdvancedRaw",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472196": {
+    "Name": "WhiteBalanceAdj",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472197": {
+    "Name": "VignetteControl",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472198": {
+    "Name": "FlipHorizontal",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Main{1785607862}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "1990472199": {"Name": "Rotation", "Writable": "int16u"},
+   "210313803": {
+    "Name": "ColorAberrationControl",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "2220397620": {
+    "Name": "BrightnessData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::Brightness"}
+   },
+   "2299524497": {
+    "Name": "D-LightingHQData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::DLightingHQ"}
+   },
+   "2456753120": {
+    "Name": "NoiseReductionData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::NoiseReduction"}
+   },
+   "2666919648": {"Name": "IPTCData", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::Main"}},
+   "2875116126": {
+    "Name": "PhotoEffects",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "2892748224": {"Name": "VignetteControlIntensity", "Writable": "int16s"},
+   "292547105": {
+    "Name": "HighlightData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::HighlightData"}
+   },
+   "2956480030": {
+    "Name": "PhotoEffectsData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::PhotoEffects"}
+   },
+   "3113853807": {
+    "Name": "ColorBoostData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::ColorBoost"}
+   },
+   "3208408096": {"Name": "WBAdjData", "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::WBAdjData"}},
+   "3461698730": {
+    "Name": "D-LightingHS",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "3793173575": {
+    "Name": "PictureControl",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "3816506167": {
+    "Name": "D-LightingHSData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::DLightingHS"}
+   },
+   "3828044129": {
+    "Name": "UnsharpData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::UnsharpData"}
+   },
+   "3915716657": {"Binary": 1, "Name": "PhotoEffectHistoryXML", "Writable": "undef"},
+   "4264076367": {
+    "Name": "AutoRedEye",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "4265884229": {
+    "Name": "ImageDustOff",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "561376120": {
+    "Name": "D-LightingHQ",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "801145905": {"Name": "StraightenAngle", "Writable": "double"},
+   "9103454": {
+    "Name": "LCHEditor",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"},
+    "Writable": "int8u"
+   },
+   "927085536": {"Name": "CropData", "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::CropData"}},
+   "969168556": {
+    "Name": "PictureCtrl",
+    "SubDirectory": {"TagTable": "Image::ExifTool::NikonCapture::PictureCtrl"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        This information is written by the Nikon Capture software in tag 0x0e01 of\n        the maker notes of NEF images.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::NikonCapture::ProcessNikonCapture"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::NikonCapture::WriteNikonCapture"}
+  },
+  "%Image::ExifTool::NikonCapture::NoiseReduction": {
+   "13": {"Format": "int32u", "Name": "NoiseReductionSharpness"},
+   "17": {
+    "Format": "int16u",
+    "Name": "NoiseReductionMethod",
+    "PrintConv": {"0": "Faster", "1": "Better Quality", "2": "Better Quality 2013"}
+   },
+   "21": {
+    "Name": "ColorMoireReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "23": {
+    "Name": "NoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "24": {"Format": "int32u", "Name": "ColorNoiseReductionIntensity"},
+   "28": {"Format": "int32u", "Name": "ColorNoiseReductionSharpness"},
+   "4": {
+    "Name": "EdgeNoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "5": {
+    "Name": "ColorMoireReductionMode",
+    "PrintConv": {"0": "Off", "1": "Low", "2": "Medium", "3": "High"}
+   },
+   "9": {"Format": "int32u", "Name": "NoiseReductionIntensity"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::PhotoEffects": {
+   "0": {"Name": "PhotoEffectsType", "PrintConv": {"0": "None", "1": "B&W", "2": "Sepia", "3": "Tinted"}},
+   "4": {"Format": "int16s", "Name": "PhotoEffectsRed"},
+   "6": {"Format": "int16s", "Name": "PhotoEffectsGreen"},
+   "8": {"Format": "int16s", "Name": "PhotoEffectsBlue"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::PictureCtrl": {
+   "0": {
+    "Name": "PictureControlActive",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::Brightness{8}{PrintConv}"}
+   },
+   "19": {"Format": "string[16]", "Name": "PictureControlMode"},
+   "42": {"Name": "QuickAdjust", "ValueConv": "$val - 128", "ValueConvInv": "$val + 128"},
+   "43": {
+    "Name": "SharpeningAdj",
+    "ValueConv": "$val ? $val - 128 : \"Auto\"",
+    "ValueConvInv": "$val=~/\\d/ ? $val + 128 : 0"
+   },
+   "44": {
+    "Name": "ContrastAdj",
+    "ValueConv": "$val ? $val - 128 : \"Auto\"",
+    "ValueConvInv": "$val=~/\\d/ ? $val + 128 : 0"
+   },
+   "45": {
+    "Name": "BrightnessAdj",
+    "ValueConv": "$val ? $val - 128 : \"Auto\"",
+    "ValueConvInv": "$val=~/\\d/ ? $val + 128 : 0"
+   },
+   "46": {
+    "Name": "SaturationAdj",
+    "ValueConv": "$val ? $val - 128 : \"Auto\"",
+    "ValueConvInv": "$val=~/\\d/ ? $val + 128 : 0"
+   },
+   "47": {"Name": "HueAdj", "ValueConv": "$val - 128", "ValueConvInv": "$val + 128"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::RedEyeData": {
+   "0": {"Name": "RedEyeCorrection", "PrintConv": {"0": "Off", "1": "Automatic", "2": "Click on Eyes"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::NikonCapture::UnsharpData": {
+   "0": "UnsharpCount",
+   "100": {
+    "Format": "int16u",
+    "Name": "Unsharp4Color",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::UnsharpData{100}{PrintConv}"}
+   },
+   "104": {"Format": "int16u", "Name": "Unsharp4Intensity"},
+   "106": {"Format": "int16u", "Name": "Unsharp4HaloWidth"},
+   "108": "Unsharp4Threshold",
+   "19": {
+    "Format": "int16u",
+    "Name": "Unsharp1Color",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::UnsharpData{100}{PrintConv}"}
+   },
+   "23": {"Format": "int16u", "Name": "Unsharp1Intensity"},
+   "25": {"Format": "int16u", "Name": "Unsharp1HaloWidth"},
+   "27": "Unsharp1Threshold",
+   "46": {
+    "Format": "int16u",
+    "Name": "Unsharp2Color",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::UnsharpData{100}{PrintConv}"}
+   },
+   "50": {"Format": "int16u", "Name": "Unsharp2Intensity"},
+   "52": {"Format": "int16u", "Name": "Unsharp2HaloWidth"},
+   "54": "Unsharp2Threshold",
+   "73": {
+    "Format": "int16u",
+    "Name": "Unsharp3Color",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonCapture::UnsharpData{100}{PrintConv}"}
+   },
+   "77": {"Format": "int16u", "Name": "Unsharp3Intensity"},
+   "79": {"Format": "int16u", "Name": "Unsharp3HaloWidth"},
+   "81": "Unsharp3Threshold",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::NikonCapture::VERSION": "1.14",
+  "%Image::ExifTool::NikonCapture::WBAdjData": {
+   "0": {"Format": "double", "Name": "WBAdjRedBalance"},
+   "16": {
+    "Name": "WBAdjMode",
+    "PrintConv": {
+     "1": "Use Gray Point",
+     "2": "Recorded Value",
+     "3": "Use Temperature",
+     "4": "Calculate Automatically",
+     "5": "Auto2",
+     "6": "Underwater",
+     "7": "Auto1"
+    }
+   },
+   "20": {
+    "Format": "int16u",
+    "Name": "WBAdjLighting",
+    "PrintConv": {
+     "0": "None",
+     "1024": "High Color Rendering Fluorescent (warm white)",
+     "1025": "High Color Rendering Fluorescent (3700K)",
+     "1026": "High Color Rendering Fluorescent (cool white)",
+     "1027": "High Color Rendering Fluorescent (5000K)",
+     "1028": "High Color Rendering Fluorescent (daylight)",
+     "1280": "Flash",
+     "1281": "Flash (FL-G1 filter)",
+     "1282": "Flash (FL-G2 filter)",
+     "1283": "Flash (TN-A1 filter)",
+     "1284": "Flash (TN-A2 filter)",
+     "1536": "Sodium Vapor Lamps",
+     "256": "Incandescent",
+     "512": "Daylight (direct sunlight)",
+     "513": "Daylight (shade)",
+     "514": "Daylight (cloudy)",
+     "768": "Standard Fluorescent (warm white)",
+     "769": "Standard Fluorescent (3700K)",
+     "770": "Standard Fluorescent (cool white)",
+     "771": "Standard Fluorescent (5000K)",
+     "772": "Standard Fluorescent (daylight)",
+     "773": "Standard Fluorescent (high temperature mercury vapor)"
+    },
+    "PrintHex": 1
+   },
+   "24": {"Format": "int16u", "Name": "WBAdjTemperature"},
+   "37": {"Format": "int32s", "Name": "WBAdjTint"},
+   "8": {"Format": "double", "Name": "WBAdjBlueBalance"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int8u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  }
+ }
+}

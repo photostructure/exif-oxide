@@ -236,24 +236,17 @@ fn test_exif_ifd_recursion_prevention() {
     let exif_data =
         extract_metadata(std::path::Path::new(CANON_T3I_JPG), false, false, None).unwrap();
 
-    // Check for warnings about circular references or recursion
+    // A skipped revisit warns "<Dir> pointer references previous <Prev>
+    // directory" (ExifTool.pm ProcessDirectory). Vendored ExifTool 13.59 emits
+    // no warning on this file, so no directory may be skipped as a revisit.
     let recursion_warnings: Vec<_> = exif_data
-        .errors
+        .warnings
         .iter()
-        .filter(|warning| {
-            warning.to_lowercase().contains("circular")
-                || warning.to_lowercase().contains("recursion")
-                || warning.to_lowercase().contains("already processed")
-        })
+        .filter(|warning| warning.contains("pointer references previous"))
         .collect();
-
-    println!("Recursion-related warnings: {recursion_warnings:?}");
-
-    // For a normal image, should not have recursion warnings
-    // (If there are recursion issues, we'd see "already processed" warnings)
     assert!(
-        recursion_warnings.len() <= 1,
-        "Should not have multiple recursion warnings, found: {recursion_warnings:?}"
+        recursion_warnings.is_empty(),
+        "directories skipped as revisits: {recursion_warnings:?}"
     );
 
     // Verify processing completed successfully despite any subdirectory complexity

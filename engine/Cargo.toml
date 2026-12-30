@@ -1,0 +1,15 @@
+[package]
+name = "exif-oxide-engine"
+version = "0.2.0-dev"
+edition = "2021"
+description = "ExifTool's read path, ported sub for sub"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/photostructure/exif-oxide"
+
+[dependencies]
+# Digest::MD5 for IPTC's CurrentIPTCDigest (question 56-18 A)
+md-5 = "0.11"
+# Perl regexes for the ported subs (question 56-13 A); PCRE2_SYS_STATIC=1 in
+# .cargo/config.toml builds the bundled PCRE2 10.46
+pcre2 = "0.2.11"
+serde_json = "1.0" # parses the embedded table JSON (engine/data/tables)

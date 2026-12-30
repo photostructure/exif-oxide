@@ -1,0 +1,26 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::JVC",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::JVC::Main": {
+   "2": {"Name": "CPUVersions", "ValueConv": "$_=$val; s/(\\s*\\0)+$//; s/(\\s*\\0)+/, /g; $_"},
+   "3": {"Name": "Quality", "PrintConv": {"0": "Low", "1": "Normal", "2": "Fine"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "JVC EXIF maker note tags.",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::JVC::Text": {
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "JVC/Victor text-based maker note tags.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::JVC::ProcessJVCText"},
+   "QTY": {"Name": "Quality", "PrintConv": {"FINE": "Fine", "STD": "Normal", "STND": "Normal"}},
+   "VER": "MakerNoteVersion"
+  },
+  "$Image::ExifTool::JVC::VERSION": "1.04"
+ }
+}

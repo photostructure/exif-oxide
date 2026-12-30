@@ -1,0 +1,33 @@
+#!/usr/bin/env perl
+# A stay_open CLI that answers commands natively until one has -use, and
+# from then on answers every command with the typed Unsupported response, as
+# the new engine does (src/cli/route.rs loads_module). Its native answers
+# are "13.59\n" for -ver (what vendored ExifTool prints) and one made-up JSON
+# object for anything else
+use strict;
+use warnings;
+
+die "usage: $0 -stay_open True -@ -\n" unless "@ARGV" eq '-stay_open True -@ -';
+$| = 1;
+my ($moduleLoaded, @args);
+while (my $line = <STDIN>) {
+    chomp $line;
+    if ($line =~ /^-execute(\d*)$/) {
+        my $id = $1;
+        my $loadsModule = grep { $_ eq '-use' } @args;
+        if ($moduleLoaded or $loadsModule) {
+            my $cause = $moduleLoaded ? 'module loaded earlier' : 'unported -use';
+            print STDERR "Error: Unsupported: $cause\n";
+            print "{unsupported}\n";
+        } else {
+            print "@args" eq '-ver' ? "13.59\n" : qq([{\n  "Native:Answer": 1\n}]\n);
+        }
+        print "{ready$id}\n";
+        $moduleLoaded ||= $loadsModule;
+        @args = ();
+    } elsif ($line eq 'False' and @args and $args[-1] eq '-stay_open') {
+        exit 0;
+    } else {
+        push @args, $line;
+    }
+}

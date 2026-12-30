@@ -1,0 +1,320 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MPEG",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::MPEG"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::MPEG::Audio": {
+   "Bit11-12": {
+    "Name": "MPEGAudioVersion",
+    "PrintConv": {"0": 2.5, "2": 2, "3": 1},
+    "RawConv": "$self->{MPEG_Vers} = $val"
+   },
+   "Bit13-14": {
+    "Name": "AudioLayer",
+    "PrintConv": {"1": 3, "2": 2, "3": 1},
+    "RawConv": "$self->{MPEG_Layer} = $val"
+   },
+   "Bit16-19": [
+    {
+     "Condition": "$self->{MPEG_Vers} == 3 and $self->{MPEG_Layer} == 3",
+     "Name": "AudioBitrate",
+     "Notes": "version 1, layer 1",
+     "PrintConv": "ConvertBitrate($val)",
+     "PrintConvColumns": 3,
+     "ValueConv": {
+      "0": "free",
+      "1": 32000,
+      "10": 320000,
+      "11": 352000,
+      "12": 384000,
+      "13": 416000,
+      "14": 448000,
+      "2": 64000,
+      "3": 96000,
+      "4": 128000,
+      "5": 160000,
+      "6": 192000,
+      "7": 224000,
+      "8": 256000,
+      "9": 288000
+     }
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} == 3 and $self->{MPEG_Layer} == 2",
+     "Name": "AudioBitrate",
+     "Notes": "version 1, layer 2",
+     "PrintConv": "ConvertBitrate($val)",
+     "PrintConvColumns": 3,
+     "ValueConv": {
+      "0": "free",
+      "1": 32000,
+      "10": 192000,
+      "11": 224000,
+      "12": 256000,
+      "13": 320000,
+      "14": 384000,
+      "2": 48000,
+      "3": 56000,
+      "4": 64000,
+      "5": 80000,
+      "6": 96000,
+      "7": 112000,
+      "8": 128000,
+      "9": 160000
+     }
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} == 3 and $self->{MPEG_Layer} == 1",
+     "Name": "AudioBitrate",
+     "Notes": "version 1, layer 3",
+     "PrintConv": "ConvertBitrate($val)",
+     "PrintConvColumns": 3,
+     "ValueConv": {
+      "0": "free",
+      "1": 32000,
+      "10": 160000,
+      "11": 192000,
+      "12": 224000,
+      "13": 256000,
+      "14": 320000,
+      "2": 40000,
+      "3": 48000,
+      "4": 56000,
+      "5": 64000,
+      "6": 80000,
+      "7": 96000,
+      "8": 112000,
+      "9": 128000
+     }
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} != 3 and $self->{MPEG_Layer} == 3",
+     "Name": "AudioBitrate",
+     "Notes": "version 2 or 2.5, layer 1",
+     "PrintConv": "ConvertBitrate($val)",
+     "PrintConvColumns": 3,
+     "ValueConv": {
+      "0": "free",
+      "1": 32000,
+      "10": 160000,
+      "11": 176000,
+      "12": 192000,
+      "13": 224000,
+      "14": 256000,
+      "2": 48000,
+      "3": 56000,
+      "4": 64000,
+      "5": 80000,
+      "6": 96000,
+      "7": 112000,
+      "8": 128000,
+      "9": 144000
+     }
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} != 3 and $self->{MPEG_Layer}",
+     "Name": "AudioBitrate",
+     "Notes": "version 2 or 2.5, layer 2 or 3",
+     "PrintConv": "ConvertBitrate($val)",
+     "PrintConvColumns": 3,
+     "ValueConv": {
+      "0": "free",
+      "1": 8000,
+      "10": 96000,
+      "11": 112000,
+      "12": 128000,
+      "13": 144000,
+      "14": 160000,
+      "2": 16000,
+      "3": 24000,
+      "4": 32000,
+      "5": 40000,
+      "6": 48000,
+      "7": 56000,
+      "8": 64000,
+      "9": 80000
+     }
+    }
+   ],
+   "Bit20-21": [
+    {
+     "Condition": "$self->{MPEG_Vers} == 3",
+     "Name": "SampleRate",
+     "Notes": "version 1",
+     "PrintConv": {"0": 44100, "1": 48000, "2": 32000}
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} == 2",
+     "Name": "SampleRate",
+     "Notes": "version 2",
+     "PrintConv": {"0": 22050, "1": 24000, "2": 16000}
+    },
+    {
+     "Condition": "$self->{MPEG_Vers} == 0",
+     "Name": "SampleRate",
+     "Notes": "version 2.5",
+     "PrintConv": {"0": 11025, "1": 12000, "2": 8000}
+    }
+   ],
+   "Bit24-25": {
+    "Name": "ChannelMode",
+    "PrintConv": {"0": "Stereo", "1": "Joint Stereo", "2": "Dual Channel", "3": "Single Channel"},
+    "RawConv": "$self->{MPEG_Mode} = $val"
+   },
+   "Bit26": {
+    "Condition": "$self->{MPEG_Layer} == 1",
+    "Name": "MSStereo",
+    "Notes": "layer 3",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "Bit26-27": {
+    "Condition": "$self->{MPEG_Layer} > 1",
+    "Name": "ModeExtension",
+    "Notes": "layer 1 or 2",
+    "PrintConv": {"0": "Bands 4-31", "1": "Bands 8-31", "2": "Bands 12-31", "3": "Bands 16-31"}
+   },
+   "Bit27": {
+    "Condition": "$self->{MPEG_Layer} == 1",
+    "Name": "IntensityStereo",
+    "Notes": "layer 3",
+    "PrintConv": {"0": "Off", "1": "On"}
+   },
+   "Bit28": {"Name": "CopyrightFlag", "PrintConv": {"0": "False", "1": "True"}},
+   "Bit29": {"Name": "OriginalMedia", "PrintConv": {"0": "False", "1": "True"}},
+   "Bit30-31": {
+    "Name": "Emphasis",
+    "PrintConv": {"0": "None", "1": "50/15 ms", "2": "reserved", "3": "CCIT J.17"}
+   },
+   "GROUPS": {"2": "Audio"}
+  },
+  "%Image::ExifTool::MPEG::Composite": {
+   "AudioBitrate": {
+    "Groups": {"2": "Audio"},
+    "Notes": "calculated for variable-bitrate MPEG audio",
+    "PrintConv": "ConvertBitrate($val)",
+    "Require": {
+     "0": "MPEG:MPEGAudioVersion",
+     "1": "MPEG:SampleRate",
+     "2": "MPEG:VBRBytes",
+     "3": "MPEG:VBRFrames"
+    },
+    "ValueConv": "\n            return undef unless $val[3];\n            my $mfs = $prt[1] / ($val[0] == 3 ? 144 : 72);\n            return $mfs * $val[2] / $val[3];\n        "
+   },
+   "Duration": {
+    "Desire": {
+     "1": "ID3Size",
+     "2": "MPEG:AudioBitrate",
+     "3": "MPEG:VideoBitrate",
+     "4": "MPEG:VBRFrames",
+     "5": "MPEG:SampleRate",
+     "6": "MPEG:MPEGAudioVersion"
+    },
+    "Groups": {"2": "Video"},
+    "PrintConv": "ConvertDuration($val) . \" (approx)\"",
+    "Priority": -1,
+    "Require": {"0": "FileSize"},
+    "ValueConv": "\n            if ($val[4] and defined $val[5] and defined $val[6]) {\n                # calculate from number of VBR audio frames\n                my $mfs = $prt[5] / ($val[6] == 3 ? 144 : 72);\n                # calculate using VBR length\n                return 8 * $val[4] / $mfs;\n            }\n            # calculate duration as file size divided by total bitrate\n            # (note: this is only approximate!)\n            return undef unless $val[2] or $val[3];\n            return undef if $val[2] and not $val[2] =~ /^\\d+$/;\n            return undef if $val[3] and not $val[3] =~ /^\\d+$/;\n            return (8 * ($val[0] - ($val[1]||0))) / (($val[2]||0) + ($val[3]||0));\n        "
+   }
+  },
+  "%Image::ExifTool::MPEG::Lame": {
+   "10": {"Name": "LameLowPassFilter", "PrintConv": "($val / 1000) . \" kHz\"", "ValueConv": "$val * 100"},
+   "20": {"Name": "LameBitrate", "PrintConv": "ConvertBitrate($val)", "ValueConv": "$val * 1000"},
+   "24": {
+    "Mask": 28,
+    "Name": "LameStereoMode",
+    "PrintConv": {
+     "0": "Mono",
+     "1": "Stereo",
+     "2": "Dual Channels",
+     "3": "Joint Stereo",
+     "4": "Forced Joint Stereo",
+     "6": "Auto",
+     "7": "Intensity Stereo"
+    }
+   },
+   "9": {
+    "Mask": 15,
+    "Name": "LameMethod",
+    "PrintConv": {
+     "1": "CBR",
+     "2": "ABR",
+     "3": "VBR (old/rh)",
+     "4": "VBR (new/mtrh)",
+     "5": "VBR (old/rh)",
+     "6": "VBR",
+     "8": "CBR (2-pass)",
+     "9": "ABR (2-pass)"
+    }
+   },
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "Tags extracted from Lame 3.90 or later header.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::MPEG::VERSION": "1.17",
+  "%Image::ExifTool::MPEG::Video": {
+   "Bit00-11": "ImageWidth",
+   "Bit12-23": "ImageHeight",
+   "Bit24-27": {
+    "Name": "AspectRatio",
+    "PrintConv": {
+     "0.6735": "0.6735",
+     "0.7031": "16:9, 625 line, PAL",
+     "0.7615": "0.7615",
+     "0.8055": "0.8055",
+     "0.8437": "16:9, 525 line, NTSC",
+     "0.8935": "0.8935",
+     "0.9157": "4:3, 625 line, PAL, CCIR601",
+     "0.9815": "0.9815",
+     "1": "1:1",
+     "1.0255": "1.0255",
+     "1.0695": "1.0695",
+     "1.095": "4:3, 525 line, NTSC, CCIR601",
+     "1.1575": "1.1575",
+     "1.2015": "1.2015"
+    },
+    "ValueConv": {
+     "1": 1,
+     "10": 1.0255,
+     "11": 1.0695,
+     "12": 1.095,
+     "13": 1.1575,
+     "14": 1.2015,
+     "2": 0.6735,
+     "3": 0.7031,
+     "4": 0.7615,
+     "5": 0.8055,
+     "6": 0.8437,
+     "7": 0.8935,
+     "8": 0.9157,
+     "9": 0.9815
+    }
+   },
+   "Bit28-31": {
+    "Name": "FrameRate",
+    "PrintConv": "\"$val fps\"",
+    "ValueConv": {"1": 23.976, "2": 24, "3": 25, "4": 29.97, "5": 30, "6": 50, "7": 59.94, "8": 60}
+   },
+   "Bit32-49": {
+    "Name": "VideoBitrate",
+    "PrintConv": "ConvertBitrate($val)",
+    "ValueConv": "$val eq 0x3ffff ? \"Variable\" : $val * 400"
+   },
+   "GROUPS": {"2": "Video"}
+  },
+  "%Image::ExifTool::MPEG::Xing": {
+   "1": {"Name": "VBRFrames"},
+   "2": {"Name": "VBRBytes"},
+   "3": {"Name": "VBRScale"},
+   "4": {"Name": "Encoder"},
+   "5": {"Name": "LameVBRQuality"},
+   "6": {"Name": "LameQuality"},
+   "7": {"Name": "LameHeader", "SubDirectory": {"TagTable": "Image::ExifTool::MPEG::Lame"}},
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "These tags are extracted from the Xing/Info frame.",
+   "VARS": {"ID_FMT": "none"}
+  }
+ }
+}

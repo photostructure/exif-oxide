@@ -21,6 +21,9 @@ use std::path::Path;
 
 use crate::cli::argfile::{ArgfileEvent, CommandReader};
 use crate::cli::options::parse_command;
+use crate::cli::route::{
+    answer_unsupported, answer_with_engine, goes_to_engine, loads_module, MODULE_LOADED_CAUSE,
+};
 use crate::formats::extract_metadata;
 use crate::types::{ExifData, FilterOptions};
 
@@ -33,7 +36,7 @@ pub struct StayOpenInvocation {
     /// in @ARGV/@nextPass when the argfile opens. Probed (vendored 13.59):
     /// `exiftool -ver -stay_open True -@ -` + stdin `-execute\n` =>
     /// `13.59\n{ready}\n`.
-    pub seed_args: Vec<String>,
+    pub seed_args: Vec<Vec<u8>>,
     /// argv arguments AFTER `-@ -`: ExifTool moves them to @moreArgs
     /// (exiftool:829) and processes them only when the argfile closes via
     /// `-stay_open False` (exiftool:1283-1285) - with stayOpen back at 0, so
@@ -44,7 +47,15 @@ pub struct StayOpenInvocation {
     /// stderr, no `{ready3}`. Running them eagerly instead would emit output
     /// while the consumer has no task pending - fatal
     /// (batch-cluster StreamHandler.ts:75-81; Codex review R581-A).
-    pub deferred_args: Vec<String>,
+    pub deferred_args: Vec<Vec<u8>>,
+}
+
+/// State one `-stay_open` process carries from command to command.
+#[derive(Debug, Default)]
+struct Session {
+    /// A command loaded an ExifTool module ([`loads_module`]), so Perl's
+    /// later answers in this session differ from a fresh process's.
+    module_loaded: bool,
 }
 
 /// Detect the supported stay_open invocation in raw argv (without argv[0]).
@@ -57,20 +68,21 @@ pub struct StayOpenInvocation {
 /// names, exiftool:696); the `-@ -` pair is exact. Other `-@` forms (a real
 /// argfile path, or `-@ -` without stay_open) fall through to classic mode,
 /// where the parser rejects them loudly.
-pub fn detect_stay_open(args: &[String]) -> Option<StayOpenInvocation> {
+pub fn detect_stay_open(args: &[Vec<u8>]) -> Option<StayOpenInvocation> {
     let mut stay_open_at = None;
     let mut argfile_at = None;
     let mut i = 0;
     while i + 1 < args.len() {
         if stay_open_at.is_none()
-            && args[i].eq_ignore_ascii_case("-stay_open")
-            && (args[i + 1].eq_ignore_ascii_case("true") || args[i + 1] == "1")
+            && args[i].eq_ignore_ascii_case(b"-stay_open")
+            && (args[i + 1].eq_ignore_ascii_case(b"true") || args[i + 1] == b"1")
         {
             stay_open_at = Some(i);
             i += 2;
             continue;
         }
-        if stay_open_at.is_some() && argfile_at.is_none() && args[i] == "-@" && args[i + 1] == "-" {
+        if stay_open_at.is_some() && argfile_at.is_none() && args[i] == b"-@" && args[i + 1] == b"-"
+        {
             argfile_at = Some(i);
             i += 2;
             continue;
@@ -104,10 +116,11 @@ pub fn run<R: BufRead, W: Write, E: Write>(
 ) -> i32 {
     let mut reader = CommandReader::new(input);
     reader.seed_args(invocation.seed_args);
+    let mut session = Session::default();
     loop {
         match reader.next_event() {
             ArgfileEvent::Command(cmd) => {
-                run_command_guarded(&cmd.args, &mut out, &mut err);
+                run_command_guarded(&cmd.args, &mut session, &mut out, &mut err);
                 // stderr is flushed BEFORE the ready token so the consumer
                 // has every diagnostic when it resolves the task
                 // (exiftool:429-442; exiftool-vendored streamFlushMillis).
@@ -123,7 +136,7 @@ pub fn run<R: BufRead, W: Write, E: Write>(
                 // argfile closed cleanly, exiftool:1283-1285); on EOF it
                 // spins forever and never reaches them, so the Eof arm below
                 // doesn't run them either.
-                run_deferred_args(invocation.deferred_args, &mut out, &mut err);
+                run_deferred_args(invocation.deferred_args, &mut session, &mut out, &mut err);
                 let _ = err.flush();
                 let _ = out.flush();
                 return 0;
@@ -143,9 +156,14 @@ pub fn run<R: BufRead, W: Write, E: Write>(
 /// take down the process pool. The panic surfaces as a task error on stderr
 /// (a task IS pending right now) and the caller's framing still happens.
 /// Requires panic=unwind; the release profile is set accordingly.
-fn run_command_guarded(args: &[String], out: &mut impl Write, err: &mut impl Write) {
+fn run_command_guarded(
+    args: &[Vec<u8>],
+    session: &mut Session,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) {
     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        execute_command(args, out, err)
+        execute_command(args, session, out, err)
     }));
     if let Err(payload) = outcome {
         let _ = writeln!(err, "Error: internal error: {}", describe_panic(&payload));
@@ -157,7 +175,12 @@ fn run_command_guarded(args: &[String], out: &mut impl Write, err: &mut impl Wri
 /// `-execute[N]` run WITHOUT ready tokens (stayOpen is 0 by now), and a
 /// trailing partial command also runs, like a normal CLI invocation
 /// (probed - see [`StayOpenInvocation::deferred_args`]).
-fn run_deferred_args(args: Vec<String>, out: &mut impl Write, err: &mut impl Write) {
+fn run_deferred_args(
+    args: Vec<Vec<u8>>,
+    session: &mut Session,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) {
     if args.is_empty() {
         return;
     }
@@ -167,7 +190,7 @@ fn run_deferred_args(args: Vec<String>, out: &mut impl Write, err: &mut impl Wri
     let (events, trailing) = splitter.drain();
     for event in events {
         match event {
-            ArgfileEvent::Command(cmd) => run_command_guarded(&cmd.args, out, err),
+            ArgfileEvent::Command(cmd) => run_command_guarded(&cmd.args, session, out, err),
             // A -stay_open pair among the deferred args: ExifTool would warn
             // "-stay_open wasn't active" (exiftool:1288); we stop quietly.
             ArgfileEvent::Exit => return,
@@ -175,7 +198,7 @@ fn run_deferred_args(args: Vec<String>, out: &mut impl Write, err: &mut impl Wri
         }
     }
     if !trailing.is_empty() {
-        run_command_guarded(&trailing, out, err);
+        run_command_guarded(&trailing, session, out, err);
     }
 }
 
@@ -193,18 +216,38 @@ fn describe_panic(payload: &(dyn std::any::Any + Send)) -> &str {
 /// Parse and run one command, writing its stdout/stderr. Never panics out
 /// and never exits: a bad command becomes stderr lines (surfaced as the task
 /// error by the consumer) followed by the caller's ready token.
-fn execute_command(args: &[String], out: &mut impl Write, err: &mut impl Write) {
+fn execute_command(
+    args: &[Vec<u8>],
+    session: &mut Session,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) {
     // Test-only crash injection so the panic-containment contract stays
     // covered end-to-end (tests/stay_open_protocol.rs); CI always enables
     // test-helpers, release builds never do.
     #[cfg(feature = "test-helpers")]
     if let Some(trigger) = std::env::var_os("EXIF_OXIDE_TEST_PANIC") {
-        if args.iter().any(|a| std::ffi::OsStr::new(a) == trigger) {
+        if args.iter().any(|a| a == trigger.as_encoded_bytes()) {
             panic!("test-injected panic (EXIF_OXIDE_TEST_PANIC)");
         }
     }
 
-    let parsed = parse_command(args);
+    if goes_to_engine(args) {
+        // A module loaded by an earlier command (which the engine can't
+        // have answered) changes this command's output in Perl's session.
+        if session.module_loaded {
+            answer_unsupported(MODULE_LOADED_CAUSE, out, err);
+        } else {
+            answer_with_engine(args, out, err);
+        }
+        session.module_loaded |= loads_module(args);
+        return;
+    }
+
+    // The frozen engine takes text, so it looks for a file name that isn't
+    // UTF-8 under another name and doesn't find it.
+    let args: Vec<_> = args.iter().map(|a| String::from_utf8_lossy(a)).collect();
+    let parsed = parse_command(&args);
 
     // -echo/-echo2 print before any other output (exiftool:1016-1028).
     for line in &parsed.echo_stdout {
@@ -274,16 +317,9 @@ pub fn collect_entries(
             Ok(metadata) => results.push(metadata),
             Err(e) => {
                 tracing::error!("Failed to process {file}: {e}");
-                // ExifToolVersion mirrors extract_metadata's gating: present
-                // for -all/unfiltered runs, absent for filtered ones (probed:
-                // filtered ExifTool output carries neither ExifToolVersion
-                // nor the Error key).
-                let version = if filter.extract_all {
-                    crate::EXIFTOOL_VERSION.to_string()
-                } else {
-                    String::new()
-                };
-                let mut entry = ExifData::new(file.clone(), version);
+                // prepare_for_serialization below filters ExifToolVersion and
+                // Error by the tag request, as for any other ExifTool tag.
+                let mut entry = ExifData::new(file.clone(), crate::EXIFTOOL_VERSION.to_string());
                 entry.errors.push(format!("Error processing file: {e}"));
                 results.push(entry);
             }
@@ -301,34 +337,29 @@ pub fn collect_entries(
 mod tests {
     use super::*;
 
+    fn bytes(args: &[&str]) -> Vec<Vec<u8>> {
+        args.iter().map(|a| a.as_bytes().to_vec()).collect()
+    }
+
     #[test]
     fn test_detect_stay_open_consumer_spawn() {
-        let args: Vec<String> = ["-stay_open", "True", "-@", "-"]
-            .iter()
-            .map(|s| s.to_string())
-            .collect();
+        let args = bytes(&["-stay_open", "True", "-@", "-"]);
         assert_eq!(detect_stay_open(&args), Some(StayOpenInvocation::default()));
     }
 
     #[test]
     fn test_detect_stay_open_case_and_one() {
-        let args: Vec<String> = ["-STAY_OPEN", "1", "-@", "-"]
-            .iter()
-            .map(|s| s.to_string())
-            .collect();
+        let args = bytes(&["-STAY_OPEN", "1", "-@", "-"]);
         assert_eq!(detect_stay_open(&args), Some(StayOpenInvocation::default()));
     }
 
     #[test]
     fn test_detect_stay_open_keeps_leftover_args() {
-        let args: Vec<String> = ["-ver", "-stay_open", "True", "-@", "-"]
-            .iter()
-            .map(|s| s.to_string())
-            .collect();
+        let args = bytes(&["-ver", "-stay_open", "True", "-@", "-"]);
         assert_eq!(
             detect_stay_open(&args),
             Some(StayOpenInvocation {
-                seed_args: vec!["-ver".to_string()],
+                seed_args: bytes(&["-ver"]),
                 deferred_args: vec![],
             })
         );
@@ -343,7 +374,7 @@ mod tests {
             vec!["-stay_open", "False", "-@", "-"],   // not opening
             vec!["-stay_open", "True", "-@", "args"], // real argfile, unsupported
         ] {
-            let args: Vec<String> = argv.iter().map(|s| s.to_string()).collect();
+            let args = bytes(&argv);
             assert_eq!(detect_stay_open(&args), None, "argv: {argv:?}");
         }
     }

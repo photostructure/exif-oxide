@@ -1,21 +1,21 @@
 //! Compare exif-oxide output with ExifTool using normalization
 //!
 //! This tool provides a debugging interface for comparing exif-oxide metadata extraction
-//! with ExifTool's output, using the same sophisticated normalization logic as our
-//! compatibility tests.
+//! with ExifTool's output, using the same normalization as our compatibility tests.
 //!
 //! Features:
-//! - Runs both exif-oxide and ExifTool on the same file
-//! - Applies normalization to handle format differences
-//! - Shows meaningful differences with proper tolerance handling
+//! - Runs both the exif-oxide binary (or `--engine <path>`) and the vendored
+//!   ExifTool on the same file with the snapshots' argv
+//! - Compares values exactly, number text included; only ExifTool's
+//!   nondeterministic Composite:LensID order is normalized
 //! - Supports group filtering (File:, EXIF:, MakerNotes:, etc.)
 //! - Uses the same comparison logic as `make compat` tests
 
 use clap::{Arg, Command};
 use exif_oxide::compat::{
-    analyze_all_tag_differences, apply_exiftool_filter, filter_to_groups, filter_to_supported_tags,
-    normalize_for_comparison, parse_exiftool_filters, run_exif_oxide, run_exiftool,
-    CompatibilityReport, DifferenceType,
+    analyze_all_tag_differences, apply_exiftool_filter, exact_json_text, filter_to_groups,
+    filter_to_supported_tags, normalize_for_comparison, parse_exiftool_filters, run_engine,
+    run_exiftool, without_volatile_tags, CompatibilityReport, DifferenceType, ORACLE_ARGV,
 };
 use std::process;
 
@@ -45,10 +45,10 @@ fn main() {
                 .action(clap::ArgAction::Append),
         )
         .arg(
-            Arg::new("all")
-                .help("Compare all tags (default: only supported tags from config/supported_tags.json)")
-                .long("all")
-                .short('a')
+            Arg::new("supported")
+                .help("Compare only tags in config/supported_tags.json (default: every key either tool prints, as the compatibility gate does)")
+                .long("supported")
+                .short('s')
                 .action(clap::ArgAction::SetTrue),
         )
         .arg(
@@ -56,6 +56,12 @@ fn main() {
                 .help("Output differences as JSON")
                 .long("json")
                 .action(clap::ArgAction::SetTrue),
+        )
+        .arg(
+            Arg::new("engine")
+                .help("Binary under test (default: the exif-oxide next to this tool)")
+                .long("engine")
+                .value_name("PATH"),
         )
         .arg(
             Arg::new("verbose")
@@ -75,10 +81,17 @@ fn main() {
         .get_many::<String>("filter")
         .map(|values| values.map(|s| s.as_str()).collect())
         .unwrap_or_default();
-    let all_tags = matches.get_flag("all");
-    let supported_only = !all_tags; // Default to supported tags only
+    let supported_only = matches.get_flag("supported");
     let json_output = matches.get_flag("json");
     let verbose = matches.get_flag("verbose");
+    let engine = match matches.get_one::<String>("engine") {
+        Some(engine) => engine.clone(),
+        None => std::env::current_exe()
+            .expect("path of this executable")
+            .with_file_name(format!("exif-oxide{}", std::env::consts::EXE_SUFFIX))
+            .to_string_lossy()
+            .into_owned(),
+    };
 
     // Run both tools
     if supported_only {
@@ -91,10 +104,11 @@ fn main() {
     }
 
     let exiftool_result = run_exiftool(file_path);
-    let exif_oxide_result = run_exif_oxide(file_path);
+    let exif_oxide_result = run_engine(&engine, ORACLE_ARGV, file_path);
 
     let (mut exiftool_data, mut exif_oxide_data) = match (exiftool_result, exif_oxide_result) {
-        (Ok(et), Ok(eo)) => (et, eo),
+        // As in the gate: filesystem timestamps are not compared.
+        (Ok(et), Ok(eo)) => (without_volatile_tags(&et), without_volatile_tags(&eo)),
         (Err(e), _) => {
             eprintln!("❌ ExifTool failed: {}", e);
             process::exit(1);
@@ -124,8 +138,8 @@ fn main() {
     }
 
     // Apply normalization
-    let normalized_exiftool = normalize_for_comparison(exiftool_data, true);
-    let normalized_exif_oxide = normalize_for_comparison(exif_oxide_data, false);
+    let normalized_exiftool = normalize_for_comparison(exiftool_data);
+    let normalized_exif_oxide = normalize_for_comparison(exif_oxide_data);
 
     // Analyze differences
     let differences = if supported_only {
@@ -172,11 +186,23 @@ fn main() {
         report.print_simple_differences(10);
     }
 
-    // Exit with appropriate code
-    let critical_issues = report.missing_tags.len() + report.type_mismatches.len();
-    if critical_issues > 0 {
+    // Any difference fails, as it does in the compatibility gate.
+    let differences = report.value_format_mismatches.len()
+        + report.missing_tags.len()
+        + report.dependency_failures.len()
+        + report.type_mismatches.len()
+        + report.only_in_ours.len();
+    if differences > 0 {
         process::exit(1);
     }
+}
+
+/// A value as its tool printed it, as a JSON string ("0.820", "\"4\""), so the
+/// report keeps number text and the number-vs-string distinction.
+fn json_text(value: &Option<serde_json::Value>) -> serde_json::Value {
+    value.as_ref().map_or(serde_json::Value::Null, |v| {
+        serde_json::Value::String(exact_json_text(v))
+    })
 }
 
 fn output_json_report(report: &CompatibilityReport) {
@@ -213,10 +239,7 @@ fn output_json_report(report: &CompatibilityReport) {
                 "tag".to_string(),
                 serde_json::Value::String(diff.tag.clone()),
             );
-            obj.insert(
-                "expected".to_string(),
-                diff.expected.clone().unwrap_or(serde_json::Value::Null),
-            );
+            obj.insert("expected".to_string(), json_text(&diff.expected));
             serde_json::Value::Object(obj)
         })
         .collect();
@@ -235,10 +258,7 @@ fn output_json_report(report: &CompatibilityReport) {
                 "tag".to_string(),
                 serde_json::Value::String(diff.tag.clone()),
             );
-            obj.insert(
-                "actual".to_string(),
-                diff.actual.clone().unwrap_or(serde_json::Value::Null),
-            );
+            obj.insert("actual".to_string(), json_text(&diff.actual));
             serde_json::Value::Object(obj)
         })
         .collect();
@@ -257,14 +277,8 @@ fn output_json_report(report: &CompatibilityReport) {
                 "tag".to_string(),
                 serde_json::Value::String(diff.tag.clone()),
             );
-            obj.insert(
-                "expected".to_string(),
-                diff.expected.clone().unwrap_or(serde_json::Value::Null),
-            );
-            obj.insert(
-                "actual".to_string(),
-                diff.actual.clone().unwrap_or(serde_json::Value::Null),
-            );
+            obj.insert("expected".to_string(), json_text(&diff.expected));
+            obj.insert("actual".to_string(), json_text(&diff.actual));
             serde_json::Value::Object(obj)
         })
         .collect();
@@ -283,14 +297,8 @@ fn output_json_report(report: &CompatibilityReport) {
                 "tag".to_string(),
                 serde_json::Value::String(diff.tag.clone()),
             );
-            obj.insert(
-                "expected".to_string(),
-                diff.expected.clone().unwrap_or(serde_json::Value::Null),
-            );
-            obj.insert(
-                "actual".to_string(),
-                diff.actual.clone().unwrap_or(serde_json::Value::Null),
-            );
+            obj.insert("expected".to_string(), json_text(&diff.expected));
+            obj.insert("actual".to_string(), json_text(&diff.actual));
             serde_json::Value::Object(obj)
         })
         .collect();

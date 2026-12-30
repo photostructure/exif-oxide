@@ -1,0 +1,163 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Apple",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::Apple"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Apple::Composite": {
+   "GROUPS": {"2": "Camera"},
+   "RunTimeSincePowerUp": {
+    "PrintConv": "ConvertDuration($val)",
+    "Require": {"0": "Apple:RunTimeValue", "1": "Apple:RunTimeScale"},
+    "ValueConv": "$val[1] ? $val[0] / $val[1] : undef"
+   }
+  },
+  "%Image::ExifTool::Apple::Main": {
+   "1": {"Name": "MakerNoteVersion", "Writable": "int32s"},
+   "10": {
+    "Name": "HDRImageType",
+    "PrintConv": {"3": "HDR Image", "4": "Original Image"},
+    "Writable": "int32s"
+   },
+   "11": {"Name": "BurstUUID", "Notes": "unique ID for all images in a burst", "Writable": "string"},
+   "12": {
+    "Count": 2,
+    "Name": "FocusDistanceRange",
+    "PrintConv": "\n            my @a = split ' ', $val;\n            sprintf('%.2f - %.2f m', $a[0] <= $a[1] ? @a : reverse @a);\n        ",
+    "PrintConvInv": "$val =~ s/ - / /; $val =~ s/ ?m$//; $val",
+    "Writable": "rational64s"
+   },
+   "15": {"Name": "OISMode", "Writable": "int32s"},
+   "17": {
+    "Name": "ContentIdentifier",
+    "Notes": "called MediaGroupUUID when it appears as an XAttr",
+    "Writable": "string"
+   },
+   "2": {"Name": "AEMatrix", "Unknown": 1, "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}},
+   "20": {
+    "Name": "ImageCaptureType",
+    "PrintConv": {"1": "ProRAW", "10": "Photo", "11": "Manual Focus", "12": "Scene", "2": "Portrait"},
+    "Writable": "int32s"
+   },
+   "21": {"Name": "ImageUniqueID", "Writable": "string"},
+   "23": {"Name": "LivePhotoVideoIndex", "Notes": "divide by RunTimeScale to get time in seconds"},
+   "25": {
+    "Name": "ImageProcessingFlags",
+    "PrintConv": {"BITMASK": {}},
+    "Unknown": 1,
+    "Writable": "int32s"
+   },
+   "26": {"Name": "QualityHint", "Unknown": 1, "Writable": "string"},
+   "29": {"Name": "LuminanceNoiseAmplitude", "Writable": "rational64s"},
+   "3": {"Name": "RunTime", "SubDirectory": {"TagTable": "Image::ExifTool::Apple::RunTime"}},
+   "31": {
+    "Name": "PhotosAppFeatureFlags",
+    "Notes": "set if person or pet detected in image",
+    "Writable": "int32s"
+   },
+   "32": {"Name": "ImageCaptureRequestID", "Unknown": 1, "Writable": "string"},
+   "33": {"Name": "HDRHeadroom", "Writable": "rational64s"},
+   "35": {
+    "Count": 2,
+    "Name": "AFPerformance",
+    "Notes": "\n            first number maybe related to focus distance, last number maybe related to\n            focus accuracy\n        ",
+    "PrintConv": "my @a=split \" \",$val; sprintf(\"%d %d %d\",$a[0],$a[1]>>28,$a[1]&0xfffffff)",
+    "PrintConvInv": "my @a=split \" \",$val; sprintf(\"%d %d\",$a[0],($a[1]<<28)+$a[2])",
+    "Writable": "int32s"
+   },
+   "37": {"Name": "SceneFlags", "PrintConv": {"BITMASK": {}}, "Unknown": 1, "Writable": "int32s"},
+   "38": {"Name": "SignalToNoiseRatioType", "Unknown": 1, "Writable": "int32s"},
+   "39": {"Name": "SignalToNoiseRatio", "Writable": "rational64s"},
+   "4": {"Name": "AEStable", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int32s"},
+   "43": {"Name": "PhotoIdentifier", "Writable": "string"},
+   "45": {"Name": "ColorTemperature", "Writable": "int32s"},
+   "46": {
+    "Name": "CameraType",
+    "PrintConv": {"0": "Back Wide Angle", "1": "Back Normal", "6": "Front"},
+    "Writable": "int32s"
+   },
+   "47": {"Name": "FocusPosition", "Writable": "int32s"},
+   "48": {"Name": "HDRGain", "Writable": "rational64s"},
+   "5": {"Name": "AETarget", "Writable": "int32s"},
+   "56": {
+    "Name": "AFMeasuredDepth",
+    "Notes": "from the time-of-flight-assisted auto-focus estimator",
+    "Writable": "int32s"
+   },
+   "6": {"Name": "AEAverage", "Writable": "int32s"},
+   "61": {"Name": "AFConfidence", "Writable": "int32s"},
+   "62": {
+    "Name": "ColorCorrectionMatrix",
+    "Unknown": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "63": {"Name": "GreenGhostMitigationStatus", "Unknown": 1, "Writable": "int32s"},
+   "64": {
+    "Name": "SemanticStyle",
+    "Notes": "_1=Tone, _2=Warm, _3=1.Std,2.Vibrant,3.Rich Contrast,4.Warm,5.Cool",
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "65": {
+    "Name": "SemanticStyleRenderingVer",
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "66": {"Name": "SemanticStylePreset", "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}},
+   "7": {"Name": "AFStable", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int32s"},
+   "78": {
+    "Name": "Apple_0x004e",
+    "Unknown": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "79": {
+    "Name": "Apple_0x004f",
+    "Unknown": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "8": {
+    "Count": 3,
+    "Groups": {"2": "Camera"},
+    "Name": "AccelerationVector",
+    "Notes": "\n            XYZ coordinates of the acceleration vector in units of g.  As viewed from\n            the front of the phone, positive X is toward the left side, positive Y is\n            toward the bottom, and positive Z points into the face of the phone\n        ",
+    "Writable": "rational64s"
+   },
+   "84": {
+    "Name": "Apple_0x0054",
+    "Unknown": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "90": {
+    "Name": "Apple_0x005a",
+    "Unknown": 1,
+    "ValueConv": {"@sub": "Image::ExifTool::Apple::ConvertPLIST"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "Tags extracted from the maker notes of iPhone images.",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Apple::RunTime": {
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        This PLIST-format information contains the elements of a CMTime structure\n        representing the amount of time the phone has been running since the last\n        boot, not including standby time.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PLIST::ProcessBinaryPLIST"},
+   "epoch": {"Name": "RunTimeEpoch"},
+   "flags": {
+    "Name": "RunTimeFlags",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Valid",
+      "1": "Has been rounded",
+      "2": "Positive infinity",
+      "3": "Negative infinity",
+      "4": "Indefinite"
+     }
+    }
+   },
+   "timescale": {"Name": "RunTimeScale"},
+   "value": {"Name": "RunTimeValue"}
+  },
+  "$Image::ExifTool::Apple::VERSION": "1.15"
+ }
+}

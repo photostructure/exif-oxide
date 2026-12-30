@@ -5,3 +5,9 @@
 # test-helpers: enables test-only methods like add_test_tag()
 # integration-tests: enables tests that require external test assets
 t = "test --features test-helpers,integration-tests"
+
+[env]
+# The engine's pcre2 dependency builds its bundled PCRE2 (10.46) instead of
+# linking a system libpcre2, so every build matches regexes the same way
+# (question 56-13 A in _todo/20261124-P0-read-engine-rebuild.md).
+PCRE2_SYS_STATIC = "1"

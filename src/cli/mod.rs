@@ -13,9 +13,14 @@
 
 pub mod argfile;
 pub mod options;
+pub mod route;
 pub mod stay_open;
 
 pub use options::{parse_command, ParsedCommand};
+pub use route::{
+    answer_unsupported, answer_with_engine, goes_to_engine, loads_module, MODULE_LOADED_CAUSE,
+    UNSUPPORTED_EXIT_STATUS, UNSUPPORTED_STDERR_PREFIX, UNSUPPORTED_STDOUT,
+};
 pub use stay_open::{collect_entries, detect_stay_open};
 
 /// The exact one-line UTF-8-repair Perl filter exiftool-vendored.js sends as

@@ -1,0 +1,578 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Google",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Google::Device{AppInfo}{Struct}": {
+   "Application": {},
+   "ItemURI": {},
+   "NAMESPACE": {"AppInfo": "http://ns.google.com/photos/dd/1.0/appinfo/"},
+   "STRUCT_NAME": "Google AppInfo",
+   "Version": {}
+  },
+  "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{Pose}{Struct}": {
+   "NAMESPACE": {"Pose": "http://ns.google.com/photos/dd/1.0/pose/"},
+   "PositionX": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "PositionY": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "PositionZ": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "RotationW": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "RotationX": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "RotationY": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "RotationZ": {"Groups": {"2": "Location"}, "Writable": "real"},
+   "STRUCT_NAME": "Google Pose",
+   "Timestamp": {
+    "Groups": {"2": "Time"},
+    "Name": "TimeStamp",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "ValueConv": "ConvertUnixTime($val / 1000, 1, 3)",
+    "ValueConvInv": "int(GetUnixTime($val, 1) * 1000)",
+    "Writable": "integer"
+   }
+  },
+  "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{VendorInfo}{Struct}": {
+   "Manufacturer": {},
+   "Model": {},
+   "NAMESPACE": {"VendorInfo": "http://ns.google.com/photos/dd/1.0/vendorinfo/"},
+   "Notes": {},
+   "STRUCT_NAME": "Google VendorInfo"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::Google::Device": {
+   "AppInfo": {"Struct": {"@ref": "%Image::ExifTool::Google::Device{AppInfo}{Struct}"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Cameras": {
+    "FlatName": "",
+    "List": "Seq",
+    "Struct": {
+     "Camera": {
+      "Struct": {
+       "AppInfo": {"Struct": {"@ref": "%Image::ExifTool::Google::Device{AppInfo}{Struct}"}},
+       "DepthMap": {
+        "Struct": {
+         "ConfidenceURI": {},
+         "DepthURI": {},
+         "Far": {"Writable": "real"},
+         "FocalTable": {},
+         "FocalTableEntryCount": {"Writable": "integer"},
+         "Format": {},
+         "ItemSemantic": {},
+         "MeasureType": {},
+         "NAMESPACE": {"DepthMap": "http://ns.google.com/photos/dd/1.0/depthmap/"},
+         "Near": {"Writable": "real"},
+         "STRUCT_NAME": "Google DeviceDepthMap",
+         "Software": {},
+         "Units": {}
+        }
+       },
+       "Image": {
+        "Struct": {
+         "ItemSemantic": {},
+         "ItemURI": {},
+         "NAMESPACE": {"Image": "http://ns.google.com/photos/dd/1.0/image/"},
+         "STRUCT_NAME": "Google DeviceImage"
+        }
+       },
+       "ImagingModel": {
+        "Struct": {
+         "Distortion": {},
+         "DistortionCount": {"Writable": "integer"},
+         "FocalLengthX": {"Writable": "real"},
+         "FocalLengthY": {"Writable": "real"},
+         "ImageHeight": {"Writable": "integer"},
+         "ImageWidth": {"Writable": "integer"},
+         "NAMESPACE": {"ImagingModel": "http://ns.google.com/photos/dd/1.0/imagingmodel/"},
+         "PixelAspectRatio": {"Writable": "real"},
+         "PrincipalPointX": {"Writable": "real"},
+         "PrincipalPointY": {"Writable": "real"},
+         "STRUCT_NAME": "Google DeviceImagingModel",
+         "Skew": {"Writable": "real"}
+        }
+       },
+       "LightEstimate": {
+        "Struct": {
+         "ColorCorrectionB": {"Writable": "real"},
+         "ColorCorrectionG": {"Writable": "real"},
+         "ColorCorrectionR": {"Writable": "real"},
+         "NAMESPACE": {"LightEstimate": "http://ns.google.com/photos/dd/1.0/lightestimate/"},
+         "PixelIntensity": {"Writable": "real"},
+         "STRUCT_NAME": "Google DeviceLightEstimate"
+        }
+       },
+       "NAMESPACE": {"Camera": "http://ns.google.com/photos/dd/1.0/camera/"},
+       "PointCloud": {
+        "Struct": {
+         "Metric": {"Writable": "boolean"},
+         "NAMESPACE": {"PointCloud": "http://ns.google.com/photos/dd/1.0/pointcloud/"},
+         "PointCloud": {"Writable": "integer"},
+         "Points": {},
+         "STRUCT_NAME": "Google DevicePointCloud"
+        }
+       },
+       "Pose": {
+        "Struct": {"@ref": "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{Pose}{Struct}"}
+       },
+       "STRUCT_NAME": "Google DeviceCamera",
+       "Trait": {},
+       "VendorInfo": {
+        "Struct": {"@ref": "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{VendorInfo}{Struct}"}
+       }
+      }
+     },
+     "NAMESPACE": {"Device": "http://ns.google.com/photos/dd/1.0/device/"},
+     "STRUCT_NAME": "Google DeviceCameras"
+    }
+   },
+   "Container": {
+    "Struct": {
+     "Directory": {
+      "List": "Seq",
+      "Struct": {
+       "Item": {
+        "Struct": {
+         "DataURI": {},
+         "Length": {"Writable": "integer"},
+         "Mime": {"RawConv": "$$self{ProcessGoogleTrailer} = $val"},
+         "NAMESPACE": {"Item": "http://ns.google.com/photos/dd/1.0/item/"},
+         "Padding": {"Writable": "integer"},
+         "STRUCT_NAME": "Google DeviceItem"
+        }
+       },
+       "NAMESPACE": {"Container": "http://ns.google.com/photos/dd/1.0/container/"},
+       "STRUCT_NAME": "Google DeviceDirectory"
+      }
+     },
+     "NAMESPACE": {"Container": "http://ns.google.com/photos/dd/1.0/container/"},
+     "STRUCT_NAME": "Google DeviceContainer"
+    }
+   },
+   "EarthPos": {
+    "Struct": {
+     "Altitude": {
+      "Groups": {"2": "Location"},
+      "PrintConv": "\"$val m\"",
+      "PrintConvInv": "$val=~s/\\s*m$//;$val",
+      "Writable": "real"
+     },
+     "Latitude": {
+      "Groups": {"2": "Location"},
+      "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+      "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+      "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+      "ValueConvInv": "$val",
+      "Writable": "real"
+     },
+     "Longitude": {
+      "Groups": {"2": "Location"},
+      "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+      "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+      "ValueConv": "Image::ExifTool::GPS::ToDegrees($val, 1)",
+      "ValueConvInv": "$val",
+      "Writable": "real"
+     },
+     "NAMESPACE": {"EarthPose": "http://ns.google.com/photos/dd/1.0/earthpose/"},
+     "RotationW": {"Groups": {"2": "Location"}, "Writable": "real"},
+     "RotationX": {"Groups": {"2": "Location"}, "Writable": "real"},
+     "RotationY": {"Groups": {"2": "Location"}, "Writable": "real"},
+     "RotationZ": {"Groups": {"2": "Location"}, "Writable": "real"},
+     "STRUCT_NAME": "Google EarthPose",
+     "Timestamp": {
+      "Groups": {"2": "Time"},
+      "Name": "TimeStamp",
+      "PrintConv": "$self->ConvertDateTime($val)",
+      "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+      "Shift": "Time",
+      "ValueConv": "ConvertUnixTime($val / 1000, 1, 3)",
+      "ValueConvInv": "int(GetUnixTime($val, 1) * 1000)",
+      "Writable": "integer"
+     }
+    }
+   },
+   "GROUPS": {"0": "XMP", "1": "XMP-Device", "2": "Camera"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": {"Device": "http://ns.google.com/photos/dd/1.0/device/"},
+   "NOTES": "\n        Google depth-map Device tags.  See\n        L<https://developer.android.com/training/camera2/Dynamic-depth-v1.0.pdf> for\n        the specification.\n    ",
+   "Planes": {
+    "FlatName": "",
+    "List": "Seq",
+    "Struct": {
+     "NAMESPACE": {"Device": "http://ns.google.com/photos/dd/1.0/device/"},
+     "Plane": {
+      "Struct": {
+       "Boundary": {},
+       "BoundaryVertexCount": {"Writable": "integer"},
+       "ExtentX": {"Writable": "real"},
+       "ExtentZ": {"Writable": "real"},
+       "NAMESPACE": {"Plane": "http://ns.google.com/photos/dd/1.0/plane/"},
+       "Pose": {
+        "Struct": {"@ref": "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{Pose}{Struct}"}
+       },
+       "STRUCT_NAME": "Google DevicePlane"
+      }
+     },
+     "STRUCT_NAME": "Google DevicePlanes"
+    }
+   },
+   "Pose": {
+    "Struct": {"@ref": "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{Pose}{Struct}"}
+   },
+   "Profiles": {
+    "FlatName": "",
+    "List": "Seq",
+    "Struct": {
+     "NAMESPACE": {"Device": "http://ns.google.com/photos/dd/1.0/device/"},
+     "Profile": {
+      "Struct": {
+       "CameraIndices": {"List": "Seq", "Writable": "integer"},
+       "NAMESPACE": {"Profile": "http://ns.google.com/photos/dd/1.0/profile/"},
+       "STRUCT_NAME": "Google DeviceProfile",
+       "Type": {}
+      }
+     },
+     "STRUCT_NAME": "Google DeviceProfiles"
+    }
+   },
+   "VendorInfo": {
+    "Struct": {"@ref": "%Image::ExifTool::Google::Device{Cameras}{Struct}{Camera}{Struct}{VendorInfo}{Struct}"}
+   },
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GAudio": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Data": {
+    "Name": "AudioData",
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+   },
+   "GROUPS": {"0": "XMP", "1": "XMP-GAudio", "2": "Audio"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Mime": {"Name": "AudioMimeType"},
+   "NAMESPACE": "GAudio",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GCamera": {
+   "BurstID": {},
+   "BurstPrimary": {},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "DisableAutoCreation": {"List": "Bag"},
+   "DisableSuggestedAction": {"List": "Bag"},
+   "GROUPS": {"0": "XMP", "1": "XMP-GCamera", "2": "Camera"},
+   "HdrPlusMakernote": {
+    "Binary": 1,
+    "Name": "HDRPlusMakerNote",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Google::HDRPlusMakerNote"},
+    "Writable": "string"
+   },
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "MicroVideo": {"Writable": "integer"},
+   "MicroVideoOffset": {"Writable": "integer"},
+   "MicroVideoPresentationTimestampUs": {"Writable": "integer"},
+   "MicroVideoVersion": {"Writable": "integer"},
+   "MotionPhoto": {"Writable": "integer"},
+   "MotionPhotoPresentationTimestampUs": {"Writable": "integer"},
+   "MotionPhotoVersion": {"Writable": "integer"},
+   "NAMESPACE": "GCamera",
+   "NOTES": "Camera information found in Google panorama images.",
+   "PortraitNote": {},
+   "PortraitRequest": {
+    "Binary": 1,
+    "SubDirectory": {"TagTable": "Image::ExifTool::Google::HDRPMakerNote"},
+    "Writable": "string"
+   },
+   "PortraitVersion": {},
+   "SpecialTypeID": {"List": "Bag"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"},
+   "hdrp_makernote": {
+    "Binary": 1,
+    "Name": "HDRPMakerNote",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Google::HDRPMakerNote"},
+    "Writable": "string"
+   },
+   "shot_log_data": {
+    "Binary": 1,
+    "IsProtobuf": 1,
+    "Name": "ShotLogData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Google::ShotLogData"},
+    "Writable": "string"
+   }
+  },
+  "%Image::ExifTool::Google::GContainer": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Directory": {
+    "FlatName": "Directory",
+    "List": "Seq",
+    "Name": "ContainerDirectory",
+    "Struct": {
+     "Item": {
+      "Namespace": "GContainer",
+      "Struct": {
+       "Label": {},
+       "Length": {"Writable": "integer"},
+       "Mime": {"RawConv": "$$self{ProcessGoogleTrailer} = $val"},
+       "NAMESPACE": {"GItem": "http://ns.google.com/photos/1.0/container/item/"},
+       "Padding": {"Writable": "integer"},
+       "STRUCT_NAME": "Google Item",
+       "Semantic": {},
+       "URI": {}
+      }
+     },
+     "STRUCT_NAME": "Google Directory"
+    }
+   },
+   "GROUPS": {"0": "XMP", "1": "XMP-GContainer", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "GContainer",
+   "NOTES": "\n        Google Container namespace.  ExifTool uses the prefix 'GContainer' instead\n        of 'Container' to avoid a conflict with the Google Device Container\n        namespace.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GCreations": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CameraBurstID": {},
+   "GROUPS": {"0": "XMP", "1": "XMP-GCreations", "2": "Camera"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "GCreations",
+   "NOTES": "Google creations tags.",
+   "Type": {"Avoid": 1},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GDepth": {
+   "AVOID": 1,
+   "Confidence": {
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+   },
+   "ConfidenceMime": {},
+   "Data": {
+    "Name": "DepthImage",
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+   },
+   "Far": {"Writable": "real"},
+   "Format": {"PrintConv": {"RangeInverse": "RangeInverse", "RangeLinear": "RangeLinear"}},
+   "GROUPS": {"0": "XMP", "1": "XMP-GDepth", "2": "Image"},
+   "ImageHeight": {"Writable": "real"},
+   "ImageWidth": {"Writable": "real"},
+   "Manufacturer": {},
+   "MeasureType": {"PrintConv": {"OpticalAxis": "OpticalAxis", "OpticalRay": "OpticalRay"}},
+   "Mime": {},
+   "Model": {},
+   "NAMESPACE": "GDepth",
+   "NOTES": "\n        Google depthmap information. See\n        L<https://developers.google.com/depthmap-metadata/> for the specification.\n    ",
+   "Near": {"Writable": "real"},
+   "PRIORITY": 0,
+   "Software": {},
+   "Units": {},
+   "WRITABLE": "string"
+  },
+  "%Image::ExifTool::Google::GFocus": {
+   "BlurAtInfinity": {"Writable": "real"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "FocalDistance": {"Writable": "real"},
+   "FocalPointX": {"Writable": "real"},
+   "FocalPointY": {"Writable": "real"},
+   "GROUPS": {"0": "XMP", "1": "XMP-GFocus", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "GFocus",
+   "NOTES": "Focus information found in Google depthmap images.",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GImage": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "Data": {
+    "Name": "ImageData",
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)",
+    "ValueConvInv": "Image::ExifTool::XMP::EncodeBase64($val)"
+   },
+   "GROUPS": {"0": "XMP", "1": "XMP-GImage", "2": "Image"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "Mime": {"Name": "ImageMimeType"},
+   "NAMESPACE": "GImage",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GPano": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CaptureSoftware": {},
+   "CroppedAreaImageHeightPixels": {"Writable": "real"},
+   "CroppedAreaImageWidthPixels": {"Writable": "real"},
+   "CroppedAreaLeftPixels": {"Writable": "real"},
+   "CroppedAreaTopPixels": {"Writable": "real"},
+   "ExposureLockUsed": {"Writable": "boolean"},
+   "FirstPhotoDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "FullPanoHeightPixels": {"Writable": "real"},
+   "FullPanoWidthPixels": {"Writable": "real"},
+   "GROUPS": {"0": "XMP", "1": "XMP-GPano", "2": "Image"},
+   "InitialCameraDolly": {"Writable": "real"},
+   "InitialHorizontalFOVDegrees": {"Writable": "real"},
+   "InitialVerticalFOVDegrees": {"Writable": "real"},
+   "InitialViewHeadingDegrees": {"Writable": "real"},
+   "InitialViewPitchDegrees": {"Writable": "real"},
+   "InitialViewRollDegrees": {"Writable": "real"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "LargestValidInteriorRectHeight": {"Writable": "real"},
+   "LargestValidInteriorRectLeft": {"Writable": "real"},
+   "LargestValidInteriorRectTop": {"Writable": "real"},
+   "LargestValidInteriorRectWidth": {"Writable": "real"},
+   "LastPhotoDate": {
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,undef,1)",
+    "Shift": "Time",
+    "Validate": "ValidateXMPDate($val)",
+    "Writable": "date"
+   },
+   "NAMESPACE": "GPano",
+   "NOTES": "\n        Panorama tags written by Google Photosphere. See\n        L<https://developers.google.com/streetview/spherical-metadata> for the\n        specification.\n    ",
+   "PoseHeadingDegrees": {"Writable": "real"},
+   "PosePitchDegrees": {"Writable": "real"},
+   "PoseRollDegrees": {"Writable": "real"},
+   "ProjectionType": {},
+   "SourcePhotosCount": {"Writable": "integer"},
+   "StitchingSoftware": {},
+   "UsePanoramaViewer": {"Writable": "boolean"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::GSpherical": {
+   "AVOID": 1,
+   "CHECK_PROC": {"@sub": "Image::ExifTool::XMP::CheckXMP"},
+   "CroppedAreaImageHeightPixels": {"Writable": "integer"},
+   "CroppedAreaImageWidthPixels": {"Writable": "integer"},
+   "CroppedAreaLeftPixels": {"Writable": "integer"},
+   "CroppedAreaTopPixels": {"Writable": "integer"},
+   "FullPanoHeightPixels": {"Writable": "integer"},
+   "FullPanoWidthPixels": {"Writable": "integer"},
+   "GROUPS": {"0": "XMP", "1": "XMP-GSpherical", "2": "Image"},
+   "InitialViewHeadingDegrees": {"Writable": "real"},
+   "InitialViewPitchDegrees": {"Writable": "real"},
+   "InitialViewRollDegrees": {"Writable": "real"},
+   "LANG_INFO": {"@sub": "Image::ExifTool::XMP::GetLangInfo"},
+   "NAMESPACE": "GSpherical",
+   "NOTES": "\n        Not actually XMP.  These RDF/XML tags are used in Google spherical MP4\n        videos.  These tags are written into the video track of MOV/MP4 files, and\n        not at the top level like other XMP tags.  See\n        L<https://github.com/google/spatial-media/blob/master/docs/spherical-video-rfc.md>\n        for the specification.\n    ",
+   "ProjectionType": {},
+   "SourceCount": {"Writable": "integer"},
+   "Spherical": {"Writable": "boolean"},
+   "StereoMode": {},
+   "Stitched": {"Writable": "boolean"},
+   "StitchingSoftware": {},
+   "Timestamp": {
+    "Groups": {"2": "Time"},
+    "Name": "TimeStamp",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "ValueConv": "ConvertUnixTime($val)",
+    "ValueConvInv": "GetUnixTime($val)",
+    "Writable": "integer"
+   },
+   "WRITABLE": "string",
+   "WRITE_GROUP": "GSpherical",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::XMP::WriteXMP"}
+  },
+  "%Image::ExifTool::Google::HDRPMakerNote": {
+   "Finished image": {"Binary": 1, "Name": "FinishedImage"},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "GoudaRequest": {"Binary": 1, "Name": "GoudaRequestText"},
+   "InitParams": {"Binary": 1, "Name": "InitParamsText"},
+   "Logging metadata": {"Binary": 1, "Name": "LoggingMetadataText"},
+   "Merged image": {"Binary": 1, "Name": "MergedImage"},
+   "NOTES": "\n        Google text-based HDRP maker note tags.  Stored as base64-encoded,\n        encrypted and gzipped text.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Google::ProcessHDRP"},
+   "Payload frame": {"Binary": 1, "Name": "PayloadFrame"},
+   "Payload metadata": {"Binary": 1, "Name": "PayloadMetadataText"},
+   "ProcessingNotes": {},
+   "Rectiface": {"Binary": 1, "Name": "RectifaceText"},
+   "ShotLogData": {"Binary": 1, "Name": "ShotLogDataText"},
+   "ShotParams": {"Binary": 1, "Name": "ShotParamsText"},
+   "StaticMetadata": {"Binary": 1, "Name": "StaticMetadataText"},
+   "Summary": {"Binary": 1, "Name": "SummaryText"},
+   "TAG_PREFIX": "",
+   "Time log": {"Binary": 1, "Name": "TimeLogText"},
+   "Unused logging metadata": {"Binary": 1, "Name": "UnusedLoggingMetadata"},
+   "VARS": {"LONG_TAGS": 1}
+  },
+  "%Image::ExifTool::Google::HDRPlusMakerNote": {
+   "1-1": "ImageName",
+   "1-2": {"Binary": 1, "Format": "undef", "Name": "ImageData"},
+   "12-1": {"Groups": {"2": "Device"}, "Name": "DeviceMake"},
+   "12-10": {"Groups": {"2": "Device"}, "Name": "AppVersion"},
+   "12-12-1": {
+    "Format": "float",
+    "Groups": {"2": "Camera"},
+    "Name": "ExposureTimeMin",
+    "ValueConv": "$val / 1000"
+   },
+   "12-12-2": {
+    "Format": "float",
+    "Groups": {"2": "Camera"},
+    "Name": "ExposureTimeMax",
+    "ValueConv": "$val / 1000"
+   },
+   "12-13-1": {"Format": "float", "Groups": {"2": "Camera"}, "Name": "ISOMin"},
+   "12-13-2": {"Format": "float", "Groups": {"2": "Camera"}, "Name": "ISOMax"},
+   "12-14": {"Format": "float", "Groups": {"2": "Camera"}, "Name": "MaxAnalogISO"},
+   "12-2": {"Groups": {"2": "Device"}, "Name": "DeviceModel"},
+   "12-3": {"Groups": {"2": "Device"}, "Name": "DeviceCodename"},
+   "12-4": {"Groups": {"2": "Device"}, "Name": "DeviceHardwareRevision"},
+   "12-6": {"Groups": {"2": "Device"}, "Name": "HDRPSoftware"},
+   "12-7": {"Groups": {"2": "Device"}, "Name": "AndroidRelease"},
+   "12-8": {
+    "Format": "unsigned",
+    "Groups": {"2": "Time"},
+    "Name": "SoftwareDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "ConvertUnixTime($val / 1000, 1, 3)"
+   },
+   "12-9": {"Groups": {"2": "Device"}, "Name": "Application"},
+   "2": {"Binary": 1, "Name": "TimeLogText"},
+   "3": {"Binary": 1, "Name": "SummaryText"},
+   "9-3": {"Format": "unsigned", "Name": "FrameCount"},
+   "9-36-1": {
+    "Format": "unsigned",
+    "Groups": {"2": "Time"},
+    "Name": "CreateDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Priority": 0,
+    "ValueConv": "ConvertUnixTime($val, 1)"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        Google protobuf-format HDR-Plus maker notes.  Tag ID's are hierarchical\n        protobuf field numbers.  Stored as base64-encoded, encrypted and gzipped\n        Protobuf data.  Much of this metadata is still unknown, but is extracted\n        using the Unknown option.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Google::ProcessHDRP"},
+   "TAG_PREFIX": "HDRPlusMakerNote",
+   "VARS": {"ID_FMT": "str", "SORT_PROC": {"@anon_sub": "Image/ExifTool/Google.pm:521"}}
+  },
+  "%Image::ExifTool::Google::PortraitReq": {
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "\n        Google text-based PortraitRequest information.  Stored as base64-encoded,\n        encrypted and gzipped text.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Google::ProcessHDRP"},
+   "TAG_PREFIX": ""
+  },
+  "%Image::ExifTool::Google::ShotLogData": {
+   "2": {"Format": "unsigned", "Name": "MeteringFrameCount"},
+   "3": {"Format": "unsigned", "Name": "OriginalPayloadFrameCount"},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "Stored as base64-encoded, encrypted and gzipped Protobuf data.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Google::ProcessHDRP"},
+   "TAG_PREFIX": "ShotLogData",
+   "VARS": {"ID_FMT": "str"}
+  },
+  "$Image::ExifTool::Google::VERSION": "1.01"
+ }
+}

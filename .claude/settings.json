@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./codegen/scripts/field_extractor.pl:*)",
+      "Bash(./codegen/scripts/ppi_ast.pl:*)"
+    ]
+  }
+}

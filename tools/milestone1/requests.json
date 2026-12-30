@@ -1,0 +1,39 @@
+{
+  "selector_table": "Image::ExifTool::Canon::CameraSettings",
+  "selector_files": [
+    "third-party/exiftool/t/images/Canon.jpg",
+    "test-images/canon/powershot_s110.jpg",
+    "test-images/canon/powershot_g3.jpg",
+    "test-images/canon/eos_5d_mark_iv.jpg"
+  ],
+  "literal_argv": ["-j", "-struct", "-G", "-all", "{file}"],
+  "photostructure_argv": [
+    "-json",
+    "-fast",
+    "-x", "MWG:Description",
+    "-x", "MakerNotes:City",
+    "-x", "MakerNotes:State",
+    "-x", "MakerNotes:Country",
+    "-x", "MakerNotes:Location",
+    "-x", "MakerNotes:Title",
+    "-G",
+    "-api", "Filter=if (Image::ExifTool::IsUTF8(\\$_) < 0) { my $binary; { package DB; for (my $i = 0; ; ++$i) { my @caller = caller($i); last unless @caller; next unless $caller[3] eq \"Image::ExifTool::Filter\"; my $arg = $DB::args[2]; if (ref($arg) && ref($$arg) eq \"SCALAR\") { $binary = 1; last; } } } unless ($binary) { my $raw = $_; tr/\\0//d; Image::ExifTool::XMP::FixUTF8( \\$_, Image::ExifTool::PackUTF8(0xfffd) ) if Image::ExifTool::IsUTF8(\\$_) < 0; $_ = { \"__etvInvalidUtf8V1\" => { replacement => \"s:\" . $_, rawBase64 => \"b64:\" . Image::ExifTool::XMP::EncodeBase64($raw, 1) } }; } }",
+    "-api", "struct=1",
+    "-api", "requesttags=imagedatahash",
+    "-api", "imagehashtype=MD5",
+    "-api", "imagehashprogress=1",
+    "-api", "geolocation",
+    "-api", "keepUTCTime",
+    "-*Duration*#",
+    "-GPSAltitude#",
+    "-GPSLatitude#",
+    "-GPSLongitude#",
+    "-GPSPosition#",
+    "-GeolocationPosition#",
+    "-Orientation#",
+    "-all",
+    "{file}",
+    "-ignoreMinorErrors"
+  ],
+  "photostructure_argv_source": "Captured 2026-11-24 from the stdin of a live exiftool-vendored 39.2.0 ExifTool (built from its 39.2.0 tag) reading a Canon JPEG and CR2 with PhotoStructure's read options: mkExifTool(useMWG false, backfillTimezones, ignoreZeroZeroLatLon, inferTimezoneFromDatestamps, imageHashType MD5, geolocation true, default numericTags) and __readRawTags(readArgs = exifReadArgs(path), groupNames true) from the m1b-group-names branch's src/core/tags/ExifTool.ts and ReadRawTags.ts. The process was spawned as `exiftool -stay_open True -@ -` with env LANG=C only; each command ends with -execute. exiftool-vendored 38.2.0 sent the identical argv."
+}

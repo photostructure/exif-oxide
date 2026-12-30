@@ -1,0 +1,419 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::CanonRaw",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::CanonRaw::DecoderTable": {
+   "0": "DecoderTableNumber",
+   "2": "CompressedDataOffset",
+   "3": "CompressedDataLength",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::ExposureInfo": {
+   "0": "ExposureCompensation",
+   "1": {
+    "Name": "ShutterSpeedValue",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "abs($val)<100 ? 1/(2**$val) : 0",
+    "ValueConvInv": "$val>0 ? -log($val)/log(2) : -100"
+   },
+   "2": {
+    "Name": "ApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "float",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::FlashInfo": {
+   "0": "FlashGuideNumber",
+   "1": "FlashThreshold",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "float",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::ImageFormat": {
+   "0": {
+    "Flags": "PrintHex",
+    "Name": "FileFormat",
+    "PrintConv": {
+     "131073": "CRW",
+     "65536": "JPEG (lossy)",
+     "65538": "JPEG (non-quantization)",
+     "65539": "JPEG (lossy/non-quantization toggled)"
+    }
+   },
+   "1": {"Format": "float", "Name": "TargetCompressionRatio"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::ImageInfo": {
+   "0": "ImageWidth",
+   "1": "ImageHeight",
+   "2": {"Format": "float", "Name": "PixelAspectRatio"},
+   "3": {"Format": "int32s", "Name": "Rotation", "Writable": 1},
+   "4": "ComponentBitDepth",
+   "5": "ColorBitDepth",
+   "6": "ColorBW",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::Main": {
+   "0": {"Name": "NullRecord", "Writable": "undef"},
+   "1": {"Binary": 1, "Format": "undef", "Name": "FreeBytes"},
+   "10244": {"Name": "ImageDescription", "SubDirectory": {}, "Writable": 0},
+   "10247": {"Name": "CameraObject", "SubDirectory": {}, "Writable": 0},
+   "12290": {"Name": "ShootingRecord", "SubDirectory": {}, "Writable": 0},
+   "12291": {"Name": "MeasuredInfo", "SubDirectory": {}, "Writable": 0},
+   "12292": {"Name": "CameraSpecification", "SubDirectory": {}, "Writable": 0},
+   "12298": {"Name": "ImageProps", "SubDirectory": {}, "Writable": 0},
+   "12299": {"Name": "ExifInformation", "SubDirectory": {}, "Writable": 0},
+   "2053": [
+    {
+     "Condition": "$self->{DIR_NAME} eq \"ImageDescription\"",
+     "Name": "CanonFileDescription",
+     "Writable": "string[32]"
+    },
+    {"Name": "UserComment", "Writable": "string[256]"}
+   ],
+   "2058": {
+    "Name": "CanonRawMakeModel",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::MakeModel"},
+    "Writable": 0
+   },
+   "2059": {"Name": "CanonFirmwareVersion", "Writable": "string[32]"},
+   "2060": {"Name": "ComponentVersion", "Writable": "string"},
+   "2061": {"Name": "ROMOperationMode", "Writable": "string[8]"},
+   "2064": {"Name": "OwnerName", "Writable": "string[32]"},
+   "2069": {"Name": "CanonImageType", "Writable": "string[32]"},
+   "2070": {"Name": "OriginalFileName", "Writable": "string[32]"},
+   "2071": {"Name": "ThumbnailFileName", "Writable": "string[32]"},
+   "4106": {
+    "Name": "TargetImageType",
+    "PrintConv": {"0": "Real-world Subject", "1": "Written Document"},
+    "Writable": "int16u"
+   },
+   "4112": {
+    "Name": "ShutterReleaseMethod",
+    "PrintConv": {"0": "Single Shot", "2": "Continuous Shooting"},
+    "Writable": "int16u"
+   },
+   "4113": {
+    "Name": "ShutterReleaseTiming",
+    "PrintConv": {"0": "Priority on shutter", "1": "Priority on focus"},
+    "Writable": "int16u"
+   },
+   "4118": {"Name": "ReleaseSetting", "Writable": "int16u"},
+   "4124": {"Name": "BaseISO", "Writable": "int16u"},
+   "4136": {"Count": 4, "Name": "CanonFlashInfo", "Unknown": 1, "Writable": "int16u"},
+   "4137": {
+    "Name": "CanonFocalLength",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::FocalLength"},
+    "Writable": 0
+   },
+   "4138": {
+    "Name": "CanonShotInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::ShotInfo"},
+    "Writable": 0
+   },
+   "4140": {"Name": "CanonColorInfo2", "Writable": 0},
+   "4141": {
+    "Name": "CanonCameraSettings",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::CameraSettings"},
+    "Writable": 0
+   },
+   "4144": {
+    "Name": "WhiteSample",
+    "SubDirectory": {
+     "TagTable": "Image::ExifTool::CanonRaw::WhiteSample",
+     "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+    },
+    "Writable": 0
+   },
+   "4145": {
+    "Name": "SensorInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::SensorInfo"},
+    "Writable": 0
+   },
+   "4147": [
+    {
+     "Condition": "$self->{Model} =~ /EOS 10D/",
+     "Name": "CustomFunctions10D",
+     "SubDirectory": {
+      "TagTable": "Image::ExifTool::CanonCustom::Functions10D",
+      "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+     }
+    },
+    {
+     "Condition": "$self->{Model} =~ /EOS D30\\b/",
+     "Name": "CustomFunctionsD30",
+     "SubDirectory": {
+      "TagTable": "Image::ExifTool::CanonCustom::FunctionsD30",
+      "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+     }
+    },
+    {
+     "Condition": "$self->{Model} =~ /EOS D60\\b/",
+     "Name": "CustomFunctionsD60",
+     "SubDirectory": {
+      "TagTable": "Image::ExifTool::CanonCustom::FunctionsD30",
+      "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size-2,$size)"
+     }
+    },
+    {
+     "Name": "CustomFunctionsUnknown",
+     "SubDirectory": {
+      "TagTable": "Image::ExifTool::CanonCustom::FuncsUnknown",
+      "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+     }
+    }
+   ],
+   "4152": {
+    "Name": "CanonAFInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::AFInfo"},
+    "Writable": 0
+   },
+   "4243": {
+    "Name": "CanonFileInfo",
+    "SubDirectory": {
+     "TagTable": "Image::ExifTool::Canon::FileInfo",
+     "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+    }
+   },
+   "4265": {
+    "Name": "ColorBalance",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Canon::ColorBalance"},
+    "Writable": 0
+   },
+   "4270": {"Name": "ColorTemperature", "Writable": "int16u"},
+   "4276": {
+    "Name": "ColorSpace",
+    "PrintConv": {"1": "sRGB", "2": "Adobe RGB", "65535": "Uncalibrated"},
+    "Writable": "int16u"
+   },
+   "4277": {
+    "Name": "RawJpgInfo",
+    "SubDirectory": {
+     "TagTable": "Image::ExifTool::CanonRaw::RawJpgInfo",
+     "Validate": "Image::ExifTool::Canon::Validate($dirData,$subdirStart,$size)"
+    }
+   },
+   "50": {"Name": "CanonColorInfo1", "Writable": 0},
+   "6147": {
+    "Name": "ImageFormat",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::ImageFormat"},
+    "Writable": 0
+   },
+   "6148": {"Name": "RecordID", "Writable": "int32u"},
+   "6150": {
+    "Name": "SelfTimerTime",
+    "PrintConv": "\"$val s\"",
+    "PrintConvInv": "$val=~s/\\s*s.*//;$val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000",
+    "Writable": "int32u"
+   },
+   "6151": {
+    "Format": "float",
+    "Name": "TargetDistanceSetting",
+    "PrintConv": "\"$val mm\"",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val"
+   },
+   "6155": [
+    {
+     "Condition": "$$self{Model} =~ /EOS D30\\b/",
+     "Name": "SerialNumber",
+     "PrintConv": "sprintf(\"%x-%.5d\",$val>>16,$val&0xffff)",
+     "PrintConvInv": "$val=~/(.*)-(\\d+)/ ? (hex($1)<<16)+$2 : undef",
+     "Writable": "int32u"
+    },
+    {
+     "Condition": "$$self{Model} =~ /EOS/",
+     "Name": "SerialNumber",
+     "PrintConv": "sprintf(\"%.10d\",$val)",
+     "PrintConvInv": "$val",
+     "Writable": "int32u"
+    },
+    {"Name": "UnknownNumber", "Unknown": 1}
+   ],
+   "6158": {
+    "Name": "TimeStamp",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::TimeStamp"},
+    "Writable": 0
+   },
+   "6160": {
+    "Name": "ImageInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::ImageInfo"},
+    "Writable": 0
+   },
+   "6163": {
+    "Name": "FlashInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::FlashInfo"},
+    "Writable": 0
+   },
+   "6164": {
+    "Format": "float",
+    "Name": "MeasuredEV",
+    "Notes": "\n            this is the Canon name for what could better be called MeasuredLV, and\n            should be close to the calculated LightValue for a proper exposure with most\n            models\n        ",
+    "ValueConv": "$val + 5",
+    "ValueConvInv": "$val - 5"
+   },
+   "6167": {
+    "Groups": {"2": "Image"},
+    "Name": "FileNumber",
+    "PrintConv": "$_=$val;s/(\\d+)(\\d{4})/$1-$2/;$_",
+    "PrintConvInv": "$_=$val;s/-//;$_",
+    "Writable": "int32u"
+   },
+   "6168": {
+    "Groups": {"1": "CIFF"},
+    "Name": "ExposureInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::ExposureInfo"},
+    "Writable": 0
+   },
+   "6196": {
+    "Name": "CanonModelID",
+    "Notes": "\n            this is the complete list of model ID numbers, but note that many of these\n            models do not produce CRW images\n        ",
+    "PrintConv": {"@ref": "%Image::ExifTool::Canon::canonModelID"},
+    "PrintHex": 1,
+    "SeparateTable": "Canon CanonModelID",
+    "Writable": "int32u"
+   },
+   "6197": {
+    "Name": "DecoderTable",
+    "SubDirectory": {"TagTable": "Image::ExifTool::CanonRaw::DecoderTable"},
+    "Writable": 0
+   },
+   "6203": {
+    "Name": "SerialNumberFormat",
+    "PrintConv": {"2415919104": "Format 1", "2684354560": "Format 2"},
+    "PrintHex": 1,
+    "Writable": "int32u"
+   },
+   "8197": {"Binary": 1, "Name": "RawData", "Writable": 0},
+   "8199": {
+    "Groups": {"2": "Preview"},
+    "Name": "JpgFromRaw",
+    "Permanent": 0,
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "Writable": "resize"
+   },
+   "8200": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "Permanent": 0,
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "Writable": "resize",
+    "WriteCheck": "$self->CheckImage(\\$val)"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonRaw::CheckCanonRaw"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonRaw::ProcessCanonRaw"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonRaw::WriteCanonRaw"}
+  },
+  "%Image::ExifTool::CanonRaw::MakeModel": {
+   "0": {"DataMember": "Make", "Format": "string[6]", "Name": "Make", "RawConv": "$self->{Make} = $val"},
+   "6": {
+    "DataMember": "Model",
+    "Description": "Camera Model Name",
+    "Format": "string",
+    "Name": "Model",
+    "RawConv": "$self->{Model} = $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0, 6],
+   "FORMAT": "string",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::RawJpgInfo": {
+   "1": {
+    "Name": "RawJpgQuality",
+    "PrintConv": {"1": "Economy", "2": "Normal", "3": "Fine", "5": "Superfine"}
+   },
+   "2": {"Name": "RawJpgSize", "PrintConv": {"0": "Large", "1": "Medium", "2": "Small"}},
+   "3": "RawJpgWidth",
+   "4": "RawJpgHeight",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 1,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::TimeStamp": {
+   "0": {
+    "Description": "Date/Time Original",
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "ValueConv": "ConvertUnixTime($val)",
+    "ValueConvInv": "GetUnixTime($val)"
+   },
+   "1": {
+    "Format": "int32s",
+    "Name": "TimeZoneCode",
+    "ValueConv": "$val / 3600",
+    "ValueConvInv": "$val * 3600"
+   },
+   "2": {"Name": "TimeZoneInfo", "Notes": "set to 0x80000000 if TimeZoneCode is valid"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Time"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::CanonRaw::VERSION": "1.62",
+  "%Image::ExifTool::CanonRaw::WhiteSample": {
+   "1": "WhiteSampleWidth",
+   "2": "WhiteSampleHeight",
+   "3": "WhiteSampleLeftBorder",
+   "4": "WhiteSampleTopBorder",
+   "5": "WhiteSampleBits",
+   "55": {"Format": "int16u[4]", "Name": "BlackLevels"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 1,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonRaw::crwTagFormat": {"0": "int8u", "16": "int16u", "24": "int32u", "8": "string"}
+ }
+}

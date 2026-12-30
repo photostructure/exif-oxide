@@ -1,0 +1,228 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MinoltaRaw",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::MinoltaRaw::Main": {
+   "\u0000PRD": {"Name": "MinoltaPRD", "SubDirectory": {"TagTable": "Image::ExifTool::MinoltaRaw::PRD"}},
+   "\u0000RIF": {"Name": "MinoltaRIF", "SubDirectory": {"TagTable": "Image::ExifTool::MinoltaRaw::RIF"}},
+   "\u0000TTW": {
+    "Name": "MinoltaTTW",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "TagTable": "Image::ExifTool::Exif::Main",
+     "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+    }
+   },
+   "\u0000WBG": {"Name": "MinoltaWBG", "SubDirectory": {"TagTable": "Image::ExifTool::MinoltaRaw::WBG"}},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "These tags are used in Minolta RAW format (MRW) images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::MinoltaRaw::ProcessMRW"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::MinoltaRaw::WriteMRW"}
+  },
+  "%Image::ExifTool::MinoltaRaw::PRD": {
+   "0": {
+    "Format": "string[8]",
+    "Name": "FirmwareID",
+    "RawConv": "$$self{MinoltaPRD} = 1 if $$self{FILE_TYPE} eq \"MRW\"; $val"
+   },
+   "10": {"Format": "int16u", "Name": "SensorWidth"},
+   "12": {"Format": "int16u", "Name": "ImageHeight"},
+   "14": {"Format": "int16u", "Name": "ImageWidth"},
+   "16": {"Format": "int8u", "Name": "RawDepth"},
+   "17": {"Format": "int8u", "Name": "BitDepth"},
+   "18": {"Format": "int8u", "Name": "StorageMethod", "PrintConv": {"82": "Padded", "89": "Linear"}},
+   "23": {"Format": "int8u", "Name": "BayerPattern", "PrintConv": {"1": "RGGB", "4": "GBRG"}},
+   "8": {"Format": "int16u", "Name": "SensorHeight"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [0],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::MinoltaRaw::RIF": {
+   "1": {"Format": "int8s", "Name": "Saturation"},
+   "12": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsDaylight"
+   },
+   "16": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsCloudy"
+   },
+   "2": {"Format": "int8s", "Name": "Contrast"},
+   "20": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsCoolWhiteF"
+   },
+   "24": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsFlash"
+   },
+   "28": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsCustom"
+   },
+   "3": {"Format": "int8s", "Name": "Sharpness"},
+   "32": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsShade"
+   },
+   "36": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsDaylightF"
+   },
+   "4": {"Name": "WBMode", "PrintConv": "Image::ExifTool::MinoltaRaw::ConvertWBMode($val)"},
+   "40": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsDayWhiteF"
+   },
+   "44": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsWhiteF"
+   },
+   "5": {
+    "Name": "ProgramMode",
+    "PrintConv": {"0": "None", "1": "Portrait", "2": "Text", "3": "Night Portrait", "4": "Sunset", "5": "Sports"}
+   },
+   "56": {
+    "Condition": "$$self{Make} !~ /^SONY/",
+    "Format": "int8s",
+    "Name": "ColorFilter",
+    "Notes": "Minolta models"
+   },
+   "57": "BWFilter",
+   "58": {
+    "Condition": "$$self{Make} !~ /^SONY/",
+    "Name": "ZoneMatching",
+    "Notes": "Minolta models",
+    "PrintConv": {"0": "ISO Setting Used", "1": "High Key", "2": "Low Key"},
+    "Priority": 0
+   },
+   "59": {"Format": "int8s", "Name": "Hue"},
+   "6": {
+    "Name": "ISOSetting",
+    "PrintConv": {
+     "0": "Auto",
+     "174": "80 (Zone Matching Low)",
+     "184": "200 (Zone Matching High)",
+     "48": 100,
+     "56": 200,
+     "64": 400,
+     "72": 800,
+     "80": 1600,
+     "OTHER": {"@anon_sub": "Image/ExifTool/MinoltaRaw.pm:189"}
+    },
+    "RawConv": "$val == 255 ? undef : $val"
+   },
+   "60": {
+    "Condition": "$$self{Make} !~ /^SONY/",
+    "Name": "ColorTemperature",
+    "Notes": "Minolta models",
+    "ValueConv": "$val * 100",
+    "ValueConvInv": "$val / 100"
+   },
+   "7": [
+    {
+     "Condition": "$$self{Make} !~ /^SONY/",
+     "Name": "ColorMode",
+     "PrintConv": {"@ref": "%Image::ExifTool::Minolta::minoltaColorMode"},
+     "Priority": 0,
+     "Writable": 1
+    },
+    {
+     "Condition": "$$self{Model} eq \"DSLR-A100\"",
+     "Name": "ColorMode",
+     "Notes": "Sony A100",
+     "PrintConv": {"@ref": "%Image::ExifTool::Minolta::sonyColorMode"},
+     "PrintHex": 1,
+     "Priority": 0,
+     "Writable": 1
+    }
+   ],
+   "74": {
+    "Condition": "$$self{Make} =~ /^SONY/",
+    "Name": "ZoneMatching",
+    "Notes": "Sony models",
+    "PrintConv": {"0": "ISO Setting Used", "1": "High Key", "2": "Low Key"},
+    "Priority": 0
+   },
+   "76": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Name": "ColorTemperature",
+    "Notes": "A100",
+    "PrintConv": "$val ? $val : \"Auto\"",
+    "PrintConvInv": "$val=~/Auto/i ? 0 : $val",
+    "ValueConv": "$val * 100",
+    "ValueConvInv": "$val / 100"
+   },
+   "77": {"Condition": "$$self{Model} eq \"DSLR-A100\"", "Name": "ColorFilter", "Notes": "A100"},
+   "78": {
+    "Condition": "$$self{Model} =~ /^DSLR-A(200|700)$/",
+    "Name": "ColorTemperature",
+    "Notes": "A200 and A700",
+    "PrintConv": "$val ? $val : \"Auto\"",
+    "PrintConvInv": "$val=~/Auto/i ? 0 : $val",
+    "ValueConv": "$val * 100",
+    "ValueConvInv": "$val / 100"
+   },
+   "79": {
+    "Condition": "$$self{Model} =~ /^DSLR-A(200|700)$/",
+    "Name": "ColorFilter",
+    "Notes": "A200 and A700"
+   },
+   "8": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\" or $$self{MinoltaPRD}",
+    "Format": "int16u[2]",
+    "Name": "WB_RBLevelsTungsten",
+    "Notes": "these WB_RBLevels currently decoded only for the Sony A100"
+   },
+   "80": {
+    "Condition": "$$self{Model} eq \"DSLR-A100\"",
+    "Format": "int32u",
+    "Name": "RawDataLength",
+    "Notes": "A100",
+    "Writable": 0
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::MinoltaRaw::VERSION": "1.20",
+  "%Image::ExifTool::MinoltaRaw::WBG": {
+   "0": {"Format": "int8u[4]", "Name": "WBScale"},
+   "4": [
+    {
+     "Condition": "$$self{Model} =~ /DiMAGE A200\\b/",
+     "Format": "int16u[4]",
+     "Name": "WB_GBRGLevels",
+     "Notes": "DiMAGE A200"
+    },
+    {"Format": "int16u[4]", "Name": "WB_RGGBLevels", "Notes": "other models"}
+   ],
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  }
+ }
+}

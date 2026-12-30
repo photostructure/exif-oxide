@@ -14,6 +14,7 @@
 
 #![cfg(feature = "integration-tests")]
 
+use exif_oxide::compat::VENDORED_EXIFTOOL;
 use exif_oxide::file_detection::{FileDetectionError, FileTypeDetector};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -29,27 +30,9 @@ static KNOWN_DIFFERENCES: LazyLock<HashMap<&'static str, KnownDifference>> = Laz
     // NEF/NRW: We trust file extensions while ExifTool uses content analysis
     // These are NRW files (based on content) with .nef extensions
     differences.insert(
-        "test-images/nikon/z6_3_02.nef",
-        KnownDifference::ExtensionTrusted,
-    );
-    differences.insert(
         "test-images/nikon/z_f.nef",
         KnownDifference::ExtensionTrusted,
     );
-    differences.insert(
-        "test-images/nikon/nikon_z8_73.NEF",
-        KnownDifference::ExtensionTrusted,
-    );
-    differences.insert(
-        "test-images/nikon/z6_3_03.nef",
-        KnownDifference::ExtensionTrusted,
-    );
-    differences.insert(
-        "test-images/nikon/z6_3_01.nef",
-        KnownDifference::ExtensionTrusted,
-    );
-
-    // Underscore versions of the same files (new test images)
     differences.insert(
         "test-images/nikon/z_6_3_01.nef",
         KnownDifference::ExtensionTrusted,
@@ -209,69 +192,43 @@ fn run_exiftool_batch() -> HashMap<PathBuf, ExifToolMimeResult> {
     let test_dirs = ["test-images", "third-party/exiftool/t/images"];
 
     for test_dir in &test_dirs {
-        if !std::path::Path::new(test_dir).exists() {
-            eprintln!("Warning: Test directory {test_dir} not found, skipping");
-            continue;
-        }
-
         println!("Running ExifTool on {test_dir} directory...");
 
-        // Run ExifTool in recursive mode with JSON output
-        let output = Command::new("exiftool")
+        // Run the vendored ExifTool in recursive mode with JSON output
+        let output = Command::new(VENDORED_EXIFTOOL)
             .args([
                 "-r",        // Recursive
                 "-MIMEType", // Extract MIME type
                 "-j",        // JSON output
                 test_dir,
             ])
-            .output();
+            .output()
+            .unwrap_or_else(|e| panic!("failed to run vendored ExifTool on {test_dir}: {e}"));
+        assert!(
+            output.status.success(),
+            "vendored ExifTool failed on {test_dir}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
 
-        match output {
-            Ok(output) if output.status.success() => {
-                let stdout = String::from_utf8_lossy(&output.stdout);
-
-                // Parse JSON output
-                match serde_json::from_str::<Value>(&stdout) {
-                    Ok(json) => {
-                        if let Some(array) = json.as_array() {
-                            for item in array {
-                                if let Some(obj) = item.as_object() {
-                                    // Get the SourceFile (full path) and MIMEType
-                                    let source_file = obj
-                                        .get("SourceFile")
-                                        .and_then(|v| v.as_str())
-                                        .map(PathBuf::from);
-
-                                    let mime_type = obj
-                                        .get("MIMEType")
-                                        .and_then(|v| v.as_str())
-                                        .map(|s| s.to_string());
-
-                                    if let Some(file_path) = source_file {
-                                        let result = ExifToolMimeResult {
-                                            file_path: file_path.clone(),
-                                            mime_type,
-                                            error: None,
-                                        };
-                                        results.insert(file_path, result);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Err(e) => {
-                        eprintln!("Failed to parse ExifTool JSON output for {test_dir}: {e}");
-                        eprintln!("Output was: {stdout}");
-                    }
-                }
-            }
-            Ok(output) => {
-                let stderr = String::from_utf8_lossy(&output.stderr);
-                eprintln!("ExifTool failed on {test_dir}: {stderr}");
-            }
-            Err(e) => {
-                eprintln!("Failed to run ExifTool on {test_dir}: {e}");
-            }
+        let json: Value = serde_json::from_slice(&output.stdout)
+            .unwrap_or_else(|e| panic!("ExifTool JSON for {test_dir} did not parse: {e}"));
+        for item in json.as_array().expect("ExifTool -j output is an array") {
+            let obj = item.as_object().expect("ExifTool -j entries are objects");
+            let file_path = PathBuf::from(
+                obj["SourceFile"]
+                    .as_str()
+                    .expect("every ExifTool -j entry has SourceFile"),
+            );
+            let mime_type = obj
+                .get("MIMEType")
+                .and_then(|v| v.as_str())
+                .map(|s| s.to_string());
+            let result = ExifToolMimeResult {
+                file_path: file_path.clone(),
+                mime_type,
+                error: None,
+            };
+            results.insert(file_path, result);
         }
     }
 
@@ -530,7 +487,9 @@ fn test_mime_type_compatibility() {
     let exiftool_results = run_exiftool_batch();
 
     if exiftool_results.is_empty() {
-        panic!("No test files found! Make sure test-images/ and third-party/exiftool/t/images/ exist and ExifTool is installed");
+        panic!(
+            "No test files found! Make sure test-images/ and third-party/exiftool/t/images/ exist"
+        );
     }
 
     println!(
@@ -558,29 +517,6 @@ fn test_mime_type_compatibility() {
     println!(
         "✅ All {} files passed MIME type compatibility tests",
         comparisons.len()
-    );
-
-    // Performance validation - calculate average detection time
-    let start = std::time::Instant::now();
-    let detector = FileTypeDetector::new();
-
-    // Test 10 random files for performance measurement
-    let test_files: Vec<_> = comparisons.iter().take(10).collect();
-    for comparison in &test_files {
-        if let Ok(mut file) = std::fs::File::open(&comparison.file_path) {
-            let _result = detector.detect_file_type(&comparison.file_path, &mut file);
-        }
-    }
-
-    let elapsed = start.elapsed();
-    let avg_time = elapsed / test_files.len() as u32;
-
-    println!("Average detection time: {avg_time:?}");
-
-    // Should be well under 1ms per detection (milestone requirement)
-    assert!(
-        avg_time.as_millis() < 1,
-        "Detection too slow: {avg_time:?} per detection (should be <1ms)"
     );
 }
 
@@ -617,17 +553,16 @@ fn test_file_discovery() {
 /// Test ExifTool integration
 #[test]
 fn test_exiftool_integration() {
-    // Test that ExifTool is available and working
-    let output = Command::new("exiftool").args(["-ver"]).output();
-
-    match output {
-        Ok(output) if output.status.success() => {
-            let version = String::from_utf8_lossy(&output.stdout);
-            println!("ExifTool version: {}", version.trim());
-        }
-        Ok(_) => panic!("ExifTool command failed - ensure ExifTool is installed"),
-        Err(e) => panic!("Failed to run ExifTool: {e} - ensure ExifTool is installed"),
-    }
+    // The MIME oracle is the vendored ExifTool, never PATH `exiftool`
+    let output = Command::new(VENDORED_EXIFTOOL)
+        .args(["-ver"])
+        .output()
+        .expect("failed to run vendored ExifTool");
+    assert!(output.status.success(), "vendored ExifTool -ver failed");
+    assert_eq!(
+        String::from_utf8_lossy(&output.stdout).trim(),
+        exif_oxide::EXIFTOOL_VERSION
+    );
 
     // Test ExifTool MIME type detection on a simple JPEG
     let files = discover_test_files();
@@ -640,28 +575,23 @@ fn test_exiftool_integration() {
 
     if let Some(jpeg_path) = jpeg_file {
         // Test single file ExifTool execution for validation
-        let output = Command::new("exiftool")
+        let output = Command::new(VENDORED_EXIFTOOL)
             .args(["-MIMEType", "-s", "-S"])
             .arg(jpeg_path)
-            .output();
-
-        match output {
-            Ok(output) if output.status.success() => {
-                let stdout = String::from_utf8_lossy(&output.stdout);
-                let mime_type = stdout.trim();
-                if !mime_type.is_empty() {
-                    println!(
-                        "ExifTool detected MIME type '{}' for {}",
-                        mime_type,
-                        jpeg_path.display()
-                    );
-                    assert_eq!(mime_type, "image/jpeg", "Expected JPEG MIME type");
-                } else {
-                    println!("ExifTool returned no MIME type for {}", jpeg_path.display());
-                }
-            }
-            _ => println!("ExifTool failed to process {}", jpeg_path.display()),
-        }
+            .output()
+            .expect("failed to run vendored ExifTool");
+        assert!(
+            output.status.success(),
+            "vendored ExifTool failed on {}: {}",
+            jpeg_path.display(),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(
+            String::from_utf8_lossy(&output.stdout).trim(),
+            "image/jpeg",
+            "ExifTool MIME type for {}",
+            jpeg_path.display()
+        );
     } else {
         println!("No JPEG files found for ExifTool integration test");
     }

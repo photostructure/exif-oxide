@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := build
 
-.PHONY: ast-check ast-test check check-fmt fmt lint yamllint unit-test test t codegen-test fix build install doc clean clean-generated clean-all check-deps check-perl codegen sync expression-analysis expression-analysis-force perl-setup perl-deps upgrade-gha upgrade audit tests verify preflight compat-gen compat-gen-force compat-test test-mime-compat binary-compat-test cmp compat compat-force compat-full help
+.PHONY: ast-check ast-test check check-fmt fmt lint yamllint unit-test test t codegen-test fix build install doc clean clean-generated clean-all check-deps check-perl codegen sync expression-analysis expression-analysis-force perl-setup perl-deps upgrade-gha upgrade audit tests verify preflight compat-gen compat-gen-force compat-manifest compat-test test-mime-compat binary-compat-test cmp compat compat-force compat-full help
 
 # Check for required external tools
 check-deps:
@@ -148,9 +148,12 @@ audit: check-deps
 	cargo audit
 
 # All tests including unit, integration, codegen, and compatibility tests.
+# `test` already runs the ExifTool compatibility gate
+# (tests/exiftool_compatibility_tests.rs); `compat-test` stays a standalone
+# target for running the gate alone.
 # Use the committed compatibility snapshots; generating missing snapshots is a
 # source-changing preparation step.
-tests: codegen-test test compat-test test-mime-compat binary-compat-test
+tests: codegen-test test test-mime-compat binary-compat-test
 
 # Validate the checkout without rewriting tracked source files.
 verify: audit check tests build
@@ -179,6 +182,11 @@ compat-gen:
 compat-gen-force:
 	./tools/generate_exiftool_json.sh --force
 
+# Rescan the corpus and rewrite config/compat_fixtures.json (paths, SHA-256, FileType).
+# Run it after adding or changing a corpus file, before make compat-gen.
+compat-manifest:
+	./tools/generate_exiftool_json.sh --manifest
+
 # Run ExifTool compatibility tests
 compat-test:
 	cargo test --test exiftool_compatibility_tests --features integration-tests -- --nocapture
@@ -206,13 +214,15 @@ binary-compat-test: build
 	cargo test --test binary_extraction_comprehensive --features integration-tests -- --nocapture --ignored
 
 # Compare exif-oxide output with ExifTool using the Rust comparison tool
-# Usage: make cmp -- image.jpg [group_prefix]
+# Usage: make cmp FILE=image.jpg [ARGS="-g EXIF:"]
 # Examples:
-#   make cmp -- image.jpg
-#   make cmp -- image.jpg File:
-#   make cmp -- image.jpg EXIF:
+#   make cmp FILE=image.jpg
+#   make cmp FILE=image.jpg ARGS="-g File:"
+# compare-with-exiftool runs the exif-oxide binary next to it, so build that first.
 cmp:
-	@cargo run --bin compare-with-exiftool -- $(filter-out $@,$(MAKECMDGOALS))
+	@if [ -z "$(FILE)" ]; then echo 'Usage: make cmp FILE=image.jpg [ARGS="-g EXIF:"]'; exit 1; fi
+	@cargo build --bin exif-oxide
+	@cargo run --bin compare-with-exiftool -- "$(FILE)" $(ARGS)
 
 # Test binary extraction for a specific file (for debugging)
 # Usage: make binary-test-file FILE=test-images/nikon/d850.nef
@@ -301,5 +311,5 @@ help:
 	@echo "  make test-mime-compat - Run MIME type compatibility tests"
 	@echo "  make binary-compat-test - Run comprehensive binary extraction tests"
 	@echo "  make binary-test-file FILE=path - Test binary extraction for specific file (debugging)"
-	@echo "  make cmp -- file [group] - Compare exif-oxide output with ExifTool (supported tags by default, --all for all tags)"
+	@echo "  make cmp FILE=path [ARGS=\"-g EXIF:\"] - Compare exif-oxide output with ExifTool (every key by default, ARGS=--supported for supported tags only)"
 	@echo "  make compat-full   - Run all compatibility tests including binary extraction"

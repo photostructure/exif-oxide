@@ -1,0 +1,95 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::APP12",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::APP12::Ducky": {
+   "1": {
+    "Avoid": 1,
+    "Name": "Quality",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~/(\\d+)/ ? $1 : undef",
+    "Priority": 0,
+    "ValueConv": "unpack(\"N\",$val)",
+    "ValueConvInv": "pack(\"N\",$val)",
+    "Writable": "int32u"
+   },
+   "2": {
+    "Avoid": 1,
+    "Name": "Comment",
+    "Priority": 0,
+    "ValueConv": "$self->Decode(substr($val,4),\"UTF16\",\"MM\")",
+    "ValueConvInv": "pack(\"N\",length $val) . $self->Encode($val,\"UTF16\",\"MM\")"
+   },
+   "3": {
+    "Avoid": 1,
+    "Groups": {"2": "Author"},
+    "Name": "Copyright",
+    "Priority": 0,
+    "ValueConv": "$self->Decode(substr($val,4),\"UTF16\",\"MM\")",
+    "ValueConvInv": "pack(\"N\",length $val) . $self->Encode($val,\"UTF16\",\"MM\")"
+   },
+   "GROUPS": {"0": "Ducky", "1": "Ducky", "2": "Image"},
+   "NOTES": "\n        Photoshop uses the JPEG APP12 \"Ducky\" segment to store some information in\n        \"Save for Web\" images.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::APP12::ProcessDucky"},
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::APP12::WriteDucky"}
+  },
+  "%Image::ExifTool::APP12::PictureInfo": {
+   "Aperture": {"PrintConv": "sprintf(\"%.1f\",$val)"},
+   "ColorMode": {},
+   "ContTake": {},
+   "ExpBias": "ExposureCompensation",
+   "FNumber": {"PrintConv": "sprintf(\"%.1f\",$val)", "ValueConv": "$val=~s/^[A-Za-z ]*//;$val"},
+   "FWare": "FirmwareVersion",
+   "Flash": {"PrintConv": {"0": "Off", "1": "On"}},
+   "FocusMode": {},
+   "FocusPos": {},
+   "GROUPS": {"0": "APP12", "1": "PictureInfo", "2": "Image"},
+   "ID": {"Groups": {"2": "Camera"}},
+   "ImageSize": {"PrintConv": "$val=~tr/-/x/;$val"},
+   "LightS": {},
+   "Macro": {"PrintConv": {"0": "Off", "1": "On"}},
+   "NOTES": "\n        The JPEG APP12 \"Picture Info\" segment was used by some older cameras, and\n        contains ASCII-based meta information.  Below are some tags which have been\n        observed Agfa and Polaroid images, however ExifTool will extract information\n        from any tags found in this segment.\n    ",
+   "PRIORITY": 0,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::APP12::ProcessAPP12"},
+   "Protect": {},
+   "Quality": {},
+   "Resolution": {},
+   "Serial#": {"Groups": {"2": "Camera"}, "Name": "SerialNumber"},
+   "Shutter": {
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val * 1e-6"
+   },
+   "StrobeTime": {},
+   "TimeDate": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$val=~/^\\d+$/ ? ConvertUnixTime($val) : $val"
+   },
+   "Type": {
+    "DataMember": "CameraType",
+    "Groups": {"2": "Camera"},
+    "Name": "CameraType",
+    "RawConv": "$self->{CameraType} = $val"
+   },
+   "Version": {"Groups": {"2": "Camera"}},
+   "Ytarget": {"Name": "YTarget"},
+   "Zoom": {},
+   "ZoomPos": {},
+   "shtr": {
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val * 1e-6"
+   },
+   "ylevel": {"Name": "YLevel"}
+  },
+  "$Image::ExifTool::APP12::VERSION": "1.15"
+ }
+}

@@ -156,19 +156,16 @@ fn test_sprintf_concatenation_normalization() {
         "sprintf(\"%.1f\" . \"mm\", $val/100)".to_string(),
     );
 
-    let generated_code = generator.generate_function(&ppi_ast);
-
-    match generated_code {
-        Ok(code) => {
-            println!("Sprintf generated code:\n{}", code);
-            // Before normalization, this likely generates malformed patterns
-            // After normalization, should generate clean format! calls
-        }
-        Err(e) => {
-            println!("Sprintf generation failed: {}", e);
-            // Generation failure shows the architectural problem
-        }
-    }
+    // The generator refuses this shape instead of emitting wrong code. When it
+    // gains support, replace this with an assertion on the generated code.
+    let err = generator
+        .generate_function(&ppi_ast)
+        .expect_err("sprintf with a concatenated format is not supported yet");
+    assert!(
+        err.to_string()
+            .contains("Comma operator at statement level requires fallback implementation"),
+        "{err}"
+    );
 }
 
 #[test]

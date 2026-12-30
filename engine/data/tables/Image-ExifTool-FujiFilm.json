@@ -1,0 +1,1089 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::FujiFilm",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}": {"BITMASK": {"1": "Partner", "2": "Family", "3": "Friend"}}
+ },
+ "vars": {
+  "%Image::ExifTool::FujiFilm::AFCSettings": {
+   "0": {
+    "Name": "AF-CSetting",
+    "PrintConv": {
+     "16": "Set 4 (suddenly appearing subject)",
+     "258": "Set 1 (multi-purpose)",
+     "290": "Set 3 (accelerating subject)",
+     "291": "Set 5 (erratic motion)",
+     "515": "Set 2 (ignore obstacles)",
+     "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:1132"}
+    },
+    "PrintHex": 3,
+    "PrintSort": 1
+   },
+   "0.1": {"Mask": 15, "Name": "AF-CTrackingSensitivity"},
+   "0.2": {"Mask": 240, "Name": "AF-CSpeedTrackingSensitivity"},
+   "0.3": {
+    "Mask": 3840,
+    "Name": "AF-CZoneAreaSwitching",
+    "PrintConv": {"0": "Front", "1": "Auto", "2": "Center"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::DriveSettings": {
+   "0.1": {
+    "Mask": 255,
+    "Name": "DriveMode",
+    "PrintConv": {"0": "Single", "1": "Continuous Low", "2": "Continuous High"}
+   },
+   "0.2": {
+    "Mask": 4278190080,
+    "Name": "DriveSpeed",
+    "PrintConv": {"0": "n/a", "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:1181"}}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::FFMV": {
+   "0": {"Format": "string[34]", "Name": "MovieStreamName"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Information found in the FFMV atom of MOV videos.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::FaceRecInfo": {
+   "Face1Birthday": {},
+   "Face1Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face1Name": {},
+   "Face2Birthday": {},
+   "Face2Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face2Name": {},
+   "Face3Birthday": {},
+   "Face3Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face3Name": {},
+   "Face4Birthday": {},
+   "Face4Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face4Name": {},
+   "Face5Birthday": {},
+   "Face5Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face5Name": {},
+   "Face6Birthday": {},
+   "Face6Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face6Name": {},
+   "Face7Birthday": {},
+   "Face7Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face7Name": {},
+   "Face8Birthday": {},
+   "Face8Category": {
+    "Format": "int8u",
+    "PrintConv": {"@ref": "%Image::ExifTool::FujiFilm::FaceRecInfo{Face1Category}{PrintConv}"}
+   },
+   "Face8Name": {},
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "NOTES": "Face recognition information.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FujiFilm::ProcessFaceRec"},
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::FujiFilm::FocusSettings": {
+   "0.1": {"Mask": 15, "Name": "FocusMode2", "PrintConv": {"0": "AF-M", "1": "AF-S", "2": "AF-C"}},
+   "0.2": {"Mask": 240, "Name": "PreAF", "PrintConv": {"0": "Off", "1": "On"}},
+   "0.3": {
+    "Mask": 3840,
+    "Name": "AFAreaMode",
+    "PrintConv": {"0": "Single Point", "1": "Zone", "2": "Wide/Tracking"}
+   },
+   "0.4": {
+    "Mask": 61440,
+    "Name": "AFAreaPointSize",
+    "PrintConv": {"0": "n/a", "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:1089"}}
+   },
+   "0.5": {
+    "Mask": 16711680,
+    "Name": "AFAreaZoneSize",
+    "PrintConv": {"0": "n/a", "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:1098"}}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::IFD": {
+   "61440": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "FujiIFD"},
+    "Name": "FujiIFD",
+    "SubDirectory": {"DirName": "FujiSubIFD", "Start": "$val", "TagTable": "Image::ExifTool::FujiFilm::IFD"}
+   },
+   "61441": "RawImageFullWidth",
+   "61442": "RawImageFullHeight",
+   "61443": "BitsPerSample",
+   "61447": {"IsImageData": 1, "IsOffset": 1, "Name": "StripOffsets", "OffsetPair": 61448},
+   "61448": {"Name": "StripByteCounts", "OffsetPair": 61447},
+   "61450": "BlackLevel",
+   "61451": "GeometricDistortionParams",
+   "61452": "WB_GRBLevelsStandard",
+   "61453": "WB_GRBLevelsAuto",
+   "61454": "WB_GRBLevels",
+   "61455": "ChromaticAberrationParams",
+   "61456": "VignettingParams",
+   "GROUPS": {"0": "RAF", "1": "FujiIFD", "2": "Image"},
+   "NOTES": "Tags found in the FujiIFD information of RAF images from some models.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Exif::ProcessExif"}
+  },
+  "%Image::ExifTool::FujiFilm::MOV": {
+   "0": {"Format": "string[24]", "Name": "Make"},
+   "24": {"Description": "Camera Model Name", "Format": "string[16]", "Name": "Model"},
+   "46": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val ? 1 / $val : 0"
+   },
+   "50": {"Format": "rational64u", "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "58": {
+    "Format": "rational64s",
+    "Name": "ExposureCompensation",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0"
+   },
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information is found in MOV videos from some FujiFilm cameras.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::MRAW": {
+   "8193": {"Format": "int32u", "Name": "RawImageNumber"},
+   "8195": {
+    "Format": "rational32s",
+    "Hidden": 1,
+    "Name": "ExposureCompensation",
+    "PrintConv": "sprintf(\"%+.2f\",$val)",
+    "Unknown": 1
+   },
+   "8196": {
+    "Format": "rational32s",
+    "Hidden": 1,
+    "Name": "ExposureCompensation2",
+    "PrintConv": "sprintf(\"%+.2f\",$val)",
+    "Unknown": 1
+   },
+   "8197": {
+    "Format": "rational64u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)"
+   },
+   "8198": {
+    "Format": "rational64u",
+    "Name": "FNumber",
+    "PrintConv": "Image::ExifTool::Exif::PrintFNumber($val)"
+   },
+   "8199": "ISO",
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "RAF", "1": "M-RAW", "2": "Image"},
+   "NOTES": "\n        Tags extracted from the M-RAW header of multi-image RAF files.  The family 1\n        group name for these tags is \"M-RAW\".  Additional metadata may be extracted\n        from the embedded RAW images with the ExtractEmbedded option.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FujiFilm::ProcessMRAW"},
+   "TAG_PREFIX": "MRAW"
+  },
+  "%Image::ExifTool::FujiFilm::Main": {
+   "0": {"Name": "Version", "Writable": "undef"},
+   "14339": {
+    "Groups": {"2": "Video"},
+    "Name": "VideoRecordingMode",
+    "PrintConv": {"0": "Normal", "16": "F-log", "32": "HLG", "48": "F-log2"},
+    "PrintHex": 1,
+    "Writable": "int32u"
+   },
+   "14340": {
+    "Groups": {"2": "Video"},
+    "Name": "PeripheralLighting",
+    "PrintConv": {"0": "Off", "1": "On"},
+    "Writable": "int16u"
+   },
+   "14342": {
+    "Groups": {"2": "Video"},
+    "Name": "VideoCompression",
+    "PrintConv": {"1": "Log GOP", "2": "All Intra"},
+    "Writable": "int16u"
+   },
+   "14368": {"Groups": {"2": "Video"}, "Name": "FrameRate", "Writable": "int16u"},
+   "14369": {"Groups": {"2": "Video"}, "Name": "FrameWidth", "Writable": "int16u"},
+   "14370": {"Groups": {"2": "Video"}, "Name": "FrameHeight", "Writable": "int16u"},
+   "14372": {
+    "Groups": {"2": "Video"},
+    "Name": "FullHDHighSpeedRec",
+    "PrintConv": {"1": "Off", "2": "On"},
+    "Writable": "int32u"
+   },
+   "16": {
+    "Name": "InternalSerialNumber",
+    "Notes": "\n            this number is unique for most models, and contains the camera model ID and\n            the date of manufacture\n        ",
+    "PrintConv": "\n            if ($val =~ /^(.*?\\s*)([0-9a-fA-F]*)(\\d{2})(\\d{2})(\\d{2})(.{12})\\s*\\0*$/s\n                and $4 >= 1 and $4 <= 12 and $5 >= 1 and $5 <= 31)\n            {\n                my $yr = $3 + ($3 < 70 ? 2000 : 1900);\n                my $sn = pack 'H*', $2;\n                return \"$1$sn $yr:$4:$5 $6\";\n            } else {\n                # handle a couple of models which use a slightly different format\n                $val =~ s/\\b(592D(3[0-9])+)/pack(\"H*\",$1).' '/e;\n            }\n            return $val;\n        ",
+    "PrintConvInv": "$_=$val; s/(\\S+) (19|20)(\\d{2}):(\\d{2}):(\\d{2}) /unpack(\"H*\",$1).\"$3$4$5\"/e; $_",
+    "Writable": "string"
+   },
+   "16389": {"Count": 4, "Name": "FaceElementSelected", "Writable": "int16u"},
+   "16640": {"Name": "FacesDetected", "Writable": "int16u"},
+   "16643": {
+    "Count": -1,
+    "Name": "FacePositions",
+    "Notes": "\n            left, top, right and bottom coordinates in full-sized image for each face\n            detected\n        ",
+    "Writable": "int16u"
+   },
+   "16896": {"Name": "NumFaceElements", "Writable": "int16u"},
+   "16897": {
+    "Count": -1,
+    "Name": "FaceElementTypes",
+    "PrintConv": [
+     {
+      "1": "Face",
+      "11": "Bike",
+      "12": "Body of Car",
+      "13": "Front of Car",
+      "14": "Animal Body",
+      "15": "Animal Head",
+      "16": "Animal Face",
+      "17": "Animal Left Eye",
+      "18": "Animal Right Eye",
+      "19": "Bird Body",
+      "2": "Left Eye",
+      "20": "Bird Head",
+      "21": "Bird Left Eye",
+      "22": "Bird Right Eye",
+      "23": "Aircraft Body",
+      "25": "Aircraft Cockpit",
+      "26": "Train Front",
+      "27": "Train Cockpit",
+      "28": "Animal Head (28)",
+      "29": "Animal Body (29)",
+      "3": "Right Eye",
+      "7": "Body",
+      "8": "Head",
+      "9": "Both Eyes"
+     },
+     "REPEAT"
+    ],
+    "Writable": "int8u"
+   },
+   "16899": {
+    "Count": -1,
+    "Name": "FaceElementPositions",
+    "Notes": "\n            left, top, right and bottom coordinates in full-sized image for each face\n            element\n        ",
+    "Writable": "int16u"
+   },
+   "17026": {"Name": "FaceRecInfo", "SubDirectory": {"TagTable": "Image::ExifTool::FujiFilm::FaceRecInfo"}},
+   "32768": {"Name": "FileSource", "Writable": "string"},
+   "32770": {"Name": "OrderNumber", "Writable": "int32u"},
+   "32771": {"Name": "FrameNumber", "Writable": "int16u"},
+   "4096": {"Name": "Quality", "Writable": "string"},
+   "4097": {
+    "Flags": "PrintHex",
+    "Name": "Sharpness",
+    "PrintConv": {
+     "0": "-4 (softest)",
+     "1": "-3 (very soft)",
+     "130": "-1 (medium soft)",
+     "132": "+1 (medium hard)",
+     "2": "-2 (soft)",
+     "3": "0 (normal)",
+     "32768": "Film Simulation",
+     "4": "+2 (hard)",
+     "5": "+3 (very hard)",
+     "6": "+4 (hardest)",
+     "65535": "n/a"
+    },
+    "Writable": "int16u"
+   },
+   "4098": {
+    "Flags": "PrintHex",
+    "Name": "WhiteBalance",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Auto (white priority)",
+     "1024": "Incandescent",
+     "1280": "Flash",
+     "1536": "Underwater",
+     "2": "Auto (ambiance priority)",
+     "256": "Daylight",
+     "3840": "Custom",
+     "3841": "Custom2",
+     "3842": "Custom3",
+     "3843": "Custom4",
+     "3844": "Custom5",
+     "4080": "Kelvin",
+     "512": "Cloudy",
+     "768": "Daylight Fluorescent",
+     "769": "Day White Fluorescent",
+     "770": "White Fluorescent",
+     "771": "Warm White Fluorescent",
+     "772": "Living Room Warm White Fluorescent"
+    },
+    "Writable": "int16u"
+   },
+   "4099": {
+    "Flags": "PrintHex",
+    "Name": "Saturation",
+    "PrintConv": {
+     "0": "0 (normal)",
+     "1024": "-2 (low)",
+     "1216": "-3 (very low)",
+     "1248": "-4 (lowest)",
+     "128": "+1 (medium high)",
+     "1280": "Acros",
+     "1281": "Acros Red Filter",
+     "1282": "Acros Yellow Filter",
+     "1283": "Acros Green Filter",
+     "192": "+3 (very high)",
+     "224": "+4 (highest)",
+     "256": "+2 (high)",
+     "32768": "Film Simulation",
+     "384": "-1 (medium low)",
+     "512": "Low",
+     "768": "None (B&W)",
+     "769": "B&W Red Filter",
+     "770": "B&W Yellow Filter",
+     "771": "B&W Green Filter",
+     "784": "B&W Sepia"
+    },
+    "Writable": "int16u"
+   },
+   "4100": {
+    "Flags": "PrintHex",
+    "Name": "Contrast",
+    "PrintConv": {
+     "0": "Normal",
+     "128": "Medium High",
+     "256": "High",
+     "32768": "Film Simulation",
+     "384": "Medium Low",
+     "512": "Low"
+    },
+    "Writable": "int16u"
+   },
+   "4101": {"Name": "ColorTemperature", "Writable": "int16u"},
+   "4102": {
+    "Flags": "PrintHex",
+    "Name": "Contrast",
+    "PrintConv": {"0": "Normal", "256": "High", "768": "Low"},
+    "Writable": "int16u"
+   },
+   "4106": {
+    "Count": 2,
+    "Name": "WhiteBalanceFineTune",
+    "Notes": "newer cameras should divide these values by 20",
+    "PrintConv": "sprintf(\"Red %+d, Blue %+d\", split(\" \", $val))",
+    "PrintConvInv": "my @v=($val=~/-?\\d+/g);\"@v\"",
+    "Writable": "int32s"
+   },
+   "4107": {
+    "Flags": "PrintHex",
+    "Name": "NoiseReduction",
+    "PrintConv": {"128": "Normal", "256": "n/a", "64": "Low"},
+    "RawConv": "$val == 0x100 ? undef : $val",
+    "Writable": "int16u"
+   },
+   "4110": {
+    "Flags": "PrintHex",
+    "Name": "NoiseReduction",
+    "PrintConv": {
+     "0": "0 (normal)",
+     "256": "+2 (strong)",
+     "384": "+1 (medium strong)",
+     "448": "+3 (very strong)",
+     "480": "+4 (strongest)",
+     "512": "-2 (weak)",
+     "640": "-1 (medium weak)",
+     "704": "-3 (very weak)",
+     "736": "-4 (weakest)"
+    },
+    "Writable": "int16u"
+   },
+   "4111": {
+    "Name": "Clarity",
+    "PrintConv": {
+     "-1000": "-1",
+     "-2000": "-2",
+     "-3000": "-3",
+     "-4000": "-4",
+     "-5000": "-5",
+     "0": "0",
+     "1000": "1",
+     "2000": "2",
+     "3000": "3",
+     "4000": "4",
+     "5000": "5"
+    },
+    "Writable": "int32s"
+   },
+   "4112": {
+    "Name": "FujiFlashMode",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "On",
+     "16": "Commander",
+     "2": "Off",
+     "3": "Red-eye reduction",
+     "32768": "Not Attached",
+     "33056": "TTL",
+     "33568": "TTL Auto - Did not fire",
+     "38976": "Manual",
+     "39008": "Flash Commander",
+     "39040": "Multi-flash",
+     "4": "External",
+     "43296": "1st Curtain (front)",
+     "43552": "TTL Slow - 1st Curtain (front)",
+     "43808": "TTL Auto - 1st Curtain (front)",
+     "44320": "TTL - Red-eye Flash - 1st Curtain (front)",
+     "44576": "TTL Slow - Red-eye Flash - 1st Curtain (front)",
+     "44832": "TTL Auto - Red-eye Flash - 1st Curtain (front)",
+     "51488": "2nd Curtain (rear)",
+     "51744": "TTL Slow - 2nd Curtain (rear)",
+     "52000": "TTL Auto - 2nd Curtain (rear)",
+     "52512": "TTL - Red-eye Flash - 2nd Curtain (rear)",
+     "52768": "TTL Slow - Red-eye Flash - 2nd Curtain (rear)",
+     "53024": "TTL Auto - Red-eye Flash - 2nd Curtain (rear)",
+     "59680": "High Speed Sync (HSS)"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "4113": {"Name": "FlashExposureComp", "Writable": "rational64s"},
+   "4128": {"Name": "Macro", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "4129": {
+    "Name": "FocusMode",
+    "PrintConv": {"0": "Auto", "1": "Manual", "65535": "Movie"},
+    "Writable": "int16u"
+   },
+   "4130": {
+    "Name": "AFMode",
+    "Notes": "\"No\" for manual and some AF-multi focus modes",
+    "PrintConv": {"0": "No", "1": "Single Point", "256": "Zone", "512": "Wide/Tracking"},
+    "Writable": "int16u"
+   },
+   "4131": {"Count": 2, "Name": "FocusPixel", "Writable": "int16u"},
+   "4139": {
+    "Name": "PrioritySettings",
+    "SubDirectory": {"TagTable": "Image::ExifTool::FujiFilm::PrioritySettings"}
+   },
+   "4141": {
+    "Name": "FocusSettings",
+    "SubDirectory": {"TagTable": "Image::ExifTool::FujiFilm::FocusSettings"}
+   },
+   "4142": {"Name": "AFCSettings", "SubDirectory": {"TagTable": "Image::ExifTool::FujiFilm::AFCSettings"}},
+   "4144": {"Name": "SlowSync", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "4145": {
+    "Flags": "PrintHex",
+    "Name": "PictureMode",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Portrait",
+     "10": "Sunset",
+     "11": "Museum",
+     "12": "Party",
+     "13": "Flower",
+     "14": "Text",
+     "15": "Natural Light & Flash",
+     "16": "Beach",
+     "17": "Snow",
+     "18": "Fireworks",
+     "19": "Underwater",
+     "2": "Landscape",
+     "20": "Portrait with Skin Correction",
+     "22": "Panorama",
+     "23": "Night (tripod)",
+     "24": "Pro Low-light",
+     "25": "Pro Focus",
+     "256": "Aperture-priority AE",
+     "26": "Portrait 2",
+     "27": "Dog Face Detection",
+     "28": "Cat Face Detection",
+     "3": "Macro",
+     "4": "Sports",
+     "48": "HDR",
+     "5": "Night Scene",
+     "512": "Shutter speed priority AE",
+     "6": "Program AE",
+     "64": "Advanced Filter",
+     "7": "Natural Light",
+     "768": "Manual",
+     "8": "Anti-blur",
+     "9": "Beach & Snow"
+    },
+    "Writable": "int16u"
+   },
+   "4146": {
+    "Name": "ExposureCount",
+    "Notes": "number of exposures used for this image",
+    "Writable": "int16u"
+   },
+   "4147": {"Name": "EXRAuto", "PrintConv": {"0": "Auto", "1": "Manual"}, "Writable": "int16u"},
+   "4148": {
+    "Name": "EXRMode",
+    "PrintConv": {
+     "256": "HR (High Resolution)",
+     "512": "SN (Signal to Noise priority)",
+     "768": "DR (Dynamic Range priority)"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "4151": {
+    "Name": "MultipleExposure",
+    "PrintConv": {"1": "Additive", "2": "Average", "3": "Light", "4": "Dark"},
+    "Writable": "int16u"
+   },
+   "4160": {
+    "Name": "ShadowTone",
+    "PrintConv": {
+     "-16": "+1 (medium hard)",
+     "-32": "+2 (hard)",
+     "-48": "+3 (very hard)",
+     "-64": "+4 (hardest)",
+     "0": "0 (normal)",
+     "16": "-1 (medium soft)",
+     "32": "-2 (soft)",
+     "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:444"}
+    },
+    "Writable": "int32s"
+   },
+   "4161": {
+    "Name": "HighlightTone",
+    "PrintConv": {
+     "-16": "+1 (medium hard)",
+     "-32": "+2 (hard)",
+     "-48": "+3 (very hard)",
+     "-64": "+4 (hardest)",
+     "0": "0 (normal)",
+     "16": "-1 (medium soft)",
+     "32": "-2 (soft)",
+     "OTHER": {"@anon_sub": "Image/ExifTool/FujiFilm.pm:465"}
+    },
+    "Writable": "int32s"
+   },
+   "4164": {
+    "Name": "DigitalZoom",
+    "ValueConv": "$val / 8",
+    "ValueConvInv": "$val * 8",
+    "Writable": "int32u"
+   },
+   "4165": {"Name": "LensModulationOptimizer", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int32u"},
+   "4167": {
+    "Name": "GrainEffectRoughness",
+    "PrintConv": {"0": "Off", "32": "Weak", "64": "Strong"},
+    "Writable": "int32s"
+   },
+   "4168": {
+    "Name": "ColorChromeEffect",
+    "PrintConv": {"0": "Off", "32": "Weak", "64": "Strong"},
+    "Writable": "int32s"
+   },
+   "4169": {
+    "Format": "int8s",
+    "Name": "BWAdjustment",
+    "Notes": "positive values are warm, negative values are cool",
+    "PrintConv": "$val > 0 ? \"+$val\" : $val",
+    "PrintConvInv": "$val + 0"
+   },
+   "4171": {
+    "Format": "int8s",
+    "Name": "BWMagentaGreen",
+    "Notes": "positive values are green, negative values are magenta",
+    "PrintConv": "$val > 0 ? \"+$val\" : $val",
+    "PrintConvInv": "$val + 0"
+   },
+   "4172": {
+    "Name": "GrainEffectSize",
+    "PrintConv": {"0": "Off", "16": "Small", "32": "Large"},
+    "Writable": "int16u"
+   },
+   "4173": {
+    "Name": "CropMode",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Full-frame on GFX",
+     "2": "Sports Finder Mode",
+     "4": "Electronic Shutter 1.25x Crop",
+     "8": "Digital Tele-Conv"
+    },
+    "Writable": "int16u"
+   },
+   "4174": {
+    "Name": "ColorChromeFXBlue",
+    "PrintConv": {"0": "Off", "32": "Weak", "64": "Strong"},
+    "Writable": "int32s"
+   },
+   "4176": {
+    "Name": "ShutterType",
+    "PrintConv": {
+     "0": "Mechanical",
+     "1": "Electronic",
+     "2": "Electronic (long shutter speed)",
+     "3": "Electronic Front Curtain"
+    },
+    "Writable": "int16u"
+   },
+   "4177": {
+    "Name": "CropFlag",
+    "Notes": "\n            this tag exists only if the image was cropped, and is 0 for cropped JPG\n            image or 1 for a cropped RAF\n        ",
+    "Writable": "int8u"
+   },
+   "4178": {"Name": "CropTopLeft", "Writable": "int32u"},
+   "4179": {"Name": "CropSize", "Writable": "int32u"},
+   "4352": [
+    {
+     "Condition": "$$self{Model} eq \"X-T3\"",
+     "Name": "AutoBracketing",
+     "Notes": "X-T3 only",
+     "PrintConv": {"0": "Off", "1": "On", "2": "Pre-shot"},
+     "Writable": "int16u"
+    },
+    {
+     "Name": "AutoBracketing",
+     "Notes": "other models",
+     "PrintConv": {"0": "Off", "1": "On", "2": "No flash & flash", "6": "Pixel Shift"},
+     "Writable": "int16u"
+    }
+   ],
+   "4353": {"Name": "SequenceNumber", "Writable": "int16u"},
+   "4354": {
+    "Name": "WhiteBalanceBracketing",
+    "PrintConv": {"1023": "+/- 3", "511": "+/- 1", "767": "+/- 2"},
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "4355": {
+    "Name": "DriveSettings",
+    "SubDirectory": {"TagTable": "Image::ExifTool::FujiFilm::DriveSettings"}
+   },
+   "4357": {"Name": "PixelShiftShots", "Writable": "int16u"},
+   "4358": {"Count": 2, "Name": "PixelShiftOffset", "Writable": "rational64s"},
+   "4432": {
+    "Name": "CompositeImageMode",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Pro Low-light",
+     "1024": "Multi-exposure",
+     "128": "HDR",
+     "2": "Pro Focus",
+     "32": "Panorama"
+    },
+    "Writable": "int32u"
+   },
+   "4433": {"Name": "CompositeImageCount1", "Writable": "int16u"},
+   "4434": {"Name": "CompositeImageCount2", "Writable": "int16u"},
+   "4435": {"Name": "PanoramaAngle", "Writable": "int16u"},
+   "4436": {
+    "Name": "PanoramaDirection",
+    "PrintConv": {"1": "Right", "2": "Left", "3": "Up", "4": "Down"},
+    "Writable": "int16u"
+   },
+   "45585": {"Name": "Parallax", "Notes": "only found in MPImage2 of .MPO images", "Writable": "rational64s"},
+   "4609": {
+    "Name": "AdvancedFilter",
+    "PrintConv": {
+     "1048576": "Light Leak",
+     "1245184": "Expired Film Green",
+     "1245185": "Expired Film Red",
+     "1245186": "Expired Film Neutral",
+     "131072": "Hi Key",
+     "196608": "Toy Camera",
+     "262144": "Miniature",
+     "327680": "Dynamic Tone",
+     "393217": "Partial Color Red",
+     "393218": "Partial Color Yellow",
+     "393219": "Partial Color Green",
+     "393220": "Partial Color Blue",
+     "393221": "Partial Color Orange",
+     "393222": "Partial Color Purple",
+     "458752": "Soft Focus",
+     "589824": "Low Key",
+     "65536": "Pop Color"
+    },
+    "PrintHex": 1,
+    "Writable": "int32u"
+   },
+   "4624": {
+    "Name": "ColorMode",
+    "PrintConv": {"0": "Standard", "16": "Chrome", "48": "B & W"},
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "4864": {"Name": "BlurWarning", "PrintConv": {"0": "None", "1": "Blur Warning"}, "Writable": "int16u"},
+   "4865": {"Name": "FocusWarning", "PrintConv": {"0": "Good", "1": "Out of focus"}, "Writable": "int16u"},
+   "4866": {
+    "Name": "ExposureWarning",
+    "PrintConv": {"0": "Good", "1": "Bad exposure"},
+    "Writable": "int16u"
+   },
+   "4868": {
+    "Condition": "$$self{Make} =~ /^GENERAL IMAGING/",
+    "Name": "GEImageSize",
+    "Notes": "GE models only",
+    "Writable": "string"
+   },
+   "5120": {"Name": "DynamicRange", "PrintConv": {"1": "Standard", "3": "Wide"}, "Writable": "int16u"},
+   "5121": {
+    "Name": "FilmMode",
+    "PrintConv": {
+     "0": "F0/Standard (Provia)",
+     "1024": "F4/Velvia",
+     "1280": "Pro Neg. Std",
+     "1281": "Pro Neg. Hi",
+     "1536": "Classic Chrome",
+     "1792": "Eterna",
+     "2048": "Classic Negative",
+     "2304": "Bleach Bypass",
+     "256": "F1/Studio Portrait",
+     "2560": "Nostalgic Neg",
+     "272": "F1a/Studio Portrait Enhanced Saturation",
+     "2816": "Reala ACE",
+     "288": "F1b/Studio Portrait Smooth Skin Tone (Astia)",
+     "304": "F1c/Studio Portrait Increased Sharpness",
+     "512": "F2/Fujichrome (Velvia)",
+     "768": "F3/Studio Portrait Ex"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "5122": {
+    "Name": "DynamicRangeSetting",
+    "PrintConv": {
+     "0": "Auto",
+     "1": "Manual",
+     "256": "Standard (100%)",
+     "32768": "Film Simulation",
+     "512": "Wide1 (230%)",
+     "513": "Wide2 (400%)"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "5123": {"Name": "DevelopmentDynamicRange", "Writable": "int16u"},
+   "5124": {"Name": "MinFocalLength", "Writable": "rational64s"},
+   "5125": {"Name": "MaxFocalLength", "Writable": "rational64s"},
+   "5126": {"Name": "MaxApertureAtMinFocal", "Writable": "rational64s"},
+   "5127": {"Name": "MaxApertureAtMaxFocal", "Writable": "rational64s"},
+   "5131": {
+    "Name": "AutoDynamicRange",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~s/\\s*\\%$//; $val",
+    "Writable": "int16u"
+   },
+   "5154": {
+    "Count": 3,
+    "Name": "ImageStabilization",
+    "PrintConv": [
+     {
+      "0": "None",
+      "1": "Optical",
+      "2": "Sensor-shift",
+      "258": "IBIS/OIS + DIS",
+      "3": "OIS Lens",
+      "512": "Digital"
+     },
+     {"0": "Off", "1": "On (mode 1, continuous)", "2": "On (mode 2, shooting only)"}
+    ],
+    "Writable": "int16u"
+   },
+   "5157": {
+    "Name": "SceneRecognition",
+    "PrintConv": {
+     "0": "Unrecognized",
+     "1024": "Macro",
+     "256": "Portrait Image",
+     "259": "Night Portrait",
+     "261": "Backlit Portrait",
+     "512": "Landscape Image",
+     "768": "Night Scene"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "5169": {"Groups": {"2": "Image"}, "Name": "Rating", "Priority": 0, "Writable": "int32u"},
+   "5174": {
+    "Name": "ImageGeneration",
+    "PrintConv": {"0": "Original Image", "1": "Re-developed from RAW"},
+    "Writable": "int16u"
+   },
+   "5176": {
+    "Name": "ImageCount",
+    "Notes": "may reset to 0 when new firmware is installed",
+    "ValueConv": "$val & 0x7fff",
+    "ValueConvInv": "$val | 0x8000",
+    "Writable": "int16u"
+   },
+   "5187": {"Name": "DRangePriority", "PrintConv": {"0": "Auto", "1": "Fixed"}, "Writable": "int16u"},
+   "5188": {
+    "Name": "DRangePriorityAuto",
+    "PrintConv": {"1": "Weak", "2": "Strong", "3": "Plus"},
+    "Writable": "int16u"
+   },
+   "5189": {"Name": "DRangePriorityFixed", "PrintConv": {"1": "Weak", "2": "Strong"}, "Writable": "int16u"},
+   "5190": {
+    "Name": "FlickerReduction",
+    "PrintConv": "\n            my $on = ((($val >> 8) & 0x0f) == 1) ? 'On' : 'Off';\n            return sprintf('%s (0x%.4x)', $on, $val);\n        ",
+    "PrintConvInv": "$val=~/(0x[0-9a-f]+)/i; hex $1",
+    "Writable": "int32u"
+   },
+   "5191": {"Name": "FujiModel", "Writable": "string"},
+   "5192": {"Name": "FujiModel2", "Writable": "string"},
+   "5194": {"Name": "WBRed", "Writable": "int16u"},
+   "5195": {"Name": "WBGreen", "Writable": "int16u"},
+   "5196": {"Name": "WBBlue", "Writable": "int16u"},
+   "5197": {"Name": "RollAngle", "Writable": "rational64s"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::FujiFilm::PrioritySettings": {
+   "0.1": {"Mask": 15, "Name": "AF-SPriority", "PrintConv": {"1": "Release", "2": "Focus"}},
+   "0.2": {"Mask": 240, "Name": "AF-CPriority", "PrintConv": {"1": "Release", "2": "Focus"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::RAF": {
+   "12272": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevels"},
+   "256": {
+    "Count": 2,
+    "Format": "int16u",
+    "Groups": {"1": "RAF2"},
+    "Name": "RawImageFullSize",
+    "Notes": "including borders",
+    "PrintConv": "$val=~tr/ /x/; $val",
+    "ValueConv": "my @v=reverse split(\" \",$val);\"@v\""
+   },
+   "272": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "RawImageCropTopLeft",
+    "Notes": "top margin first, then left margin"
+   },
+   "273": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "RawImageCroppedSize",
+    "Notes": "including borders",
+    "PrintConv": "$val=~tr/ /x/; $val",
+    "ValueConv": "my @v=reverse split(\" \",$val);\"@v\""
+   },
+   "277": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "RawImageAspectRatio",
+    "PrintConv": "$val=~tr/ /:/; $val",
+    "ValueConv": "my @v=reverse split(\" \",$val);\"@v\""
+   },
+   "279": {"Count": 1, "Format": "int32u", "Name": "RawZoomActive", "PrintConv": {"0": "No", "1": "Yes"}},
+   "280": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "RawZoomTopLeft",
+    "Notes": "relative to RawCroppedImageSize",
+    "PrintConv": "$val=~tr/ /x/; $val",
+    "ValueConv": "my @v=reverse split(\" \",$val);\"@v\""
+   },
+   "281": {
+    "Count": 2,
+    "Format": "int16u",
+    "Name": "RawZoomSize",
+    "Notes": "relative to RawCroppedImageSize",
+    "PrintConv": "$val=~tr/ /x/; $val",
+    "ValueConv": "my @v=reverse split(\" \",$val);\"@v\""
+   },
+   "289": [
+    {
+     "Condition": "$$self{Model} eq \"FinePixS2Pro\"",
+     "Count": 2,
+     "Format": "int16u",
+     "Name": "RawImageSize",
+     "PrintConv": "$val=~tr/ /x/; $val",
+     "ValueConv": "\n                my @v=split(\" \",$val);\n                $v[0]*=2, $v[1]/=2;\n                return \"@v\";\n            "
+    },
+    {
+     "Count": 2,
+     "Format": "int16u",
+     "Name": "RawImageSize",
+     "PrintConv": "$val=~tr/ /x/; $val",
+     "ValueConv": "\n                my @v=reverse split(\" \",$val);\n                $$self{FujiLayout} and $v[0]/=2, $v[1]*=2;\n                return \"@v\";\n            "
+    }
+   ],
+   "304": {
+    "Format": "int8u",
+    "Name": "FujiLayout",
+    "RawConv": "\n            my ($v) = split ' ', $val;\n            $$self{FujiLayout} = $v & 0x80 ? 1 : 0;\n            return $val;\n        "
+   },
+   "305": {
+    "Count": 36,
+    "Description": "X-Trans Layout",
+    "Format": "int8u",
+    "Name": "XTransLayout",
+    "PrintConv": "$val =~ tr/012 /RGB/d; join \" \", $val =~ /....../g"
+   },
+   "37376": {
+    "Format": "rational32s",
+    "Name": "RelativeExposure",
+    "PrintConv": "$val ? sprintf(\"%+.1f\",$val) : 0",
+    "PrintConvInv": "$val",
+    "ValueConv": "log($val) / log(2)",
+    "ValueConvInv": "exp($val * log(2))"
+   },
+   "38480": {
+    "Format": "rational32s",
+    "Name": "RawExposureBias",
+    "PrintConv": "$val ? sprintf(\"%+.1f\",$val) : 0",
+    "PrintConvInv": "$val"
+   },
+   "49152": {
+    "Name": "RAFData",
+    "SubDirectory": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::FujiFilm::RAFData"}
+   },
+   "8192": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsAuto"},
+   "8448": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsDaylight"},
+   "8704": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsCloudy"},
+   "8960": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsDaylightFluor"},
+   "8961": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsDayWhiteFluor"},
+   "8962": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsWhiteFluorescent"},
+   "8976": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsWarmWhiteFluor"},
+   "8977": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsLivingRoomWarmWhiteFluor"},
+   "9216": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsTungsten"},
+   "9232": {"Count": 4, "Format": "int16u", "Name": "WB_GRGBLevelsFlash"},
+   "GROUPS": {"0": "RAF", "1": "RAF", "2": "Image"},
+   "NOTES": "\n        FujiFilm RAF images contain meta information stored in a proprietary\n        FujiFilm RAF format, as well as EXIF information stored inside an embedded\n        JPEG preview image.  The table below lists tags currently decoded from the\n        RAF-format information.\n    ",
+   "PRIORITY": 0,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FujiFilm::ProcessFujiDir"}
+  },
+  "%Image::ExifTool::FujiFilm::RAFData": {
+   "0": {
+    "DataMember": "FujiWidth",
+    "Format": "int32u",
+    "Name": "RawImageWidth",
+    "RawConv": "$val < 10000 ? $$self{FujiWidth} = $val : undef",
+    "ValueConv": "$$self{FujiLayout} ? ($val / 2) : $val"
+   },
+   "12": {
+    "Condition": "not $$self{FujiHeight}",
+    "Format": "int32u",
+    "Name": "RawImageHeight",
+    "ValueConv": "$$self{FujiLayout} ? ($val * 2) : $val"
+   },
+   "4": [
+    {
+     "Condition": "not $$self{FujiWidth}",
+     "DataMember": "FujiWidth",
+     "Format": "int32u",
+     "Name": "RawImageWidth",
+     "RawConv": "$val < 10000 ? $$self{FujiWidth} = $val : undef",
+     "ValueConv": "$$self{FujiLayout} ? ($val / 2) : $val"
+    },
+    {
+     "DataMember": "FujiHeight",
+     "Format": "int32u",
+     "Name": "RawImageHeight",
+     "RawConv": "$$self{FujiHeight} = $val",
+     "ValueConv": "$$self{FujiLayout} ? ($val * 2) : $val"
+    }
+   ],
+   "8": [
+    {
+     "Condition": "not $$self{FujiWidth}",
+     "DataMember": "FujiWidth",
+     "Format": "int32u",
+     "Name": "RawImageWidth",
+     "RawConv": "$val < 10000 ? $$self{FujiWidth} = $val : undef",
+     "ValueConv": "$$self{FujiLayout} ? ($val / 2) : $val"
+    },
+    {
+     "Condition": "not $$self{FujiHeight}",
+     "DataMember": "FujiHeight",
+     "Format": "int32u",
+     "Name": "RawImageHeight",
+     "RawConv": "$$self{FujiHeight} = $val",
+     "ValueConv": "$$self{FujiLayout} ? ($val * 2) : $val"
+    }
+   ],
+   "DATAMEMBER": [0, 4, 8],
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FujiFilm::RAFHeader": {
+   "108": {
+    "Condition": "$$valPt =~ /^\\0\\0\\0/",
+    "Format": "int32u",
+    "Name": "RAFCompression",
+    "PrintConv": {"0": "Uncompressed", "2": "Lossless", "3": "Lossy"}
+   },
+   "60": {"Format": "undef[4]", "Name": "FirmwareVersion"},
+   "GROUPS": {"0": "RAF", "1": "RAF", "2": "Image"},
+   "NOTES": "Tags extracted from the header of RAF images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::FujiFilm::VERSION": "2.02",
+  "my %Image::ExifTool::FujiFilm::testedRAF": {
+   "0100": "E550, E900, F770, S5600, S6000fd, S6500fd, HS10/HS11, HS30, S200EXR, X100, XF1, X-Pro1, X-S1, XQ2 Ver1.00, X-T100, GFX 50R, XF10",
+   "0101": "X-E1, X20 Ver1.01, X-T3",
+   "0102": "S100FS, X10 Ver1.02",
+   "0103": "IS Pro and X-T5 Ver1.03",
+   "0104": "S5Pro Ver1.04",
+   "0106": "S5Pro Ver1.06",
+   "0111": "S5Pro Ver1.11",
+   "0114": "S9600 Ver1.00",
+   "0120": "X-T4 Ver1.20",
+   "0132": "X-T2 Ver1.32",
+   "0144": "X100T Ver1.44",
+   "0159": "S2Pro Ver1.00",
+   "0200": "X10 Ver2.00",
+   "0201": "X-H1 Ver2.01",
+   "0212": "S3Pro Ver2.12",
+   "0216": "S3Pro Ver2.16",
+   "0218": "S3Pro Ver2.18",
+   "0240": "X-E1 Ver2.40",
+   "0261": "X-E1 Ver2.61",
+   "0264": "F700 Ver2.00",
+   "0266": "S9500 Ver1.01",
+   "0269": "S9500 Ver1.02",
+   "0271": "S3Pro Ver2.71",
+   "0300": "X-E2",
+   "0540": "X-T1 Ver5.40",
+   "0712": "S5000 Ver3.00",
+   "0716": "S5000 Ver3.00",
+   "0Dgi": "X-A10 Ver1.01 and X-A3 Ver1.02"
+  }
+ }
+}

@@ -4,8 +4,9 @@
 //! following ExifTool's JPEG.pm implementation for segment parsing
 //! and EXIF data extraction.
 
+use crate::generated::JPEG_pm::y_cb_cr_sub_sampling::lookup_y_cb_cr_sub_sampling;
 use crate::hash::ImageDataHasher;
-use crate::types::{ExifError, Result};
+use crate::types::{ExifError, Result, TagEntry, TagValue};
 use std::collections::{BTreeMap, HashMap};
 use std::io::{Read, Seek, SeekFrom};
 
@@ -184,11 +185,62 @@ fn parse_sof_data(marker: u8, segment_data: &[u8]) -> Result<SofData> {
     })
 }
 
-/// Scan JPEG file for all APP1 segments containing EXIF or XMP data,
-/// and also extract image dimensions from SOF markers
+/// Build the File-group tags ProcessJPEG emits from the SOF segment, in its
+/// HandleTag order (lib/Image/ExifTool.pm ProcessJPEG,
+/// `%Image::ExifTool::JPEG::SOF`).
 ///
-/// Returns information about the first APP1 segment found, prioritizing EXIF over XMP,
-/// and optionally SOF data if found.
+/// EncodingProcess has a PrintConv hash in ExifTool, but codegen leaves
+/// `JPEG_SOF_TAGS` empty (its tag IDs are names, not numbers), so its print
+/// value is still the number.
+pub(crate) fn sof_tag_entries(sof: SofData) -> Vec<TagEntry> {
+    fn file_tag(name: &str, value: TagValue, print: TagValue) -> TagEntry {
+        TagEntry {
+            group: "File".to_string(),
+            group1: "File".to_string(),
+            name: name.to_string(),
+            value,
+            print,
+        }
+    }
+    let plain = |name: &str, value: TagValue| file_tag(name, value.clone(), value);
+
+    let mut entries = vec![
+        plain("ImageWidth", TagValue::U16(sof.image_width)),
+        plain("ImageHeight", TagValue::U16(sof.image_height)),
+        plain(
+            "EncodingProcess",
+            TagValue::U16(sof.encoding_process as u16),
+        ),
+        plain("BitsPerSample", TagValue::U16(sof.bits_per_sample as u16)),
+        plain(
+            "ColorComponents",
+            TagValue::U16(sof.color_components as u16),
+        ),
+    ];
+    if let Some(subsampling) = sof.ycbcr_subsampling {
+        // PrintConv => \%Image::ExifTool::JPEG::yCbCrSubSampling; a value
+        // missing from a PrintConv hash prints as "Unknown ($val)"
+        // (lib/Image/ExifTool.pm GetValue).
+        let print = match lookup_y_cb_cr_sub_sampling(&subsampling) {
+            Some(name) => name.to_string(),
+            None => format!("Unknown ({subsampling})"),
+        };
+        entries.push(file_tag(
+            "YCbCrSubSampling",
+            TagValue::String(subsampling),
+            TagValue::String(print),
+        ));
+    }
+    entries
+}
+
+/// Scan JPEG file for the APP1 segment containing EXIF data, and also extract
+/// image dimensions from SOF markers
+///
+/// Returns the EXIF APP1 segment (if any) and the SOF data (if any). Only EXIF
+/// APP1 data goes to the TIFF parser, as in ProcessJPEG
+/// (lib/Image/ExifTool.pm, `$$segDataPt =~ /^(.{0,4})Exif\0./is`); XMP APP1
+/// segments are found by `scan_jpeg_xmp_segments`.
 pub fn scan_jpeg_segments<R: Read + Seek>(
     mut reader: R,
 ) -> Result<(Option<JpegSegmentInfo>, Option<SofData>)> {
@@ -203,7 +255,6 @@ pub fn scan_jpeg_segments<R: Read + Seek>(
 
     let mut current_pos = 2u64; // After SOI marker
     let mut found_exif: Option<JpegSegmentInfo> = None;
-    let mut found_xmp: Option<JpegSegmentInfo> = None;
     let mut sof_data: Option<SofData> = None;
 
     loop {
@@ -244,10 +295,10 @@ pub fn scan_jpeg_segments<R: Read + Seek>(
                 current_pos += 2;
 
                 if app_num == 1 {
-                    // APP1 segment - check for EXIF or XMP
+                    // APP1 segment - check for EXIF
                     let segment_start = current_pos; // Start of segment data
 
-                    // Try EXIF first (6 bytes: "Exif\0\0")
+                    // EXIF identifier (6 bytes: "Exif\0\0")
                     // The identifier only counts if it fits inside the declared
                     // segment (length field 2 + "Exif\0\0" 6 = 8); ExifTool
                     // matches against $$segDataPt, which holds exactly the
@@ -268,25 +319,6 @@ pub fn scan_jpeg_segments<R: Read + Seek>(
                             has_exif: true,
                             has_xmp: false,
                         });
-                    } else {
-                        // Reset and try XMP (29 bytes: "http://ns.adobe.com/xap/1.0/\0")
-                        // Same declared-length gate as EXIF above (2 + 29 = 31);
-                        // guards `length - 31` below.
-                        reader.seek(SeekFrom::Start(segment_start))?;
-                        let mut xmp_header = [0u8; 29];
-                        if length >= 31
-                            && reader.read_exact(&mut xmp_header).is_ok()
-                            && &xmp_header == b"http://ns.adobe.com/xap/1.0/\0"
-                        {
-                            // Found XMP - store it and continue scanning
-                            found_xmp = Some(JpegSegmentInfo {
-                                segment_type: segment,
-                                offset: current_pos + 29, // After XMP identifier(29)
-                                length: length - 31, // Subtract segment length header(2) + XMP identifier(29)
-                                has_exif: false,
-                                has_xmp: true,
-                            });
-                        }
                     }
 
                     // Reset to start of segment data for skipping
@@ -340,8 +372,7 @@ pub fn scan_jpeg_segments<R: Read + Seek>(
         }
     }
 
-    // Prioritize EXIF over XMP (following ExifTool behavior)
-    Ok((found_exif.or(found_xmp), sof_data))
+    Ok((found_exif, sof_data))
 }
 
 /// Result of scanning JPEG for XMP segments
@@ -754,7 +785,7 @@ pub fn extract_jpeg_exif<R: Read + Seek>(mut reader: R) -> Result<Vec<u8>> {
     let (segment_info, _sof_data) = scan_jpeg_segments(&mut reader)?;
 
     match segment_info {
-        Some(info) if info.has_exif => {
+        Some(info) => {
             // Read EXIF data
             reader.seek(SeekFrom::Start(info.offset))?;
             let mut exif_data = vec![0u8; info.length as usize];
@@ -1191,8 +1222,9 @@ mod tests {
     }
 
     #[test]
-    fn test_scan_jpeg_segments_with_app1_xmp() {
-        // JPEG with APP1 segment containing XMP
+    fn test_scan_jpeg_segments_ignores_app1_xmp() {
+        // JPEG whose only APP1 segment is XMP: there is no EXIF segment to hand
+        // to the TIFF parser (ProcessJPEG matches only `Exif\0` for that).
         let xmp_identifier = b"http://ns.adobe.com/xap/1.0/\0"; // 29 bytes
         let xmp_packet = b"<?xml?><x:xmpmeta></x:xmpmeta>"; // 30 bytes
         let segment_length = 2 + xmp_identifier.len() + xmp_packet.len(); // length field (2) + identifier + packet
@@ -1215,16 +1247,8 @@ mod tests {
 
         let cursor = Cursor::new(&jpeg_data);
         let (segment_info_opt, sof_data) = scan_jpeg_segments(cursor).unwrap();
-        assert!(segment_info_opt.is_some());
+        assert!(segment_info_opt.is_none());
         assert!(sof_data.is_none()); // No SOF in this test
-
-        let segment_info = segment_info_opt.unwrap();
-        assert!(!segment_info.has_exif);
-        assert!(segment_info.has_xmp);
-        // Offset should be after SOI(2) + APP1 marker(2) + length(2) + XMP identifier(29) = 35
-        assert_eq!(segment_info.offset, 35);
-        // Length should be segment_length - length_field(2) - identifier(29) = 30
-        assert_eq!(segment_info.length, 30);
     }
 
     #[test]

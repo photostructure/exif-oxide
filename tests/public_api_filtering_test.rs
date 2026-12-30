@@ -185,7 +185,7 @@ fn test_extract_metadata_json_with_filter_group_all() {
 
     // All tags except SourceFile should be from File group
     for key in obj.keys() {
-        if key != "SourceFile" && key != "ExifToolVersion" {
+        if key != "SourceFile" {
             assert!(key.starts_with("File:"), "Non-File tag found: {}", key);
         }
     }

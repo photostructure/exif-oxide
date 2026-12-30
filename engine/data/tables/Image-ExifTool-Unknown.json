@@ -1,0 +1,21 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Unknown",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Unknown::Main": {
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "1": "MakerUnknown", "2": "Camera"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::Unknown::VERSION": "1.13"
+ }
+}

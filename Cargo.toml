@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "codegen"]
+members = [".", "codegen", "engine"]
 resolver = "2"
 
 [package]
@@ -59,6 +59,7 @@ anyhow = "1.0" # Error handling in examples/tests
 regex = "1.13" # For parsing ExifTool tables (used in dev tools)
 serde = { version = "1.0", features = ["derive"] } # Serialization
 serde_json = "1.0" # JSON output
+exif-oxide-engine = { path = "engine", version = "0.2.0-dev" } # the new read engine the CLI routes read commands to
 clap = { version = "4.6", features = ["derive"] } # CLI argument parsing
 quick-xml = "0.41" # Fast XML parsing for XMP metadata
 tracing = "0.1" # Structured logging and instrumentation

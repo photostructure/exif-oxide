@@ -797,8 +797,9 @@ pub struct ExifData {
     #[serde(rename = "SourceFile")]
     pub source_file: String,
 
-    /// Version of exif-oxide
-    #[serde(rename = "ExifToolVersion", skip_serializing_if = "String::is_empty")]
+    /// The emulated ExifTool version. `prepare_for_serialization` emits it as
+    /// the `ExifTool:ExifToolVersion` tag, subject to the tag request.
+    #[serde(skip)]
     pub exif_tool_version: String,
 
     /// All extracted tags with both value and print representations
@@ -858,10 +859,6 @@ impl ExifData {
         if tag_key == "SourceFile" {
             return 0;
         }
-        if tag_key == "ExifToolVersion" {
-            return 1;
-        }
-
         // Extract group prefix from "Group:TagName" format
         if let Some(group) = tag_key.split(':').next() {
             match group {
@@ -876,7 +873,7 @@ impl ExifData {
                 _ => 50,
             }
         } else {
-            // Tags without group prefix get high priority (like SourceFile, ExifToolVersion)
+            // Keys without a group prefix
             10
         }
     }
@@ -886,8 +883,9 @@ impl ExifData {
     ///
     /// `filter` carries the command-line request list in order (the first
     /// request matching a tag decides whether its ValueConv or PrintConv value
-    /// is emitted) and decides whether the ExifTool:Error / ExifTool:Warning
-    /// keys are included. `None` means an unfiltered extract-everything run.
+    /// is emitted) and decides whether the ExifTool:ExifToolVersion,
+    /// ExifTool:Error and ExifTool:Warning keys are included. `None` means an
+    /// unfiltered extract-everything run.
     pub fn prepare_for_serialization(&mut self, filter: Option<&FilterOptions>) {
         use tracing::debug;
 
@@ -906,17 +904,33 @@ impl ExifData {
         // group, so tag filtering applies to them like any other tag. Probed:
         // `exiftool -j -struct -G -*Date* truncated.jpg` omits the Warning key
         // that the same file shows under `-all` or with no filter at all.
-        let include_diagnostic = |name: &str| {
-            filter.is_none_or(|f| f.extract_all || f.should_extract_tag(name, "ExifTool"))
+        //
+        // ExifToolVersion is an ordinary ExifTool-group tag too: ExtractInfo
+        // stores it with FoundTag before anything else (lib/Image/ExifTool.pm).
+        // Probed: `-all#`, `-*:all`, `-ExifTool:all` and `-ExifToolVersion`
+        // include it, `-FileSize` and `-EXIF:all` omit it, and under -G its
+        // JSON value is the number 13.59.
+        let include_exiftool_tag = |name: &str| {
+            // Family 0 and family 1 are both "ExifTool" for these tags
+            // (ExifTool.pm %allGroupsExifTool), so `-1ExifTool:all` selects them.
+            filter.is_none_or(|f| {
+                f.extract_all || f.should_extract_tag_in_groups(name, &["ExifTool", "ExifTool"])
+            })
         };
+        if include_exiftool_tag("ExifToolVersion") {
+            self.legacy_tags.insert(
+                "ExifTool:ExifToolVersion".to_string(),
+                TagValue::string(&self.exif_tool_version),
+            );
+        }
         if let Some(error) = self.errors.first() {
-            if include_diagnostic("Error") {
+            if include_exiftool_tag("Error") {
                 self.legacy_tags
                     .insert("ExifTool:Error".to_string(), TagValue::string(error));
             }
         }
         if let Some(warning) = self.warnings.first() {
-            if include_diagnostic("Warning") {
+            if include_exiftool_tag("Warning") {
                 self.legacy_tags
                     .insert("ExifTool:Warning".to_string(), TagValue::string(warning));
             }
@@ -1513,11 +1527,12 @@ mod tests {
             data.legacy_tags.get("ExifTool:Warning"),
             Some(&TagValue::string("Bad IFD0 directory"))
         );
-        // They come before every other key (probed: vendored ExifTool 13.59
-        // prints them immediately after ExifTool:ExifToolVersion).
+        // They come right after ExifTool:ExifToolVersion and before every
+        // other key, as vendored ExifTool 13.59 prints them.
         let keys: Vec<&String> = data.legacy_tags.keys().collect();
-        assert_eq!(keys[0], "ExifTool:Error");
-        assert_eq!(keys[1], "ExifTool:Warning");
+        assert_eq!(keys[0], "ExifTool:ExifToolVersion");
+        assert_eq!(keys[1], "ExifTool:Error");
+        assert_eq!(keys[2], "ExifTool:Warning");
 
         let json = serde_json::to_value(&data).expect("serialize");
         let obj = json.as_object().expect("object");

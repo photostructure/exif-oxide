@@ -1,0 +1,140 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::BMP",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::BMP::Extra": {
+   "EmbeddedJPG": {"Binary": 1, "Groups": {"2": "Preview"}},
+   "EmbeddedPNG": {"Binary": 1, "Groups": {"2": "Preview"}},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "ICC_Profile": {"SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"}},
+   "LinkedProfileName": {},
+   "NOTES": "Extra information extracted from some BMP images.",
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::BMP::Main": {
+   "0": {
+    "Format": "int32u",
+    "Name": "BMPVersion",
+    "Notes": "\n            this is actually the size of the BMP header, but used to determine the BMP\n            version\n        ",
+    "PrintConv": {"108": "Windows V4", "124": "Windows V5", "40": "Windows V3", "68": "AVI BMP structure?"},
+    "RawConv": "$$self{BMPVersion} = $val"
+   },
+   "100": {"Condition": "$$self{BMPColorSpace} eq \"0\"", "Format": "fixed32u", "Name": "GammaGreen"},
+   "104": {"Condition": "$$self{BMPColorSpace} eq \"0\"", "Format": "fixed32u", "Name": "GammaBlue"},
+   "108": {
+    "Format": "int32u",
+    "Name": "RenderingIntent",
+    "PrintConv": {
+     "1": "Graphic (LCS_GM_BUSINESS)",
+     "2": "Proof (LCS_GM_GRAPHICS)",
+     "4": "Picture (LCS_GM_IMAGES)",
+     "8": "Absolute Colorimetric (LCS_GM_ABS_COLORIMETRIC)"
+    }
+   },
+   "112": {
+    "Condition": "$$self{BMPColorSpace} eq \"LINK\" or $$self{BMPColorSpace} eq \"MBED\"",
+    "Format": "int32u",
+    "Name": "ProfileDataOffset",
+    "RawConv": "$$self{BMPProfileOffset} = $val"
+   },
+   "116": {
+    "Condition": "$$self{BMPColorSpace} eq \"LINK\" or $$self{BMPColorSpace} eq \"MBED\"",
+    "Format": "int32u",
+    "Name": "ProfileSize",
+    "RawConv": "$$self{BMPProfileSize} = $val"
+   },
+   "12": {"Format": "int16u", "Name": "Planes"},
+   "14": {"Format": "int16u", "Name": "BitDepth"},
+   "16": {
+    "Format": "int32u",
+    "Name": "Compression",
+    "PrintConv": {
+     "0": "None",
+     "1": "8-Bit RLE",
+     "2": "4-Bit RLE",
+     "3": "Bitfields",
+     "4": "JPEG",
+     "5": "PNG",
+     "OTHER": {"@anon_sub": "Image/ExifTool/BMP.pm:91"}
+    },
+    "RawConv": "$$self{BMPCompression} = $val",
+    "ValueConv": "$val > 256 ? unpack(\"A4\",pack(\"V\",$val)) : $val"
+   },
+   "20": {"Format": "int32u", "Name": "ImageLength", "RawConv": "$$self{BMPImageLength} = $val"},
+   "24": {"Format": "int32u", "Name": "PixelsPerMeterX"},
+   "28": {"Format": "int32u", "Name": "PixelsPerMeterY"},
+   "32": {"Format": "int32u", "Name": "NumColors", "PrintConv": "$val ? $val : \"Use BitDepth\""},
+   "36": {
+    "Format": "int32u",
+    "Hook": "$varSize += $size if $$self{BMPVersion} == 68",
+    "Name": "NumImportantColors",
+    "PrintConv": "$val ? $val : \"All\""
+   },
+   "4": {"Format": "int32u", "Name": "ImageWidth"},
+   "40": {"Format": "int32u", "Name": "RedMask", "PrintConv": "sprintf(\"0x%.8x\",$val)"},
+   "44": {"Format": "int32u", "Name": "GreenMask", "PrintConv": "sprintf(\"0x%.8x\",$val)"},
+   "48": {"Format": "int32u", "Name": "BlueMask", "PrintConv": "sprintf(\"0x%.8x\",$val)"},
+   "52": {"Format": "int32u", "Name": "AlphaMask", "PrintConv": "sprintf(\"0x%.8x\",$val)"},
+   "56": {
+    "Format": "undef[4]",
+    "Name": "ColorSpace",
+    "PrintConv": {
+     "0": "Calibrated RGB",
+     "1": "Device RGB",
+     "2": "Device CMYK",
+     "LINK": "Linked Color Profile",
+     "MBED": "Embedded Color Profile",
+     "Win ": "Windows Color Space",
+     "sRGB": "sRGB"
+    },
+    "RawConv": "$$self{BMPColorSpace} = $val =~ /\\0/ ? Get32u(\\$val, 0) : pack(\"N\",unpack(\"V\",$val))"
+   },
+   "60": {
+    "Condition": "$$self{BMPColorSpace} eq \"0\"",
+    "Format": "int32u[3]",
+    "Name": "RedEndpoint",
+    "PrintConv": "\n        my @a = split ' ', $val;\n        $_ = sprintf('%.6f', $_) foreach @a;\n        \"@a\";\n    ",
+    "ValueConv": "\n        my @a = split ' ', $val;\n        $_ /= 0x40000000 foreach @a;\n        \"@a\";\n    "
+   },
+   "72": {
+    "Condition": "$$self{BMPColorSpace} eq \"0\"",
+    "Format": "int32u[3]",
+    "Name": "GreenEndpoint",
+    "PrintConv": "\n        my @a = split ' ', $val;\n        $_ = sprintf('%.6f', $_) foreach @a;\n        \"@a\";\n    ",
+    "ValueConv": "\n        my @a = split ' ', $val;\n        $_ /= 0x40000000 foreach @a;\n        \"@a\";\n    "
+   },
+   "8": {"Format": "int32s", "Name": "ImageHeight", "ValueConv": "abs($val)"},
+   "84": {
+    "Condition": "$$self{BMPColorSpace} eq \"0\"",
+    "Format": "int32u[3]",
+    "Name": "BlueEndpoint",
+    "PrintConv": "\n        my @a = split ' ', $val;\n        $_ = sprintf('%.6f', $_) foreach @a;\n        \"@a\";\n    ",
+    "ValueConv": "\n        my @a = split ' ', $val;\n        $_ /= 0x40000000 foreach @a;\n        \"@a\";\n    "
+   },
+   "96": {"Condition": "$$self{BMPColorSpace} eq \"0\"", "Format": "fixed32u", "Name": "GammaRed"},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "NOTES": "\n        There really isn't much meta information in a BMP file as such, just a bit\n        of image related information.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::BMP::OS2": {
+   "0": {
+    "Format": "int32u",
+    "Name": "BMPVersion",
+    "Notes": "again, the header size is used to determine the BMP version",
+    "PrintConv": {"12": "OS/2 V1", "64": "OS/2 V2"}
+   },
+   "10": {"Format": "int16u", "Name": "BitDepth"},
+   "4": {"Format": "int16u", "Name": "ImageWidth"},
+   "6": {"Format": "int16u", "Name": "ImageHeight"},
+   "8": {"Format": "int16u", "Name": "Planes"},
+   "GROUPS": {"0": "File", "1": "File", "2": "Image"},
+   "NOTES": "Information extracted from OS/2-format BMP images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::BMP::VERSION": "1.09"
+ }
+}

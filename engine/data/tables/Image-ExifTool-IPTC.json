@@ -1,0 +1,552 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::IPTC",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::IPTC"]],
+ "shared": {
+  "%Image::ExifTool::IPTC::ApplicationRecord{200}{PrintConv}": {
+   "0": "No ObjectData",
+   "1": "IPTC-NAA Digital Newsphoto Parameter Record",
+   "10": "United Press International Down-Load Message",
+   "11": "JPEG File Interchange (JFIF)",
+   "12": "Photo-CD Image-Pac (Eastman Kodak)",
+   "13": "Bit Mapped Graphics File [.BMP] (Microsoft)",
+   "14": "Digital Audio File [.WAV] (Microsoft & Creative Labs)",
+   "15": "Audio plus Moving Video [.AVI] (Microsoft)",
+   "16": "PC DOS/Windows Executable Files [.COM][.EXE]",
+   "17": "Compressed Binary File [.ZIP] (PKWare Inc)",
+   "18": "Audio Interchange File Format AIFF (Apple Computer Inc)",
+   "19": "RIFF Wave (Microsoft Corporation)",
+   "2": "IPTC7901 Recommended Message Format",
+   "20": "Freehand (Macromedia/Aldus)",
+   "21": "Hypertext Markup Language [.HTML] (The Internet Society)",
+   "22": "MPEG 2 Audio Layer 2 (Musicom), ISO/IEC",
+   "23": "MPEG 2 Audio Layer 3, ISO/IEC",
+   "24": "Portable Document File [.PDF] Adobe",
+   "25": "News Industry Text Format (NITF)",
+   "26": "Tape Archive [.TAR]",
+   "27": "Tidningarnas Telegrambyra NITF version (TTNITF DTD)",
+   "28": "Ritzaus Bureau NITF version (RBNITF DTD)",
+   "29": "Corel Draw [.CDR]",
+   "3": "Tagged Image File Format (Adobe/Aldus Image data)",
+   "4": "Illustrator (Adobe Graphics data)",
+   "5": "AppleSingle (Apple Computer Inc)",
+   "6": "NAA 89-3 (ANPA 1312)",
+   "7": "MacBinary II",
+   "8": "IPTC Unstructured Character Oriented File Format (UCOFF)",
+   "9": "United Press International ANPA 1312 variant"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::IPTC::ApplicationRecord": {
+   "0": {"Format": "int16u", "Mandatory": 1, "Name": "ApplicationRecordVersion"},
+   "10": {
+    "Format": "digits[1]",
+    "Name": "Urgency",
+    "PrintConv": {
+     "0": "0 (reserved)",
+     "1": "1 (most urgent)",
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": "5 (normal urgency)",
+     "6": 6,
+     "7": 7,
+     "8": "8 (least urgent)",
+     "9": "9 (user-defined priority)"
+    }
+   },
+   "100": {"Format": "string[3]", "Groups": {"2": "Location"}, "Name": "Country-PrimaryLocationCode"},
+   "101": {"Format": "string[0,64]", "Groups": {"2": "Location"}, "Name": "Country-PrimaryLocationName"},
+   "103": {
+    "Format": "string[0,32]",
+    "Name": "OriginalTransmissionReference",
+    "Notes": "now used as a job identifier"
+   },
+   "105": {"Format": "string[0,256]", "Name": "Headline"},
+   "110": {"Format": "string[0,32]", "Groups": {"2": "Author"}, "Name": "Credit"},
+   "115": {"Format": "string[0,32]", "Groups": {"2": "Author"}, "Name": "Source"},
+   "116": {"Format": "string[0,128]", "Groups": {"2": "Author"}, "Name": "CopyrightNotice"},
+   "118": {"Flags": "List", "Format": "string[0,128]", "Groups": {"2": "Author"}, "Name": "Contact"},
+   "12": {"Flags": "List", "Format": "string[13,236]", "Name": "SubjectReference"},
+   "120": {"Format": "string[0,2000]", "Name": "Caption-Abstract"},
+   "121": {
+    "Format": "string[0,256]",
+    "Name": "LocalCaption",
+    "Notes": "\n            I haven't found a reference for the format of tags 121, 184-188 and\n            225-232, so I have just make them writable as strings with\n            reasonable length.  Beware that if this is wrong, other utilities\n            may not be able to read these tags as written by ExifTool\n        "
+   },
+   "122": {"Flags": "List", "Format": "string[0,32]", "Groups": {"2": "Author"}, "Name": "Writer-Editor"},
+   "125": {"Binary": 1, "Format": "undef[7360]", "Name": "RasterizedCaption"},
+   "130": {"Format": "string[2]", "Groups": {"2": "Image"}, "Name": "ImageType"},
+   "131": {
+    "Format": "string[1]",
+    "Groups": {"2": "Image"},
+    "Name": "ImageOrientation",
+    "PrintConv": {"L": "Landscape", "P": "Portrait", "S": "Square"}
+   },
+   "135": {"Format": "string[2,3]", "Name": "LanguageIdentifier"},
+   "15": {"Format": "string[0,3]", "Name": "Category"},
+   "150": {
+    "Format": "string[2]",
+    "Name": "AudioType",
+    "PrintConv": {
+     "0T": "Text Only",
+     "1A": "Mono Actuality",
+     "1C": "Mono Question and Answer Session",
+     "1M": "Mono Music",
+     "1Q": "Mono Response to a Question",
+     "1R": "Mono Raw Sound",
+     "1S": "Mono Scener",
+     "1V": "Mono Voicer",
+     "1W": "Mono Wrap",
+     "2A": "Stereo Actuality",
+     "2C": "Stereo Question and Answer Session",
+     "2M": "Stereo Music",
+     "2Q": "Stereo Response to a Question",
+     "2R": "Stereo Raw Sound",
+     "2S": "Stereo Scener",
+     "2V": "Stereo Voicer",
+     "2W": "Stereo Wrap"
+    }
+   },
+   "151": {"Format": "digits[6]", "Name": "AudioSamplingRate"},
+   "152": {"Format": "digits[2]", "Name": "AudioSamplingResolution"},
+   "153": {"Format": "digits[6]", "Name": "AudioDuration"},
+   "154": {"Format": "string[0,64]", "Name": "AudioOutcue"},
+   "184": {"Format": "string[0,64]", "Name": "JobID"},
+   "185": {"Format": "string[0,256]", "Name": "MasterDocumentID"},
+   "186": {"Format": "string[0,64]", "Name": "ShortDocumentID"},
+   "187": {"Format": "string[0,128]", "Name": "UniqueDocumentID"},
+   "188": {"Format": "string[0,128]", "Name": "OwnerID"},
+   "20": {"Flags": "List", "Format": "string[0,32]", "Name": "SupplementalCategories"},
+   "200": {
+    "Format": "int16u",
+    "Groups": {"2": "Image"},
+    "Name": "ObjectPreviewFileFormat",
+    "PrintConv": {"@ref": "%Image::ExifTool::IPTC::ApplicationRecord{200}{PrintConv}"}
+   },
+   "201": {"Format": "int16u", "Groups": {"2": "Image"}, "Name": "ObjectPreviewFileVersion"},
+   "202": {
+    "Binary": 1,
+    "Format": "undef[0,256000]",
+    "Groups": {"2": "Preview"},
+    "Name": "ObjectPreviewData"
+   },
+   "22": {"Format": "string[0,32]", "Name": "FixtureIdentifier"},
+   "221": {
+    "Format": "string[0,64]",
+    "Groups": {"2": "Image"},
+    "Name": "Prefs",
+    "Notes": "PhotoMechanic preferences",
+    "PrintConv": "\n            $val =~ s[\\s*(\\d+):\\s*(\\d+):\\s*(\\d+):\\s*(\\S*)]\n                     [Tagged:$1, ColorClass:$2, Rating:$3, FrameNum:$4];\n            return $val;\n        ",
+    "PrintConvInv": "\n            $val =~ s[Tagged:\\s*(\\d+).*ColorClass:\\s*(\\d+).*Rating:\\s*(\\d+).*FrameNum:\\s*(\\S*)]\n                     [$1:$2:$3:$4]is;\n            return $val;\n        "
+   },
+   "225": {"Format": "string[0,64]", "Name": "ClassifyState"},
+   "228": {"Format": "string[0,32]", "Name": "SimilarityIndex"},
+   "230": {"Format": "string[0,1024]", "Name": "DocumentNotes"},
+   "231": {
+    "Format": "string[0,256]",
+    "Name": "DocumentHistory",
+    "ValueConv": "$val =~ s/\\0+/\\n/g; $val",
+    "ValueConvInv": "$val"
+   },
+   "232": {"Format": "string[0,4096]", "Name": "ExifCameraInfo"},
+   "25": {"Flags": "List", "Format": "string[0,64]", "Name": "Keywords"},
+   "255": {
+    "Format": "string[0,256]",
+    "List": 1,
+    "Name": "CatalogSets",
+    "Notes": "written by iView MediaPro"
+   },
+   "26": {
+    "Flags": "List",
+    "Format": "string[3]",
+    "Groups": {"2": "Location"},
+    "Name": "ContentLocationCode"
+   },
+   "27": {
+    "Flags": "List",
+    "Format": "string[0,64]",
+    "Groups": {"2": "Location"},
+    "Name": "ContentLocationName"
+   },
+   "3": {"Format": "string[3,67]", "Name": "ObjectTypeReference"},
+   "30": {
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "ReleaseDate",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "35": {
+    "Format": "string[11]",
+    "Groups": {"2": "Time"},
+    "Name": "ReleaseTime",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "37": {
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "ExpirationDate",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "38": {
+    "Format": "string[11]",
+    "Groups": {"2": "Time"},
+    "Name": "ExpirationTime",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "4": {"Flags": "List", "Format": "string[4,68]", "Name": "ObjectAttributeReference"},
+   "40": {"Format": "string[0,256]", "Name": "SpecialInstructions"},
+   "42": {
+    "Format": "digits[2]",
+    "Name": "ActionAdvised",
+    "PrintConv": {
+     "": "",
+     "01": "Object Kill",
+     "02": "Object Replace",
+     "03": "Object Append",
+     "04": "Object Reference"
+    }
+   },
+   "45": {"Flags": "List", "Format": "string[0,10]", "Name": "ReferenceService"},
+   "47": {
+    "Flags": "List",
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "ReferenceDate",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "5": {"Format": "string[0,64]", "Name": "ObjectName"},
+   "50": {"Flags": "List", "Format": "digits[8]", "Name": "ReferenceNumber"},
+   "55": {
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "DateCreated",
+    "PrintConv": "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"$val 00:00:00\") : $val",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "60": {
+    "Format": "string[11]",
+    "Groups": {"2": "Time"},
+    "Name": "TimeCreated",
+    "PrintConv": "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"1970:01:01 $val\") : $val",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "62": {
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "DigitalCreationDate",
+    "PrintConv": "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"$val 00:00:00\") : $val",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "63": {
+    "Format": "string[11]",
+    "Groups": {"2": "Time"},
+    "Name": "DigitalCreationTime",
+    "PrintConv": "$self->Options(\"DateFormat\") ? $self->ConvertDateTime(\"1970:01:01 $val\") : $val",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "65": {"Format": "string[0,32]", "Name": "OriginatingProgram"},
+   "7": {"Format": "string[0,64]", "Name": "EditStatus"},
+   "70": {"Format": "string[0,10]", "Name": "ProgramVersion"},
+   "75": {
+    "Format": "string[1]",
+    "Name": "ObjectCycle",
+    "PrintConv": {"a": "Morning", "b": "Both Morning and Evening", "p": "Evening"}
+   },
+   "8": {"Format": "digits[2]", "Name": "EditorialUpdate", "PrintConv": {"01": "Additional language"}},
+   "80": {"Flags": "List", "Format": "string[0,32]", "Groups": {"2": "Author"}, "Name": "By-line"},
+   "85": {"Flags": "List", "Format": "string[0,32]", "Groups": {"2": "Author"}, "Name": "By-lineTitle"},
+   "90": {"Format": "string[0,32]", "Groups": {"2": "Location"}, "Name": "City"},
+   "92": {"Format": "string[0,32]", "Groups": {"2": "Location"}, "Name": "Sub-location"},
+   "95": {"Format": "string[0,32]", "Groups": {"2": "Location"}, "Name": "Province-State"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::IPTC::CheckIPTC"},
+   "GROUPS": {"2": "Other"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::Composite": {
+   "DateTimeCreated": {
+    "Description": "Date/Time Created",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Require": {"0": "IPTC:DateCreated", "1": "IPTC:TimeCreated"},
+    "ValueConv": "\"$val[0] $val[1]\""
+   },
+   "DigitalCreationDateTime": {
+    "Description": "Digital Creation Date/Time",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Require": {"0": "IPTC:DigitalCreationDate", "1": "IPTC:DigitalCreationTime"},
+    "ValueConv": "\"$val[0] $val[1]\""
+   },
+   "GROUPS": {"2": "Image"}
+  },
+  "%Image::ExifTool::IPTC::EnvelopeRecord": {
+   "0": {"Format": "int16u", "Mandatory": 1, "Name": "EnvelopeRecordVersion"},
+   "100": {"Format": "string[14,80]", "Name": "UniqueObjectName"},
+   "120": {"Format": "int16u", "Name": "ARMIdentifier"},
+   "122": {"Format": "int16u", "Name": "ARMVersion"},
+   "20": {
+    "Format": "int16u",
+    "Groups": {"2": "Image"},
+    "Name": "FileFormat",
+    "PrintConv": {"@ref": "%Image::ExifTool::IPTC::ApplicationRecord{200}{PrintConv}"}
+   },
+   "22": {"Format": "int16u", "Groups": {"2": "Image"}, "Name": "FileVersion"},
+   "30": {"Format": "string[0,10]", "Name": "ServiceIdentifier"},
+   "40": {"Format": "digits[8]", "Name": "EnvelopeNumber"},
+   "5": {"Flags": "List", "Format": "string[0,1024]", "Groups": {"2": "Location"}, "Name": "Destination"},
+   "50": {"Flags": "List", "Format": "string[0,32]", "Name": "ProductID"},
+   "60": {
+    "Format": "digits[1]",
+    "Name": "EnvelopePriority",
+    "PrintConv": {
+     "0": "0 (reserved)",
+     "1": "1 (most urgent)",
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": "5 (normal urgency)",
+     "6": 6,
+     "7": 7,
+     "8": "8 (least urgent)",
+     "9": "9 (user-defined priority)"
+    }
+   },
+   "70": {
+    "Format": "digits[8]",
+    "Groups": {"2": "Time"},
+    "Name": "DateSent",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcDate($val)"
+   },
+   "80": {
+    "Format": "string[11]",
+    "Groups": {"2": "Time"},
+    "Name": "TimeSent",
+    "PrintConvInv": "Image::ExifTool::IPTC::InverseDateOrTime($self,$val)",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifTime($val)",
+    "ValueConvInv": "Image::ExifTool::IPTC::IptcTime($val)"
+   },
+   "90": {
+    "Format": "string[0,32]",
+    "Name": "CodedCharacterSet",
+    "Notes": "\n            values are entered in the form \"ESC X Y[, ...]\".  The escape sequence for\n            UTF-8 character coding is \"ESC % G\", but this is displayed as \"UTF8\" for\n            convenience.  Either string may be used when writing.  The value of this tag\n            affects the decoding of string values in the Application and NewsPhoto\n            records.  This tag is marked as \"unsafe\" to prevent it from being copied by\n            default in a group operation because existing tags in the destination image\n            may use a different encoding.  When creating a new IPTC record from scratch,\n            it is suggested that this be set to \"UTF8\" if special characters are a\n            possibility\n        ",
+    "PrintConv": {"@sub": "Image::ExifTool::IPTC::PrintCodedCharset"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::IPTC::PrintInvCodedCharset"},
+    "Protected": 1,
+    "ValueConvInv": "$val =~ /^UTF-?8$/i ? \"\\x1b%G\" : $val"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::IPTC::CheckIPTC"},
+   "GROUPS": {"2": "Other"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::FotoStation": {
+   "CHECK_PROC": {"@sub": "Image::ExifTool::IPTC::CheckIPTC"},
+   "GROUPS": {"2": "Other"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::Main": {
+   "1": {"Name": "IPTCEnvelope", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::EnvelopeRecord"}},
+   "2": {
+    "Name": "IPTCApplication",
+    "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::ApplicationRecord"}
+   },
+   "240": {"Name": "IPTCFotoStation", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::FotoStation"}},
+   "3": {"Name": "IPTCNewsPhoto", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::NewsPhoto"}},
+   "7": {
+    "Name": "IPTCPreObjectData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::PreObjectData"}
+   },
+   "8": {"Name": "IPTCObjectData", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::ObjectData"}},
+   "9": {
+    "Groups": {"1": "IPTC#"},
+    "Name": "IPTCPostObjectData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::PostObjectData"}
+   },
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::IPTC::ProcessIPTC"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::NewsPhoto": {
+   "0": {"Format": "int16u", "Mandatory": 1, "Name": "NewsPhotoVersion"},
+   "10": {
+    "Format": "string[16]",
+    "Name": "IPTCPictureNumber",
+    "Notes": "4 numbers: 1-Manufacturer ID, 2-Equipment ID, 3-Date, 4-Sequence",
+    "PrintConv": "Image::ExifTool::IPTC::ConvertPictureNumber($val)",
+    "PrintConvInv": "Image::ExifTool::IPTC::InvConvertPictureNumber($val)"
+   },
+   "100": {
+    "Format": "int8u",
+    "Name": "ScanningDirection",
+    "PrintConv": {
+     "0": "L-R, Top-Bottom",
+     "1": "R-L, Top-Bottom",
+     "2": "L-R, Bottom-Top",
+     "3": "R-L, Bottom-Top",
+     "4": "Top-Bottom, L-R",
+     "5": "Bottom-Top, L-R",
+     "6": "Top-Bottom, R-L",
+     "7": "Bottom-Top, R-L"
+    }
+   },
+   "102": {
+    "Format": "int8u",
+    "Name": "IPTCImageRotation",
+    "PrintConv": {"0": 0, "1": 90, "2": 180, "3": 270}
+   },
+   "110": {"Format": "int32u", "Name": "DataCompressionMethod"},
+   "120": {
+    "Format": "int8u",
+    "Name": "QuantizationMethod",
+    "PrintConv": {
+     "0": "Linear Reflectance/Transmittance",
+     "1": "Linear Density",
+     "2": "IPTC Ref B",
+     "3": "Linear Dot Percent",
+     "4": "AP Domestic Analogue",
+     "5": "Compression Method Specific",
+     "6": "Color Space Specific",
+     "7": "Gamma Compensated"
+    }
+   },
+   "125": {"Binary": 1, "Name": "EndPoints", "Writable": 0},
+   "130": {
+    "Format": "int8u",
+    "Name": "ExcursionTolerance",
+    "PrintConv": {"0": "Not Allowed", "1": "Allowed"}
+   },
+   "135": {"Format": "int8u", "Name": "BitsPerComponent"},
+   "140": {"Format": "int16u", "Name": "MaximumDensityRange"},
+   "145": {"Format": "int16u", "Name": "GammaCompensatedValue"},
+   "20": {"Format": "int16u", "Name": "IPTCImageWidth"},
+   "30": {"Format": "int16u", "Name": "IPTCImageHeight"},
+   "40": {"Format": "int16u", "Name": "IPTCPixelWidth"},
+   "50": {"Format": "int16u", "Name": "IPTCPixelHeight"},
+   "55": {
+    "Format": "int8u",
+    "Name": "SupplementalType",
+    "PrintConv": {"0": "Main Image", "1": "Reduced Resolution Image", "2": "Logo", "3": "Rasterized Caption"}
+   },
+   "60": {
+    "Format": "int16u",
+    "Name": "ColorRepresentation",
+    "PrintConv": {
+     "0": "No Image, Single Frame",
+     "1024": "4 Components, Single Frame",
+     "1025": "4 Components, Frame Sequential in Multiple Objects",
+     "1026": "4 Components, Frame Sequential in One Object",
+     "1027": "4 Components, Line Sequential",
+     "1028": "4 Components, Pixel Sequential",
+     "1029": "4 Components, Special Interleaving",
+     "256": "Monochrome, Single Frame",
+     "768": "3 Components, Single Frame",
+     "769": "3 Components, Frame Sequential in Multiple Objects",
+     "770": "3 Components, Frame Sequential in One Object",
+     "771": "3 Components, Line Sequential",
+     "772": "3 Components, Pixel Sequential",
+     "773": "3 Components, Special Interleaving"
+    },
+    "PrintHex": 1
+   },
+   "64": {
+    "Format": "int8u",
+    "Name": "InterchangeColorSpace",
+    "PrintConv": {
+     "1": "X,Y,Z CIE",
+     "2": "RGB SMPTE",
+     "3": "Y,U,V (K) (D65)",
+     "4": "RGB Device Dependent",
+     "5": "CMY (K) Device Dependent",
+     "6": "Lab (K) CIE",
+     "7": "YCbCr",
+     "8": "sRGB"
+    }
+   },
+   "65": {"Format": "int8u", "Name": "ColorSequence"},
+   "66": {"Binary": 1, "Name": "ICC_Profile", "Writable": 0},
+   "70": {"Binary": 1, "Name": "ColorCalibrationMatrix", "Writable": 0},
+   "80": {"Binary": 1, "Name": "LookupTable", "Writable": 0},
+   "84": {"Format": "int16u", "Name": "NumIndexEntries"},
+   "85": {"Binary": 1, "Name": "ColorPalette", "Writable": 0},
+   "86": {"Format": "int8u", "Name": "IPTCBitsPerSample"},
+   "90": {
+    "Format": "int8u",
+    "Name": "SampleStructure",
+    "PrintConv": {"0": "OrthogonalConstangSampling", "1": "Orthogonal4-2-2Sampling", "2": "CompressionDependent"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::IPTC::CheckIPTC"},
+   "GROUPS": {"2": "Image"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::ObjectData": {
+   "10": {"Binary": 1, "Flags": "List", "Name": "SubFile"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::PostObjectData": {
+   "10": {"Format": "int32u", "Name": "ConfirmedObjectSize"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "%Image::ExifTool::IPTC::PreObjectData": {
+   "10": {"Format": "int8u", "Name": "SizeMode", "PrintConv": {"0": "Size Not Known", "1": "Size Known"}},
+   "20": {"Format": "int32u", "Name": "MaxSubfileSize"},
+   "90": {"Format": "int32u", "Name": "ObjectSizeAnnounced"},
+   "95": {"Format": "int32u", "Name": "MaximumObjectSize"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::IPTC::WriteIPTC"}
+  },
+  "$Image::ExifTool::IPTC::VERSION": "1.59",
+  "%Image::ExifTool::IPTC::iptcCharset": {"\u001b%G": "UTF8"},
+  "my %Image::ExifTool::IPTC::isStandardIPTC": {
+   "EPS": 0,
+   "EPS-Photoshop-IPTC": 1,
+   "EXV": 0,
+   "EXV-APP13-Photoshop-IPTC": 1,
+   "JPEG": 0,
+   "JPEG-APP13-Photoshop-IPTC": 1,
+   "MIE": 0,
+   "MIE-IPTC": 1,
+   "PS": 0,
+   "PS-Photoshop-IPTC": 1,
+   "PSD": 0,
+   "PSD-IPTC": 1,
+   "TIFF": 0,
+   "TIFF-IFD0-IPTC": 1
+  }
+ }
+}

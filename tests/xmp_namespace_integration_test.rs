@@ -32,11 +32,7 @@ fn extract_or_panic(path: &Path) -> exif_oxide::ExifData {
 
 /// Test all Creative Commons tags extraction from test-resources/cc-license-tags.xmp
 /// Tags: License, AttributionName, AttributionURL, UseGuidelines, Jurisdiction, Permits, Requires, Prohibits
-///
-/// BLOCKED: XMP parser doesn't extract rdf:resource attributes (License, AttributionURL, etc.)
-/// or Bag structures with resource items (Permits, Requires, Prohibits)
 #[test]
-#[ignore = "XMP parser needs rdf:resource attribute and Bag structure support"]
 fn test_cc_namespace_all_tags_extraction() {
     let path = Path::new("test-resources/cc-license-tags.xmp");
     let data = extract_or_panic(path);

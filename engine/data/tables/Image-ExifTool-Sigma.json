@@ -1,0 +1,719 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Sigma",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::Sigma::Main": {
+   "10": "LensFocalRange",
+   "11": "ColorSpace",
+   "12": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "ExposureCompensation",
+     "ValueConv": "$val =~ s/Expo:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Expo:%+.1f\",$val) : undef"
+    },
+    {"Name": "ExposureAdjust", "Unknown": 1, "Writable": "rational64s"}
+   ],
+   "13": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "Contrast",
+     "ValueConv": "$val =~ s/Cont:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Cont:%+.1f\",$val) : undef"
+    },
+    {"Name": "Contrast", "Priority": 0, "Writable": "rational64s"}
+   ],
+   "132": {"Description": "Camera Model Name", "Name": "Model"},
+   "134": {"Name": "ISO", "Writable": "int16u"},
+   "135": "ResolutionMode",
+   "136": "WhiteBalance",
+   "14": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "Shadow",
+     "ValueConv": "$val =~ s/Shad:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Shad:%+.1f\",$val) : undef"
+    },
+    {"Name": "Shadow", "Priority": 0, "Writable": "rational64s"}
+   ],
+   "140": "Firmware",
+   "15": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "Highlight",
+     "ValueConv": "$val =~ s/High:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"High:%+.1f\",$val) : undef"
+    },
+    {"Name": "Highlight", "Priority": 0, "Writable": "rational64s"}
+   ],
+   "16": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "Saturation",
+     "ValueConv": "$val =~ s/Satu:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Satu:%+.1f\",$val) : undef"
+    },
+    {"Name": "Saturation", "Priority": 0, "Writable": "rational64s"}
+   ],
+   "17": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "Sharpness",
+     "ValueConv": "$val =~ s/Shar:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Shar:%+.1f\",$val) : undef"
+    },
+    {"Name": "Sharpness", "Priority": 0, "Writable": "rational64s"}
+   ],
+   "18": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "X3FillLight",
+     "ValueConv": "$val =~ s/Fill:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Fill:%+.1f\",$val) : undef"
+    },
+    {"Name": "X3FillLight", "Writable": "rational64s"}
+   ],
+   "2": "SerialNumber",
+   "20": [
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "ColorAdjustment",
+     "ValueConv": "$val =~ s/CC:\\s*//, $val",
+     "ValueConvInv": "IsInt($val) ? \"CC:$val\" : undef"
+    },
+    {"Count": 3, "Name": "ColorAdjustment", "Writable": "rational64s"}
+   ],
+   "21": "AdjustmentMode",
+   "22": {
+    "Name": "Quality",
+    "ValueConv": "$val =~ s/Qual:\\s*//, $val",
+    "ValueConvInv": "IsInt($val) ? \"Qual:$val\" : undef"
+   },
+   "23": "Firmware",
+   "24": {"Name": "Software", "Priority": 0},
+   "25": {
+    "Name": "AutoBracket",
+    "PrintConv": "$val =~ s/(\\d)of(\\d)/$1 of $2/; $val",
+    "PrintConvInv": "$val"
+   },
+   "26": [
+    {
+     "Condition": "$format eq \"int32u\"",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "Notes": "\n                Sigma Photo Pro writes ChrominanceNoiseReduction here, but various\n                models use this for PreviewImageStart\n            ",
+     "OffsetPair": 27,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    },
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "ChrominanceNoiseReduction",
+     "ValueConv": "$val =~ s/Chro:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Chro:%+.1f\",$val) : undef"
+    }
+   ],
+   "27": [
+    {
+     "Condition": "$format eq \"int32u\"",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "Notes": "\n                Sigma Photo Pro writes LuminanceNoiseReduction here, but various models use\n                this for PreviewImageLength\n            ",
+     "OffsetPair": 26,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    },
+    {
+     "Condition": "$format eq \"string\"",
+     "Name": "LuminanceNoiseReduction",
+     "ValueConv": "$val =~ s/Luma:\\s*//, $val",
+     "ValueConvInv": "IsFloat($val) ? sprintf(\"Luma:%+.1f\",$val) : undef"
+    }
+   ],
+   "275": {"Name": "PictureModeStrength", "Writable": "int32s"},
+   "28": [
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} < 3",
+     "Count": 2,
+     "Name": "PreviewImageSize",
+     "Notes": "\n                PreviewImageStart for the SD1 and Merrill/Quattro models, and\n                PreviewImageSize for others\n            ",
+     "PrintConv": "$val =~ tr/ /x/; $val",
+     "PrintConvInv": "$val =~ tr/x/ /; $val",
+     "Writable": "int16u"
+    },
+    {
+     "Condition": "$format eq \"int32u\"",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "OffsetPair": 29,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    }
+   ],
+   "287": {"Count": 9, "Name": "CameraCalibration", "Writable": "float"},
+   "288": {"Name": "WBSettings", "SubDirectory": {"TagTable": "Image::ExifTool::Sigma::WBSettings"}},
+   "289": {"Name": "WBSettings2", "SubDirectory": {"TagTable": "Image::ExifTool::Sigma::WBSettings2"}},
+   "29": [
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} < 3",
+     "Name": "MakerNoteVersion",
+     "Notes": "\n                PreviewImageLength for the SD1 and Merrill/Quattro models, and\n                MakerNoteVersion for others\n            ",
+     "Writable": "undef"
+    },
+    {
+     "Condition": "$format eq \"int32u\"",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "OffsetPair": 28,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    }
+   ],
+   "3": "DriveMode",
+   "30": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Count": 2,
+    "Name": "PreviewImageSize",
+    "Notes": "only valid for some models",
+    "PrintConv": "$val =~ tr/ /x/; $val",
+    "PrintConvInv": "$val =~ tr/x/ /; $val",
+    "Writable": "int16u"
+   },
+   "31": [
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} < 3",
+     "Name": "AFPoint",
+     "Notes": "\n                MakerNoteVersion for the SD1 and Merrill/Quattro models, and AFPoint for\n                others\n            "
+    },
+    {"Name": "MakerNoteVersion", "Writable": "undef"}
+   ],
+   "312": {"Name": "Fade", "Writable": "rational64u"},
+   "313": {"Name": "Vignette", "Writable": "rational64u"},
+   "34": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "FileFormat",
+    "Notes": "models other than the SD1 and Merrill/Quattro models"
+   },
+   "36": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "Calibration",
+    "Notes": "models other than the SD1 and Merrill/Quattro models"
+   },
+   "38": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "FileFormat",
+    "Notes": "some newer models only"
+   },
+   "39": [
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} >= 3 and $format eq \"string\"",
+     "Name": "LensType",
+     "Notes": "some newer models only",
+     "PrintConv": {"@ref": "%Image::ExifTool::Sigma::sigmaLensTypes"},
+     "PrintHex": 1,
+     "PrintInt": 1,
+     "SeparateTable": "LensType",
+     "ValueConv": "$val =~ /^[0-9a-f]+$/i ? hex($val) : $val",
+     "ValueConvInv": "$val=~s/\\.\\d+$//;$val=~/^0x/ and $val=hex($val);IsInt($val) ? sprintf(\"%x\",$val) : $val"
+    },
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+     "Name": "LensType",
+     "Notes": "some other models like the fp",
+     "PrintConv": {"@ref": "%Image::ExifTool::Sigma::sigmaLensTypes"},
+     "PrintHex": 1,
+     "PrintInt": 1,
+     "SeparateTable": "LensType",
+     "Writable": "int16u"
+    }
+   ],
+   "4": "ResolutionMode",
+   "42": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Count": 2,
+    "Name": "LensFocalRange",
+    "Notes": "some newer models only",
+    "PrintConv": "$val=~s/ / to /; $val",
+    "PrintConvInv": "$val=~s/to //; $val",
+    "Writable": "rational64u"
+   },
+   "43": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Count": 2,
+    "Name": "LensMaxApertureRange",
+    "Notes": "some newer models only",
+    "PrintConv": "$val=~s/ / to /; $val",
+    "PrintConvInv": "$val=~s/to /; $val",
+    "Writable": "rational64u"
+   },
+   "44": {
+    "Condition": "$format eq \"int32u\"",
+    "Name": "ColorMode",
+    "Notes": "not valid for some models",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "Sepia",
+     "2": "B&W",
+     "3": "Standard",
+     "4": "Vivid",
+     "5": "Neutral",
+     "6": "Portrait",
+     "7": "Landscape",
+     "8": "FOV Classic Blue"
+    },
+    "Writable": "int32u"
+   },
+   "48": [
+    {
+     "Condition": "$$self{MakerNoteSigmaVer} < 3",
+     "Name": "LensApertureRange",
+     "Notes": "\n                Calibration for the SD1 and Merrill/Quattro models, and LensApertureRange\n                for others. Note that LensApertureRange changes with focal length, and some\n                models report the maximum aperture here\n            "
+    },
+    {"Name": "Calibration"}
+   ],
+   "49": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "FNumber",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "Writable": "rational64u"
+   },
+   "5": "AFMode",
+   "50": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "ExposureTime",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "Writable": "rational64u"
+   },
+   "51": {
+    "Condition": "\n            $$self{Model} !~ / (SD1|SD9|SD15|Merrill|Quattro|fp)$/ and\n            $$self{MakerNoteSigmaVer} < 4\n        ",
+    "Name": "ExposureTime2",
+    "Notes": "only valid for some models",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "$val * 1e-6",
+    "ValueConvInv": "int($val * 1e6 + 0.5)"
+   },
+   "52": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "BurstShot",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "Writable": "int32u"
+   },
+   "53": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "ExposureCompensation",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "PrintConv": "$val and $val =~ s/^(\\d)/\\+$1/; $val",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "57": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "SensorTemperature",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "PrintConv": "IsInt($val) ? \"$val C\" : $val",
+    "PrintConvInv": "$val=~s/ ?C$//; $val"
+   },
+   "58": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "FlashExposureComp",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "Writable": "rational64s"
+   },
+   "59": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "Firmware",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "Priority": 0
+   },
+   "6": "FocusSetting",
+   "60": {
+    "Condition": "$$self{MakerNoteSigmaVer} < 3",
+    "Name": "WhiteBalance",
+    "Notes": "models other than the SD1 and Merrill/Quattro models",
+    "Priority": 0
+   },
+   "61": {
+    "Name": "PictureMode",
+    "Notes": "same as ColorMode, but \"Standard\" when ColorMode is Sepia or B&W"
+   },
+   "7": "WhiteBalance",
+   "71": {
+    "Name": "ExposureCompensation",
+    "PrintConv": "$val and $val =~ s/^(\\d)/\\+$1/; $val",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "72": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "LensApertureRange",
+    "Notes": "some newer models only"
+   },
+   "73": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "FNumber",
+    "Notes": "some newer models only",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "Writable": "rational64u"
+   },
+   "74": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "ExposureTime",
+    "Notes": "some newer models only",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "Writable": "rational64u"
+   },
+   "75": [
+    {
+     "Condition": "$$self{Model} =~ /^SIGMA (SD1( Merrill)?|DP\\d Merrill)$/",
+     "Name": "ExposureTime2",
+     "Notes": "SD1 and DP Merrill models only",
+     "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+     "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)"
+    },
+    {
+     "Condition": "$$self{Model} =~ /^SIGMA dp\\d Quattro$/i",
+     "Name": "ExposureTime2",
+     "Notes": "DP Quattro models only",
+     "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+     "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+     "ValueConv": "$val / 1000000",
+     "ValueConvInv": "$val * 1000000"
+    }
+   ],
+   "77": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "ExposureCompensation",
+    "Notes": "some newer models only",
+    "PrintConv": "$val and $val =~ s/^(\\d)/\\+$1/; $val",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "8": {
+    "Name": "ExposureMode",
+    "PrintConv": {
+     "A": "Aperture-priority AE",
+     "M": "Manual",
+     "P": "Program AE",
+     "S": "Shutter speed priority AE"
+    }
+   },
+   "85": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "SensorTemperature",
+    "Notes": "some newer models only",
+    "PrintConv": "IsInt($val) ? \"$val C\" : $val",
+    "PrintConvInv": "$val=~s/ ?C$//; $val"
+   },
+   "86": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "FlashExposureComp",
+    "Notes": "some newer models only",
+    "Writable": "rational64s"
+   },
+   "87": {
+    "Condition": "$format eq \"string\"",
+    "Name": "Firmware2",
+    "Notes": "some newer models only",
+    "Priority": 0
+   },
+   "88": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "WhiteBalance",
+    "Notes": "some newer models only",
+    "Priority": 0
+   },
+   "89": {
+    "Condition": "$$self{MakerNoteSigmaVer} >= 3",
+    "Name": "DigitalFilter",
+    "Notes": "some newer models only"
+   },
+   "9": {
+    "Name": "MeteringMode",
+    "PrintConv": {"8": "Multi-segment", "A": "Average", "C": "Center-weighted average"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        These tags are written by Sigma/Foveon cameras.  In the early days Sigma was\n        a class leader by releasing their maker note specification to the public,\n        but since then they have deviated from this standard and newer camera models\n        are less than consistent about their metadata formats.\n    ",
+   "WRITABLE": "string",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::Sigma::VERSION": "1.36",
+  "%Image::ExifTool::Sigma::WBSettings": {
+   "0": {"Format": "float[3]", "Name": "WB_RGBLevelsAuto"},
+   "12": {"Format": "float[3]", "Name": "WB_RGBLevelsIncandescent"},
+   "15": {"Format": "float[3]", "Name": "WB_RGBLevelsFluorescent"},
+   "18": {"Format": "float[3]", "Name": "WB_RGBLevelsFlash"},
+   "21": {"Format": "float[3]", "Name": "WB_RGBLevelsCustom1"},
+   "24": {"Format": "float[3]", "Name": "WB_RGBLevelsCustom2"},
+   "27": {"Format": "float[3]", "Name": "WB_RGBLevelsCustom3"},
+   "3": {"Format": "float[3]", "Name": "WB_RGBLevelsDaylight"},
+   "6": {"Format": "float[3]", "Name": "WB_RGBLevelsShade"},
+   "9": {"Format": "float[3]", "Name": "WB_RGBLevelsOvercast"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "float",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Sigma::WBSettings2": {
+   "0": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown0", "Unknown": 1},
+   "12": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown4", "Unknown": 1},
+   "15": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown5", "Unknown": 1},
+   "18": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown6", "Unknown": 1},
+   "21": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown7", "Unknown": 1},
+   "24": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown8", "Unknown": 1},
+   "27": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown9", "Unknown": 1},
+   "3": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown1", "Unknown": 1},
+   "6": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown2", "Unknown": 1},
+   "9": {"Format": "float[3]", "Name": "WB_RGBLevelsUnknown3", "Unknown": 1},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FORMAT": "float",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Sigma::sigmaLensTypes": {
+   "1024": "Sigma 19mm F2.8 EX DN",
+   "1025": "Sigma 24mm F1.4 DG HSM | A",
+   "1041": "Sigma 20mm F1.8 EX DG ASP RF",
+   "1042": "Sigma 20mm F1.4 DG HSM | A",
+   "1074": "Sigma 24mm F1.8 EX DG ASP Macro",
+   "1088": "Sigma 28mm F1.8 EX DG ASP Macro",
+   "1104": "Sigma 14mm F1.8 DH HSM | A",
+   "1121": "Sigma 14mm F2.8 EX ASP HSM",
+   "1141": "Sigma 15mm F2.8 EX Diagonal FishEye",
+   "1142": "Sigma 15mm F2.8 EX DG Diagonal Fisheye",
+   "1143": "Sigma 10mm F2.8 EX DC HSM Fisheye",
+   "1155": "Sigma 8mm F4 EX Circular Fisheye",
+   "1156": "Sigma 8mm F4 EX DG Circular Fisheye",
+   "1157": "Sigma 8mm F3.5 EX DG Circular Fisheye",
+   "1158": "Sigma 4.5mm F2.8 EX DC HSM Circular Fisheye",
+   "1284": "Sigma 70-300mm F4-5.6 Macro Super",
+   "1285": "Sigma APO 70-300mm F4-5.6 Macro Super",
+   "1286": "Sigma 70-300mm F4-5.6 APO Macro Super II",
+   "1287": "Sigma 70-300mm F4-5.6 DL Macro Super II",
+   "1288": "Sigma 70-300mm F4-5.6 DG APO Macro",
+   "1289": "Sigma 70-300mm F4-5.6 DG Macro",
+   "1296": "Sigma 17-35 F2.8-4 EX DG ASP",
+   "1298": "Sigma 15-30mm F3.5-4.5 EX DG ASP DF",
+   "1299": "Sigma 20-40mm F2.8 EX DG",
+   "1305": "Sigma 17-35 F2.8-4 EX ASP HSM",
+   "1312": "Sigma 100-300mm F4.5-6.7 DL",
+   "1313": "Sigma 18-50mm F3.5-5.6 DC Macro",
+   "1319": "Sigma 100-300mm F4 EX IF HSM",
+   "1321": "Sigma 120-300mm F2.8 EX HSM IF APO",
+   "1349": "Sigma 28-70mm F2.8 EX ASP DF",
+   "1351": "Sigma 24-60mm F2.8 EX DG",
+   "1352": "Sigma 24-70mm F2.8 EX DG Macro",
+   "1353": "Sigma 28-70mm F2.8 EX DG",
+   "1382": "Sigma 70-200mm F2.8 EX IF APO",
+   "1383": "Sigma 70-200mm F2.8 EX IF HSM APO",
+   "1384": "Sigma 70-200mm F2.8 EX DG IF HSM APO",
+   "1385": "Sigma 70-200 F2.8 EX DG HSM APO Macro",
+   "1393": "Sigma 24-70mm F2.8 IF EX DG HSM",
+   "1394": "Sigma 70-300mm F4-5.6 DG OS",
+   "1398": "Sigma 24-70mm F2.8 DG OS HSM | A",
+   "1401": "Sigma 70-200mm F2.8 EX DG HSM APO Macro",
+   "1408": "Sigma 18-50mm F2.8 EX DC",
+   "1409": "Sigma 18-50mm F2.8 EX DC Macro",
+   "1410": "Sigma 18-50mm F2.8 EX DC HSM Macro",
+   "1411": "Sigma 17-50mm F2.8 EX DC OS HSM",
+   "1416": "Sigma 24-35mm F2 DG HSM | A",
+   "1417": "Sigma APO 70-200mm F2.8 EX DG OS HSM",
+   "1428": "Sigma 300-800mm F5.6 EX HSM IF APO",
+   "1429": "Sigma 300-800mm F5.6 EX DG APO HSM",
+   "1431": "Sigma 200-500mm F2.8 APO EX DG",
+   "1448": "Sigma 70-300mm F4-5.6 APO DG Macro (Motorized)",
+   "1449": "Sigma 70-300mm F4-5.6 DG Macro (Motorized)",
+   "1541": "Sigma 24-70mm F3.5-5.6 ASP HF",
+   "1587": "Sigma 28-70mm F2.8-4 HS",
+   "1588": "Sigma 28-70mm F2.8-4 DG",
+   "1589": "Sigma 24-105mm F4 DG OS HSM | A",
+   "16": "Sigma 50mm F2.8 EX DG MACRO",
+   "16.1": "Sigma 70mm F2.8 EX DG Macro",
+   "16.2": "Sigma 105mm F2.8 EX DG Macro",
+   "1604": "Sigma 28-80mm F3.5-5.6 ASP HF Macro",
+   "1625": "Sigma 28-80mm F3.5-5.6 Mini Zoom Macro II ASP",
+   "1633": "Sigma 28-105mm F2.8-4 IF ASP",
+   "1635": "Sigma 28-105mm F3.8-5.6 IF UC-III ASP",
+   "1636": "Sigma 28-105mm F2.8-4 IF DG ASP",
+   "16385": "Lumix S 24-105mm F4 Macro OIS (S-R24105)",
+   "16386": "Lumix S 70-200mm F4 OIS (S-R70200)",
+   "16387": "Lumix S 50mm F1.4 (S-X50)",
+   "1639": "Sigma 24-135mm F2.8-4.5 IF ASP",
+   "16390": "Lumix S 24-70mm F2.8 (S-E2470)",
+   "16391": "Lumix S 16-35mm F4 (S-R1635)",
+   "16392": "Lumix S 70-200mm F2.8 OIS (S-E70200)",
+   "16395": "Lumix S 20-60mm F3.5-5.6 (S-R2060)",
+   "16396": "Lumix S 85mm F1.8 (S-S85)",
+   "16397": "Lumix S 70-300 F4.5-5.6 Macro OIS (S-R70300)",
+   "16399": "Lumix S 24mm F1.8 (S-S24)",
+   "1640": "Sigma 17-70mm F2.8-4 DC Macro OS HSM",
+   "16400": "Lumix S 35mm F1.8 (S-S35)",
+   "16401": "LUMIX S 18mm F1.8 (S-S18)",
+   "1641": "Sigma 17-70mm F2.8-4.5 DC HSM Macro",
+   "1668": "Sigma 55-200mm F4-5.6 DC",
+   "1670": "Sigma 50-200mm F4-5.6 DC OS HSM",
+   "1673": "Sigma 17-70mm F2.8-4.5 DC Macro",
+   "1680": "Sigma 50-150mm F2.8 EX DC HSM APO",
+   "1681": "Sigma 50-150mm F2.8 EX DC APO HSM II",
+   "1682": "Sigma APO 50-150mm F2.8 EX DC OS HSM",
+   "1683": "Sigma 50-100mm F1.8 DC HSM | A",
+   "1801": "Sigma 28-135mm F3.8-5.6 IF ASP Macro",
+   "1827": "Sigma 135-400mm F4.5-5.6 ASP APO",
+   "1829": "Sigma 80-400mm F4.5-5.6 EX OS",
+   "1830": "Sigma 80-400mm F4.5-5.6 EX DG OS APO",
+   "1831": "Sigma 135-400mm F4.5-5.6 DG ASP APO",
+   "1832": "Sigma 120-400mm F4.5-5.6 DG APO OS HSM",
+   "1833": "Sigma 100-400mm F5-6.3 DG OS HSM | C",
+   "1840": "Sigma 60-600mm F4.5-6.3 DG OS HSM | S",
+   "1843": "Sigma 170-500mm F5-6.3 ASP APO",
+   "1844": "Sigma 170-500mm F5-6.3 DG ASP APO",
+   "1845": "Sigma 50-500mm F4-6.3 EX RF HSM APO",
+   "1846": "Sigma 50-500mm F4-6.3 EX DG HSM APO",
+   "1847": "Sigma 150-500mm F5-6.3 APO DG OS HSM",
+   "1848": "Sigma 50-500mm F4.5-6.3 APO DG OS HSM",
+   "1856": "Sigma 150-600mm F5-6.3 DG OS HSM | S",
+   "1861": "Sigma 150-600mm F5-6.3 DG OS HSM | C",
+   "1911": "Sigma 18-200mm F3.5-6.3 DC",
+   "1917": "Sigma 18-200mm F3.5-6.3 DC (Motorized)",
+   "1925": "Sigma 28-200mm F3.5-5.6 DL ASP IF HZM Macro",
+   "1927": "Sigma 28-200mm F3.5-5.6 Compact ASP HZ Macro",
+   "1929": "Sigma 18-125mm F3.5-5.6 DC",
+   "1936": "Sigma 28-300mm F3.5-6.3 DL ASP IF HZM",
+   "1939": "Sigma 28-300mm F3.5-6.3 Macro",
+   "1940": "Sigma 28-200mm F3.5-5.6 DG Compact ASP HZ Macro",
+   "1941": "Sigma 28-300mm F3.5-6.3 DG Macro",
+   "2083": "Sigma 1.4X TC EX APO",
+   "2084": "Sigma 1.4X Teleconverter EX APO DG",
+   "2131": "Sigma 18-125mm F3.8-5.6 DC OS HSM",
+   "2145": "Sigma 18-50mm F2.8-4.5 DC OS HSM",
+   "2160": "Sigma 2.0X Teleconverter TC-2001",
+   "2165": "Sigma 2.0X TC EX APO",
+   "2166": "Sigma 2.0X Teleconverter EX APO DG",
+   "2169": "Sigma 1.4X Teleconverter TC-1401",
+   "2176": "Sigma 18-250mm F3.5-6.3 DC OS HSM",
+   "2178": "Sigma 18-200mm F3.5-6.3 II DC OS HSM",
+   "2179": "Sigma 18-250mm F3.5-6.3 DC Macro OS HSM",
+   "2180": "Sigma 17-70mm F2.8-4 DC OS HSM Macro | C",
+   "2181": "Sigma 18-200mm F3.5-6.3 DC OS HSM Macro | C",
+   "2182": "Sigma 18-300mm F3.5-6.3 DC OS HSM Macro | C",
+   "2184": "Sigma 18-200mm F3.5-6.3 DC OS",
+   "2192": "Sigma Mount Converter MC-11",
+   "22": "Sigma 18-50mm F3.5-5.6 DC",
+   "2345": "Sigma 60mm F2.8 DN | A",
+   "24577": "Sigma 150-600mm F5-6.3 DG OS HSM | S",
+   "24579": "Sigma 45mm F2.8 DG DN | C",
+   "24581": "Sigma 14-24mm F2.8 DG DN | A",
+   "24582": "Sigma 50mm F1.4 DG HSM | A",
+   "24593": "Sigma 24-70mm F2.8 DG DN | A",
+   "24594": "Sigma 100-400mm F5-6.3 DG DN OS | C",
+   "24595": "Sigma 100-400mm F5-6.3 DG DN OS | C + TC-1411",
+   "24597": "Sigma 85mm F1.4 DG DN | A",
+   "24599": "Sigma 65mm F2 DG DN | C",
+   "24600": "Sigma 35mm F2 DG DN | C",
+   "24602": "Sigma 28-70mm F2.8 DG DN | C",
+   "24603": "Sigma 150-600mm F5-6.3 DG DN OS | S",
+   "24608": "Sigma 35mm F1.4 DG DN | A",
+   "24609": "Sigma 90mm F2.8 DG DN | C",
+   "24611": "Sigma 20mm F2 DG DN | C",
+   "24613": "Sigma 20mm F1.4 DG DN | A",
+   "24614": "Sigma 24mm F1.4 DG DN | A",
+   "24620": "Sigma 50mm F1.4 DG DN | A (2023)",
+   "259": "Sigma 180mm F3.5 EX IF HSM APO Macro",
+   "260": "Sigma 150mm F2.8 EX DG HSM APO Macro",
+   "261": "Sigma 180mm F3.5 EX DG HSM APO Macro",
+   "262": "Sigma 150mm F2.8 EX DG OS HSM APO Macro",
+   "263": "Sigma 180mm F2.8 EX DG OS HSM APO Macro",
+   "297": "Sigma Lens (0x129)",
+   "297.1": "Sigma 14mm F2.8 EX Aspherical",
+   "297.2": "Sigma 30mm F1.4",
+   "305": "Sigma Lens (0x131)",
+   "305.1": "Sigma 17-70mm F2.8-4.5 DC Macro",
+   "305.2": "Sigma 70-200mm F2.8 APO EX HSM",
+   "305.3": "Sigma 120-300mm F2.8 APO EX IF HSM",
+   "308": "Sigma 100-300mm F4 EX DG HSM APO",
+   "309": "Sigma 120-300mm F2.8 EX DG HSM APO",
+   "310": "Sigma 120-300mm F2.8 EX DG OS HSM APO",
+   "311": "Sigma 120-300mm F2.8 DG OS HSM | S",
+   "323": "Sigma 600mm F8 Mirror",
+   "325": "Sigma Lens (0x145)",
+   "325.1": "Sigma 15-30mm F3.5-4.5 EX DG Aspherical",
+   "325.2": "Sigma 18-50mm F2.8 EX DG",
+   "325.3": "Sigma 20-40mm F2.8 EX DG",
+   "32773": "Sigma 35mm F1.4 DG HSM | A",
+   "32777": "Sigma 18-35mm F1.8 DC HSM | A",
+   "336": "Sigma 30mm F1.4 DC HSM",
+   "338": "Sigma Lens (0x152)",
+   "338.1": "Sigma APO 800mm F5.6 EX DG HSM",
+   "338.2": "Sigma 12-24mm F4.5-5.6 EX DG ASP HSM",
+   "338.3": "Sigma 10-20mm F4-5.6 EX DC HSM",
+   "35072": "Sigma 70-300mm F4-5.6 DG OS",
+   "357": "Sigma 70-200mm F2.8 EX",
+   "361": "Sigma 18-50mm F2.8 EX DC",
+   "387": "Sigma 500mm F4.5 EX HSM APO",
+   "388": "Sigma 500mm F4.5 EX DG HSM APO",
+   "389": "Sigma 500mm F4 DG OS HSM | S",
+   "404": "Sigma 300mm F2.8 EX HSM APO",
+   "405": "Sigma 300mm F2.8 EX DG HSM APO",
+   "4099": "Sigma 19mm F2.8",
+   "4100": "Sigma 30mm F2.8",
+   "4101": "Sigma 50mm F2.8 Macro",
+   "4102": "Sigma 19mm F2.8",
+   "4103": "Sigma 30mm F2.8",
+   "4104": "Sigma 50mm F2.8 Macro",
+   "4105": "Sigma 14mm F4",
+   "41216": "Sigma 24-70mm F2.8 DG Macro",
+   "512": "Sigma 12-24mm F4.5-5.6 EX DG ASP HSM",
+   "513": "Sigma 10-20mm F4-5.6 EX DC HSM",
+   "514": "Sigma 10-20mm F3.5 EX DC HSM",
+   "515": "Sigma 8-16mm F4.5-5.6 DC HSM",
+   "516": "Sigma 12-24mm F4.5-5.6 DG HSM II",
+   "517": "Sigma 12-24mm F4 DG HSM | A",
+   "528": "Sigma 18-35mm F1.8 DC HSM | A",
+   "576": "Sigma 135mm F1.8 DG HSM | A",
+   "598": "Sigma 105mm F2.8 EX Macro",
+   "599": "Sigma 105mm F2.8 EX DG Macro",
+   "600": "Sigma 105mm F2.8 EX DG OS HSM Macro",
+   "601": "Sigma 105mm F1.4 DG HSM | A",
+   "624": "Sigma 70mm F2.8 EX DG Macro",
+   "625": "Sigma 70mm F2.8 DG Macro | A",
+   "768": "Sigma 30mm F1.4 EX DC HSM",
+   "769": "Sigma 30mm F1.4 DC HSM | A",
+   "770": "Sigma 30mm F1.4 DC DN | C",
+   "784": "Sigma 50mm F1.4 EX DG HSM",
+   "785": "Sigma 50mm F1.4 DG HSM | A",
+   "800": "Sigma 85mm F1.4 EX DG HSM",
+   "801": "Sigma 85mm F1.4 DG HSM | A",
+   "816": "Sigma 30mm F2.8 EX DN",
+   "832": "Sigma 35mm F1.4 DG HSM",
+   "837": "Sigma 50mm F2.8 EX Macro",
+   "838": "Sigma 50mm F2.8 EX DG Macro",
+   "848": "Sigma 60mm F2.8 DN | A",
+   "Notes": "\n        Sigma LensType values are hexadecimal numbers stored as a string (without\n        the leading \"0x\").\n    "
+  }
+ }
+}

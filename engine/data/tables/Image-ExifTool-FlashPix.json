@@ -1,0 +1,776 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::FlashPix",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::FlashPix"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::FlashPix::AudioInfo": {
+   "GROUPS": {"2": "Audio"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::CompObj": {
+   "0": {"Name": "CompObjUserTypeLen"},
+   "1": {
+    "Format": "string[$val{0}]",
+    "Name": "CompObjUserType",
+    "RawConv": "$$self{CompObjUserType} = $val"
+   },
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FlashPix::Composite": {
+   "GROUPS": {"2": "Image"},
+   "PreviewImage": {
+    "Binary": 1,
+    "Groups": {"2": "Preview"},
+    "RawConv": "\n            return undef unless $val[0] =~ /\\xff\\xd8\\xff/g;\n            @grps = $self->GetGroup($$val{0});  # set groups from ScreenNail\n            return substr($val[0], pos($val[0])-3);\n        ",
+    "Require": {"0": "ScreenNail"}
+   }
+  },
+  "%Image::ExifTool::FlashPix::Contents": {
+   "GROUPS": {"2": "Image"},
+   "OriginalFileName": {"Hidden": 1, "Name": "OriginalFileName"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::DOP": {
+   "20": {
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "CreateDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Priority": 0,
+    "RawConv": {"@sub": "Image::ExifTool::FlashPix::ConvertDTTM"}
+   },
+   "24": {
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "ModifyDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Priority": 0,
+    "RawConv": {"@sub": "Image::ExifTool::FlashPix::ConvertDTTM"}
+   },
+   "28": {
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "LastPrinted",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "RawConv": {"@sub": "Image::ExifTool::FlashPix::ConvertDTTM"}
+   },
+   "32": {"Format": "int16u", "Name": "RevisionNumber"},
+   "34": {"Format": "int32u", "Name": "TotalEditTime", "PrintConv": "ConvertTimeSpan($val,60)"},
+   "38": {"Format": "int32u", "Name": "Words"},
+   "42": {"Format": "int32u", "Name": "Characters"},
+   "46": {"Format": "int16u", "Name": "Pages"},
+   "48": {"Format": "int32u", "Name": "Paragraphs"},
+   "56": {"Format": "int32u", "Name": "Lines"},
+   "GROUPS": {"1": "MS-DOC", "2": "Document"},
+   "NOTES": "Microsoft office document properties.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FlashPix::DataObject": {
+   "268435456": "CachedImageHeight",
+   "268435457": "CachedImageWidth",
+   "65536": "DataObjectID",
+   "65538": "LockedPropertyList",
+   "65539": "DataObjectTitle",
+   "65540": "LastModifier",
+   "65541": "RevisionNumber",
+   "65542": {"Groups": {"2": "Time"}, "Name": "DataCreateDate"},
+   "65543": {"Groups": {"2": "Time"}, "Name": "DataModifyDate"},
+   "65544": "CreatingApplication",
+   "65792": {
+    "Name": "DataObjectStatus",
+    "PrintConv": "\n            ($val & 0x0000ffff ? 'Exists' : 'Does Not Exist') .\n            ', ' . ($val & 0xffff0000 ? 'Not ' : '') . 'Purgeable'\n        "
+   },
+   "65793": {"Name": "CreatingTransform", "PrintConv": "$val ? $val :  \"Source Image\""},
+   "65794": "UsingTransforms",
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::DocTable": {
+   "CommentBy": {
+    "Groups": {"2": "Author"},
+    "Notes": "enable L<Duplicates|../ExifTool.html#Duplicates> option to extract all entries"
+   },
+   "CommentByBlock": {
+    "Hidden": 2,
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::FlashPix::ProcessCommentBy"},
+     "TagTable": "Image::ExifTool::FlashPix::DocTable"
+    }
+   },
+   "DOP": {"SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::DOP"}},
+   "GROUPS": {"1": "MS-DOC", "2": "Document"},
+   "LastSavedBy": {
+    "Groups": {"2": "Author"},
+    "Notes": "enable L<Duplicates|../ExifTool.html#Duplicates> option to extract history of up to 10 entries"
+   },
+   "LastSavedByBlock": {
+    "Hidden": 2,
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::FlashPix::ProcessLastSavedBy"},
+     "TagTable": "Image::ExifTool::FlashPix::DocTable"
+    }
+   },
+   "ModifyDate": {
+    "Format": "int64u",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Priority": 0,
+    "RawConv": "\n            $val = $val * 1e-7 - 11644473600;   # convert to seconds since 1970\n            return $val > 0 ? $val : undef;\n        ",
+    "ValueConv": "ConvertUnixTime($val)"
+   },
+   "NOTES": "Tags extracted from the Microsoft Word document table.",
+   "TableOffsets": {"Hidden": 2},
+   "VARS": {"ID_FMT": "none"}
+  },
+  "%Image::ExifTool::FlashPix::DocumentInfo": {
+   "10": "MMClips",
+   "11": {"Name": "ScaleCrop", "PrintConv": {"0": "No", "1": "Yes"}},
+   "12": "HeadingPairs",
+   "13": {
+    "Name": "TitleOfParts",
+    "RawConv": "\n            (ref $val eq 'ARRAY' ? $$val[0] : $val) =~ /^(3ds Max)/ and $$self{Software} = $1;\n            return $val;\n        "
+   },
+   "14": "Manager",
+   "15": "Company",
+   "16": {"Name": "LinksUpToDate", "PrintConv": {"0": "No", "1": "Yes"}},
+   "17": "CharCountWithSpaces",
+   "19": {"Name": "SharedDoc", "PrintConv": {"0": "No", "1": "Yes"}},
+   "2": "Category",
+   "22": {"Name": "HyperlinksChanged", "PrintConv": {"0": "No", "1": "Yes"}},
+   "23": {"Name": "AppVersion", "ValueConv": "sprintf(\"%d.%.4d\",$val >> 16, $val & 0xffff)"},
+   "26": "ContentType",
+   "27": "ContentStatus",
+   "28": "Language",
+   "29": "DocVersion",
+   "3": "PresentationTarget",
+   "4": "Bytes",
+   "5": "Lines",
+   "6": "Paragraphs",
+   "7": "Slides",
+   "8": "Notes",
+   "9": "HiddenSlides",
+   "GROUPS": {"2": "Document"},
+   "NOTES": "\n        The DocumentSummaryInformation property set includes a UserDefined property\n        set for which only the Hyperlinks and HyperlinkBase tags are pre-defined.\n        However, ExifTool will also extract any other information found in the\n        UserDefined properties.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"},
+   "_PID_HLINKS": {"Name": "Hyperlinks", "RawConv": {"@sub": "Image::ExifTool::FlashPix::ProcessHyperlinks"}},
+   "_PID_LINKBASE": {"Name": "HyperlinkBase", "ValueConv": "$self->Decode($val, \"UTF16\",\"II\")"}
+  },
+  "%Image::ExifTool::FlashPix::Extensions": {
+   "1": "ExtensionName",
+   "12288": "PropertySetPathname",
+   "12289": "PropertySetIDCodes",
+   "12290": "PropertyVectorElements",
+   "16384": "SubimageResolutions",
+   "2": "ExtensionClassID",
+   "268435456": "UsedExtensionNumbers",
+   "3": {
+    "Name": "ExtensionPersistence",
+    "PrintConv": {
+     "0": "Always Valid",
+     "1": "Invalidated By Modification",
+     "2": "Potentially Invalidated By Modification"
+    }
+   },
+   "4": {"Groups": {"2": "Time"}, "Name": "ExtensionCreateDate"},
+   "4096": "Storage-StreamPathname",
+   "5": {"Groups": {"2": "Time"}, "Name": "ExtensionModifyDate"},
+   "6": "CreatingApplication",
+   "7": "ExtensionDescription",
+   "8192": "FlashPixStreamPathname",
+   "8193": "FlashPixStreamFieldOffset",
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"},
+   "VARS": {
+    "61455": {"12289": 1, "12290": 1},
+    "65535": {
+     "1": 1,
+     "12288": 1,
+     "16384": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "4096": 1,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8192": 1,
+     "8193": 1
+    }
+   }
+  },
+  "%Image::ExifTool::FlashPix::GlobalInfo": {
+   "65538": "LockedPropertyList",
+   "65539": "TransformedImageTitle",
+   "65540": "LastModifier",
+   "65792": "VisibleOutputs",
+   "65793": "MaximumImageIndex",
+   "65794": "MaximumTransformIndex",
+   "65795": "MaximumOperationIndex",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::Image": {
+   "16777216": "NumberOfResolutions",
+   "16777218": "ImageWidth",
+   "16777219": "ImageHeight",
+   "16777220": "DefaultDisplayHeight",
+   "16777221": "DefaultDisplayWidth",
+   "16777222": {"Name": "DisplayUnits", "PrintConv": {"0": "inches", "1": "meters", "2": "cm", "3": "mm"}},
+   "33554432": "SubimageWidth",
+   "33554433": "SubimageHeight",
+   "33554434": {
+    "Name": "SubimageColor",
+    "PrintConv": {
+     "01 0000": "Opacity Only",
+     "01 0001": "Monochrome",
+     "01 8000": "Opacity Only (uncalibrated)",
+     "01 8001": "Monochrome (uncalibrated)",
+     "03 0002": "YCbCr",
+     "03 0003": "RGB",
+     "03 8002": "YCbCr (uncalibrated)",
+     "03 8003": "RGB (uncalibrated)",
+     "04 0002": "YCbCr with Opacity",
+     "04 0003": "RGB with Opacity",
+     "04 8002": "YCbCr with Opacity (uncalibrated)",
+     "04 8003": "RGB with Opacity (uncalibrated)"
+    },
+    "ValueConv": "sprintf(\"%.2x %.4x\", unpack(\"x4vx4v\",$val))"
+   },
+   "33554435": {
+    "Name": "SubimageNumericalFormat",
+    "PrintConv": {"17": "8-bit, Unsigned", "18": "16-bit, Unsigned", "19": "32-bit, Unsigned"}
+   },
+   "33554436": {
+    "Name": "DecimationMethod",
+    "PrintConv": {"0": "None (Full-sized Image)", "8": "8-point Prefilter"}
+   },
+   "33554437": "DecimationPrefilterWidth",
+   "33554439": "SubimageICC_Profile",
+   "50331649": {"Binary": 1, "Name": "JPEGTables"},
+   "50331650": "MaxJPEGTableIndex",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"},
+   "VARS": {
+    "4278255615": {
+     "33554432": 1,
+     "33554433": 1,
+     "33554434": 1,
+     "33554435": 1,
+     "33554436": 1,
+     "33554437": 1,
+     "33554438": 1,
+     "33554439": 1,
+     "50331649": 1
+    }
+   }
+  },
+  "%Image::ExifTool::FlashPix::ImageInfo": {
+   "553648128": {
+    "Name": "FileSource",
+    "PrintConv": {
+     "1": "Film Scanner",
+     "2": "Reflection Print Scanner",
+     "3": "Digital Camera",
+     "4": "Video Capture",
+     "5": "Computer Graphics"
+    }
+   },
+   "553648129": {
+    "Name": "SceneType",
+    "PrintConv": {"1": "Original Scene", "2": "Second Generation Scene", "3": "Digital Scene Generation"}
+   },
+   "553648130": "CreationPathVector",
+   "553648131": "SoftwareRelease",
+   "553648132": "UserDefinedID",
+   "553648133": "SharpnessApproximation",
+   "570425344": {"Groups": {"2": "Author"}, "Name": "Copyright"},
+   "570425345": {"Groups": {"2": "Author"}, "Name": "OriginalImageBroker"},
+   "570425346": {"Groups": {"2": "Author"}, "Name": "DigitalImageBroker"},
+   "570425347": {"Groups": {"2": "Author"}, "Name": "Authorship"},
+   "570425348": {"Groups": {"2": "Author"}, "Name": "IntellectualPropertyNotes"},
+   "587202560": {
+    "Name": "TestTarget",
+    "PrintConv": {
+     "1": "Color Chart",
+     "2": "Gray Card",
+     "3": "Grayscale",
+     "4": "Resolution Chart",
+     "5": "Inch Scale",
+     "6": "Centimeter Scale",
+     "7": "Millimeter Scale",
+     "8": "Micrometer Scale"
+    }
+   },
+   "587202562": "GroupCaption",
+   "587202563": "CaptionText",
+   "587202564": "People",
+   "587202567": "Things",
+   "587202570": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)"
+   },
+   "587202571": "Events",
+   "587202572": "Places",
+   "587202575": "ContentDescriptionNotes",
+   "603979776": {"Groups": {"2": "Camera"}, "Name": "Make"},
+   "603979777": {"Description": "Camera Model Name", "Groups": {"2": "Camera"}, "Name": "Model"},
+   "603979778": {"Groups": {"2": "Camera"}, "Name": "SerialNumber"},
+   "620756992": {"Groups": {"2": "Time"}, "Name": "CreateDate", "PrintConv": "$self->ConvertDateTime($val)"},
+   "620756993": {"Name": "ExposureTime", "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)"},
+   "620756994": {"Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "620756995": {
+    "Groups": {"2": "Camera"},
+    "Name": "ExposureProgram",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{34850}{PrintConv}"}
+   },
+   "620756996": "BrightnessValue",
+   "620756997": "ExposureCompensation",
+   "620756998": {"Groups": {"2": "Camera"}, "Name": "SubjectDistance", "PrintConv": "sprintf(\"%.3f m\", $val)"},
+   "620756999": {
+    "Groups": {"2": "Camera"},
+    "Name": "MeteringMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{37383}{PrintConv}"}
+   },
+   "620757000": {
+    "Groups": {"2": "Camera"},
+    "Name": "LightSource",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"}
+   },
+   "620757001": {"Groups": {"2": "Camera"}, "Name": "FocalLength", "PrintConv": "sprintf(\"%.1f mm\",$val)"},
+   "620757002": {
+    "Groups": {"2": "Camera"},
+    "Name": "MaxApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "ValueConv": "2 ** ($val / 2)"
+   },
+   "620757003": {"Groups": {"2": "Camera"}, "Name": "Flash", "PrintConv": {"1": "No Flash", "2": "Flash Fired"}},
+   "620757004": {"Groups": {"2": "Camera"}, "Name": "FlashEnergy"},
+   "620757005": {
+    "Groups": {"2": "Camera"},
+    "Name": "FlashReturn",
+    "PrintConv": {"1": "Subject Outside Flash Range", "2": "Subject Inside Flash Range"}
+   },
+   "620757006": {"Name": "Backlight", "PrintConv": {"1": "Front Lit", "2": "Back Lit 1", "3": "Back Lit 2"}},
+   "620757007": {"Groups": {"2": "Camera"}, "Name": "SubjectLocation"},
+   "620757008": "ExposureIndex",
+   "620757009": {
+    "Name": "SpecialEffectsOpticalFilter",
+    "PrintConv": {
+     "1": "None",
+     "2": "Colored",
+     "3": "Diffusion",
+     "4": "Multi-image",
+     "5": "Polarizing",
+     "6": "Split-field",
+     "7": "Star"
+    }
+   },
+   "620757010": "PerPictureNotes",
+   "637534208": {
+    "Groups": {"2": "Camera"},
+    "Name": "SensingMethod",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{37399}{PrintConv}"}
+   },
+   "637534209": {"Groups": {"2": "Camera"}, "Name": "FocalPlaneXResolution"},
+   "637534210": {"Groups": {"2": "Camera"}, "Name": "FocalPlaneYResolution"},
+   "637534211": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalPlaneResolutionUnit",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{41488}{PrintConv}"}
+   },
+   "637534212": "SpatialFrequencyResponse",
+   "637534213": "CFAPattern",
+   "637534215": "ISO",
+   "637534216": "Opto-ElectricConvFactor",
+   "654311424": "FilmBrand",
+   "654311425": "FilmCategory",
+   "654311426": "FilmSize",
+   "654311427": "FilmRollNumber",
+   "654311428": "FilmFrameNumber",
+   "671088640": "ScannerMake",
+   "671088641": "ScannerModel",
+   "671088642": "ScannerSerialNumber",
+   "671088643": "ScanSoftware",
+   "671088644": {"Groups": {"2": "Time"}, "Name": "ScanSoftwareRevisionDate"},
+   "671088645": "ServiceOrganizationName",
+   "671088646": "ScanOperatorID",
+   "671088648": {"Groups": {"2": "Time"}, "Name": "ScanDate", "PrintConv": "$self->ConvertDateTime($val)"},
+   "671088649": {"Groups": {"2": "Time"}, "Name": "ModifyDate", "PrintConv": "$self->ConvertDateTime($val)"},
+   "671088650": "ScannerPixelSize",
+   "687865856": "OriginalScannedImageSize",
+   "687865857": "OriginalDocumentSize",
+   "687865858": {
+    "Name": "OriginalMedium",
+    "PrintConv": {"1": "Continuous Tone Image", "2": "Halftone Image", "3": "Line Art"}
+   },
+   "687865859": {
+    "Name": "TypeOfOriginal",
+    "PrintConv": {"1": "B&W Print", "2": "Color Print", "3": "B&W Document", "4": "Color Document"}
+   },
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::Main": {
+   "\u0001CompObj": {
+    "Name": "CompObj",
+    "SubDirectory": {"DirStart": 28, "TagTable": "Image::ExifTool::FlashPix::CompObj"}
+   },
+   "\u0005Audio Info": {"Name": "AudioInfo", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::AudioInfo"}},
+   "\u0005Data Object": {"Name": "DataObject", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::DataObject"}},
+   "\u0005DocumentSummaryInformation": {
+    "Multi": 1,
+    "Name": "DocumentInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::DocumentInfo"}
+   },
+   "\u0005Extension List": {"Name": "Extensions", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Extensions"}},
+   "\u0005Global Info": {"Name": "GlobalInfo", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::GlobalInfo"}},
+   "\u0005Image Contents": {"Name": "Image", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Image"}},
+   "\u0005Image Info": {"Name": "ImageInfo", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::ImageInfo"}},
+   "\u0005Operation": {"Name": "Operation", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Operation"}},
+   "\u0005Screen Nail": {
+    "Groups": {"2": "Other"},
+    "Name": "ScreenNail",
+    "ValueConv": "length($val) > 0x1c and $val = substr($val, 0x1c); \\$val"
+   },
+   "\u0005SummaryInformation": {"Name": "SummaryInfo", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::SummaryInfo"}},
+   "\u0005Transform": {"Name": "Transform", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::Transform"}},
+   "0Table": {"Binary": 1, "Hidden": 2, "Name": "Table0"},
+   "1Table": {"Binary": 1, "Hidden": 2, "Name": "Table1"},
+   "Audio Stream": {
+    "Groups": {"2": "Audio"},
+    "Name": "AudioStream",
+    "ValueConv": "length($val) > 0x1c and $val = substr($val, 0x1c); \\$val"
+   },
+   "BasicFileInfo": {
+    "Binary": 1,
+    "Name": "BasicFileInfo",
+    "RawConv": "\n            $val =~ tr/\\0//d;   # brute force conversion to ASCII\n            if ($val =~ /\\.(rfa|rft|rte|rvt)/) {\n                $self->OverrideFileType(uc($1), \"application/$1\", $1);\n            }\n            return $val;\n        "
+   },
+   "Contents": {
+    "Name": "Contents",
+    "Notes": "found in FLA files; may contain XMP",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::FlashPix::ProcessContents"},
+     "TagTable": "Image::ExifTool::XMP::Main"
+    }
+   },
+   "Current User": {
+    "Name": "CurrentUser",
+    "ValueConv": "\n            return undef if length $val < 12;\n            my ($size,$pos) = unpack('x4VV', $val);\n            my $len = $size - $pos - 4;\n            return undef if $len < 0 or length $val < $size + 8;\n            return substr($val, 8 + $pos, $len);\n        "
+   },
+   "GROUPS": {"2": "Image"},
+   "ICC Profile 0001": {
+    "Name": "ICC_Profile",
+    "SubDirectory": {"DirStart": 28, "TagTable": "Image::ExifTool::ICC_Profile::Main"}
+   },
+   "IeImg": {
+    "Binary": 1,
+    "Groups": {"2": "Preview"},
+    "Name": "EmbeddedImage",
+    "Notes": "\n            embedded images in Scene7 vignette VNT files.  The EmbeddedImage Class and\n            Rectangle are also extracted for applicable images, and may be associated\n            with the corresponding EmbeddedImage via the family 3 group name\n        "
+   },
+   "IeImg_class": {
+    "Name": "EmbeddedImageClass",
+    "Notes": "\n            not a real tag.  This information is extracted if available for the\n            corresponding EmbeddedImage from the Contents of a VNT file\n        "
+   },
+   "IeImg_rect": {
+    "Name": "EmbeddedImageRectangle",
+    "Notes": "\n            not a real tag.  This information is extracted if available for the\n            corresponding EmbeddedImage from the Contents of a VNT file\n        "
+   },
+   "NOTES": "\n        The FlashPix file format, introduced in 1996, was developed by Kodak,\n        Hewlett-Packard and Microsoft.  Internally the FPX file structure mimics\n        that of an old DOS disk with fixed-sized \"sectors\" (usually 512 bytes) and a\n        \"file allocation table\" (FAT).  No wonder this image format never became\n        popular.  However, some of the structures used in FlashPix streams are part\n        of the EXIF specification, and are still being used in the APP2 FPXR segment\n        of JPEG images by some digital cameras from manufacturers such as FujiFilm,\n        Hewlett-Packard, Kodak and Sanyo.\n\n        ExifTool extracts FlashPix information from both FPX images and the APP2\n        FPXR segment of JPEG images.  As well, FlashPix information is extracted\n        from DOC, PPT, XLS (Microsoft Word, PowerPoint and Excel) documents, VSD\n        (Microsoft Visio) drawings, and FLA (Macromedia/Adobe Flash project) files\n        since these are based on the same file format as FlashPix (the Windows\n        Compound Binary File format).  Note that ExifTool identifies any\n        unrecognized Windows Compound Binary file as a FlashPix (FPX) file.  See\n        L<http://graphcomp.com/info/specs/livepicture/fpx.pdf> for the FlashPix\n        specification.\n\n        Note that Microsoft is not consistent with the time zone used for some\n        date/time tags, and it may be either UTC or local time depending on the\n        software used to create the file.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessFPXR"},
+   "Preview": {
+    "Binary": 1,
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "Notes": "written by some FujiFilm models",
+    "RawConv": "\n            return undef unless length $val > 47;\n            $val = substr($val, 47);\n            return $val =~ /^\\xff\\xd8\\xff/ ? $val : undef;\n        "
+   },
+   "Property": {
+    "Name": "PreviewInfo",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::FlashPix::PreviewInfo"}
+   },
+   "Subimage 0000 Header": {
+    "Name": "SubimageHdr",
+    "SubDirectory": {"DirStart": 28, "TagTable": "Image::ExifTool::FlashPix::SubimageHdr"}
+   },
+   "VARS": {"LONG_TAGS": 0},
+   "WordDocument": {"Name": "WordDocument", "SubDirectory": {"TagTable": "Image::ExifTool::FlashPix::WordDocument"}},
+   "_eeJPG": {
+    "Binary": 1,
+    "Groups": {"2": "Preview"},
+    "Name": "EmbeddedImage",
+    "Notes": "\n            Not a real tag. Extracted from stream content when the ExtractEmbedded\n            option is used\n        "
+   },
+   "_eeLink": {
+    "Name": "LinkedFileName",
+    "Notes": "\n            Not a real tag. Extracted from stream content when the ExtractEmbedded\n            option is used\n        "
+   },
+   "_eePNG": {
+    "Binary": 1,
+    "Groups": {"2": "Preview"},
+    "Name": "EmbeddedPNG",
+    "Notes": "\n            Not a real tag. Extracted from stream content when the ExtractEmbedded\n            option is used\n        "
+   }
+  },
+  "%Image::ExifTool::FlashPix::Operation": {"65536": "OperationID", "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}},
+  "%Image::ExifTool::FlashPix::PreviewInfo": {
+   "13": {"Format": "int16u", "Name": "PreviewImageWidth"},
+   "23": {"Format": "int16u", "Name": "PreviewImageHeight"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Image"},
+   "NOTES": "Preview information written by some FujiFilm models.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FlashPix::SubimageHdr": {
+   "1": "SubimageWidth",
+   "2": "SubimageHeight",
+   "3": "SubimageTileCount",
+   "4": "SubimageTileWidth",
+   "5": "SubimageTileHeight",
+   "6": "NumChannels",
+   "FORMAT": "int32u",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::FlashPix::SummaryInfo": {
+   "0": {"Binary": 1, "Groups": {"2": "Other"}, "Name": "Dictionary"},
+   "1": {
+    "Groups": {"2": "Other"},
+    "Name": "CodePage",
+    "PrintConv": {"@ref": "%Image::ExifTool::Microsoft::codePage"},
+    "SeparateTable": "Microsoft CodePage"
+   },
+   "10": {"Name": "TotalEditTime", "PrintConv": "ConvertTimeSpan($val)"},
+   "11": {"Groups": {"2": "Time"}, "Name": "LastPrinted"},
+   "12": {"Groups": {"2": "Time"}, "Name": "CreateDate", "PrintConv": "$self->ConvertDateTime($val)"},
+   "13": {"Groups": {"2": "Time"}, "Name": "ModifyDate", "PrintConv": "$self->ConvertDateTime($val)"},
+   "14": "Pages",
+   "15": "Words",
+   "16": "Characters",
+   "17": {"Binary": 1, "Name": "ThumbnailClip"},
+   "18": {"Name": "Software", "RawConv": "$$self{Software} = $val"},
+   "19": {
+    "Name": "Security",
+    "PrintConv": {
+     "0": "None",
+     "BITMASK": {
+      "0": "Password protected",
+      "1": "Read-only recommended",
+      "2": "Read-only enforced",
+      "3": "Locked for annotations"
+     }
+    }
+   },
+   "2": "Title",
+   "2147483648": {"Groups": {"2": "Other"}, "Name": "LocaleIndicator"},
+   "3": "Subject",
+   "34": {"Groups": {"2": "Author"}, "Name": "CreatedBy"},
+   "35": "DocumentID",
+   "4": {"Groups": {"2": "Author"}, "Name": "Author"},
+   "5": "Keywords",
+   "6": "Comments",
+   "7": "Template",
+   "8": {"Groups": {"2": "Author"}, "Name": "LastModifiedBy"},
+   "9": "RevisionNumber",
+   "GROUPS": {"2": "Document"},
+   "NOTES": "\n        The Dictionary, CodePage and LocalIndicator tags are common to all FlashPix\n        property tables, even though they are only listed in the SummaryInfo table.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "%Image::ExifTool::FlashPix::Transform": {
+   "268435456": "ResultAspectRatio",
+   "268435457": "RectangleOfInterest",
+   "268435458": "Filtering",
+   "268435459": "SpatialOrientation",
+   "268435460": "ColorTwistMatrix",
+   "268435461": "ContrastAdjustment",
+   "65536": "TransformNodeID",
+   "65537": "OperationClassID",
+   "65538": "LockedPropertyList",
+   "65539": "TransformTitle",
+   "65540": "LastModifier",
+   "65541": "RevisionNumber",
+   "65542": {"Groups": {"2": "Time"}, "Name": "TransformCreateDate"},
+   "65543": {"Groups": {"2": "Time"}, "Name": "TransformModifyDate"},
+   "65544": "CreatingApplication",
+   "65792": "InputDataObjectList",
+   "65793": "OutputDataObjectList",
+   "65794": "OperationNumber",
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessProperties"}
+  },
+  "$Image::ExifTool::FlashPix::VERSION": "1.52",
+  "%Image::ExifTool::FlashPix::WordDocument": {
+   "0": {
+    "Name": "Identification",
+    "PrintConv": {"25194": "Word 98 Mac", "27234": "MS Word 97", "42460": "Word 6.0/7.0", "42476": "Word 8.0"},
+    "PrintHex": 1
+   },
+   "3": {
+    "Name": "LanguageCode",
+    "PrintConv": {
+     "1024": "None",
+     "1025": "Arabic",
+     "1026": "Bulgarian",
+     "1027": "Catalan",
+     "1028": "Traditional Chinese",
+     "1029": "Czech",
+     "1030": "Danish",
+     "1031": "German",
+     "1032": "Greek",
+     "1033": "English (US)",
+     "1034": "Spanish (Castilian)",
+     "1035": "Finnish",
+     "1036": "French",
+     "1037": "Hebrew",
+     "1038": "Hungarian",
+     "1039": "Icelandic",
+     "1040": "Italian",
+     "1041": "Japanese",
+     "1042": "Korean",
+     "1043": "Dutch",
+     "1044": "Norwegian (Bokmal)",
+     "1045": "Polish",
+     "1046": "Portuguese (Brazilian)",
+     "1047": "Rhaeto-Romanic",
+     "1048": "Romanian",
+     "1049": "Russian",
+     "1050": "Croato-Serbian (Latin)",
+     "1051": "Slovak",
+     "1052": "Albanian",
+     "1053": "Swedish",
+     "1054": "Thai",
+     "1055": "Turkish",
+     "1056": "Urdu",
+     "1057": "Bahasa",
+     "1058": "Ukrainian",
+     "1059": "Byelorussian",
+     "1060": "Slovenian",
+     "1061": "Estonian",
+     "1062": "Latvian",
+     "1063": "Lithuanian",
+     "1065": "Farsi",
+     "1069": "Basque",
+     "1071": "Macedonian",
+     "1078": "Afrikaans",
+     "1086": "Malaysian",
+     "2052": "Simplified Chinese",
+     "2055": "German (Swiss)",
+     "2057": "English (British)",
+     "2058": "Spanish (Mexican)",
+     "2060": "French (Belgian)",
+     "2064": "Italian (Swiss)",
+     "2067": "Dutch (Belgian)",
+     "2068": "Norwegian (Nynorsk)",
+     "2070": "Portuguese",
+     "2074": "Serbo-Croatian (Cyrillic)",
+     "3081": "English (Australian)",
+     "3084": "French (Canadian)",
+     "4108": "French (Swiss)"
+    },
+    "PrintHex": 1
+   },
+   "5": {
+    "Mask": 65295,
+    "Name": "DocFlags",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Template",
+      "1": "AutoText only",
+      "10": "Read only",
+      "11": "Passworded",
+      "12": "ExtChar",
+      "13": "Load override",
+      "14": "Far east",
+      "15": "Obfuscated",
+      "2": "Complex",
+      "3": "Has picture",
+      "8": "Encrypted",
+      "9": "1Table"
+     }
+    },
+    "RawConv": "$$self{DocFlags} = $val"
+   },
+   "9.1": {"Mask": 1, "Name": "System", "PrintConv": {"0": "Windows", "1": "Macintosh"}},
+   "9.2": {"Mask": 16, "Name": "Word97", "PrintConv": {"0": "No", "1": "Yes"}},
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Other"},
+   "NOTES": "Tags extracted from the Microsoft Word document stream.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FlashPix::ProcessWordDocument"}
+  },
+  "my %Image::ExifTool::FlashPix::fpxFileType": {
+   "DOC": 1,
+   "DOCM": 1,
+   "DOCX": 1,
+   "DOT": 1,
+   "DOTM": 1,
+   "DOTX": 1,
+   "FLA": 1,
+   "POT": 1,
+   "POTM": 1,
+   "POTX": 1,
+   "PPS": 1,
+   "PPSM": 1,
+   "PPSX": 1,
+   "PPT": 1,
+   "PPTM": 1,
+   "PPTX": 1,
+   "THMX": 1,
+   "VSD": 1,
+   "XLA": 1,
+   "XLAM": 1,
+   "XLS": 1,
+   "XLSB": 1,
+   "XLSM": 1,
+   "XLSX": 1,
+   "XLT": 1,
+   "XLTM": 1,
+   "XLTX": 1
+  },
+  "my %Image::ExifTool::FlashPix::oleFlags": {"16384": "VT_BYREF", "32768": "VT_RESERVED", "4096": "VT_VECTOR", "8192": "VT_ARRAY"},
+  "my %Image::ExifTool::FlashPix::oleFormat": {
+   "0": null,
+   "1": null,
+   "10": "int32s",
+   "11": "int16s",
+   "12": "VT_VARIANT",
+   "16": "int8s",
+   "17": "int8u",
+   "18": "int16u",
+   "19": "int32u",
+   "2": "int16s",
+   "20": "int64s",
+   "21": "int64u",
+   "3": "int32s",
+   "30": "VT_LPSTR",
+   "31": "VT_LPWSTR",
+   "4": "float",
+   "5": "double",
+   "6": null,
+   "64": "VT_FILETIME",
+   "65": "VT_BLOB",
+   "7": "VT_DATE",
+   "71": "VT_CF",
+   "72": "VT_CLSID",
+   "8": "VT_BSTR"
+  },
+  "my %Image::ExifTool::FlashPix::oleFormatSize": {
+   "VT_BLOB": 4,
+   "VT_BSTR": 4,
+   "VT_CF": 4,
+   "VT_CLSID": 16,
+   "VT_DATE": 8,
+   "VT_FILETIME": 8,
+   "VT_LPSTR": 4,
+   "VT_LPWSTR": 4,
+   "VT_VARIANT": 4,
+   "VT_VECTOR": 4
+  },
+  "my @Image::ExifTool::FlashPix::dirEntryType": ["INVALID", "STORAGE", "STREAM", "LOCKBYTES", "PROPERTY", "ROOT"]
+ }
+}

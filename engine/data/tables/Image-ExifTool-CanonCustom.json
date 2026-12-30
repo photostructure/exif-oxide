@@ -1,0 +1,1866 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::CanonCustom",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}": {"0": "On", "1": "Off"},
+  "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}": {"0": "Disable", "1": "Enable"},
+  "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}": {"0": "Enable", "1": "Disable"},
+  "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}": {"0": "Off", "1": "On"}
+ },
+ "vars": {
+  "%Image::ExifTool::CanonCustom::FuncsUnknown": {
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions10D": {
+   "1": {
+    "Name": "SetButtonWhenShooting",
+    "PrintConv": {
+     "0": "Normal (disabled)",
+     "1": "Image quality",
+     "2": "Change parameters",
+     "3": "Menu display",
+     "4": "Image playback"
+    }
+   },
+   "10": {
+    "Name": "SuperimposedDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "11": {
+    "Name": "MenuButtonDisplayPosition",
+    "PrintConv": {"0": "Previous (top if power off)", "1": "Previous", "2": "Top"}
+   },
+   "12": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "13": {
+    "Name": "AssistButtonFunction",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Select Home Position",
+     "2": "Select HP (while pressing)",
+     "3": "Av+/- (AF point by QCD)",
+     "4": "FE lock"
+    }
+   },
+   "14": {
+    "Name": "FillFlashAutoReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "15": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "16": {
+    "Name": "SafetyShiftInAvOrTv",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "17": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock while metering",
+     "3": "AF point: M->Auto/Auto->ctr",
+     "4": "One Shot <-> AI servo",
+     "5": "IS start"
+    }
+   },
+   "2": {
+    "Description": "Shutter Release W/O CF Card",
+    "Name": "ShutterReleaseNoCFCard",
+    "PrintConv": {"0": "Yes", "1": "No"}
+   },
+   "3": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}},
+   "4": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "5": {
+    "Description": "AF Assist/Flash Firing",
+    "Name": "AFAssist",
+    "PrintConv": {
+     "0": "Emits/Fires",
+     "1": "Does not emit/Fires",
+     "2": "Only ext. flash emits/Fires",
+     "3": "Emits/Does not fire"
+    }
+   },
+   "6": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/2 Stop", "1": "1/3 Stop"}},
+   "7": {
+    "Name": "AFPointRegistration",
+    "PrintConv": {
+     "0": "Center",
+     "1": "Bottom",
+     "2": "Right",
+     "3": "Extreme Right",
+     "4": "Automatic",
+     "5": "Extreme Left",
+     "6": "Left",
+     "7": "Top"
+    }
+   },
+   "8": {
+    "Name": "RawAndJpgRecording",
+    "PrintConv": {
+     "0": "RAW+Small/Normal",
+     "1": "RAW+Small/Fine",
+     "2": "RAW+Medium/Normal",
+     "3": "RAW+Medium/Fine",
+     "4": "RAW+Large/Normal",
+     "5": "RAW+Large/Fine"
+    }
+   },
+   "9": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions1D": {
+   "0": {"Name": "FocusingScreen", "PrintConv": {"0": "Ec-N, R", "1": "Ec-A,B,C,CII,CIII,D,H,I,L"}},
+   "1": {
+    "Name": "FinderDisplayDuringExposure",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "10": {
+    "Name": "AFPointIllumination",
+    "PrintConv": {"0": "On", "1": "Off", "2": "On without dimming", "3": "Brighter"}
+   },
+   "11": {
+    "Name": "AFPointSelection",
+    "PrintConv": {
+     "0": "H=AF+Main/V=AF+Command",
+     "1": "H=Comp+Main/V=Comp+Command",
+     "2": "H=Command only/V=Assist+Main",
+     "3": "H=FEL+Main/V=FEL+Command"
+    }
+   },
+   "12": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "13": {
+    "Description": "No. AF Points/Spot Metering",
+    "Name": "AFPointSpotMetering",
+    "PrintConv": {
+     "0": "45/Center AF point",
+     "1": "11/Active AF point",
+     "2": "11/Center AF point",
+     "3": "9/Active AF point"
+    }
+   },
+   "14": {
+    "Name": "FillFlashAutoReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "15": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "16": {
+    "Name": "SafetyShiftInAvOrTv",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "17": {
+    "Name": "AFPointActivationArea",
+    "PrintConv": {
+     "0": "Single AF point",
+     "1": "Expanded (TTL. of 7 AF points)",
+     "2": "Automatic expanded (max. 13)"
+    }
+   },
+   "18": {
+    "Name": "SwitchToRegisteredAFPoint",
+    "PrintConv": {"0": "Assist + AF", "1": "Assist", "2": "Only while pressing assist"}
+   },
+   "19": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock while metering",
+     "3": "AF point: M -> Auto / Auto -> Ctr.",
+     "4": "AF mode: ONE SHOT <-> AI SERVO",
+     "5": "IS start"
+    }
+   },
+   "2": {
+    "Description": "Shutter Release W/O CF Card",
+    "Name": "ShutterReleaseNoCFCard",
+    "PrintConv": {"0": "Yes", "1": "No"}
+   },
+   "20": {
+    "Name": "AIServoTrackingSensitivity",
+    "PrintConv": {"0": "Standard", "1": "Slow", "2": "Moderately slow", "3": "Moderately fast", "4": "Fast"}
+   },
+   "21": {
+    "Name": "AIServoContinuousShooting",
+    "PrintConv": {"0": "Shooting not possible without focus", "1": "Shooting possible without focus"}
+   },
+   "3": {
+    "Description": "ISO Speed Expansion",
+    "Name": "ISOSpeedExpansion",
+    "PrintConv": {"0": "No", "1": "Yes"}
+   },
+   "4": {
+    "Description": "Shutter Button/AEL Button",
+    "Name": "ShutterAELButton",
+    "PrintConv": {
+     "0": "AF/AE lock stop",
+     "1": "AE lock/AF",
+     "2": "AF/AF lock, No AE lock",
+     "3": "AE/AF, No AE lock"
+    }
+   },
+   "5": {
+    "Description": "Manual Tv/Av For M",
+    "Name": "ManualTv",
+    "PrintConv": {
+     "0": "Tv=Main/Av=Control",
+     "1": "Tv=Control/Av=Main",
+     "2": "Tv=Main/Av=Main w/o lens",
+     "3": "Tv=Control/Av=Main w/o lens"
+    }
+   },
+   "6": {
+    "Name": "ExposureLevelIncrements",
+    "PrintConv": {
+     "0": "1/3-stop set, 1/3-stop comp.",
+     "1": "1-stop set, 1/3-stop comp.",
+     "2": "1/2-stop set, 1/2-stop comp."
+    }
+   },
+   "7": {
+    "Name": "USMLensElectronicMF",
+    "PrintConv": {
+     "0": "Turns on after one-shot AF",
+     "1": "Turns off after one-shot AF",
+     "2": "Always turned off"
+    }
+   },
+   "8": {
+    "Description": "Top/Back LCD Panels",
+    "Name": "LCDPanels",
+    "PrintConv": {
+     "0": "Remain. shots/File no.",
+     "1": "ISO/Remain. shots",
+     "2": "ISO/File no.",
+     "3": "Shots in folder/Remain. shots"
+    }
+   },
+   "9": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        These custom functions are used by all 1D models up to but not including the\n        Mark III.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions2": {
+   "1031": {
+    "Name": "ViewInfoDuringExposure",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "1032": {
+    "Name": "LCDIlluminationDuringBulb",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "1033": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1Ds? Mark III\\b/",
+     "Name": "InfoButtonWhenShooting",
+     "Notes": "1D Mark III",
+     "PrintConv": {"0": "Displays camera settings", "1": "Displays shooting functions"}
+    },
+    {
+     "Name": "InfoButtonWhenShooting",
+     "Notes": "1D Mark IV",
+     "PrintConv": {"0": "Displays shooting functions", "1": "Displays camera settings"}
+    }
+   ],
+   "1034": {
+    "Name": "ViewfinderWarnings",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Monochrome",
+      "1": "WB corrected",
+      "2": "One-touch image quality",
+      "3": "ISO expansion",
+      "4": "Spot metering",
+      "6": "Noise reduction",
+      "7": "HDR"
+     }
+    }
+   },
+   "1035": {"Name": "LVShootingAreaDisplay", "PrintConv": {"0": "Masked", "1": "Outlined"}},
+   "1036": {"Name": "LVShootingAreaDisplay", "PrintConv": {"0": "Masked", "1": "Outlined"}},
+   "1281": {
+    "Name": "USMLensElectronicMF",
+    "PrintConv": {"0": "Enable after one-shot AF", "1": "Disable after one-shot AF", "2": "Disable in AF mode"}
+   },
+   "1282": {
+    "Name": "AIServoTrackingSensitivity",
+    "PrintConv": {"-1": "Medium Slow", "-2": "Slow", "0": "Standard", "1": "Medium Fast", "2": "Fast"}
+   },
+   "1283": {
+    "Name": "AIServoImagePriority",
+    "PrintConv": {
+     "0": "1: AF, 2: Tracking",
+     "1": "1: AF, 2: Drive speed",
+     "2": "1: Release, 2: Drive speed",
+     "3": "1: Release, 2: Tracking"
+    }
+   },
+   "1284": {
+    "Name": "AIServoTrackingMethod",
+    "PrintConv": {"0": "Main focus point priority", "1": "Continuous AF track priority"}
+   },
+   "1285": {"Name": "LensDriveNoAF", "PrintConv": {"0": "Focus search on", "1": "Focus search off"}},
+   "1286": {
+    "Name": "LensAFStopButton",
+    "Notes": "value of 6 not used by 40D, 50D and 5DmkII",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock",
+     "3": "AF point: M->Auto/Auto->ctr",
+     "4": "One Shot <-> AI servo",
+     "5": "IS start",
+     "6": "Switch to registered AF point",
+     "7": "Spot AF"
+    }
+   },
+   "1287": {
+    "Count": 5,
+    "Name": "AFMicroadjustment",
+    "PrintConv": [{"0": "Disable", "1": "Adjust all by same amount", "2": "Adjust by lens"}]
+   },
+   "1288": [
+    {
+     "Condition": "$$self{Model} =~ /\\b5D Mark II\\b/",
+     "Name": "AFPointAreaExpansion",
+     "Notes": "5D Mark II",
+     "PrintConv": {"0": "Disable", "1": "Enable"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b1Ds Mark III\\b/",
+     "Name": "AFPointAreaExpansion",
+     "Notes": "1Ds Mark III",
+     "PrintConv": {
+      "0": "Disable",
+      "1": "Enable (left/right Assist AF points)",
+      "2": "Enable (surrounding Assist AF points)"
+     }
+    },
+    {
+     "Name": "AFPointAreaExpansion",
+     "Notes": "other models",
+     "PrintConv": {
+      "0": "Disable",
+      "1": "Left/right AF points",
+      "2": "Surrounding AF points",
+      "3": "All 45 points area"
+     }
+    }
+   ],
+   "1289": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1D Mark IV\\b/",
+     "Name": "SelectableAFPoint",
+     "Notes": "1D Mark IV",
+     "PrintConv": {
+      "0": "45 points",
+      "1": "19 points",
+      "2": "11 points",
+      "3": "Inner 9 points",
+      "4": "Outer 9 points"
+     }
+    },
+    {
+     "Name": "SelectableAFPoint",
+     "Notes": "other models",
+     "PrintConv": {
+      "0": "19 points",
+      "1": "Inner 9 points",
+      "2": "Outer 9 points",
+      "3": "19 Points, Multi-controller selectable",
+      "4": "Inner 9 Points, Multi-controller selectable",
+      "5": "Outer 9 Points, Multi-controller selectable"
+     }
+    }
+   ],
+   "1290": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1D Mark IV\\b/",
+     "Name": "SwitchToRegisteredAFPoint",
+     "Notes": "1D Mark IV",
+     "PrintConv": {"0": "Disable", "1": "Switch with multi-controller", "2": "Only while AEL is pressed"}
+    },
+    {
+     "Name": "SwitchToRegisteredAFPoint",
+     "Notes": "other models",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+    }
+   ],
+   "1291": {
+    "Name": "AFPointAutoSelection",
+    "PrintConv": {
+     "0": "Control-direct:disable/Main:enable",
+     "1": "Control-direct:disable/Main:disable",
+     "2": "Control-direct:enable/Main:enable"
+    }
+   },
+   "1292": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1D\\b/",
+     "Name": "AFPointDisplayDuringFocus",
+     "Notes": "1D models",
+     "PrintConv": {"0": "On", "1": "Off", "2": "On (when focus achieved)"}
+    },
+    {
+     "Name": "AFPointDisplayDuringFocus",
+     "Notes": "other models",
+     "PrintConv": {
+      "0": "Selected (constant)",
+      "1": "All (constant)",
+      "2": "Selected (pre-AF, focused)",
+      "3": "Selected (focused)",
+      "4": "Disable display"
+     }
+    }
+   ],
+   "1293": {"Name": "AFPointBrightness", "PrintConv": {"0": "Normal", "1": "Brighter"}},
+   "1294": [
+    {
+     "Condition": "$$self{Model} =~ /\\b(1D Mark IV|6D)\\b/",
+     "Name": "AFAssistBeam",
+     "Notes": "1D Mark IV and 6D",
+     "PrintConv": {"0": "Emits", "1": "Does not emit", "2": "IR AF assist beam only"}
+    },
+    {
+     "Name": "AFAssistBeam",
+     "Notes": "other models; values 2-3 not used by 1DmkIII or 5DmkII, value 3 new for 7D",
+     "PrintConv": {
+      "0": "Emits",
+      "1": "Does not emit",
+      "2": "Only ext. flash emits",
+      "3": "IR AF assist beam only"
+     }
+    }
+   ],
+   "1295": [
+    {
+     "Condition": "$$self{Model} !~ /\\b60D\\b/",
+     "Name": "AFPointSelectionMethod",
+     "Notes": "40D, 50D and 5DmkII",
+     "PrintConv": {"0": "Normal", "1": "Multi-controller direct", "2": "Quick Control Dial direct"}
+    },
+    {
+     "Name": "AFPointSelectionMethod",
+     "Notes": "60D",
+     "PrintConv": {
+      "0": "AF point button: Activate AF Sel; Rear dial: Select AF points",
+      "1": "AF point button: Auto selection; Rear dial: Manual selection"
+     }
+    }
+   ],
+   "1296": [
+    {
+     "Condition": "$$self{Model} =~ /\\b7D\\b/",
+     "Name": "VFDisplayIllumination",
+     "Notes": "7D",
+     "PrintConv": {"0": "Auto", "1": "Enable", "2": "Disable"}
+    },
+    {
+     "Name": "SuperimposedDisplay",
+     "Notes": "other models",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+    }
+   ],
+   "1297": [
+    {
+     "Condition": "$$self{Model} =~ /\\b40D\\b/",
+     "Name": "AFDuringLiveView",
+     "Notes": "40D",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+    },
+    {
+     "Name": "AFDuringLiveView",
+     "Notes": "450D and 1000D",
+     "PrintConv": {"0": "Disable", "1": "Quick mode", "2": "Live mode"}
+    }
+   ],
+   "1298": {
+    "Name": "SelectAFAreaSelectMode",
+    "PrintConv": [
+     {"0": "Disable", "1": "Enable", "2": "Register", "3": "Select AF-modes"},
+     "sprintf(\"Flags 0x%x\",$val)"
+    ],
+    "PrintConvInv": [null, "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"]
+   },
+   "1299": {
+    "Name": "ManualAFPointSelectPattern",
+    "PrintConv": {"0": "Stops at AF area edges", "1": "Continuous"}
+   },
+   "1300": {
+    "Name": "DisplayAllAFPoints",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "1301": {
+    "Name": "FocusDisplayAIServoAndMF",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "1302": {
+    "Name": "OrientationLinkedAFPoint",
+    "PrintConv": {"0": "Same for vertical and horizontal", "1": "Select different AF points"}
+   },
+   "1303": {"Name": "MultiControllerWhileMetering", "PrintConv": {"0": "Off", "1": "AF point selection"}},
+   "1304": {"Name": "AccelerationTracking"},
+   "1305": {
+    "Name": "AIServoFirstImagePriority",
+    "PrintConv": {"-1": "Release priority", "0": "Equal priority", "1": "Focus priority"}
+   },
+   "1306": {
+    "Name": "AIServoSecondImagePriority",
+    "PrintConv": {"-1": "Shooting speed priority", "0": "Equal priority", "1": "Focus priority"}
+   },
+   "1307": {"Name": "AFAreaSelectMethod", "PrintConv": {"0": "AF area selection button", "1": "Main dial"}},
+   "1308": {"Name": "AutoAFPointColorTracking", "PrintConv": {"0": "On-Shot AF only", "1": "Disable"}},
+   "1309": {
+    "Name": "VFDisplayIllumination",
+    "PrintConv": [{"0": "Auto", "1": "Enable", "2": "Disable"}, {"0": "Non-illuminated", "1": "Illuminated"}]
+   },
+   "1310": {
+    "Name": "InitialAFPointAIServoAF",
+    "PrintConv": {"0": "Auto", "1": "Initial AF point selected", "2": "Manual AF point"}
+   },
+   "1551": {
+    "Name": "MirrorLockup",
+    "Notes": "value of 2 not used by some models",
+    "PrintConv": {"0": "Disable", "1": "Enable", "2": "Enable: Down with Set"}
+   },
+   "1552": [
+    {
+     "Condition": "$count == 6",
+     "Count": 6,
+     "Name": "ContinuousShootingSpeed",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "\"Hi $val\"",
+      "\"Cont $val\"",
+      "\"Lo $val\"",
+      "\"Soft $val\"",
+      "\"Soft LS $val\""
+     ],
+     "PrintConvInv": [
+      null,
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0"
+     ]
+    },
+    {
+     "Condition": "$count == 5",
+     "Count": 5,
+     "Name": "ContinuousShootingSpeed",
+     "PrintConv": ["\"Hi $val\"", "\"Cont $val\"", "\"Lo $val\"", "\"Soft $val\"", "\"Soft LS $val\""],
+     "PrintConvInv": [
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0",
+      "$val=~/(\\d+)/ ? $1 : 0"
+     ]
+    },
+    {
+     "Count": 3,
+     "Name": "ContinuousShootingSpeed",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "\"Hi $val\"",
+      "\"Lo $val\""
+     ],
+     "PrintConvInv": [null, "$val=~/(\\d+)/ ? $1 : 0", "$val=~/(\\d+)/ ? $1 : 0"]
+    }
+   ],
+   "1553": {
+    "Count": 2,
+    "Name": "ContinuousShotLimit",
+    "PrintConv": [{"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}, "\"$val shots\""],
+    "PrintConvInv": [null, "$val=~/(\\d+)/ ? $1 : 0"]
+   },
+   "1554": [
+    {
+     "Condition": "$count == 1",
+     "Count": 1,
+     "Name": "RestrictDriveModes",
+     "PrintConv": "sprintf(\"Flags 0x%x\",$val)",
+     "PrintConvInv": "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"
+    },
+    {
+     "Count": 2,
+     "Name": "RestrictDriveModes",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "sprintf(\"Flags 0x%x\",$val)"
+     ],
+     "PrintConvInv": [null, "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"]
+    }
+   ],
+   "1793": [
+    {
+     "Condition": "\n                $$self{Model} =~ /\\b(1000D|XS|Kiss F|500D|T1i|Kiss X3|550D|T2i|Kiss X4)\\b/ or\n                $$self{Model} =~ /\\b(600D|T3i|Kiss X5|1100D|T3|Kiss X50)\\b/\n            ",
+     "Name": "Shutter-AELock",
+     "Notes": "500D, 550D, 600D, 1000D and 1100D",
+     "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+    },
+    {
+     "Condition": "$count == 2",
+     "Name": "Shutter-AELock",
+     "Notes": "250D",
+     "PrintConv": {
+      "0 0": "AF/AE lock",
+      "1 0": "AE lock/AF",
+      "2 0": "AF/AF lock, No AE lock",
+      "3 0": "AE/AF, No AE lock"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b60D\\b/",
+     "Name": "AFAndMeteringButtons",
+     "Notes": "60D",
+     "PrintConv": {
+      "0": "Metering start",
+      "1": "Metering + AF start",
+      "2": "AE lock",
+      "3": "AF stop",
+      "4": "No function"
+     }
+    },
+    {
+     "Name": "ShutterButtonAFOnButton",
+     "Notes": "other models",
+     "PrintConv": {
+      "0": "Metering + AF start",
+      "1": "Metering + AF start/AF stop",
+      "2": "Metering start/Meter + AF start",
+      "3": "AE lock/Metering + AF start",
+      "4": "Metering + AF start/disable"
+     }
+    }
+   ],
+   "1794": {
+    "Name": "AFOnAELockButtonSwitch",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "1795": {
+    "Name": "QuickControlDialInMeter",
+    "PrintConv": {
+     "0": "Exposure comp/Aperture",
+     "1": "AF point selection",
+     "2": "ISO speed",
+     "3": "AF point selection swapped with Exposure comp",
+     "4": "ISO speed swapped with Exposure comp"
+    }
+   },
+   "1796": [
+    {
+     "Condition": "$$self{Model} =~ /\\b(40D|50D|5D Mark II)\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "40D, 50D and 5DmkII; value of 5 is new for 50D, and 6 is new for 5DmkII",
+     "PrintConv": {
+      "0": "Normal (disabled)",
+      "1": "Image quality",
+      "2": "Picture style",
+      "3": "Menu display",
+      "4": "Image playback",
+      "5": "Quick control screen",
+      "6": "Record movie (Live View)"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b60D\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "60D",
+     "PrintConv": {
+      "0": "Normal (disabled)",
+      "1": "Image quality",
+      "2": "Picture style",
+      "3": "White balance",
+      "4": "Flash exposure compensation",
+      "5": "Viewfinder leveling gauge"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(450D|XSi|Kiss X2|550D|T2i|Kiss X4|600D|T3i|Kiss X5)\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "450D, 550D and 600D; value of 5 is new for 550D",
+     "PrintConv": {
+      "0": "Normal (disabled)",
+      "1": "Image quality",
+      "2": "Flash exposure compensation",
+      "3": "LCD monitor On/Off",
+      "4": "Menu display",
+      "5": "ISO speed"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(1100D|T3|Kiss X50)\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "1100D",
+     "PrintConv": {
+      "0": "Normal (disabled)",
+      "1": "Image quality",
+      "2": "Flash exposure compensation",
+      "3": "LCD monitor On/Off",
+      "4": "Menu display",
+      "5": "Depth-of-field preview"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(1000D|XS|Kiss F)\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "1000D",
+     "PrintConv": {
+      "0": "LCD monitor On/Off",
+      "1": "Image quality",
+      "2": "Flash exposure compensation",
+      "3": "Menu display",
+      "4": "Disabled"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(500D|T1i|Kiss X3)\\b/",
+     "Name": "SetButtonWhenShooting",
+     "Notes": "500D",
+     "PrintConv": {
+      "0": "Quick control screen",
+      "1": "Image quality",
+      "2": "Flash exposure compensation",
+      "3": "LCD monitor On/Off",
+      "4": "Menu display",
+      "5": "Disabled"
+     }
+    },
+    {"Condition": "$count == 2", "Name": "SetButtonWhenShooting", "Notes": "250D", "PrintConv": {}},
+    {
+     "Name": "SetButtonWhenShooting",
+     "Notes": "1DmkIII and 1DmkIV",
+     "PrintConv": {
+      "0": "Normal (disabled)",
+      "1": "White balance",
+      "2": "Image size",
+      "3": "ISO speed",
+      "4": "Picture style",
+      "5": "Record func. + media/folder",
+      "6": "Menu display",
+      "7": "Image playback"
+     }
+    }
+   ],
+   "1797": {
+    "Description": "Manual Tv/Av For M",
+    "Name": "ManualTv",
+    "PrintConv": {"0": "Tv=Main/Av=Control", "1": "Tv=Control/Av=Main"}
+   },
+   "1798": {"Name": "DialDirectionTvAv", "PrintConv": {"0": "Normal", "1": "Reversed"}},
+   "1799": {
+    "Name": "AvSettingWithoutLens",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "1800": {
+    "Name": "WBMediaImageSizeSetting",
+    "PrintConv": {"0": "Rear LCD panel", "1": "LCD monitor", "2": "Off (disable button)"}
+   },
+   "1801": {
+    "Name": "LockMicrophoneButton",
+    "PrintConv": [
+     {
+      "0": "Protect (hold:record memo)",
+      "1": "Record memo (protect:disable)",
+      "2": "Play memo (hold:record memo)",
+      "3": "Rating (protect/memo:disable)"
+     }
+    ]
+   },
+   "1802": {
+    "Name": "ButtonFunctionControlOff",
+    "PrintConv": {"0": "Normal (enable)", "1": "Disable main, Control, Multi-control"}
+   },
+   "1803": {
+    "Name": "AssignFuncButton",
+    "PrintConv": {
+     "0": "LCD brightness",
+     "1": "Image quality",
+     "2": "Exposure comp./AEB setting",
+     "3": "Image jump with main dial",
+     "4": "Live view function settings"
+    }
+   },
+   "1804": {"Name": "CustomControls"},
+   "1805": {
+    "Name": "StartMovieShooting",
+    "PrintConv": {"0": "Default (from LV)", "1": "Quick start (FEL button)"}
+   },
+   "1806": {"Name": "FlashButtonFunction", "PrintConv": {"0": "Raise built-in flash", "1": "ISO speed"}},
+   "1807": {
+    "Name": "MultiFunctionLock",
+    "PrintConv": [
+     {
+      "0": "Off",
+      "1": "On",
+      "2": "On (quick control dial)",
+      "3": "On (main dial and quick control dial)"
+     },
+     {"BITMASK": {"0": "Main dial", "1": "Quick control dial", "2": "Multi-controller"}}
+    ]
+   },
+   "1808": {
+    "Name": "TrashButtonFunction",
+    "PrintConv": {"0": "Normal (set center AF point)", "1": "Depth-of-field preview"}
+   },
+   "1809": {
+    "Name": "ShutterReleaseWithoutLens",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "1810": {"Name": "ControlRingRotation", "PrintConv": {"0": "Normal", "1": "Reversed"}},
+   "1811": {"Name": "FocusRingRotation", "PrintConv": {"0": "Normal", "1": "Reversed"}},
+   "1812": {
+    "Name": "RFLensMFFocusRingSensitivity",
+    "PrintConv": {"0": "Varies With Rotation Speed", "1": "Linked To Rotation Angle"}
+   },
+   "1813": {"Name": "CustomizeDials"},
+   "2059": [
+    {
+     "Condition": "$$self{Model} =~ /\\b(40D|50D|60D)\\b/",
+     "Name": "FocusingScreen",
+     "Notes": "40D, 50D and 60D",
+     "PrintConv": {"0": "Ef-A", "1": "Ef-D", "2": "Ef-S"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b5D Mark II\\b/",
+     "Name": "FocusingScreen",
+     "Notes": "5D Mark II",
+     "PrintConv": {"0": "Eg-A", "1": "Eg-D", "2": "Eg-S"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b6D\\b/",
+     "Name": "FocusingScreen",
+     "Notes": "6D",
+     "PrintConv": {"0": "Eg-A II", "1": "Eg-D", "2": "Eg-S"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b7D Mark II\\b/",
+     "Name": "FocusingScreen",
+     "Notes": "7D Mark II",
+     "PrintConv": {"0": "Eh-A", "1": "Eh-S"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b1D X\\b/",
+     "Name": "FocusingScreen",
+     "Notes": "1DX",
+     "PrintConv": {"0": "Ec-CV", "1": "Ec-A,B,D,H,I,L"}
+    },
+    {
+     "Name": "FocusingScreen",
+     "Notes": "1DmkIII, 1DSmkIII and 1DmkIV",
+     "PrintConv": {"0": "Ec-CIV", "1": "Ec-A,B,C,CII,CIII,D,H,I,L", "2": "Ec-S", "3": "Ec-N,R"}
+    }
+   ],
+   "2060": [
+    {
+     "Condition": "$count == 3",
+     "Count": 3,
+     "Name": "TimerLength",
+     "PrintConv": ["\"6 s: $val\"", "\"16 s: $val\"", "\"After release: $val\""],
+     "PrintConvInv": ["$val=~/(\\d+)$/ ? $1 : 0", "$val=~/(\\d+)$/ ? $1 : 0", "$val=~/(\\d+)$/ ? $1 : 0"]
+    },
+    {
+     "Count": 4,
+     "Name": "TimerLength",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "\"6 s: $val\"",
+      "\"16 s: $val\"",
+      "\"After release: $val\""
+     ],
+     "PrintConvInv": [null, "$val=~/(\\d+)$/ ? $1 : 0", "$val=~/(\\d+)$/ ? $1 : 0", "$val=~/(\\d+)$/ ? $1 : 0"]
+    }
+   ],
+   "2061": {
+    "Name": "ShortReleaseTimeLag",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "2062": {
+    "Name": "AddAspectRatioInfo",
+    "PrintConv": {"0": "Off", "1": "6:6", "2": "3:4", "3": "4:5", "4": "6:7", "5": "10:12", "6": "5:7"}
+   },
+   "2063": {
+    "Name": "AddOriginalDecisionData",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "2064": {
+    "Name": "LiveViewExposureSimulation",
+    "PrintConv": {"0": "Disable (LCD auto adjust)", "1": "Enable (simulates exposure)"}
+   },
+   "2065": {"Name": "LCDDisplayAtPowerOn", "PrintConv": {"0": "Display", "1": "Retain power off status"}},
+   "2066": {"Name": "MemoAudioQuality", "PrintConv": {"0": "High (48 kHz)", "1": "Low (8 kHz)"}},
+   "2067": {
+    "Name": "DefaultEraseOption",
+    "PrintConv": {
+     "0": "Cancel selected",
+     "1": "Erase selected",
+     "2": "Erase RAW selected",
+     "3": "Erase non-RAW selected"
+    }
+   },
+   "2068": {
+    "Name": "RetractLensOnPowerOff",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "2069": {
+    "Name": "AddIPTCInformation",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "2070": {
+    "Name": "AudioCompression",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "257": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1Ds?\\b/",
+     "Name": "ExposureLevelIncrements",
+     "Notes": "1DmkIII and 1DmkIV",
+     "PrintConv": {
+      "0": "1/3-stop set, 1/3-stop comp.",
+      "1": "1-stop set, 1/3-stop comp.",
+      "2": "1/2-stop set, 1/2-stop comp."
+     }
+    },
+    {
+     "Name": "ExposureLevelIncrements",
+     "Notes": "other models",
+     "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}
+    }
+   ],
+   "258": {"Name": "ISOSpeedIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1 Stop"}},
+   "259": [
+    {
+     "Condition": "$$self{Model} =~ /\\b1D/",
+     "Count": 3,
+     "Name": "ISOSpeedRange",
+     "Notes": "1DmkIII and 1DmkIV",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "sprintf(\"Max %.0f\",$val)",
+      "sprintf(\"Min %.0f\",$val)"
+     ],
+     "PrintConvInv": [null, "$val=~/(-?[\\d.]+)/ ? $1 : 0", "$val=~/(-?[\\d.]+)/ ? $1 : 0"],
+     "ValueConv": [
+      null,
+      "$val < 2 ? $val : ($val < 1000 ? exp(($val/8-9)*log(2))*100 : 0)",
+      "$val < 2 ? $val : ($val < 1000 ? exp(($val/8-9)*log(2))*100 : 0)"
+     ],
+     "ValueConvInv": [
+      null,
+      "$val < 2 ? $val : int(8*(log($val/100)/log(2)+9) + 0.5)",
+      "$val < 2 ? $val : int(8*(log($val/100)/log(2)+9) + 0.5)"
+     ]
+    },
+    {
+     "Name": "ISOExpansion",
+     "Notes": "other models",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+    }
+   ],
+   "260": {
+    "Name": "AEBAutoCancel",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "261": {
+    "Name": "AEBSequence",
+    "Notes": "value of 2 not used by 40D, 50D, 60D, 5DmkII and 7D",
+    "PrintConv": {"0": "0,-,+", "1": "-,0,+", "2": "+,0,-"}
+   },
+   "262": [
+    {
+     "Condition": "$$self{Model} =~ /\\b90D\\b/",
+     "Name": "AEBShotCount",
+     "Notes": "EOS 90D",
+     "PrintConv": {"2": "2 shots", "3": "3 shots", "5": "5 shots", "7": "7 shots"}
+    },
+    {
+     "Condition": "$count == 1",
+     "Name": "AEBShotCount",
+     "Notes": "other models storing a single value",
+     "PrintConv": {"0": "3 shots", "1": "2 shots", "2": "5 shots", "3": "7 shots"}
+    },
+    {
+     "Count": 2,
+     "Name": "AEBShotCount",
+     "Notes": "models storing two values",
+     "PrintConv": {"2 1": "2 shots", "3 0": "3 shots", "5 2": "5 shots", "7 3": "7 shots"}
+    }
+   ],
+   "263": {
+    "Name": "SpotMeterLinkToAFPoint",
+    "PrintConv": {"0": "Disable (use center AF point)", "1": "Enable (use active AF point)"}
+   },
+   "264": {
+    "Name": "SafetyShift",
+    "Notes": "value of 2 not used by some models",
+    "PrintConv": {"0": "Disable", "1": "Enable (Tv/Av)", "2": "Enable (ISO speed)"}
+   },
+   "265": [
+    {
+     "Condition": "$count == 1",
+     "Count": 1,
+     "Name": "UsableShootingModes",
+     "PrintConv": "sprintf(\"Flags 0x%x\",$val)",
+     "PrintConvInv": "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"
+    },
+    {
+     "Count": 2,
+     "Name": "UsableShootingModes",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "sprintf(\"Flags 0x%x\",$val)"
+     ],
+     "PrintConvInv": [null, "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"]
+    }
+   ],
+   "266": [
+    {
+     "Condition": "$count == 1",
+     "Count": 1,
+     "Name": "UsableMeteringModes",
+     "PrintConv": "sprintf(\"Flags 0x%x\",$val)",
+     "PrintConvInv": "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"
+    },
+    {
+     "Count": 2,
+     "Name": "UsableMeteringModes",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "sprintf(\"Flags 0x%x\",$val)"
+     ],
+     "PrintConvInv": [null, "$val=~/0x([\\dA-F]+)/i ? hex($1) : undef"]
+    }
+   ],
+   "267": {
+    "Name": "ExposureModeInManual",
+    "PrintConv": {
+     "0": "Specified metering mode",
+     "1": "Evaluative metering",
+     "2": "Partial metering",
+     "3": "Spot metering",
+     "4": "Center-weighted average"
+    }
+   },
+   "268": [
+    {
+     "Condition": "$count == 3",
+     "Count": 3,
+     "Name": "ShutterSpeedRange",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "\"Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)",
+      "\"Lo \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+     ],
+     "PrintConvInv": [null, "$val=~m{([\\d./]+)} ? eval $1 : 0", "$val=~m{([\\d./]+)} ? eval $1 : 0"],
+     "ValueConv": [null, "exp(-($val/8-7)*log(2))", "exp(-($val/8-7)*log(2))"],
+     "ValueConvInv": [null, "int(-8*(log($val)/log(2)-7) + 0.5)", "int(-8*(log($val)/log(2)-7) + 0.5)"]
+    },
+    {
+     "Condition": "$count == 4",
+     "Count": 4,
+     "Name": "ShutterSpeedRange",
+     "PrintConv": [
+      "\"Manual: Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)",
+      "\"Lo \" . Image::ExifTool::Exif::PrintExposureTime($val)",
+      "\"Auto: Hi \" . Image::ExifTool::Exif::PrintExposureTime($val)",
+      "\"Lo \" . Image::ExifTool::Exif::PrintExposureTime($val)"
+     ],
+     "PrintConvInv": [
+      "$val=~m{([\\d./]+)} ? eval $1 : 0",
+      "$val=~m{([\\d./]+)} ? eval $1 : 0",
+      "$val=~m{([\\d./]+)} ? eval $1 : 0",
+      "$val=~m{([\\d./]+)} ? eval $1 : 0"
+     ],
+     "ValueConv": [
+      "exp(-$val/(1600*log(2)))",
+      "exp(-$val/(1600*log(2)))",
+      "exp(-$val/(1600*log(2)))",
+      "exp(-$val/(1600*log(2)))"
+     ],
+     "ValueConvInv": [
+      "int(-log($val)*1600*log(2) + 0.5)",
+      "int(-log($val)*1600*log(2) + 0.5)",
+      "int(-log($val)*1600*log(2) + 0.5)",
+      "int(-log($val)*1600*log(2) + 0.5)"
+     ]
+    }
+   ],
+   "269": [
+    {
+     "Condition": "$count == 3",
+     "Count": 3,
+     "Name": "ApertureRange",
+     "PrintConv": [
+      {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"},
+      "sprintf(\"Closed %.2g\",$val)",
+      "sprintf(\"Open %.2g\",$val)"
+     ],
+     "PrintConvInv": [null, "$val=~/([\\d.]+)/ ? $1 : 0", "$val=~/([\\d.]+)/ ? $1 : 0"],
+     "ValueConv": [null, "exp(($val/8-1)*log(2)/2)", "exp(($val/8-1)*log(2)/2)"],
+     "ValueConvInv": [null, "int(8*(log($val)*2/log(2)+1) + 0.5)", "int(8*(log($val)*2/log(2)+1) + 0.5)"]
+    },
+    {
+     "Condition": "$count == 4",
+     "Count": 4,
+     "Name": "ApertureRange",
+     "PrintConv": [
+      "sprintf(\"Manual: Closed %.2g\",$val)",
+      "sprintf(\"Open %.2g\",$val)",
+      "sprintf(\"Auto: Closed %.2g\",$val)",
+      "sprintf(\"Open %.2g\",$val)"
+     ],
+     "PrintConvInv": [
+      "$val=~/([\\d.]+)/ ? $1 : 0",
+      "$val=~/([\\d.]+)/ ? $1 : 0",
+      "$val=~/([\\d.]+)/ ? $1 : 0",
+      "$val=~/([\\d.]+)/ ? $1 : 0"
+     ],
+     "ValueConv": ["exp($val/2400)", "exp($val/2400)", "exp($val/2400)", "exp($val/2400)"],
+     "ValueConvInv": [
+      "int(log($val)*2400) + 0.5)",
+      "int(log($val)*2400) + 0.5)",
+      "int(log($val)*2400) + 0.5)",
+      "int(log($val)*2400) + 0.5)"
+     ]
+    }
+   ],
+   "270": {
+    "Count": 8,
+    "Name": "ApplyShootingMeteringMode",
+    "PrintConv": [{"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}]
+   },
+   "271": [
+    {
+     "Condition": "$$self{Model} =~ /\\b(40D|1Ds Mark III)\\b/",
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "40D and 1Ds Mark III",
+     "PrintConv": {"0": "Auto", "1": "1/250 Fixed"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(50D|60D|7D)\\b/",
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "50D, 60D and 7D",
+     "PrintConv": {"0": "Auto", "1": "1/250-1/60 Auto", "2": "1/250 Fixed"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\b(450D|XSi|Kiss X2|1000D|XS|Kiss F)\\b/",
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "450D and 1000D",
+     "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\bEOS-1Ds? Mark III\\b/",
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "1D Mark III and 1Ds Mark III",
+     "PrintConv": {"0": "Auto", "1": "1/300 Fixed"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /\\bEOS-1D Mark IV\\b/",
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "1D Mark IV",
+     "PrintConv": {"0": "Auto", "1": "1/300-1/60 Auto", "2": "1/300 Fixed"}
+    },
+    {
+     "Name": "FlashSyncSpeedAv",
+     "Notes": "5D Mark II, 5D Mark III, 500D, 550D, 600D and 1100D",
+     "PrintConv": {"0": "Auto", "1": "1/200-1/60 Auto", "2": "1/200 Fixed"}
+    }
+   ],
+   "272": {
+    "Count": 3,
+    "Name": "AEMicroadjustment",
+    "PrintConv": [{"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}]
+   },
+   "273": {
+    "Count": 3,
+    "Name": "FEMicroadjustment",
+    "PrintConv": [{"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}]
+   },
+   "274": [
+    {
+     "Name": "SameExposureForNewAperture",
+     "PrintConv": {"0": "Disable", "1": "ISO Speed", "2": "Shutter Speed"}
+    },
+    {
+     "Name": "SameExposureForNewAperture",
+     "Notes": "EOS R",
+     "PrintConv": {"0": "Disable", "1": "ISO Speed", "2": "ISO Speed/Shutter Speed", "3": "Shutter Speed"}
+    }
+   ],
+   "275": {
+    "Name": "ExposureCompAutoCancel",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "276": {
+    "Name": "AELockMeterModeAfterFocus",
+    "PrintConv": {"BITMASK": {"0": "Evaluative", "1": "Partial", "2": "Spot", "3": "Center-weighted"}}
+   },
+   "513": {"Name": "LongExposureNoiseReduction", "PrintConv": {"0": "Off", "1": "Auto", "2": "On"}},
+   "514": [
+    {
+     "Condition": "\n                $$self{Model} =~ /\\b(50D|60D|5D Mark II|7D|500D|T1i|Kiss X3|550D|T2i|Kiss X4)\\b/ or\n                $$self{Model} =~ /\\b(600D|T3i|Kiss X5|1100D|T3|Kiss X50)\\b/\n            ",
+     "Name": "HighISONoiseReduction",
+     "Notes": "50D, 60D, 500D, 550D, 600D, 1100D, 5DmkII and 7D",
+     "PrintConv": {"0": "Standard", "1": "Low", "2": "Strong", "3": "Off"}
+    },
+    {
+     "Name": "HighISONoiseReduction",
+     "Notes": "other models",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+    }
+   ],
+   "515": {
+    "Name": "HighlightTonePriority",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "516": [
+    {
+     "Condition": "$$self{Model} =~ /\\b(50D|5D Mark II|500D|T1i|Kiss X3|1D Mark IV)\\b/",
+     "Name": "AutoLightingOptimizer",
+     "Notes": "50D, 500D, 5DmkII and 1DmkIV",
+     "PrintConv": {"0": "Standard", "1": "Low", "2": "Strong", "3": "Disable"}
+    },
+    {
+     "Name": "AutoLightingOptimizer",
+     "Notes": "other models",
+     "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+    }
+   ],
+   "772": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "773": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "774": {"Name": "FlashFiring", "PrintConv": {"0": "Fires", "1": "Does not fire"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        Beginning with the EOS 1D Mark III, Canon finally created a set of custom\n        function tags which are (reasonably) consistent across models.  The EOS 1D\n        Mark III has 57 custom function tags divided into four main groups: 1.\n        Exposure (0x0101-0x010f), 2. Image (0x0201-0x0203), Flash Exposure\n        (0x0304-0x0306) and Display (0x0407-0x0409), 3. Auto Focus (0x0501-0x050e)\n        and Drive (0x060f-0x0611), and 4. Operation (0x0701-0x070a) and Others\n        (0x080b-0x0810).  The table below lists tags used by the EOS 1D Mark III, as\n        well as newer tags and values added by later models.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom2"},
+   "WRITABLE": "int32s",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom2"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions20D": {
+   "0": {
+    "Name": "SetFunctionWhenShooting",
+    "PrintConv": {
+     "0": "Default (no function)",
+     "1": "Change quality",
+     "2": "Change Parameters",
+     "3": "Menu display",
+     "4": "Image replay"
+    }
+   },
+   "1": {
+    "Name": "LongExposureNoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "10": {
+    "Name": "MenuButtonDisplayPosition",
+    "PrintConv": {"0": "Previous (top if power off)", "1": "Previous", "2": "Top"}
+   },
+   "11": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "12": {
+    "Name": "AFPointSelectionMethod",
+    "PrintConv": {"0": "Normal", "1": "Multi-controller direct", "2": "Quick Control Dial direct"}
+   },
+   "13": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "14": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "15": {
+    "Name": "SafetyShiftInAvOrTv",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "16": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock while metering",
+     "3": "AF point: M -> Auto / Auto -> Ctr.",
+     "4": "ONE SHOT <-> AI SERVO",
+     "5": "IS start"
+    }
+   },
+   "17": {
+    "Name": "AddOriginalDecisionData",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "2": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/250 Fixed"}},
+   "3": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "4": {
+    "Name": "AFAssistBeam",
+    "PrintConv": {"0": "Emits", "1": "Does not emit", "2": "Only ext. flash emits"}
+   },
+   "5": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}},
+   "6": {"Name": "FlashFiring", "PrintConv": {"0": "Fires", "1": "Does not fire"}},
+   "7": {
+    "Name": "ISOExpansion",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "8": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "9": {
+    "Name": "SuperimposedDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions30D": {
+   "1": {
+    "Name": "SetFunctionWhenShooting",
+    "PrintConv": {
+     "0": "Default (no function)",
+     "1": "Change quality",
+     "2": "Change Picture Style",
+     "3": "Menu display",
+     "4": "Image replay"
+    }
+   },
+   "10": {
+    "Name": "SuperimposedDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "11": {
+    "Name": "MenuButtonDisplayPosition",
+    "PrintConv": {"0": "Previous (top if power off)", "1": "Previous", "2": "Top"}
+   },
+   "12": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "13": {
+    "Name": "AFPointSelectionMethod",
+    "PrintConv": {"0": "Normal", "1": "Multi-controller direct", "2": "Quick Control Dial direct"}
+   },
+   "14": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "15": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "16": {
+    "Name": "SafetyShiftInAvOrTv",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "17": {
+    "Name": "MagnifiedView",
+    "PrintConv": {"0": "Image playback only", "1": "Image review and playback"}
+   },
+   "18": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock while metering",
+     "3": "AF point: M -> Auto / Auto -> Ctr.",
+     "4": "ONE SHOT <-> AI SERVO",
+     "5": "IS start"
+    }
+   },
+   "19": {
+    "Name": "AddOriginalDecisionData",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "2": {"Name": "LongExposureNoiseReduction", "PrintConv": {"0": "Off", "1": "Auto", "2": "On"}},
+   "3": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/250 Fixed"}},
+   "4": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "5": {
+    "Name": "AFAssistBeam",
+    "PrintConv": {"0": "Emits", "1": "Does not emit", "2": "Only ext. flash emits"}
+   },
+   "6": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}},
+   "7": {"Name": "FlashFiring", "PrintConv": {"0": "Fires", "1": "Does not fire"}},
+   "8": {
+    "Name": "ISOExpansion",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "9": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions350D": {
+   "0": {
+    "Name": "SetButtonCrossKeysFunc",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Set: Quality",
+     "2": "Set: Parameter",
+     "3": "Set: Playback",
+     "4": "Cross keys: AF point select"
+    }
+   },
+   "1": {
+    "Name": "LongExposureNoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "2": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}},
+   "3": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "4": {
+    "Name": "AFAssistBeam",
+    "PrintConv": {"0": "Emits", "1": "Does not emit", "2": "Only ext. flash emits"}
+   },
+   "5": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}},
+   "6": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "7": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "8": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions400D": {
+   "0": {
+    "Name": "SetButtonCrossKeysFunc",
+    "PrintConv": {
+     "0": "Set: Picture Style",
+     "1": "Set: Quality",
+     "2": "Set: Flash Exposure Comp",
+     "3": "Set: Playback",
+     "4": "Cross keys: AF point select"
+    }
+   },
+   "1": {"Name": "LongExposureNoiseReduction", "PrintConv": {"0": "Off", "1": "Auto", "2": "On"}},
+   "10": {"Name": "LCDDisplayAtPowerOn", "PrintConv": {"0": "Display", "1": "Retain power off status"}},
+   "2": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}},
+   "3": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "4": {
+    "Name": "AFAssistBeam",
+    "PrintConv": {"0": "Emits", "1": "Does not emit", "2": "Only ext. flash emits"}
+   },
+   "5": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}},
+   "6": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "7": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "8": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "9": {
+    "Name": "MagnifiedView",
+    "PrintConv": {"0": "Image playback only", "1": "Image review and playback"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::Functions5D": {
+   "0": {"Name": "FocusingScreen", "PrintConv": {"0": "Ee-A", "1": "Ee-D", "2": "Ee-S"}},
+   "1": {
+    "Name": "SetFunctionWhenShooting",
+    "PrintConv": {
+     "0": "Default (no function)",
+     "1": "Change quality",
+     "2": "Change Parameters",
+     "3": "Menu display",
+     "4": "Image replay"
+    }
+   },
+   "10": {
+    "Name": "SuperimposedDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "11": {
+    "Name": "MenuButtonDisplayPosition",
+    "PrintConv": {"0": "Previous (top if power off)", "1": "Previous", "2": "Top"}
+   },
+   "12": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "13": {
+    "Name": "AFPointSelectionMethod",
+    "PrintConv": {"0": "Normal", "1": "Multi-controller direct", "2": "Quick Control Dial direct"}
+   },
+   "14": {"Description": "E-TTL II", "Name": "ETTLII", "PrintConv": {"0": "Evaluative", "1": "Average"}},
+   "15": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "16": {
+    "Name": "SafetyShiftInAvOrTv",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "17": {"Name": "AFPointActivationArea", "PrintConv": {"0": "Standard", "1": "Expanded"}},
+   "18": {
+    "Name": "LCDDisplayReturnToShoot",
+    "PrintConv": {"0": "With Shutter Button only", "1": "Also with * etc."}
+   },
+   "19": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {
+     "0": "AF stop",
+     "1": "AF start",
+     "2": "AE lock while metering",
+     "3": "AF point: M -> Auto / Auto -> Ctr.",
+     "4": "ONE SHOT <-> AI SERVO",
+     "5": "IS start"
+    }
+   },
+   "2": {"Name": "LongExposureNoiseReduction", "PrintConv": {"0": "Off", "1": "Auto", "2": "On"}},
+   "20": {
+    "Name": "AddOriginalDecisionData",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "3": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}},
+   "4": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock, No AE lock", "3": "AE/AF, No AE lock"}
+   },
+   "5": {"Name": "AFAssistBeam", "PrintConv": {"0": "Emits", "1": "Does not emit"}},
+   "6": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/3 Stop", "1": "1/2 Stop"}},
+   "7": {"Name": "FlashFiring", "PrintConv": {"0": "Fires", "1": "Does not fire"}},
+   "8": {
+    "Name": "ISOExpansion",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "9": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::FunctionsD30": {
+   "1": {
+    "Name": "LongExposureNoiseReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions1D{1}{PrintConv}"}
+   },
+   "10": {
+    "Name": "FillFlashAutoReduction",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{14}{PrintConv}"}
+   },
+   "11": {
+    "Name": "MenuButtonReturn",
+    "PrintConv": {"0": "Top", "1": "Previous (volatile)", "2": "Previous"}
+   },
+   "12": {
+    "Name": "SetButtonWhenShooting",
+    "PrintConv": {
+     "0": "Default (no function)",
+     "1": "Image quality",
+     "2": "Change ISO speed",
+     "3": "Change parameters"
+    }
+   },
+   "13": {
+    "Name": "SensorCleaning",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "14": {
+    "Name": "SuperimposedDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{10}{PrintConv}"}
+   },
+   "15": {
+    "Description": "Shutter Release W/O CF Card",
+    "Name": "ShutterReleaseNoCFCard",
+    "PrintConv": {"0": "Yes", "1": "No"}
+   },
+   "2": {
+    "Name": "Shutter-AELock",
+    "PrintConv": {"0": "AF/AE lock", "1": "AE lock/AF", "2": "AF/AF lock", "3": "AE+release/AE+AF"}
+   },
+   "3": {
+    "Name": "MirrorLockup",
+    "PrintConv": {"@ref": "%Image::ExifTool::CanonCustom::Functions10D{12}{PrintConv}"}
+   },
+   "4": {"Name": "ExposureLevelIncrements", "PrintConv": {"0": "1/2 Stop", "1": "1/3 Stop"}},
+   "5": {
+    "Name": "AFAssist",
+    "PrintConv": {
+     "0": "Emits/Fires",
+     "1": "Does not emit/Fires",
+     "2": "Only ext. flash emits/Fires",
+     "3": "Emits/Does not fire"
+    }
+   },
+   "6": {"Name": "FlashSyncSpeedAv", "PrintConv": {"0": "Auto", "1": "1/200 Fixed"}},
+   "7": {
+    "Description": "AEB Sequence/Auto Cancel",
+    "Name": "AEBSequenceAutoCancel",
+    "PrintConv": {"0": "0,-,+/Enabled", "1": "0,-,+/Disabled", "2": "-,0,+/Enabled", "3": "-,0,+/Disabled"}
+   },
+   "8": {"Name": "ShutterCurtainSync", "PrintConv": {"0": "1st-curtain sync", "1": "2nd-curtain sync"}},
+   "9": {
+    "Name": "LensAFStopButton",
+    "PrintConv": {"0": "AF Stop", "1": "Operate AF", "2": "Lock AE and start timer"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CanonCustom::CheckCanonCustom"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Custom functions for the EOS D30 and D60.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::CanonCustom::ProcessCanonCustom"},
+   "WRITABLE": "int8u",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::CanonCustom::WriteCanonCustom"}
+  },
+  "%Image::ExifTool::CanonCustom::PersonalFuncValues": {
+   "1": "PF1Value",
+   "10": "PF19ShootingSpeedHigh",
+   "11": "PF20MaxContinousShots",
+   "12": "PF23ShutterButtonTime",
+   "13": "PF23FELockTime",
+   "14": "PF23PostReleaseTime",
+   "15": "PF25AEMode",
+   "16": "PF25MeteringMode",
+   "17": "PF25DriveMode",
+   "18": "PF25AFMode",
+   "19": "PF25AFPointSel",
+   "2": "PF2Value",
+   "20": "PF25ImageSize",
+   "21": "PF25WBMode",
+   "22": "PF25Parameters",
+   "23": "PF25ColorMatrix",
+   "24": "PF27Value",
+   "3": "PF3Value",
+   "4": {
+    "Name": "PF4ExposureTimeMin",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "RawConv": "$val > 0 ? $val : 0",
+    "ValueConv": "exp(-Image::ExifTool::Canon::CanonEv($val*4)*log(2))*1000/8",
+    "ValueConvInv": "Image::ExifTool::Canon::CanonEvInv(-log($val*8/1000)/log(2))/4"
+   },
+   "5": {
+    "Name": "PF4ExposureTimeMax",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "RawConv": "$val > 0 ? $val : 0",
+    "ValueConv": "exp(-Image::ExifTool::Canon::CanonEv($val*4)*log(2))*1000/8",
+    "ValueConvInv": "Image::ExifTool::Canon::CanonEvInv(-log($val*8/1000)/log(2))/4"
+   },
+   "6": {
+    "Name": "PF5ApertureMin",
+    "PrintConv": "sprintf(\"%.2g\",$val)",
+    "PrintConvInv": "$val",
+    "RawConv": "$val > 0 ? $val : 0",
+    "ValueConv": "exp(Image::ExifTool::Canon::CanonEv($val*4-32)*log(2)/2)",
+    "ValueConvInv": "(Image::ExifTool::Canon::CanonEvInv(log($val)*2/log(2))+32)/4"
+   },
+   "7": {
+    "Name": "PF5ApertureMax",
+    "PrintConv": "sprintf(\"%.2g\",$val)",
+    "PrintConvInv": "$val",
+    "RawConv": "$val > 0 ? $val : 0",
+    "ValueConv": "exp(Image::ExifTool::Canon::CanonEv($val*4-32)*log(2)/2)",
+    "ValueConvInv": "(Image::ExifTool::Canon::CanonEvInv(log($val)*2/log(2))+32)/4"
+   },
+   "8": "PF8BracketShots",
+   "9": "PF19ShootingSpeedLow",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 1,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::CanonCustom::PersonalFuncs": {
+   "1": {
+    "Name": "PF0CustomFuncRegistration",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "10": {
+    "Name": "PF9ChangeBracketSequence",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "11": {
+    "Name": "PF10RetainProgramShift",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "14": {
+    "Name": "PF13DrivePriority",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "15": {
+    "Name": "PF14DisableFocusSearch",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "16": {
+    "Name": "PF15DisableAFAssistBeam",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "17": {
+    "Name": "PF16AutoFocusPointShoot",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "18": {
+    "Name": "PF17DisableAFPointSel",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "19": {
+    "Name": "PF18EnableAutoAFPointSel",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "2": {
+    "Name": "PF1DisableShootingModes",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "20": {
+    "Name": "PF19ContinuousShootSpeed",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "21": {
+    "Name": "PF20LimitContinousShots",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "22": {
+    "Name": "PF21EnableQuietOperation",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "24": {
+    "Name": "PF23SetTimerLengths",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "25": {
+    "Name": "PF24LightLCDDuringBulb",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "26": {
+    "Name": "PF25DefaultClearSettings",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "27": {
+    "Name": "PF26ShortenReleaseLag",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "28": {
+    "Name": "PF27ReverseDialRotation",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "29": {
+    "Name": "PF28NoQuickDialExpComp",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "3": {
+    "Name": "PF2DisableMeteringModes",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "30": {
+    "Name": "PF29QuickDialSwitchOff",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "31": {
+    "Name": "PF30EnlargementMode",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "32": {
+    "Name": "PF31OriginalDecisionData",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "4": {
+    "Name": "PF3ManualExposureMetering",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "5": {
+    "Name": "PF4ExposureTimeLimits",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "6": {
+    "Name": "PF5ApertureLimits",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "7": {
+    "Name": "PF6PresetShootingModes",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "8": {
+    "Name": "PF7BracketContinuousShoot",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "9": {
+    "Name": "PF8SetBracketShots",
+    "PrintConv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfn"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::CanonCustom::ConvertPfnInv"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 1,
+   "FORMAT": "int16u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "Personal function settings for the EOS-1D.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::CanonCustom::VERSION": "1.58"
+ }
+}

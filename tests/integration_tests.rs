@@ -8,8 +8,8 @@
 
 #![cfg(feature = "integration-tests")]
 
+use exif_oxide::compat::VENDORED_EXIFTOOL;
 use serde_json::Value;
-use std::path::PathBuf;
 use std::process::Command;
 
 mod common;
@@ -27,6 +27,29 @@ fn test_cli_help() {
     let stdout = String::from_utf8(output.stdout).unwrap();
     assert!(stdout.contains("exif-oxide"));
     assert!(stdout.contains("--show-missing"));
+}
+
+/// exif-oxide's own help and version flags, given alone, are answered by
+/// clap, not sent to the new read engine.
+#[test]
+fn test_cli_short_help_and_version_flags() {
+    for (flag, expected) in [
+        ("-h", "Usage:"),
+        ("-V", concat!("exif-oxide ", env!("CARGO_PKG_VERSION"))),
+        (
+            "--version",
+            concat!("exif-oxide ", env!("CARGO_PKG_VERSION")),
+        ),
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_exif-oxide"))
+            .env("EXIF_OXIDE_TEST_NEW_ENGINE", "1")
+            .arg(flag)
+            .output()
+            .expect("run exif-oxide");
+        assert!(output.status.success(), "{flag}: {:?}", output.status);
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(stdout.contains(expected), "{flag}: {stdout:?}");
+    }
 }
 
 /// Test CLI with existing test image
@@ -49,7 +72,7 @@ fn test_cli_with_test_image() {
 
     // Check required fields that exif-oxide provides
     assert!(obj.get("SourceFile").is_some());
-    assert!(obj.get("ExifToolVersion").is_some());
+    assert!(obj.get("ExifTool:ExifToolVersion").is_some());
 
     // Check that SourceFile matches input
     assert_eq!(obj["SourceFile"].as_str().unwrap(), CANON_T3I_JPG);
@@ -109,7 +132,8 @@ fn test_cli_nonexistent_file() {
         .output()
         .expect("Failed to run CLI with nonexistent file");
 
-    assert!(output.status.success());
+    // Exit status: ExifTool exits 1 here and exif-oxide 0; see the RED test
+    // test_missing_file_exit_status_matches_exiftool in cli_compatibility_tests.rs.
 
     let stderr = String::from_utf8(output.stderr).unwrap();
     assert!(
@@ -143,9 +167,9 @@ fn test_json_structure_compatibility() {
 
     let obj = array[0].as_object().unwrap();
 
-    // Should have string values for basic fields
+    // SourceFile is a string; ExifTool emits its version as a JSON number
     assert!(obj["SourceFile"].is_string());
-    assert!(obj["ExifToolVersion"].is_string());
+    assert!(obj["ExifTool:ExifToolVersion"].is_number());
 
     // Milestone 2 implements real EXIF parsing for ASCII and numeric tags
     // Should extract Make and Model from Canon image
@@ -162,29 +186,18 @@ fn test_json_structure_compatibility() {
     }
 }
 
-/// Compare basic structure with actual ExifTool (if available)
-///
-/// This test is optional and will be skipped if ExifTool is not installed
+/// Compare basic structure with the vendored ExifTool
 #[test]
 fn test_compare_with_exiftool() {
-    // Check if ExifTool is available
-    let exiftool_check = Command::new("exiftool").arg("-ver").output();
-
-    if exiftool_check.is_err() {
-        println!("ExifTool not available, skipping comparison test");
-        return;
-    }
-
-    // Get ExifTool output
-    let exiftool_output = Command::new("exiftool")
+    let exiftool_output = Command::new(VENDORED_EXIFTOOL)
         .args(["-j", CANON_T3I_JPG])
         .output()
-        .expect("Failed to run ExifTool");
-
-    if !exiftool_output.status.success() {
-        println!("ExifTool failed, skipping comparison");
-        return;
-    }
+        .expect("Failed to run vendored ExifTool");
+    assert!(
+        exiftool_output.status.success(),
+        "vendored ExifTool failed: {}",
+        String::from_utf8_lossy(&exiftool_output.stderr)
+    );
 
     let exiftool_json: Value =
         serde_json::from_str(&String::from_utf8(exiftool_output.stdout).unwrap())
@@ -216,7 +229,7 @@ fn test_compare_with_exiftool() {
 
     // Both should have these basic fields
     assert!(our_data.get("SourceFile").is_some());
-    assert!(our_data.get("ExifToolVersion").is_some());
+    assert!(our_data.get("ExifTool:ExifToolVersion").is_some());
 
     // ExifTool has FileName, we derive it from SourceFile
     assert!(exiftool_data.get("FileName").is_some());
@@ -230,39 +243,9 @@ fn test_compare_with_exiftool() {
 /// Test with different file formats
 #[test]
 fn test_different_file_formats() {
-    let test_files = vec![CANON_T3I_JPG, CANON_T3I_CR2];
-
-    for file in test_files {
-        let path = PathBuf::from(file);
-        if !path.exists() {
-            continue; // Skip if test file doesn't exist
-        }
-
-        let output = Command::new(env!("CARGO_BIN_EXE_exif-oxide"))
-            .arg(file)
-            .output()
-            .unwrap_or_else(|_| panic!("Failed to run CLI with {file}"));
-
-        if !output.status.success() {
-            // Some formats might not be supported yet, that's ok for Milestone 0a
-            let stderr = String::from_utf8(output.stderr).unwrap();
-            if stderr.contains("Unsupported") {
-                continue;
-            } else {
-                panic!("Unexpected error with {file}: {stderr}");
-            }
-        }
-
-        let stdout = String::from_utf8(output.stdout).unwrap();
-        let json: Value = serde_json::from_str(&stdout)
-            .unwrap_or_else(|_| panic!("Output should be valid JSON for {file}"));
-
-        // JSON is now an array format
-        assert!(json.is_array());
-        let array = json.as_array().unwrap();
-        assert_eq!(array.len(), 1);
-        let obj = &array[0];
-        assert_eq!(obj["SourceFile"].as_str().unwrap(), file);
+    // An extraction error would print an ExifTool:Error entry and no EXIF tags.
+    for file in [CANON_T3I_JPG, CANON_T3I_CR2] {
+        common::assert_tags_match_exiftool(file, &["File:FileType", "EXIF:Make", "EXIF:Model"]);
     }
 }
 

@@ -6,10 +6,12 @@
 # Use standard temp directory environment variables with fallback
 TEMP_DIR="${TMPDIR:-${TMP:-${TEMP:-/tmp}}}"
 
-# Generate unique temp file names based on timestamp and process ID
+# mktemp creates each file with a random name that did not exist before, so
+# concurrent captures sharing TEMP_DIR can't collide, and a file or symlink
+# planted at a guessable name is never written through.
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-STDOUT_FILE="${TEMP_DIR}/stdout_${TIMESTAMP}_$$.txt"
-STDERR_FILE="${TEMP_DIR}/stderr_${TIMESTAMP}_$$.txt"
+STDOUT_FILE=$(mktemp "${TEMP_DIR}/stdout_${TIMESTAMP}_XXXXXXXX") || exit 1
+STDERR_FILE=$(mktemp "${TEMP_DIR}/stderr_${TIMESTAMP}_XXXXXXXX") || exit 1
 
 # Run the command with timing, redirecting outputs
 time "$@" >"$STDOUT_FILE" 2>"$STDERR_FILE"

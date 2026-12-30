@@ -1,30 +1,26 @@
-//! Snapshot-oracle tests: assert exif-oxide output matches the committed ExifTool
-//! JSON snapshots in `generated/exiftool-json/` for specific, high-value tags.
+//! Pinned-tag oracle tests: exif-oxide must print specific, high-value tags
+//! byte-exact as the vendored ExifTool prints them for the same argv.
 //!
-//! These snapshots are produced by ExifTool with the numeric (`-Tag#`) flags used by
-//! the compat suite (see `src/compat/mod.rs`), so string-valued tags like
-//! `Composite:GPSPosition` carry ExifTool's exact Perl `%.15g` stringification and sign.
-//!
-//! Unlike the numeric-normalizing compat comparison, these assertions are byte-exact,
-//! which is what catches sign/precision divergences in composite string tags.
+//! These run both tools with the numeric GPS selectors that exiftool-vendored
+//! passes (`-GPSLatitude# -GPSLongitude# -GPSAltitude# -GPSPosition#`), so
+//! string-valued tags like `Composite:GPSPosition` carry ExifTool's Perl
+//! `%.15g` stringification and sign. The committed snapshots use the literal
+//! `-j -struct -G` argv instead, where GPSPosition is printed in degrees and
+//! minutes.
 
 #![cfg(feature = "integration-tests")]
-use serde_json::Value;
-use std::fs;
+use exif_oxide::compat::{exact_json_text, run_engine, VENDORED_EXIFTOOL};
 
-/// Load a committed ExifTool snapshot object for a test image.
-fn load_snapshot(snapshot_name: &str) -> Value {
-    let path = format!("generated/exiftool-json/{snapshot_name}");
-    let contents =
-        fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read snapshot {path}: {e}"));
-    serde_json::from_str(&contents)
-        .unwrap_or_else(|e| panic!("failed to parse snapshot {path}: {e}"))
-}
-
-/// Extract a single tag's value from an exif-oxide result / ExifTool snapshot object.
-fn tag<'a>(obj: &'a Value, key: &str) -> Option<&'a Value> {
-    obj.as_object().and_then(|m| m.get(key))
-}
+/// The consumer-shaped argv these tests compare under.
+const NUMERIC_GPS_ARGV: &[&str] = &[
+    "-j",
+    "-struct",
+    "-G",
+    "-GPSLatitude#",
+    "-GPSLongitude#",
+    "-GPSAltitude#",
+    "-GPSPosition#",
+];
 
 /// Composite:GPSPosition must match ExifTool byte-for-byte, including the west/south
 /// negative sign and Perl's `%.15g` numeric formatting.
@@ -34,34 +30,19 @@ fn tag<'a>(obj: &'a Value, key: &str) -> Option<&'a Value> {
 /// "40.5935972222222 -122.38015" (dropped longitude sign + one extra digit of precision).
 #[test]
 fn gps_position_matches_exiftool_snapshot() {
-    let cases = [
-        (
-            "test-images/apple/iphone_13_pro.jpg",
-            "test_images_apple_iphone_13_pro_jpg.json",
-        ),
-        (
-            "test-images/apple/IMG_3755.JPG",
-            "test_images_apple_IMG_3755_JPG.json",
-        ),
-    ];
-
-    for (image, snapshot_name) in cases {
-        let snapshot = load_snapshot(snapshot_name);
-        let expected = tag(&snapshot, "Composite:GPSPosition")
-            .and_then(Value::as_str)
-            .unwrap_or_else(|| panic!("snapshot {snapshot_name} missing Composite:GPSPosition"));
-
-        let actual_json = exif_oxide::extract_metadata_json(image)
-            .unwrap_or_else(|e| panic!("extract_metadata_json({image}) failed: {e}"));
-        let actual = tag(&actual_json, "Composite:GPSPosition")
-            .and_then(Value::as_str)
-            .unwrap_or_else(|| {
-                panic!("exif-oxide output for {image} missing Composite:GPSPosition")
-            });
-
+    for image in [
+        "test-images/apple/iphone_13_pro.jpg",
+        "test-images/apple/IMG_3755.JPG",
+    ] {
+        let expected = run_engine(VENDORED_EXIFTOOL, NUMERIC_GPS_ARGV, image)
+            .unwrap_or_else(|e| panic!("{e}"));
+        let actual = run_engine(env!("CARGO_BIN_EXE_exif-oxide"), NUMERIC_GPS_ARGV, image)
+            .unwrap_or_else(|e| panic!("{e}"));
+        let key = "Composite:GPSPosition";
         assert_eq!(
-            actual, expected,
-            "Composite:GPSPosition mismatch for {image}"
+            actual.get(key).map(exact_json_text),
+            Some(exact_json_text(&expected[key])),
+            "{key} mismatch for {image}"
         );
     }
 }

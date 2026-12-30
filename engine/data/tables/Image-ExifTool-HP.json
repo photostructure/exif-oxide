@@ -1,0 +1,79 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::HP",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::HP::Main": {
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"}
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        These tables list tags found in the maker notes of some Hewlett-Packard\n        camera models.\n\n        The first table lists tags found in the EXIF-format maker notes of the\n        PhotoSmart 720 (also used by the Vivitar ViviCam 3705, 3705B and 3715).\n    "
+  },
+  "%Image::ExifTool::HP::TDHD": {
+   "CMSN": "SerialNumber",
+   "FWRV": "FirmwareVersion",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "LSLV": {"Name": "LSLV", "SubDirectory": {"TagTable": "Image::ExifTool::HP::TDHD"}},
+   "NOTES": "\n        These tags are extracted from the APP6 \"TDHD\" segment of Photosmart R837\n        JPEG images.  Many other unknown tags exist in is data, and can be seen with\n        the L<Unknown|../ExifTool.html#Unknown> (-u) option.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::HP::ProcessTDHD"},
+   "TDHD": {"Name": "TDHD", "SubDirectory": {"TagTable": "Image::ExifTool::HP::TDHD"}}
+  },
+  "%Image::ExifTool::HP::Type2": {
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "Lens Shading": "LensShading",
+   "NOTES": "These tags are used by the PhotoSmart E427.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::HP::ProcessHP"},
+   "PreviewImage": {
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "Serial Number": "SerialNumber"
+  },
+  "%Image::ExifTool::HP::Type4": {
+   "12": {"Format": "int16u", "Name": "MaxAperture", "ValueConv": "$val / 10"},
+   "16": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val / 1e6"
+   },
+   "20": {"Format": "string[20]", "Groups": {"2": "Time"}, "Name": "CameraDateTime"},
+   "52": {"Format": "int16u", "Name": "ISO"},
+   "92": {
+    "Format": "string[26]",
+    "Name": "SerialNumber",
+    "RawConv": "$val =~ s/^SERIAL NUMBER:// ? $val : undef"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "These tags are used by the PhotoSmart M627.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::HP::Type6": {
+   "12": {"Format": "int16u", "Name": "FNumber", "ValueConv": "$val / 10"},
+   "16": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val / 1e6"
+   },
+   "20": {"Format": "string[20]", "Groups": {"2": "Time"}, "Name": "CameraDateTime"},
+   "52": {"Format": "int16u", "Name": "ISO"},
+   "88": {
+    "Format": "string[26]",
+    "Name": "SerialNumber",
+    "RawConv": "$val =~ s/^SERIAL NUMBER:// ? $val : undef"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "These tags are used by the PhotoSmart M425, M525 and M527.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::HP::VERSION": "1.04"
+ }
+}

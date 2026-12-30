@@ -1,0 +1,11 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Protobuf",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "$Image::ExifTool::Protobuf::VERSION": "1.07"
+ }
+}

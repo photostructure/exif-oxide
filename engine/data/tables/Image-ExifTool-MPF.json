@@ -1,0 +1,112 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MPF",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::MPF"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::MPF::Composite": {
+   "GROUPS": {"2": "Preview"},
+   "MPImage": {
+    "Notes": "\n            the first MPF \"Large Thumbnail\" is extracted as PreviewImage, and the rest\n            of the embedded MPF images are extracted as MPImage#.  The L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded>\n            option may be used to extract information from these embedded images.\n        ",
+    "RawConv": "\n            require Image::ExifTool::MPF;\n            @grps = $self->GetGroup($$val{0});  # set groups from input tag\n            Image::ExifTool::MPF::ExtractMPImages($self);\n        ",
+    "Require": {"0": "MPImageStart", "1": "MPImageLength", "2": "MPImageType"}
+   }
+  },
+  "%Image::ExifTool::MPF::MPImage": {
+   "0.1": {
+    "Format": "int32u",
+    "Mask": 4160749568,
+    "Name": "MPImageFlags",
+    "PrintConv": {
+     "BITMASK": {"2": "Representative image", "3": "Dependent child image", "4": "Dependent parent image"}
+    }
+   },
+   "0.2": {"Format": "int32u", "Mask": 117440512, "Name": "MPImageFormat", "PrintConv": {"0": "JPEG"}},
+   "0.3": {
+    "Format": "int32u",
+    "Mask": 16777215,
+    "Name": "MPImageType",
+    "PrintConv": {
+     "0": "Undefined",
+     "131073": "Multi-frame Panorama",
+     "131074": "Multi-frame Disparity",
+     "131075": "Multi-angle",
+     "196608": "Baseline MP Primary Image",
+     "262144": "Original Preservation Image",
+     "327680": "Gain Map Image",
+     "65537": "Large Thumbnail (VGA equivalent)",
+     "65538": "Large Thumbnail (full HD equivalent)",
+     "65539": "Large Thumbnail (4K equivalent)",
+     "65540": "Large Thumbnail (8K equivalent)",
+     "65541": "Large Thumbnail (16K equivalent)"
+    },
+    "PrintHex": 1
+   },
+   "12": {"Format": "int16u", "Name": "DependentImage1EntryNumber"},
+   "14": {"Format": "int16u", "Name": "DependentImage2EntryNumber"},
+   "4": {"Format": "int32u", "Name": "MPImageLength"},
+   "8": {"Format": "int32u", "IsOffset": "$val", "Name": "MPImageStart"},
+   "GROUPS": {"0": "MPF", "1": "MPImage", "2": "Image"},
+   "NOTES": "\n        The first MPF \"Large Thumbnail\" image is extracted as PreviewImage, and the\n        rest of the embedded MPF images are extracted as MPImage#.  The\n        L<ExtractEmbedded|../ExifTool.html#ExtractEmbedded> (-ee) option may be used to extract information from these\n        embedded images.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::MPF::Main": {
+   "45056": "MPFVersion",
+   "45057": "NumberOfImages",
+   "45058": {
+    "Name": "MPImageList",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::MPF::ProcessMPImageList"},
+     "TagTable": "Image::ExifTool::MPF::MPImage"
+    }
+   },
+   "45059": {"Binary": 1, "Name": "ImageUIDList"},
+   "45060": "TotalFrames",
+   "45313": "MPIndividualNum",
+   "45569": {
+    "Name": "PanOrientation",
+    "Notes": "long integer is split into 4 bytes",
+    "PrintConv": [
+     "\"$val rows\"",
+     "\"$val columns\"",
+     {
+      "0": "[unused]",
+      "1": "Start at top right",
+      "2": "Start at top left",
+      "3": "Start at bottom left",
+      "4": "Start at bottom right"
+     },
+     {
+      "1": "Left to right",
+      "16": "Clockwise",
+      "2": "Right to left",
+      "3": "Top to bottom",
+      "32": "Counter clockwise",
+      "4": "Bottom to top",
+      "48": "Zigzag (row start)",
+      "64": "Zigzag (column start)"
+     }
+    ],
+    "PrintHex": 1,
+    "ValueConv": "join(\" \",unpack(\"C*\",pack(\"N\",$val)))"
+   },
+   "45570": "PanOverlapH",
+   "45571": "PanOverlapV",
+   "45572": "BaseViewpointNum",
+   "45573": "ConvergenceAngle",
+   "45574": "BaselineLength",
+   "45575": "VerticalDivergence",
+   "45576": "AxisDistanceX",
+   "45577": "AxisDistanceY",
+   "45578": "AxisDistanceZ",
+   "45579": "YawAngle",
+   "45580": "PitchAngle",
+   "45581": "RollAngle",
+   "GROUPS": {"0": "MPF", "1": "MPF0", "2": "Image"},
+   "NOTES": "\n        These tags are part of the CIPA Multi-Picture Format specification, and are\n        found in the APP2 \"MPF\" segment of JPEG images.  MPImage data referenced\n        from this segment is stored as a JPEG trailer.  The MPF tags are not\n        writable, however the MPF segment may be deleted as a group (with \"MPF:All\")\n        but then the JPEG trailer should also be deleted (with \"Trailer:All\").  See\n        L<https://web.archive.org/web/20190713230858/http://www.cipa.jp/std/documents/e/DC-007_E.pdf>\n        for the official specification.\n    "
+  },
+  "$Image::ExifTool::MPF::VERSION": "1.16"
+ }
+}

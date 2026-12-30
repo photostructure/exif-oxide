@@ -11,9 +11,11 @@ use std::process::Command;
 /// a nested `cargo run` carries different feature flags than `cargo t`, so it
 /// used to REBUILD target/debug/exif-oxide mid-test-run and race every other
 /// test that spawns the binary.
+/// The child does not inherit `RUST_LOG`, so tracing output never lands in the
+/// stderr these tests compare exactly.
 fn run_exif_oxide(args: &[&str]) -> std::process::Output {
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_exif-oxide"));
-    cmd.args(args);
+    cmd.args(args).env_remove("RUST_LOG");
     cmd.output().expect("Failed to execute exif-oxide")
 }
 
@@ -28,10 +30,8 @@ fn test_version_flag_exiftool_style() {
     // Test -ver flag (ExifTool compatibility)
     let output = run_exif_oxide_stdout(&["-ver"]);
 
-    // Should just print the version number and nothing else
-    assert!(output.trim().ends_with("-dev") || output.trim().contains("."));
-    assert!(!output.contains("exif-oxide")); // Should not include app name
-    assert_eq!(output.trim().lines().count(), 1); // Should be just one line
+    // ExifTool's `-ver` prints only its version: `exiftool -ver` -> "13.59"
+    assert_eq!(output, format!("{}\n", exif_oxide::EXIFTOOL_VERSION));
 }
 
 #[test]
@@ -39,10 +39,11 @@ fn test_version_flag_standard_style() {
     // Test --version flag (standard Unix style)
     let output = run_exif_oxide_stdout(&["--version"]);
 
-    // Should include app name and version
-    assert!(output.contains("exif-oxide"));
-    assert!(output.trim().contains(".") || output.trim().contains("-dev"));
-    assert_eq!(output.trim().lines().count(), 1); // Should be just one line
+    // Standard Unix style: app name and crate version on one line
+    assert_eq!(
+        output,
+        format!("exif-oxide {}\n", env!("CARGO_PKG_VERSION"))
+    );
 }
 
 #[test]
@@ -67,9 +68,18 @@ fn test_compatibility_flags_ignored() {
 
     // Should not fail due to the compatibility flags
     // The error should be about the missing file, not invalid flags
+    // ExifTool prints exactly this for the same argv
+    // (`exiftool /tmp/test_nonexistent.jpg -j -struct -G -FNumber`).
     let stderr = String::from_utf8(output.stderr).expect("Invalid UTF-8");
-    assert!(stderr.contains("File not found") || stderr.contains("No files specified"));
-    assert!(!stderr.contains("invalid") || !stderr.contains("unknown"));
+    assert_eq!(stderr, format!("Error: File not found - {test_file}\n"));
+}
+
+#[test]
+#[ignore = "RED: exif-oxide exits 0 on a missing file; ExifTool exits 1 (_todo/20261124-P2-cli-exit-status-and-no-file-output.md)"]
+fn test_missing_file_exit_status_matches_exiftool() {
+    // `exiftool /tmp/test_nonexistent.jpg` exits 1.
+    let output = run_exif_oxide(&["/tmp/test_nonexistent.jpg"]);
+    assert_eq!(output.status.code(), Some(1));
 }
 
 #[test]
@@ -102,9 +112,10 @@ fn test_mixed_compatibility_and_valid_flags() {
     ]);
 
     // Should not fail due to the compatibility flags
+    // ExifTool prints exactly this for the same argv
+    // (`exiftool /tmp/test_nonexistent.jpg -j -FNumber -struct -G -Orientation#`).
     let stderr = String::from_utf8(output.stderr).expect("Invalid UTF-8");
-    assert!(stderr.contains("File not found") || stderr.contains("No files specified"));
-    assert!(!stderr.contains("invalid") || !stderr.contains("unknown"));
+    assert_eq!(stderr, format!("Error: File not found - {test_file}\n"));
 }
 
 #[test]
@@ -119,8 +130,9 @@ fn test_debug_logging_for_compatibility_flags() {
     let output = cmd.output().expect("Failed to execute exif-oxide");
     let stderr = String::from_utf8(output.stderr).expect("Invalid UTF-8");
 
-    // Should contain debug messages showing the parsed command
-    assert!(stderr.contains("CLI args received") || stderr.contains("Parsed command"));
+    // Debug logging shows the raw arguments and the parsed command
+    assert!(stderr.contains("CLI args received"), "{stderr}");
+    assert!(stderr.contains("Parsed command"), "{stderr}");
 }
 
 #[test]
@@ -139,24 +151,37 @@ fn test_short_invalid_filters_exit_with_error() {
     assert!(!output.status.success());
 }
 
-#[test]
-fn test_no_args_shows_error() {
-    // Test that running with no arguments shows an appropriate error
-    let output = run_exif_oxide(&[]);
+/// What ExifTool prints, on stdout with exit status 0, when no file is given
+/// (`third-party/exiftool/exiftool`, `third-party/exiftool/exiftool -j -struct -G`).
+/// ExifTool first runs `perldoc` on itself (its `# print help` block) and
+/// prints these two lines only when that fails; where perldoc works it prints
+/// its manual instead. exif-oxide is not a Perl script with POD, so the same
+/// logic takes the failure branch: these lines are the faithful output.
+const EXIFTOOL_NO_FILE_STDOUT: &str =
+    "Syntax:  exiftool [OPTIONS] FILE\n\nConsult the exiftool documentation for a full list of options.\n";
 
-    let stderr = String::from_utf8(output.stderr).expect("Invalid UTF-8");
-    assert!(stderr.contains("required") || stderr.contains("usage") || stderr.contains("help"));
-    assert!(!output.status.success());
+#[test]
+#[ignore = "RED: exif-oxide exits 2 with a clap error; ExifTool prints its syntax line and exits 0 (_todo/20261124-P2-cli-exit-status-and-no-file-output.md)"]
+fn test_no_args_shows_error() {
+    let output = run_exif_oxide(&[]);
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        EXIFTOOL_NO_FILE_STDOUT
+    );
+    assert!(output.stderr.is_empty());
+    assert!(output.status.success());
 }
 
 #[test]
+#[ignore = "RED: exif-oxide exits 1 with \"Error: No files specified\"; ExifTool prints its syntax line and exits 0 (_todo/20261124-P2-cli-exit-status-and-no-file-output.md)"]
 fn test_only_compatibility_flags_shows_error() {
-    // Test that running with only compatibility flags shows error about no files
     let output = run_exif_oxide(&["-j", "-struct", "-G"]);
-
-    let stderr = String::from_utf8(output.stderr).expect("Invalid UTF-8");
-    assert!(stderr.contains("No files specified") || stderr.contains("required"));
-    assert!(!output.status.success());
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        EXIFTOOL_NO_FILE_STDOUT
+    );
+    assert!(output.stderr.is_empty());
+    assert!(output.status.success());
 }
 
 #[test]

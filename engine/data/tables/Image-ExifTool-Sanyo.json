@@ -1,0 +1,250 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Sanyo",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Sanyo::Main{527}{PrintConv}": {"0": "Off", "1": "On"}
+ },
+ "vars": {
+  "%Image::ExifTool::Sanyo::FaceInfo": {
+   "0": "FacesDetected",
+   "4": {
+    "Format": "int32u[4]",
+    "Name": "FacePosition",
+    "Notes": "\n            left, top, right and bottom coordinates of detected face in an unrotated\n            640-pixel-wide image, with increasing Y downwards\n        "
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Sanyo::MOV": {
+   "0": {"Format": "string[24]", "Name": "Make"},
+   "24": {"Description": "Camera Model Name", "Format": "string[8]", "Name": "Model"},
+   "38": {
+    "Format": "int32u",
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val ? 10 / $val : 0"
+   },
+   "42": {
+    "Format": "int32u",
+    "Name": "FNumber",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "ValueConv": "$val / 10"
+   },
+   "50": {
+    "Format": "int32s",
+    "Name": "ExposureCompensation",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)",
+    "ValueConv": "$val / 10"
+   },
+   "68": {
+    "Format": "int16u",
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Daylight", "2": "Shade", "3": "Fluorescent", "4": "Tungsten", "5": "Manual"}
+   },
+   "72": {
+    "Format": "int32u",
+    "Name": "FocalLength",
+    "PrintConv": "sprintf(\"%.1f mm\",$val)",
+    "ValueConv": "$val / 10"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information is found in Sanyo MOV videos.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Sanyo::MP4": {
+   "0": {"Format": "string[5]", "Name": "Make", "PrintConv": "ucfirst(lc($val))"},
+   "106": {"Format": "int32u", "Name": "ISO"},
+   "209": {
+    "Format": "undef[32]",
+    "Name": "Software",
+    "Notes": "these tags are shifted up by 1 byte for some models like the HD1A",
+    "RawConv": "\n            $val =~ /^SANYO/ or return undef;\n            $val =~ tr/\\0//d;\n            $$self{SanyoSledder0xd1} = 1;\n            return $val;\n        "
+   },
+   "210": {
+    "Format": "undef[32]",
+    "Name": "Software",
+    "RawConv": "\n            $val =~ /^SANYO/ or return undef;\n            $val =~ tr/\\0//d;\n            $$self{SanyoSledder0xd2} = 1;\n            return $val;\n        "
+   },
+   "24": {"Description": "Camera Model Name", "Format": "string[8]", "Name": "Model"},
+   "241": {
+    "Condition": "$$self{SanyoSledder0xd1}",
+    "Name": "Thumbnail",
+    "SubDirectory": {"Base": "$start", "TagTable": "Image::ExifTool::Sanyo::Thumbnail"}
+   },
+   "242": {
+    "Condition": "$$self{SanyoSledder0xd2}",
+    "Name": "Thumbnail",
+    "SubDirectory": {"Base": "$start", "TagTable": "Image::ExifTool::Sanyo::Thumbnail"}
+   },
+   "50": {"Format": "rational64u", "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "58": {
+    "Format": "rational64s",
+    "Name": "ExposureCompensation",
+    "PrintConv": "$val ? sprintf(\"%+.1f\", $val) : 0"
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "This information is found in Sanyo MP4 videos.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Sanyo::Main": {
+   "255": {"Name": "MakerNoteOffset", "Writable": "int32u"},
+   "256": {
+    "Groups": {"2": "Preview"},
+    "Name": "SanyoThumbnail",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "Writable": "undef",
+    "WriteCheck": "$self->CheckImage(\\$val)"
+   },
+   "3584": {
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": 0
+   },
+   "3840": {"Binary": 1, "Name": "DataDump", "Writable": 0},
+   "512": {"Count": 3, "Name": "SpecialMode", "Writable": "int32u"},
+   "513": {
+    "Flags": "PrintHex",
+    "Name": "SanyoQuality",
+    "PrintConv": {
+     "0": "Normal/Very Low",
+     "1": "Normal/Low",
+     "2": "Normal/Medium Low",
+     "256": "Fine/Very Low",
+     "257": "Fine/Low",
+     "258": "Fine/Medium Low",
+     "259": "Fine/Medium",
+     "260": "Fine/Medium High",
+     "261": "Fine/High",
+     "262": "Fine/Very High",
+     "263": "Fine/Super High",
+     "3": "Normal/Medium",
+     "4": "Normal/Medium High",
+     "5": "Normal/High",
+     "512": "Super Fine/Very Low",
+     "513": "Super Fine/Low",
+     "514": "Super Fine/Medium Low",
+     "515": "Super Fine/Medium",
+     "516": "Super Fine/Medium High",
+     "517": "Super Fine/High",
+     "518": "Super Fine/Very High",
+     "519": "Super Fine/Super High",
+     "6": "Normal/Very High",
+     "7": "Normal/Super High"
+    },
+    "Writable": "int16u"
+   },
+   "514": {
+    "Name": "Macro",
+    "PrintConv": {"0": "Normal", "1": "Macro", "2": "View", "3": "Manual"},
+    "Writable": "int16u"
+   },
+   "516": {"Name": "DigitalZoom", "Writable": "rational64u"},
+   "519": "SoftwareVersion",
+   "520": "PictInfo",
+   "521": "CameraID",
+   "526": {
+    "Name": "SequentialShot",
+    "PrintConv": {"0": "None", "1": "Standard", "2": "Best", "3": "Adjust Exposure"},
+    "Writable": "int16u"
+   },
+   "527": {
+    "Name": "WideRange",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "528": {
+    "Name": "ColorAdjustmentMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "531": {
+    "Name": "QuickShot",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "532": {
+    "Name": "SelfTimer",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "534": {
+    "Name": "VoiceMemo",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "535": {
+    "Name": "RecordShutterRelease",
+    "PrintConv": {"0": "Record while down", "1": "Press start, press stop"},
+    "Writable": "int16u"
+   },
+   "536": {
+    "Name": "FlickerReduce",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "537": {
+    "Name": "OpticalZoomOn",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "539": {
+    "Name": "DigitalZoomOn",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "541": {
+    "Name": "LightSourceSpecial",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sanyo::Main{527}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "542": {"Name": "Resaved", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int16u"},
+   "543": {
+    "Name": "SceneSelect",
+    "PrintConv": {"0": "Off", "1": "Sport", "2": "TV", "3": "Night", "4": "User 1", "5": "User 2", "6": "Lamp"},
+    "Writable": "int16u"
+   },
+   "547": [
+    {
+     "Condition": "$format eq \"rational64u\"",
+     "Name": "ManualFocusDistance",
+     "Writable": "rational64u"
+    },
+    {"Name": "FaceInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Sanyo::FaceInfo"}}
+   ],
+   "548": {
+    "Name": "SequenceShotInterval",
+    "PrintConv": {"0": "5 frames/s", "1": "10 frames/s", "2": "15 frames/s", "3": "20 frames/s"},
+    "Writable": "int16u"
+   },
+   "549": {
+    "Name": "FlashMode",
+    "PrintConv": {"0": "Auto", "1": "Force", "2": "Disabled", "3": "Red eye"},
+    "Writable": "int16u"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Sanyo::Thumbnail": {
+   "1": "ThumbnailWidth",
+   "2": "ThumbnailHeight",
+   "3": "ThumbnailLength",
+   "4": {"IsOffset": 1, "Name": "ThumbnailOffset"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::Sanyo::VERSION": "1.16"
+ }
+}

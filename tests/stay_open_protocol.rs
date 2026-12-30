@@ -87,6 +87,15 @@ impl StayOpenSession {
         }
     }
 
+    /// A session whose commands are routed to the new read engine
+    /// (`EXIF_OXIDE_TEST_NEW_ENGINE`, src/cli/route.rs).
+    fn spawn_new_engine() -> Self {
+        Self::spawn_with_env(
+            &["-stay_open", "True", "-@", "-"],
+            &[("EXIF_OXIDE_TEST_NEW_ENGINE", "1")],
+        )
+    }
+
     fn send(&mut self, text: &str) {
         let stdin = self.stdin.as_mut().expect("stdin open");
         stdin.write_all(text.as_bytes()).expect("write stdin");
@@ -113,6 +122,19 @@ impl StayOpenSession {
             assert!(
                 Instant::now() < deadline,
                 "timed out waiting for {count}x {marker:?}; stdout so far: {s:?}; stderr: {:?}",
+                self.stderr_string()
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
+    /// Wait until accumulated stderr holds `count` complete lines.
+    fn wait_for_stderr_lines(&self, count: usize) {
+        let deadline = Instant::now() + Duration::from_secs(20);
+        while self.stderr_string().matches('\n').count() < count {
+            assert!(
+                Instant::now() < deadline,
+                "timed out waiting for {count} stderr lines; stderr so far: {:?}",
                 self.stderr_string()
             );
             std::thread::sleep(Duration::from_millis(10));
@@ -400,6 +422,97 @@ fn test_exif_oxide_log_file_escape_hatch() {
 
 // ---- Codex review findings (R581-A/B/E), all probed against the vendored
 // ---- ExifTool 13.59 before being accepted -----------------------------------
+
+// ---- Routing to the new read engine (src/cli/route.rs) -------------------
+
+/// A command the engine can't answer (here `-zz`, which goes to the engine
+/// because it is not `-ver`/`-echo`) gets the Unsupported response while the
+/// task is pending: the token line on stdout, one `Error: Unsupported:` line
+/// on stderr (so the consumer maps it to a task error), then the ready
+/// token, and the session keeps serving.
+#[test]
+fn test_unsupported_command_is_task_error_not_process_death() {
+    let mut s = StayOpenSession::spawn_new_engine();
+    s.send("-zz\n-execute7\n");
+    s.wait_for_ready("{ready7}", 1);
+    assert_eq!(
+        s.stdout_string(),
+        format!("{}{{ready7}}\n", exif_oxide::cli::UNSUPPORTED_STDOUT)
+    );
+    // stderr is flushed before the ready token but arrives on its own pipe.
+    s.wait_for_stderr_lines(1);
+    assert!(
+        s.stderr_string()
+            .starts_with(exif_oxide::cli::UNSUPPORTED_STDERR_PREFIX),
+        "stderr: {:?}",
+        s.stderr_string()
+    );
+    s.send("-ver\n-execute8\n");
+    s.wait_for_ready("{ready8}", 1);
+    assert!(s
+        .stdout_string()
+        .ends_with(&format!("{}\n{{ready8}}\n", exif_oxide::EXIFTOOL_VERSION)));
+    s.send("-stay_open\nFalse\n");
+    s.expect_clean_exit();
+}
+
+/// The new engine reads no file on Windows, where ExifTool's answer depends on
+/// the Perl modules installed (`os_path` in engine/src/exiftool.rs).
+#[cfg(windows)]
+#[test]
+fn test_a_file_name_is_unsupported_on_windows() {
+    let mut s = StayOpenSession::spawn_new_engine();
+    s.send("-j\nmissing.jpg\n-execute1\n");
+    s.wait_for_ready("{ready1}", 1);
+    assert_eq!(
+        s.stdout_string(),
+        format!("{}{{ready1}}\n", exif_oxide::cli::UNSUPPORTED_STDOUT)
+    );
+    s.wait_for_stderr_lines(1);
+    assert_eq!(
+        s.stderr_string(),
+        format!(
+            "{}a file name on Windows\n",
+            exif_oxide::cli::UNSUPPORTED_STDERR_PREFIX
+        )
+    );
+    s.send("-stay_open\nFalse\n");
+    s.expect_clean_exit();
+}
+
+/// `-use MWG` without a file loads a module in Perl, so it goes to the
+/// engine (Unsupported here). After it, a command the engine might answer
+/// gets the Unsupported response with the module cause, because Perl's
+/// answer would include the MWG composites. `-ver` is still the CLI's.
+#[test]
+fn test_module_load_makes_later_engine_commands_unsupported() {
+    let mut s = StayOpenSession::spawn_new_engine();
+    s.send("-use\nMWG\n-execute1\n-j\n-struct\n-G\n-all\na.jpg\n-execute2\n-ver\n-execute3\n");
+    s.wait_for_ready("{ready3}", 1);
+    assert_eq!(
+        s.stdout_string(),
+        format!(
+            "{u}{{ready1}}\n{u}{{ready2}}\n{v}\n{{ready3}}\n",
+            u = exif_oxide::cli::UNSUPPORTED_STDOUT,
+            v = exif_oxide::EXIFTOOL_VERSION
+        )
+    );
+    s.wait_for_stderr_lines(2);
+    let stderr = s.stderr_string();
+    let lines: Vec<&str> = stderr.lines().collect();
+    assert_eq!(lines.len(), 2, "stderr: {stderr:?}");
+    assert!(lines[0].starts_with(exif_oxide::cli::UNSUPPORTED_STDERR_PREFIX));
+    assert_eq!(
+        lines[1],
+        format!(
+            "{}{}",
+            exif_oxide::cli::UNSUPPORTED_STDERR_PREFIX,
+            exif_oxide::cli::MODULE_LOADED_CAUSE
+        )
+    );
+    s.send("-stay_open\nFalse\n");
+    s.expect_clean_exit();
+}
 
 /// R581-A: argv AFTER `-@ -` goes to ExifTool's @moreArgs and runs only when
 /// the argfile closes - NOT as an eager first command, which would emit

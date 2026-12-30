@@ -1,0 +1,1082 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::RIFF",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::RIFF"]],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::RIFF::ALPH": {
+   "0": {"Mask": 3, "Name": "AlphaPreprocessing", "PrintConv": {"0": "none", "1": "Level Reduction"}},
+   "0.1": {
+    "Mask": 3,
+    "Name": "AlphaFiltering",
+    "PrintConv": {"0": "none", "1": "Horizontal", "2": "Vertical", "3": "Gradient"}
+   },
+   "0.2": {"Mask": 3, "Name": "AlphaCompression", "PrintConv": {"0": "none", "1": "Lossless"}},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "WebP alpha chunk.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::ANIM": {
+   "0": {"Format": "int8u[4]", "Name": "BackgroundColor"},
+   "4": {"Name": "AnimationLoopCount", "PrintConv": "$val || \"inf\""},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "WebP animation chunk.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::ANMF": {
+   "12": {
+    "Format": "int32u",
+    "Name": "Duration",
+    "Notes": "extracted as the sum of durations of all animation frames",
+    "PrintConv": "ConvertDuration($val)",
+    "RawConv": "\n            if (defined $$self{VALUE}{Duration}) {\n                $$self{VALUE}{Duration} += $val & 0x0fff;\n                return undef;\n            }\n            return $val & 0x0fff;\n        ",
+    "ValueConv": "$val / 1000"
+   },
+   "GROUPS": {"2": "Image"},
+   "NOTES": "WebP animation frame chunk.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::AVIHeader": {
+   "0": {
+    "Name": "FrameRate",
+    "PrintConv": "int($val * 1000 + 0.5) / 1000",
+    "RawConv": "$val ? 1e6 / $val : undef"
+   },
+   "1": {
+    "Name": "MaxDataRate",
+    "Notes": "\n            converted using SI byte prefixes unles the API ByteUnit option is set to\n            \"Binary\"\n        ",
+    "PrintConv": "\n            my ($unit, $div) = $self->Options('ByteUnit') eq 'Binary' ? ('KiB/s',1024) : ('kB/s',1000);\n            my $tmp = $val / $div;\n            $tmp > 9999 and $tmp /= $div, $unit =~ s/^./M/;\n            sprintf('%.4g %s', $tmp, $unit);\n        "
+   },
+   "4": "FrameCount",
+   "6": "StreamCount",
+   "8": "ImageWidth",
+   "9": "ImageHeight",
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Acidizer": {
+   "0": {
+    "Format": "int32u",
+    "Name": "AcidizerFlags",
+    "PrintConv": {
+     "BITMASK": {"0": "One shot", "1": "Root note set", "2": "Stretch", "3": "Disk-based", "4": "High octave"}
+    }
+   },
+   "12": {"Format": "int32u", "Name": "Beats"},
+   "16": {"Format": "int16u[2]", "Name": "Meter", "PrintConv": "$val =~ s/(\\d+) (\\d+)/$2\\/$1/; $val"},
+   "20": {"Format": "float", "Name": "Tempo"},
+   "4": {
+    "Format": "int16u",
+    "Name": "RootNote",
+    "PrintConv": {
+     "48": "C",
+     "49": "C#",
+     "50": "D",
+     "51": "D#",
+     "52": "E",
+     "53": "F",
+     "54": "F#",
+     "55": "G",
+     "56": "G#",
+     "57": "A",
+     "58": "A#",
+     "59": "B",
+     "60": "High C",
+     "61": "High C#",
+     "62": "High D",
+     "63": "High D#",
+     "64": "High E",
+     "65": "High F",
+     "66": "High F#",
+     "67": "High G",
+     "68": "High G#",
+     "69": "High A",
+     "70": "High A#",
+     "71": "High B"
+    }
+   },
+   "GROUPS": {"2": "Audio"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::AudioFormat": {
+   "0": {
+    "Name": "Encoding",
+    "PrintConv": {"@ref": "%Image::ExifTool::RIFF::audioEncoding"},
+    "PrintHex": 1,
+    "SeparateTable": "AudioEncoding"
+   },
+   "1": "NumChannels",
+   "2": {"Format": "int32u", "Name": "SampleRate"},
+   "4": {"Format": "int32u", "Name": "AvgBytesPerSec"},
+   "7": "BitsPerSample",
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Audio"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::BroadcastExt": {
+   "0": {"Format": "string[256]", "Name": "Description"},
+   "256": {"Format": "string[32]", "Name": "Originator"},
+   "288": {"Format": "string[32]", "Name": "OriginatorReference"},
+   "320": {
+    "Description": "Date/Time Original",
+    "Format": "string[18]",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$_=$val; tr/-/:/; s/^(\\d{4}:\\d{2}:\\d{2})/$1 /; $_"
+   },
+   "338": {
+    "Format": "int32u[2]",
+    "Name": "TimeReference",
+    "Notes": "first sample count since midnight",
+    "ValueConv": "my @v=split(\" \",$val); $v[0] + $v[1] * 4294967296"
+   },
+   "346": {"Format": "int16u", "Name": "BWFVersion"},
+   "348": {
+    "Format": "undef[64]",
+    "Name": "BWF_UMID",
+    "ValueConv": "$_=unpack(\"H*\",$val); s/0{64}$//; uc $_"
+   },
+   "602": {"Format": "string[$size-602]", "Name": "CodingHistory"},
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "\n        Information found in the Broadcast Audio Extension chunk (see\n        L<http://tech.ebu.ch/docs/tech/tech3285.pdf>).\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::CSET": {
+   "0": {"Name": "CodePage", "RawConv": "$$self{CodePage} = $val"},
+   "1": "CountryCode",
+   "2": "LanguageCode",
+   "3": "Dialect",
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Other"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Composite": {
+   "Duration": {
+    "Desire": {"2": "VideoFrameRate", "3": "VideoFrameCount"},
+    "PrintConv": "ConvertDuration($val)",
+    "RawConv": "Image::ExifTool::RIFF::CalcDuration($self, @val)",
+    "Require": {"0": "RIFF:FrameRate", "1": "RIFF:FrameCount"}
+   },
+   "Duration2": {
+    "Desire": {"1": "FileSize", "2": "FrameCount", "3": "VideoFrameCount"},
+    "Name": "Duration",
+    "PrintConv": "ConvertDuration($val)",
+    "RawConv": "\n            return undef if $$self{FileType} =~ /^(LA|OFR|PAC|WV)$/ or $val[2] or $val[3];\n            return undef unless $val[0] and ($$self{RIFFDataLen} or $val[1]);\n            return(($$self{RIFFDataLen} || $val[1]) / $val[0]);\n        ",
+    "Require": {"0": "RIFF:AvgBytesPerSec"}
+   }
+  },
+  "%Image::ExifTool::RIFF::DS64": {
+   "0": {"Name": "RIFFSize64", "PrintConv": {"@sub": "Image::ExifTool::ConvertFileSize"}},
+   "1": {
+    "DataMember": "DataSize64",
+    "Name": "DataSize64",
+    "PrintConv": {"@sub": "Image::ExifTool::ConvertFileSize"},
+    "RawConv": "$$self{DataSize64} = $val"
+   },
+   "2": "NumberOfSamples64",
+   "FORMAT": "int64u",
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "\n        64-bit data sizes for MBWF/RF64 files.  See\n        L<https://tech.ebu.ch/docs/tech/tech3306-2009.pdf> for the specification.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Exif": {
+   "GROUPS": {"2": "Audio"},
+   "NOTES": "These tags are part of the EXIF 2.3 specification for WAV audio files.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "ecor": {"Groups": {"2": "Camera"}, "Name": "Make"},
+   "emdl": {"Description": "Camera Model Name", "Groups": {"2": "Camera"}, "Name": "Model"},
+   "emnt": {"Binary": 1, "Name": "MakerNotes"},
+   "erel": "RelatedImageFile",
+   "etim": {"Groups": {"2": "Time"}, "Name": "TimeCreated"},
+   "eucm": {
+    "Name": "UserComment",
+    "PrintConv": "Image::ExifTool::Exif::ConvertExifText($self,$val,\"RIFF:UserComment\")"
+   },
+   "ever": "ExifVersion"
+  },
+  "%Image::ExifTool::RIFF::ExtAVIHdr": {
+   "0": "TotalFrameCount",
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Hdrl": {
+   "GROUPS": {"2": "Image"},
+   "IDIT": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "Image::ExifTool::RIFF::ConvertRIFFDate($val)"
+   },
+   "ISMP": "TimeCode",
+   "LIST_odml": {"Name": "OpenDML", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::OpenDML"}},
+   "LIST_strl": {"Name": "Stream", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Stream"}},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "avih": {"Name": "AVIHeader", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::AVIHeader"}}
+  },
+  "%Image::ExifTool::RIFF::Info": {
+   "AGES": "Rated",
+   "CMNT": {"Groups": {"2": "Video"}, "Name": "Comment"},
+   "CODE": "EncodedBy",
+   "COMM": "Comments",
+   "DIRC": "Directory",
+   "DISP": "SoundSchemeTitle",
+   "DTIM": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "\n            my @v = split ' ', $val;\n            return undef unless @v == 2;\n            # the Kodak EASYSHARE Sport stores this incorrectly as a string:\n            return $val if $val =~ /^\\d{4}:\\d{2}:\\d{2} \\d{2}:\\d{2}:\\d{2}$/;\n            # get time in seconds\n            $val = 1e-7 * ($v[0] * 4294967296 + $v[1]);\n            # shift from Jan 1, 1601 to Jan 1, 1970\n            $val -= 134774 * 24 * 3600 if $val != 0;\n            return Image::ExifTool::ConvertUnixTime($val);\n        "
+   },
+   "FORMAT": "string",
+   "GENR": "Genre",
+   "GROUPS": {"2": "Audio"},
+   "IARL": "ArchivalLocation",
+   "IART": {"Groups": {"2": "Author"}, "Name": "Artist"},
+   "IAS1": "FirstLanguage",
+   "IAS2": "SecondLanguage",
+   "IAS3": "ThirdLanguage",
+   "IAS4": "FourthLanguage",
+   "IAS5": "FifthLanguage",
+   "IAS6": "SixthLanguage",
+   "IAS7": "SeventhLanguage",
+   "IAS8": "EighthLanguage",
+   "IAS9": "NinthLanguage",
+   "IBSU": "BaseURL",
+   "ICAS": "DefaultAudioStream",
+   "ICDS": "CostumeDesigner",
+   "ICMS": "Commissioned",
+   "ICMT": "Comment",
+   "ICNM": "Cinematographer",
+   "ICNT": "Country",
+   "ICOP": {"Groups": {"2": "Author"}, "Name": "Copyright"},
+   "ICRD": {
+    "Groups": {"2": "Time"},
+    "Name": "DateCreated",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "$_=$val; s/-/:/g; $_"
+   },
+   "ICRP": "Cropped",
+   "IDIM": "Dimensions",
+   "IDIT": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "Image::ExifTool::RIFF::ConvertRIFFDate($val)"
+   },
+   "IDPI": "DotsPerInch",
+   "IDST": "DistributedBy",
+   "IEDT": "EditedBy",
+   "IENC": "EncodedBy",
+   "IENG": "Engineer",
+   "IGNR": "Genre",
+   "IKEY": "Keywords",
+   "ILGT": "Lightness",
+   "ILGU": "LogoURL",
+   "ILIU": "LogoIconURL",
+   "ILNG": "Language",
+   "IMBI": "MoreInfoBannerImage",
+   "IMBU": "MoreInfoBannerURL",
+   "IMED": "Medium",
+   "IMIT": "MoreInfoText",
+   "IMIU": "MoreInfoURL",
+   "IMUS": "MusicBy",
+   "INAM": "Title",
+   "IPDS": "ProductionDesigner",
+   "IPLT": "NumColors",
+   "IPRD": "Product",
+   "IPRO": "ProducedBy",
+   "IRIP": "RippedBy",
+   "IRTD": "Rating",
+   "ISBJ": "Subject",
+   "ISFT": {"Name": "Software", "ValueConv": "$_=$val; s/(\\s*\\0)+$//; s/(\\s*\\0)/, /; s/\\0+//g; $_"},
+   "ISGN": "SecondaryGenre",
+   "ISHP": "Sharpness",
+   "ISMP": "TimeCode",
+   "ISRC": "Source",
+   "ISRF": "SourceForm",
+   "ISTD": "ProductionStudio",
+   "ISTR": "Starring",
+   "ITCH": "Technician",
+   "ITRK": "TrackNumber",
+   "IWMU": "WatermarkURL",
+   "IWRI": "WrittenBy",
+   "LANG": "Language",
+   "LOCA": "Location",
+   "NOTES": "\n        RIFF INFO tags found in AVI video and WAV audio files.  Tags which are part\n        of the EXIF 2.3 specification have an underlined Tag Name in the HTML\n        version of this documentation.  Other tags are found in AVI files generated\n        by some software.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "PRT1": "Part",
+   "PRT2": "NumberOfParts",
+   "RATE": {"Groups": {"2": "Video"}, "Name": "Rate"},
+   "STAR": "Starring",
+   "STAT": {
+    "Groups": {"2": "Video"},
+    "Name": "Statistics",
+    "PrintConv": ["\"$val frames captured\"", "\"$val dropped\"", "\"Data rate $val\"", {"0": "Bad", "1": "OK"}]
+   },
+   "TAPE": {"Groups": {"2": "Video"}, "Name": "TapeName"},
+   "TCDO": {
+    "Groups": {"2": "Video"},
+    "Name": "EndTimecode",
+    "PrintConv": {"@sub": "Image::ExifTool::RIFF::ConvertTimecode"},
+    "ValueConv": "$val * 1e-7"
+   },
+   "TCOD": {
+    "Groups": {"2": "Video"},
+    "Name": "StartTimecode",
+    "PrintConv": {"@sub": "Image::ExifTool::RIFF::ConvertTimecode"},
+    "ValueConv": "$val * 1e-7"
+   },
+   "TITL": "Title",
+   "TLEN": {"Name": "Length", "PrintConv": "\"$val s\"", "ValueConv": "$val/1000"},
+   "TORG": "Organization",
+   "TRCK": "TrackNumber",
+   "TURL": "URL",
+   "TVER": "Version",
+   "VMAJ": {"Groups": {"2": "Video"}, "Name": "VegasVersionMajor"},
+   "VMIN": {"Groups": {"2": "Video"}, "Name": "VegasVersionMinor"},
+   "YEAR": "Year"
+  },
+  "%Image::ExifTool::RIFF::Instrument": {
+   "0": "UnshiftedNote",
+   "1": "FineTune",
+   "2": "Gain",
+   "3": "LowNote",
+   "4": "HighNote",
+   "5": "LowVelocity",
+   "6": "HighVelocity",
+   "FORMAT": "int8s",
+   "GROUPS": {"2": "Audio"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Junk": {"GROUPS": {"2": "Audio"}, "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}},
+  "%Image::ExifTool::RIFF::Main": {
+   "ALPH": {"Name": "ALPH", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::ALPH"}},
+   "ANIM": {"Name": "ANIM", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::ANIM"}},
+   "ANMF": {"Name": "ANMF", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::ANMF"}},
+   "C2PA": {
+    "Deletable": 1,
+    "Name": "JUMBF",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Jpeg2000::Main"}
+   },
+   "CSET": {"Name": "CharacterSet", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::CSET"}},
+   "EXIF": [
+    {
+     "Condition": "$$valPt =~ /^(II\\x2a\\0|MM\\0\\x2a)/",
+     "Name": "EXIF",
+     "Notes": "WebP files",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "TagTable": "Image::ExifTool::Exif::Main"
+     }
+    },
+    {
+     "Condition": "$$valPt =~ /^Exif\\0\\0(II\\x2a\\0|MM\\0\\x2a)/ and ($self->Warn(\"Improper EXIF header\",1) or 1)",
+     "Name": "EXIF",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+      "Start": 6,
+      "TagTable": "Image::ExifTool::Exif::Main"
+     }
+    },
+    {"Binary": 1, "Name": "UnknownEXIF"}
+   ],
+   "ICCP": {
+    "Name": "ICC_Profile",
+    "Notes": "WebP files",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"}
+   },
+   "ID3 ": {"Name": "ID3-2", "SubDirectory": {"TagTable": "Image::ExifTool::ID3::Main"}},
+   "IDIT": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "Image::ExifTool::RIFF::ConvertRIFFDate($val)"
+   },
+   "JUNK": [
+    {
+     "Condition": "$$valPt =~ /^OLYMDigital Camera/",
+     "Name": "OlympusJunk",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Olympus::AVI"}
+    },
+    {
+     "Condition": "$$valPt =~ /^QVMI/",
+     "Name": "CasioJunk",
+     "SubDirectory": {
+      "ByteOrder": "BigEndian",
+      "DirName": "IFD0",
+      "Multi": 0,
+      "Start": 10,
+      "TagTable": "Image::ExifTool::Exif::Main"
+     }
+    },
+    {
+     "Condition": "$$valPt =~ /^ucmt/",
+     "Name": "RicohJunk",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+      "TagTable": "Image::ExifTool::Ricoh::AVI"
+     }
+    },
+    {
+     "Condition": "$$valPt =~ /^IIII\\x01\\0/",
+     "Name": "PentaxJunk",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::Junk"}
+    },
+    {
+     "Condition": "$$valPt =~ /^PENTDigital Camera/",
+     "Name": "PentaxJunk2",
+     "SubDirectory": {"TagTable": "Image::ExifTool::Pentax::Junk2"}
+    },
+    {
+     "Condition": "$$valPt =~ /^0G(DA|PS)/",
+     "Name": "LucasJunk",
+     "SubDirectory": {
+      "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessLucas"},
+      "TagTable": "Image::ExifTool::QuickTime::Stream"
+     }
+    },
+    {"Name": "TextJunk", "RawConv": "$val =~ /^([^\\0-\\x1f\\x7f-\\xff]+)\\0*$/ ? $1 : undef"}
+   ],
+   "JUNQ": {"Binary": 1, "Name": "OldXMP"},
+   "LIST_INF0": {"Name": "Info", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Info"}},
+   "LIST_INFO": {"Name": "Info", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Info"}},
+   "LIST_Tdat": {"Name": "Tdat", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Tdat"}},
+   "LIST_adtl": {"Name": "AssociatedDataList", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Main"}},
+   "LIST_exif": {"Name": "Exif", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Exif"}},
+   "LIST_hdrl": {"Name": "Hdrl", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Hdrl"}},
+   "LIST_hydt": {
+    "Name": "PentaxData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+     "TagTable": "Image::ExifTool::Pentax::AVI"
+    }
+   },
+   "LIST_ncdt": {
+    "Name": "NikonData",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+     "TagTable": "Image::ExifTool::Nikon::AVI"
+    }
+   },
+   "LIST_pntx": {
+    "Name": "PentaxData2",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+     "TagTable": "Image::ExifTool::Pentax::AVI"
+    }
+   },
+   "NOTES": "\n        The RIFF container format is used various types of fines including AVI, WAV,\n        WEBP, LA, OFR, PAC and WV.  According to the EXIF specification, Meta\n        information is embedded in two types of RIFF C<LIST> chunks: C<INFO> and\n        C<exif>, and information about the audio content is stored in the C<fmt >\n        chunk.  As well as this information, some video information and proprietary\n        manufacturer-specific information is also extracted.\n\n        Large AVI videos may be a concatenation of two or more RIFF chunks.  For\n        these files, information is extracted from subsequent RIFF chunks as\n        sub-documents, but the Duration is calculated for the full video.\n\n        ExifTool currently has the ability to write EXIF, XMP and ICC_Profile\n        metadata to WEBP images, but can't yet write to other RIFF-based formats.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "SEAL": {"Name": "SEAL", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"}},
+   "SGLT": {
+    "Name": "BikeBroAccel",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessSGLT"},
+     "TagTable": "Image::ExifTool::QuickTime::Stream"
+    }
+   },
+   "SLLT": {
+    "Name": "BikeBroGPS",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::RIFF::ProcessSLLT"},
+     "TagTable": "Image::ExifTool::QuickTime::Stream"
+    }
+   },
+   "VP8 ": {
+    "Condition": "$$valPt =~ /^...\\x9d\\x01\\x2a/s",
+    "Name": "VP8Bitstream",
+    "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::VP8"}
+   },
+   "VP8L": {
+    "Condition": "$$valPt =~ /^\\x2f/",
+    "Name": "VP8L",
+    "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::VP8L"}
+   },
+   "VP8X": {"Name": "VP8X", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::VP8X"}},
+   "XMP\u0000": {
+    "Condition": "$self->Warn(\"Incorrect XMP tag ID\", 1) or 1",
+    "Name": "XMP",
+    "Notes": "incorrectly written WebP files",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+   },
+   "XMP ": {
+    "Name": "XMP",
+    "Notes": "WebP files",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+   },
+   "_PMX": {
+    "Name": "XMP",
+    "Notes": "AVI and WAV files",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}
+   },
+   "aXML": {"SubDirectory": {"TagTable": "Image::ExifTool::XMP::XML"}},
+   "acid": {"Name": "Acidizer", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Acidizer"}},
+   "afsp": {},
+   "bext": {
+    "Name": "BroadcastExtension",
+    "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::BroadcastExt"}
+   },
+   "cue ": {
+    "Binary": 1,
+    "Name": "CuePoints",
+    "Notes": "\n            config_files/cutepointlist.config from full distribution will decode this\n            and generate a list of cue points with labels\n        "
+   },
+   "ds64": {"Name": "DataSize64", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::DS64"}},
+   "fact": {"Name": "NumberOfSamples", "RawConv": "Get32u(\\$val, 0)"},
+   "fmt ": {"Name": "AudioFormat", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::AudioFormat"}},
+   "gps0": {
+    "Name": "GPSTrack",
+    "SetGroups": "RIFF",
+    "SubDirectory": {
+     "ProcessProc": "Image::ExifTool::QuickTime::Process_gps0",
+     "TagTable": "Image::ExifTool::QuickTime::Stream"
+    }
+   },
+   "gsen": {
+    "Name": "GSensor",
+    "SetGroups": "RIFF",
+    "SubDirectory": {
+     "ProcessProc": "Image::ExifTool::QuickTime::Process_gsen",
+     "TagTable": "Image::ExifTool::QuickTime::Stream"
+    }
+   },
+   "guan": "Guano",
+   "iXML": {"SubDirectory": {"TagTable": "Image::ExifTool::XMP::XML"}},
+   "id3 ": {"Name": "ID3", "SubDirectory": {"TagTable": "Image::ExifTool::ID3::Main"}},
+   "inst": {"Name": "Instrument", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Instrument"}},
+   "labl": {
+    "Name": "CuePointLabel",
+    "Priority": 0,
+    "ValueConv": "my $str=substr($val,4); $str=~s/\\0+$//; unpack(\"V\",$val) . \" \" . $str"
+   },
+   "list": "ListType",
+   "ltxt": {
+    "Name": "LabeledText",
+    "Notes": "CuePointID Length Purpose Country Language Dialect Codepage Text",
+    "Priority": 0,
+    "ValueConv": "\n            my @a = unpack('VVa4vvvv', $val);\n            $a[2] = \"'$a[2]'\";\n            my $txt = substr($val, 18);\n            $txt =~ s/\\0+$//;   # remove null terminator\n            return join(' ', @a, $txt);\n        "
+   },
+   "note": {
+    "Name": "CuePointNote",
+    "Priority": 0,
+    "ValueConv": "my $str=substr($val,4); $str=~s/\\0+$//; unpack(\"V\",$val) . \" \" . $str"
+   },
+   "olym": {"Name": "Olym", "SubDirectory": {"TagTable": "Image::ExifTool::Olympus::WAV"}},
+   "plst": {"Binary": 1, "Name": "Playlist"},
+   "smpl": {"Name": "Sampler", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::Sampler"}},
+   "tx_USER": {"Name": "UserText", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::UserText"}},
+   "tx_Unknown": {"Name": "Text", "Notes": "streamed text, extracted when the ExtractEmbedded option is used"}
+  },
+  "%Image::ExifTool::RIFF::OpenDML": {
+   "GROUPS": {"2": "Video"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "dmlh": {"Name": "ExtendedAVIHeader", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::ExtAVIHdr"}}
+  },
+  "%Image::ExifTool::RIFF::Sampler": {
+   "0": "Manufacturer",
+   "1": "Product",
+   "2": "SamplePeriod",
+   "3": "MIDIUnityNote",
+   "4": "MIDIPitchFraction",
+   "5": {
+    "Name": "SMPTEFormat",
+    "PrintConv": {"0": "none", "24": "24 fps", "25": "25 fps", "29": "29 fps", "30": "30 fps"}
+   },
+   "6": {
+    "Name": "SMPTEOffset",
+    "Notes": "HH:MM:SS:FF",
+    "ValueConv": "\n            my $str = sprintf('%.8x', $val);\n            $str =~ s/(..)(..)(..)(..)/$1:$2:$3:$4/;\n            return $str;\n        "
+   },
+   "7": "NumSampleLoops",
+   "8": "SamplerDataLen",
+   "9": {"Binary": 1, "Format": "undef[$size-40]", "Name": "SamplerData"},
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Audio"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Stream": {
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"},
+   "strd": {"Name": "StreamData", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::StreamData"}},
+   "strf": [
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"auds\"",
+     "Name": "AudioFormat",
+     "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::AudioFormat"}
+    },
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"vids\"",
+     "Name": "VideoFormat",
+     "SubDirectory": {"TagTable": "Image::ExifTool::BMP::Main"}
+    },
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"txts\"",
+     "Hidden": 1,
+     "Name": "TextFormat",
+     "RawConv": "$self->Options(\"ExtractEmbedded\") or $self->Warn(\"Use ExtractEmbedded option to extract timed text\",3); undef"
+    }
+   ],
+   "strh": {"Name": "StreamHeader", "SubDirectory": {"TagTable": "Image::ExifTool::RIFF::StreamHeader"}},
+   "strn": "StreamName"
+  },
+  "%Image::ExifTool::RIFF::StreamData": {
+   "AVIF": {
+    "Name": "AVIF",
+    "SubDirectory": {
+     "ByteOrder": "LittleEndian",
+     "DirName": "IFD0",
+     "Start": 8,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "CASI": {"Name": "CasioData", "SubDirectory": {"TagTable": "Image::ExifTool::Casio::AVI"}},
+   "GROUPS": {"2": "Video"},
+   "NOTES": "\n        This chunk is used to store proprietary information in AVI videos from some\n        cameras.  The first 4 characters of the data are used as the Tag ID below.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessStreamData"},
+   "Zora": "VendorName",
+   "unknown": {"Name": "UnknownData", "RawConv": "$_=$val; /^[^\\0-\\x1f\\x7f-\\xff]+$/ ? $_ : undef"}
+  },
+  "%Image::ExifTool::RIFF::StreamHeader": {
+   "0": {
+    "Format": "string[4]",
+    "Name": "StreamType",
+    "PrintConv": {
+     "auds": "Audio",
+     "iavs": "Interleaved Audio+Video",
+     "mids": "MIDI",
+     "txts": "Text",
+     "vids": "Video"
+    },
+    "RawConv": "$$self{RIFFStreamNum} = ($$self{RIFFStreamNum} || 0) + 1; $$self{RIFFStreamType} = $val"
+   },
+   "1": [
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"auds\"",
+     "Format": "string[4]",
+     "Name": "AudioCodec",
+     "RawConv": "$$self{RIFFStreamCodec}[$$self{RIFFStreamNum}-1] = $val"
+    },
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"vids\"",
+     "Format": "string[4]",
+     "Name": "VideoCodec",
+     "RawConv": "$$self{RIFFStreamCodec}[$$self{RIFFStreamNum}-1] = $val"
+    },
+    {
+     "Format": "string[4]",
+     "Name": "Codec",
+     "RawConv": "$$self{RIFFStreamCodec}[$$self{RIFFStreamNum}-1] = $val"
+    }
+   ],
+   "10": {"Name": "Quality", "PrintConv": "$val eq 0xffffffff ? \"Default\" : $val"},
+   "11": {
+    "Name": "SampleSize",
+    "PrintConv": "$val ? \"$val byte\" . ($val==1 ? \"\" : \"s\") : \"Variable\""
+   },
+   "5": [
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"auds\"",
+     "Format": "rational64u",
+     "Name": "AudioSampleRate",
+     "PrintConv": "int($val * 100 + 0.5) / 100",
+     "ValueConv": "$val ? 1/$val : 0"
+    },
+    {
+     "Condition": "$$self{RIFFStreamType} eq \"vids\"",
+     "Format": "rational64u",
+     "Name": "VideoFrameRate",
+     "PrintConv": "int($val * 1000 + 0.5) / 1000",
+     "RawConv": "$val ? 1/$val : undef"
+    },
+    {
+     "Format": "rational64u",
+     "Name": "StreamSampleRate",
+     "PrintConv": "int($val * 1000 + 0.5) / 1000",
+     "ValueConv": "$val ? 1/$val : 0"
+    }
+   ],
+   "8": [
+    {"Condition": "$$self{RIFFStreamType} eq \"auds\"", "Name": "AudioSampleCount"},
+    {"Condition": "$$self{RIFFStreamType} eq \"vids\"", "Name": "VideoFrameCount"},
+    {"Name": "StreamSampleCount"}
+   ],
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32u",
+   "GROUPS": {"2": "Video"},
+   "PRIORITY": 0,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::Tdat": {"GROUPS": {"2": "Video"}, "PROCESS_PROC": {"@sub": "Image::ExifTool::RIFF::ProcessChunks"}},
+  "%Image::ExifTool::RIFF::UserText": {
+   "28": {"Format": "int32u", "Name": "GPSAltitude", "ValueConv": "$val / 10"},
+   "40": {"Format": "float[3]", "Name": "Accelerometer"},
+   "56": {"Format": "float", "Name": "GPSSpeed"},
+   "60": {
+    "Format": "float",
+    "Name": "GPSLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "ValueConv": "my $deg = int($val / 100); $deg + ($val - $deg * 100) / 60"
+   },
+   "64": {
+    "Format": "float",
+    "Name": "GPSLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "ValueConv": "my $deg = int($val / 100); -($deg + ($val - $deg * 100) / 60)"
+   },
+   "68": {
+    "Description": "GPS Date/Time",
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "ConvertUnixTime($val)"
+   },
+   "GROUPS": {"2": "Location"},
+   "NOTES": "\n        Tags decoded from the USER-format txts stream written by Momento M6 dashcam.\n        Extracted only if the ExtractEmbedded option is used.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "$Image::ExifTool::RIFF::VERSION": "1.73",
+  "%Image::ExifTool::RIFF::VP8": {
+   "0": {
+    "Mask": 14,
+    "Name": "VP8Version",
+    "PrintConv": {
+     "0": "0 (bicubic reconstruction, normal loop)",
+     "1": "1 (bilinear reconstruction, simple loop)",
+     "2": "2 (bilinear reconstruction, no loop)",
+     "3": "3 (no reconstruction, no loop)"
+    }
+   },
+   "6": {"Format": "int16u", "Mask": 16383, "Name": "ImageWidth", "Priority": 0},
+   "6.1": {"Format": "int16u", "Mask": 49152, "Name": "HorizontalScale"},
+   "8": {"Format": "int16u", "Mask": 16383, "Name": "ImageHeight", "Priority": 0},
+   "8.1": {"Format": "int16u", "Mask": 49152, "Name": "VerticalScale"},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        This chunk is found in simple-format (lossy) WebP files. See\n        L<https://developers.google.com/speed/webp/docs/riff_container> for the WebP\n        container specification.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::VP8L": {
+   "1": {
+    "Format": "int16u",
+    "Name": "ImageWidth",
+    "Priority": 0,
+    "RawConv": "\n            $self->OverrideFileType($$self{VALUE}{FileType} . ' (lossless)', undef, 'webp');\n            return $val;\n        ",
+    "ValueConv": "($val & 0x3fff) + 1"
+   },
+   "2": {
+    "Format": "int32u",
+    "Name": "ImageHeight",
+    "Priority": 0,
+    "ValueConv": "(($val >> 6) & 0x3fff) + 1"
+   },
+   "4": {"Mask": 16, "Name": "AlphaIsUsed", "PrintConv": {"0": "No", "1": "Yes"}},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "This chunk is found in lossless WebP files.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::VP8X": {
+   "0": {
+    "Description": "WebP Flags",
+    "Format": "int32u",
+    "Name": "WebP_Flags",
+    "Notes": "flags used in Extended WebP images",
+    "PrintConv": {"BITMASK": {"1": "Animation", "2": "XMP", "3": "EXIF", "4": "Alpha", "5": "ICC Profile"}}
+   },
+   "4": {"Format": "int32u", "Name": "ImageWidth", "ValueConv": "($val & 0xffffff) + 1"},
+   "6": {"Format": "int32u", "Name": "ImageHeight", "ValueConv": "($val >> 8) + 1"},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "This chunk is found in extended WebP files.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::RIFF::audioEncoding": {
+   "1": "Microsoft PCM",
+   "10": "WMA 9 Speech",
+   "100": "APICOM G.726 ADPCM",
+   "101": "APICOM G.722 ADPCM",
+   "102": "Microsoft DSAT",
+   "1024": "Brooktree Digital",
+   "1025": "Intel Music Coder (IMC)",
+   "1026": "Ligos Indeo Audio",
+   "103": "Microsoft DSAT DISPLAY",
+   "105": "Voxware Byte Aligned",
+   "11": "Microsoft Windows Media RT Voice",
+   "1104": "QDesign Music",
+   "112": "Voxware AC8",
+   "113": "Voxware AC10",
+   "114": "Voxware AC16",
+   "115": "Voxware AC20",
+   "116": "Voxware MetaVoice",
+   "117": "Voxware MetaSound",
+   "118": "Voxware RT29HW",
+   "119": "Voxware VR12",
+   "120": "Voxware VR18",
+   "121": "Voxware TQ40",
+   "122": "Voxware SC3",
+   "123": "Voxware SC3",
+   "128": "Soundsoft",
+   "1280": "On2 VP7 On2 Technologies",
+   "1281": "On2 VP6 On2 Technologies",
+   "129": "Voxware TQ60",
+   "130": "Microsoft MSRT24",
+   "13075": "makeAVIS (ffvfw fake AVI sound from AviSynth scripts)",
+   "131": "AT&T G.729A",
+   "132": "Motion Pixels MVI MV12",
+   "133": "DataFusion G.726",
+   "134": "DataFusion GSM610",
+   "136": "Iterated Systems Audio",
+   "137": "Onlive",
+   "138": "Multitude, Inc. FT SX20",
+   "139": "Infocom ITS A/S G.721 ADPCM",
+   "140": "Convedia G729",
+   "141": "Not specified congruency, Inc.",
+   "145": "Siemens SBC24",
+   "146": "Sonic Foundry Dolby AC3 APDIF",
+   "147": "MediaSonic G.723",
+   "148": "Aculab Prosody 8kbps",
+   "151": "ZyXEL ADPCM",
+   "152": "Philips LPCBB",
+   "153": "Studer Professional Audio Packed",
+   "16": "OKI-ADPCM",
+   "160": "Malden PhonyTalk",
+   "161": "Racal Recorder GSM",
+   "162": "Racal Recorder G720.a",
+   "163": "Racal G723.1",
+   "164": "Racal Tetra ACELP",
+   "1664": "AT&T VME VMPCM",
+   "1665": "AT&T TCP",
+   "16707": "Divio MPEG-4 AAC audio",
+   "16897": "Nokia adaptive multirate",
+   "16963": "Divio G726 Divio, Inc.",
+   "17": "Intel IMA/DVI-ADPCM",
+   "17228": "LEAD Speech",
+   "176": "NEC AAC NEC Corporation",
+   "1792": "YMPEG Alpha (dummy for MPEG-2 compressor)",
+   "18": "Videologic Mediaspace ADPCM",
+   "19": "Sierra ADPCM",
+   "2": "Microsoft ADPCM",
+   "20": "Antex G.723 ADPCM",
+   "21": "DSP Solutions DIGISTD",
+   "22": "DSP Solutions DIGIFIX",
+   "22092": "LEAD Vorbis",
+   "2222": "ClearJump LiteWave (lossless)",
+   "22358": "WavPack Audio",
+   "23": "Dialoic OKI ADPCM",
+   "24": "Media Vision ADPCM",
+   "25": "HP CU",
+   "255": "AAC",
+   "256": "Rhetorex ADPCM",
+   "257": "IBM u-Law",
+   "258": "IBM a-Law",
+   "259": "IBM ADPCM",
+   "26": "HP Dynamic Voice",
+   "26447": "Ogg Vorbis (mode 1)",
+   "26448": "Ogg Vorbis (mode 2)",
+   "26449": "Ogg Vorbis (mode 3)",
+   "26479": "Ogg Vorbis (mode 1+)",
+   "26480": "Ogg Vorbis (mode 2+)",
+   "26481": "Ogg Vorbis (mode 3+)",
+   "273": "Vivo G.723",
+   "274": "Vivo Siren",
+   "28672": "3COM NBX 3Com Corporation",
+   "28781": "FAAD AAC",
+   "288": "Philips Speech Processing CELP",
+   "289": "Philips Speech Processing GRUNDIG",
+   "291": "Digital G.723",
+   "293": "Sanyo LD ADPCM",
+   "3": "Microsoft IEEE float",
+   "304": "Sipro Lab ACEPLNET",
+   "305": "Sipro Lab ACELP4800",
+   "306": "Sipro Lab ACELP8V3",
+   "307": "Sipro Lab G.729",
+   "308": "Sipro Lab G.729A",
+   "309": "Sipro Lab Kelvin",
+   "310": "VoiceAge AMR",
+   "31265": "GSM-AMR (CBR, no SID)",
+   "31266": "GSM-AMR (VBR, including SID)",
+   "32": "Yamaha ADPCM",
+   "320": "Dictaphone G.726 ADPCM",
+   "33": "SONARC Speech Compression",
+   "336": "Qualcomm PureVoice",
+   "337": "Qualcomm HalfRate",
+   "34": "DSP Group True Speech",
+   "341": "Ring Zero Systems TUBGSM",
+   "35": "Echo Speech Corp.",
+   "352": "Microsoft Audio1",
+   "353": "Windows Media Audio V2 V7 V8 V9 / DivX audio (WMA) / Alex AC3 Audio",
+   "354": "Windows Media Audio Professional V9",
+   "355": "Windows Media Audio Lossless V9",
+   "356": "WMA Pro over S/PDIF",
+   "36": "Virtual Music Audiofile AF36",
+   "368": "UNISYS NAP ADPCM",
+   "369": "UNISYS NAP ULAW",
+   "37": "Audio Processing Tech.",
+   "370": "UNISYS NAP ALAW",
+   "371": "UNISYS NAP 16K",
+   "372": "MM SYCOM ACM SYC008 SyCom Technologies",
+   "373": "MM SYCOM ACM SYC701 G726L SyCom Technologies",
+   "374": "MM SYCOM ACM SYC701 CELP54 SyCom Technologies",
+   "375": "MM SYCOM ACM SYC701 CELP68 SyCom Technologies",
+   "376": "Knowledge Adventure ADPCM",
+   "38": "Virtual Music Audiofile AF10",
+   "384": "Fraunhofer IIS MPEG2AAC",
+   "39": "Aculab Prosody 1612",
+   "4": "Compaq VSELP",
+   "40": "Merging Tech. LRC",
+   "400": "Digital Theater Systems DTS DS",
+   "4096": "Olivetti GSM",
+   "4097": "Olivetti ADPCM",
+   "4098": "Olivetti CELP",
+   "4099": "Olivetti SBC",
+   "4100": "Olivetti OPR",
+   "41216": "Comverse Infosys Ltd. G723 1",
+   "41217": "Comverse Infosys Ltd. AVQSBC",
+   "41218": "Comverse Infosys Ltd. OLDSBC",
+   "41219": "Symbol Technologies G729A",
+   "41220": "VoiceAge AMR WB VoiceAge Corporation",
+   "41221": "Ingenient Technologies Inc. G726",
+   "41222": "ISO/MPEG-4 advanced audio Coding",
+   "41223": "Encore Software Ltd G726",
+   "41225": "Speex ACM Codec xiph.org",
+   "4352": "Lernout & Hauspie",
+   "4353": "Lernout & Hauspie CELP codec",
+   "4354": "Lernout & Hauspie SBC codec",
+   "4355": "Lernout & Hauspie SBC codec",
+   "4356": "Lernout & Hauspie SBC codec",
+   "48": "Dolby AC2",
+   "49": "Microsoft GSM610",
+   "5": "IBM CVSD",
+   "50": "MSN Audio",
+   "51": "Antex ADPCME",
+   "512": "Creative Labs ADPCM",
+   "5120": "Norris Comm. Inc.",
+   "5121": "ISIAudio",
+   "514": "Creative Labs FASTSPEECH8",
+   "515": "Creative Labs FASTSPEECH10",
+   "52": "Control Resources VQLPC",
+   "528": "UHER ADPCM",
+   "53": "DSP Solutions DIGIREAL",
+   "533": "Ulead DV ACM",
+   "534": "Ulead DV ACM",
+   "5376": "AT&T Soundspace Music Compression",
+   "54": "DSP Solutions DIGIADPCM",
+   "544": "Quarterdeck Corp.",
+   "55": "Control Resources CR10",
+   "56": "Natural MicroSystems VBX ADPCM",
+   "560": "I-Link VC",
+   "57": "Crystal Semiconductor IMA ADPCM",
+   "57260": "DebugMode SonicFoundry Vegas FrameServer ACM Codec",
+   "576": "Aureal Semiconductor Raw Sport",
+   "577": "ESST AC3",
+   "58": "Echo Speech ECHOSC3",
+   "59": "Rockwell ADPCM",
+   "59144": "Unknown -",
+   "592": "Interactive Products HSX",
+   "593": "Interactive Products RPELP",
+   "6": "Microsoft a-Law",
+   "60": "Rockwell DIGITALK",
+   "608": "Consistent CS2",
+   "61": "Xebec Multimedia",
+   "6172": "VoxWare RT24 speech codec",
+   "6174": "Lucent elemedia AX24000P Music codec",
+   "61868": "Free Lossless Audio Codec FLAC",
+   "624": "Sony SCX",
+   "625": "Sony SCY",
+   "626": "Sony ATRAC3",
+   "627": "Sony SPC",
+   "64": "Antex G.721 ADPCM",
+   "640": "TELUM Telum Inc.",
+   "641": "TELUMIA Telum Inc.",
+   "645": "Norcom Voice Systems ADPCM",
+   "65": "Antex G.728 CELP",
+   "6513": "Sonic Foundry LOSSLESS",
+   "6521": "Innings Telecom Inc. ADPCM",
+   "65534": "Extensible",
+   "65535": "Development",
+   "66": "Microsoft MSG723",
+   "67": "IBM AVC ADPCM",
+   "69": "ITU-T G.726",
+   "7": "Microsoft u-Law",
+   "7175": "Lucent SX8300P speech codec",
+   "7180": "Lucent SX5363S G.723 compliant codec",
+   "768": "Fujitsu FM TOWNS SND",
+   "769": "Fujitsu (not specified)",
+   "770": "Fujitsu (not specified)",
+   "771": "Fujitsu (not specified)",
+   "772": "Fujitsu (not specified)",
+   "773": "Fujitsu (not specified)",
+   "774": "Fujitsu (not specified)",
+   "775": "Fujitsu (not specified)",
+   "776": "Fujitsu (not specified)",
+   "7939": "CUseeMe DigiTalk (ex-Rocwell)",
+   "8": "Microsoft DTS",
+   "80": "Microsoft MPEG",
+   "81": "RT23 or PAC",
+   "8132": "NCT Soft ALF2CD ACM",
+   "8192": "FAST Multimedia DVM",
+   "8193": "Dolby DTS (Digital Theater System)",
+   "8194": "RealAudio 1 / 2 14.4",
+   "8195": "RealAudio 1 / 2 28.8",
+   "8196": "RealAudio G2 / 8 Cook (low bitrate)",
+   "8197": "RealAudio 3 / 4 / 5 Music (DNET)",
+   "8198": "RealAudio 10 AAC (RAAC)",
+   "8199": "RealAudio 10 AAC+ (RACP)",
+   "82": "InSoft RT24",
+   "83": "InSoft PAC",
+   "848": "Micronas Semiconductors, Inc. Development",
+   "849": "Micronas Semiconductors, Inc. CELP833",
+   "85": "MP3",
+   "89": "Cirrus",
+   "9": "DRM",
+   "9472": "Reserved range to 0x2600 Microsoft",
+   "96": "Cirrus Logic",
+   "97": "ESS Tech. PCM",
+   "98": "Voxware Inc.",
+   "99": "Canopus ATRAC",
+   "Notes": "These \"TwoCC\" audio encoding codes are used in RIFF and ASF files."
+  },
+  "my %Image::ExifTool::RIFF::isImageData": {"ALPH": 1, "ANIM": 1, "ANMF": 1, "LIST_movi": 1, "VP8 ": 1, "VP8L": 1, "data": 1},
+  "my %Image::ExifTool::RIFF::monthNum": {
+   "Apr": 4,
+   "Aug": 8,
+   "Dec": 12,
+   "Feb": 2,
+   "Jan": 1,
+   "Jul": 7,
+   "Jun": 6,
+   "Mar": 3,
+   "May": 5,
+   "Nov": 11,
+   "Oct": 10,
+   "Sep": 9
+  },
+  "my %Image::ExifTool::RIFF::riffMimeType": {
+   "AVI": "video/x-msvideo",
+   "LA": "audio/x-nspaudio",
+   "OFR": "audio/x-ofr",
+   "PAC": "audio/x-lpac",
+   "WAV": "audio/x-wav",
+   "WEBP": "image/webp",
+   "WV": "audio/x-wavpack"
+  },
+  "my %Image::ExifTool::RIFF::riffType": {
+   "AVI ": "AVI",
+   "LA02": "LA",
+   "LA03": "LA",
+   "LA04": "LA",
+   "LPAC": "PAC",
+   "OFR ": "OFR",
+   "WAVE": "WAV",
+   "WEBP": "WEBP",
+   "wvpk": "WV"
+  }
+ }
+}

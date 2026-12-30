@@ -54,7 +54,7 @@ pub const SONY_A7C_JPG: &str = "test-images/sony/a7c_ii.jpg";
 pub const CANON_EOS_R50V_JPG: &str = "test-images/canon/eos_r50v_01.jpg";
 
 /// Canon EOS R5 Mark II image - Tests latest Canon high-resolution format
-pub const CANON_EOS_R5_MARK_II_JPG: &str = "test-images/canon/canon_eos_r5_mark_ii_10.jpg";
+pub const CANON_EOS_R5_MARK_II_JPG: &str = "test-images/canon/eos_r5_mark_ii_10.jpg";
 
 /// Fujifilm X-E5 image - Tests Fujifilm X-series metadata
 pub const FUJIFILM_XE5_JPG: &str = "test-images/fujifilm/xe5_02.jpg";
@@ -120,28 +120,6 @@ pub fn create_camera_test_reader() -> ExifReader {
     ])
 }
 
-/// Create a test reader with GPS EXIF data
-pub fn create_gps_test_reader() -> ExifReader {
-    create_test_reader_with_tags(vec![
-        (0x0002, "37 46 29.7".into(), "GPS", "GPS"), // GPSLatitude
-        (0x0001, "N".into(), "GPS", "GPS"),          // GPSLatitudeRef
-        (0x0004, "122 25 9.8".into(), "GPS", "GPS"), // GPSLongitude
-        (0x0003, "W".into(), "GPS", "GPS"),          // GPSLongitudeRef
-        (0x0006, "10".into(), "GPS", "GPS"),         // GPSAltitude
-        (0x0005, TagValue::U8(0), "GPS", "GPS"),     // GPSAltitudeRef (0 = above sea level)
-        (0x001d, "2024:01:15".into(), "GPS", "GPS"), // GPSDateStamp
-        (0x0007, "14 30 25".into(), "GPS", "GPS"),   // GPSTimeStamp
-    ])
-}
-
-/// Create a test reader with minimal EXIF data for testing missing dependencies
-pub fn create_minimal_test_reader() -> ExifReader {
-    create_test_reader_with_tags(vec![
-        (0xa002, TagValue::U32(1920), "EXIF", "ExifIFD"), // ExifImageWidth
-        (0xa003, TagValue::U32(1280), "EXIF", "ExifIFD"), // ExifImageHeight
-    ])
-}
-
 /// Create a test reader with comprehensive EXIF data for performance testing
 pub fn create_comprehensive_test_reader() -> ExifReader {
     create_test_reader_with_tags(vec![
@@ -161,13 +139,23 @@ pub fn create_comprehensive_test_reader() -> ExifReader {
     ])
 }
 
-/// Create a test reader for dependency resolution testing
-pub fn create_dependency_test_reader() -> ExifReader {
-    create_test_reader_with_tags(vec![
-        (0x829a, "50".into(), "EXIF", "ExifIFD"),  // FocalLength
-        (0xa405, "75".into(), "EXIF", "ExifIFD"),  // FocalLengthIn35mmFormat
-        (0x829d, "2.8".into(), "EXIF", "ExifIFD"), // FNumber
-        (0xa002, TagValue::U32(1920), "EXIF", "ExifIFD"), // ExifImageWidth
-        (0xa003, TagValue::U32(1280), "EXIF", "ExifIFD"), // ExifImageHeight
-    ])
+/// Assert that exif-oxide prints each of `tags` for `file` exactly as the
+/// vendored ExifTool does (both run with `compat::ORACLE_ARGV`, number text
+/// compared as written), and that ExifTool prints every one of them.
+pub fn assert_tags_match_exiftool(file: &str, tags: &[&str]) {
+    use exif_oxide::compat::{exact_json_text, run_engine, run_exiftool, ORACLE_ARGV};
+    let expected = run_exiftool(file).unwrap_or_else(|e| panic!("{e}"));
+    let actual = run_engine(env!("CARGO_BIN_EXE_exif-oxide"), ORACLE_ARGV, file)
+        .unwrap_or_else(|e| panic!("{e}"));
+    for tag in tags {
+        let want = expected
+            .get(*tag)
+            .unwrap_or_else(|| panic!("ExifTool prints no {tag} for {file}"));
+        let got = actual.get(*tag);
+        assert_eq!(
+            got.map(exact_json_text),
+            Some(exact_json_text(want)),
+            "{tag} for {file}"
+        );
+    }
 }

@@ -64,7 +64,7 @@ fn test_generic_makernote_is_not_skipped_as_circular() {
     // registered the MakerNotes address in `processed` before dispatch, but
     // the generic (non-Canon/Olympus/Sony) path delegates to
     // process_subdirectory, which does its own PROCESSED check with the same
-    // address (when base == 0) — so every generic MakerNotes directory was
+    // address — so every generic MakerNotes directory was
     // wrongly skipped as a "circular reference" on first visit. The guard may
     // only pre-register for the manufacturer paths that bypass
     // process_subdirectory.
@@ -101,7 +101,7 @@ fn test_generic_makernote_is_not_skipped_as_circular() {
         !reader
             .get_warnings()
             .iter()
-            .any(|w| w.contains("Circular reference")),
+            .any(|w| w.contains("pointer references previous")),
         "legitimate generic MakerNotes was skipped as circular: {:?}",
         reader.get_warnings()
     );

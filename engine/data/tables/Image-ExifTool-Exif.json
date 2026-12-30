@@ -1,0 +1,3951 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Exif",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::Exif"]],
+ "shared": {
+  "%Image::ExifTool::Exif::Main{339}{PrintConv}[0]": {
+   "1": "Unsigned",
+   "2": "Signed",
+   "3": "Float",
+   "4": "Undefined",
+   "5": "Complex int",
+   "6": "Complex float"
+  },
+  "%Image::ExifTool::Exif::Main{34850}{PrintConv}": {
+   "0": "Not Defined",
+   "1": "Manual",
+   "2": "Program AE",
+   "3": "Aperture-priority AE",
+   "4": "Shutter speed priority AE",
+   "5": "Creative (Slow speed)",
+   "6": "Action (High speed)",
+   "7": "Portrait",
+   "8": "Landscape",
+   "9": "Bulb"
+  },
+  "%Image::ExifTool::Exif::Main{37383}{PrintConv}": {
+   "0": "Unknown",
+   "1": "Average",
+   "2": "Center-weighted average",
+   "255": "Other",
+   "3": "Spot",
+   "4": "Multi-spot",
+   "5": "Multi-segment",
+   "6": "Partial"
+  },
+  "%Image::ExifTool::Exif::Main{37399}{PrintConv}": {
+   "1": "Monochrome area",
+   "2": "One-chip color area",
+   "3": "Two-chip color area",
+   "4": "Three-chip color area",
+   "5": "Color sequential area",
+   "6": "Monochrome linear",
+   "7": "Trilinear",
+   "8": "Color sequential linear"
+  },
+  "%Image::ExifTool::Exif::Main{41488}{PrintConv}": {"1": "None", "2": "inches", "3": "cm", "4": "mm", "5": "um"},
+  "%Image::ExifTool::Exif::Main{51008}{PrintConv}": {
+   "1": "WarpRectilinear",
+   "10": "DeltaPerRow",
+   "11": "DeltaPerColumn",
+   "12": "ScalePerRow",
+   "13": "ScalePerColumn",
+   "14": "WarpRectilinear2",
+   "2": "WarpFisheye",
+   "3": "FixVignetteRadial",
+   "4": "FixBadPixelsConstant",
+   "5": "FixBadPixelsList",
+   "6": "TrimBounds",
+   "7": "MapTable",
+   "8": "MapPolynomial",
+   "9": "GainMap",
+   "OTHER": {"@sub": "Image::ExifTool::Exif::PrintOpcode"}
+  },
+  "%Image::ExifTool::Exif::printParameter{PrintConv}": {"0": "Normal", "OTHER": {"@sub": "Image::ExifTool::Exif::PrintParameter"}}
+ },
+ "vars": {
+  "%Image::ExifTool::Exif::Composite": {
+   "Aperture": {
+    "Desire": {"0": "FNumber", "1": "ApertureValue"},
+    "PrintConv": "Image::ExifTool::Exif::PrintFNumber($val)",
+    "RawConv": "($val[0] || $val[1]) ? $val : undef",
+    "ValueConv": "$val[0] || $val[1]"
+   },
+   "BlueBalance": {
+    "Desire": {
+     "0": "WB_RGGBLevels",
+     "1": "WB_RGBGLevels",
+     "10": "WBGreenLevel",
+     "2": "WB_RBGGLevels",
+     "3": "WB_GRBGLevels",
+     "4": "WB_GRGBLevels",
+     "5": "WB_GBRGLevels",
+     "6": "WB_RGBLevels",
+     "7": "WB_GRBLevels",
+     "8": "WB_RBLevels",
+     "9": "WBBlueLevel"
+    },
+    "Groups": {"2": "Camera"},
+    "PrintConv": "int($val * 1e6 + 0.5) * 1e-6",
+    "ValueConv": "Image::ExifTool::Exif::RedBlueBalance(1,@val)"
+   },
+   "CFAPattern": {
+    "PrintConv": "Image::ExifTool::Exif::PrintCFAPattern($val)",
+    "Require": {"0": "CFARepeatPatternDim", "1": "CFAPattern2"},
+    "ValueConv": "\n            my @a = split / /, $val[0];\n            my @b = split / /, $val[1];\n            return '?' unless @a==2 and @b==$a[0]*$a[1];\n            return \"$a[0] $a[1] @b\";\n        "
+   },
+   "CircleOfConfusion": {
+    "Groups": {"2": "Camera"},
+    "Notes": "\n            calculated as D/1440, where D is the focal plane diagonal in mm.  This value\n            may be incorrect if the image has been resized\n        ",
+    "PrintConv": "sprintf(\"%.3f mm\",$val)",
+    "Require": "ScaleFactor35efl",
+    "ValueConv": "sqrt(24*24+36*36) / ($val * 1440)"
+   },
+   "DOF": {
+    "Description": "Depth Of Field",
+    "Desire": {
+     "3": "FocusDistance",
+     "4": "SubjectDistance",
+     "5": "ObjectDistance",
+     "6": "ApproximateFocusDistance",
+     "7": "FocusDistanceLower",
+     "8": "FocusDistanceUpper"
+    },
+    "Notes": "this value may be incorrect if the image has been resized",
+    "PrintConv": "\n            $val =~ tr/,/./;    # in case locale is whacky\n            my @v = split ' ', $val;\n            $v[1] or return sprintf(\"inf (%.2f m - inf)\", $v[0]);\n            my $dof = $v[1] - $v[0];\n            my $fmt = ($dof>0 and $dof<0.02) ? \"%.3f\" : \"%.2f\";\n            return sprintf(\"$fmt m ($fmt - $fmt m)\",$dof,$v[0],$v[1]);\n        ",
+    "Require": {"0": "FocalLength", "1": "Aperture", "2": "CircleOfConfusion"},
+    "ValueConv": "\n            ToFloat(@val);\n            my ($d, $f) = ($val[3], $val[0]);\n            if (defined $d) {\n                $d or $d = 1e10;    # (use large number for infinity)\n            } else {\n                $d = $val[4] || $val[5] || $val[6];\n                unless (defined $d) {\n                    return undef unless defined $val[7] and defined $val[8];\n                    $d = ($val[7] + $val[8]) / 2;\n                }\n            }\n            return 0 unless $f and $val[2];\n            my $t = $val[1] * $val[2] * ($d * 1000 - $f) / ($f * $f);\n            my @v = ($d / (1 + $t), $d / (1 - $t));\n            $v[1] < 0 and $v[1] = 0; # 0 means 'inf'\n            return join(' ',@v);\n        "
+   },
+   "DateTimeOriginal": {
+    "Condition": "not defined $$self{VALUE}{DateTimeOriginal}",
+    "Description": "Date/Time Original",
+    "Desire": {"0": "DateTimeCreated", "1": "DateCreated", "2": "TimeCreated"},
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "RawConv": "($val[1] and $val[2]) ? $val : undef",
+    "ValueConv": "\n            return $val[0] if $val[0] and $val[0]=~/ /;\n            return \"$val[1] $val[2]\";\n        "
+   },
+   "FOV": {
+    "Description": "Field Of View",
+    "Desire": {"2": "FocusDistance"},
+    "Notes": "\n            calculated for the long image dimension.  This value may be incorrect for\n            fisheye lenses, or if the image has been resized\n        ",
+    "PrintConv": "\n            my @v = split(' ',$val);\n            my $str = sprintf(\"%.1f deg\", $v[0]);\n            $str .= sprintf(\" (%.2f m)\", $v[1]) if $v[1];\n            return $str;\n        ",
+    "Require": {"0": "FocalLength", "1": "ScaleFactor35efl"},
+    "ValueConv": "\n            ToFloat(@val);\n            return undef unless $val[0] and $val[1];\n            my $corr = 1;\n            if ($val[2]) {\n                my $d = 1000 * $val[2] - $val[0];\n                $corr += $val[0]/$d if $d > 0;\n            }\n            my $fd2 = atan2(36, 2*$val[0]*$val[1]*$corr);\n            my @fov = ( $fd2 * 360 / 3.14159 );\n            if ($val[2] and $val[2] > 0 and $val[2] < 10000) {\n                push @fov, 2 * $val[2] * sin($fd2) / cos($fd2);\n            }\n            return join(' ', @fov);\n        "
+   },
+   "FocalLength35efl": {
+    "Description": "Focal Length 35mm Equiv",
+    "Desire": {"1": "ScaleFactor35efl"},
+    "Groups": {"2": "Camera"},
+    "Notes": "this value may be incorrect if the image has been resized",
+    "PrintConv": "$val[1] ? sprintf(\"%.1f mm (35 mm equivalent: %.1f mm)\", $val[0], $val) : sprintf(\"%.1f mm\", $val)",
+    "Require": {"0": "FocalLength"},
+    "ValueConv": "ToFloat(@val); ($val[0] || 0) * ($val[1] || 1)"
+   },
+   "GPSPosition": {
+    "Groups": {"2": "Location"},
+    "Notes": "\n            when written, writes GPSLatitude, GPSLatitudeRef, GPSLongitude and\n            GPSLongitudeRef.  This tag may be written using the same coordinate\n            format as provided by Google Maps when right-clicking on a location\n        ",
+    "PrintConv": "\"$prt[0], $prt[1]\"",
+    "PrintConvInv": "\n            return undef unless $val =~ /(.*? ?[NS]?), ?(.*? ?[EW]?)$/ or\n                $val =~ /^\\s*(-?\\d+(?:\\.\\d+)?)\\s*(-?\\d+(?:\\.\\d+)?)\\s*$/;\n            my ($lat, $lon) = ($1, $2);\n            require Image::ExifTool::GPS;\n            $lat = Image::ExifTool::GPS::ToDegrees($lat, 1, \"lat\");\n            $lon = Image::ExifTool::GPS::ToDegrees($lon, 1, \"lon\");\n            return \"$lat $lon\";\n        ",
+    "Priority": 0,
+    "Protected": 1,
+    "Require": {"0": "GPSLatitude", "1": "GPSLongitude"},
+    "ValueConv": "(length($val[0]) or length($val[1])) ? \"$val[0] $val[1]\" : undef",
+    "Writable": 1,
+    "WriteAlso": {
+     "GPSLatitude": "(defined $val and $val =~ /(.*) /) ? $1 : undef",
+     "GPSLatitudeRef": "(defined $val and $val =~ /(-?)(.*?) /) ? ($1 ? \"S\" : \"N\") : undef",
+     "GPSLongitude": "(defined $val and $val =~ / (.*)$/) ? $1 : undef",
+     "GPSLongitudeRef": "(defined $val and $val =~ / (-?)/) ? ($1 ? \"W\" : \"E\") : undef"
+    }
+   },
+   "GROUPS": {"2": "Image"},
+   "HyperfocalDistance": {
+    "Groups": {"2": "Camera"},
+    "Notes": "this value may be incorrect if the image has been resized",
+    "PrintConv": "sprintf(\"%.2f m\", $val)",
+    "Require": {"0": "FocalLength", "1": "Aperture", "2": "CircleOfConfusion"},
+    "ValueConv": "\n            ToFloat(@val);\n            return 'inf' unless $val[1] and $val[2];\n            return $val[0] * $val[0] / ($val[1] * $val[2] * 1000);\n        "
+   },
+   "ImageSize": {
+    "Desire": {"2": "ExifImageWidth", "3": "ExifImageHeight", "4": "RawImageCroppedSize"},
+    "PrintConv": "$val =~ tr/ /x/; $val",
+    "Require": {"0": "ImageWidth", "1": "ImageHeight"},
+    "ValueConv": "\n            return $val[4] if $val[4];\n            return \"$val[2] $val[3]\" if $val[2] and $val[3] and\n                    $$self{TIFF_TYPE} =~ /^(CR2|Canon 1D RAW|IIQ|EIP)$/;\n            return \"$val[0] $val[1]\" if IsFloat($val[0]) and IsFloat($val[1]);\n            return undef;\n        "
+   },
+   "JpgFromRaw": {
+    "DelCheck": "$val = \"\"; return undef",
+    "Groups": {"0": "EXIF", "1": "SubIFD", "2": "Preview"},
+    "Notes": "\n            this tag is writable, and may be used to update existing embedded images,\n            but not create or delete them\n        ",
+    "RawConv": "\n            @grps = $self->GetGroup($$val{0});\n            return Image::ExifTool::Exif::ExtractImage($self,$val[0],$val[1],\"JpgFromRaw\");\n        ",
+    "Require": {"0": "JpgFromRawStart", "1": "JpgFromRawLength"},
+    "Writable": 1,
+    "WriteAlso": {
+     "JpgFromRawLength": "defined $val ? 0xfeedfeed : undef",
+     "JpgFromRawStart": "defined $val ? 0xfeedfeed : undef"
+    },
+    "WriteCheck": "$self->CheckImage(\\$val)",
+    "WriteGroup": "All"
+   },
+   "LensID": {
+    "Desire": {
+     "1": "FocalLength",
+     "10": "LensType3",
+     "11": "LensFocalLength",
+     "12": "RFLensType",
+     "2": "MaxAperture",
+     "3": "MaxApertureValue",
+     "4": "MinFocalLength",
+     "5": "MaxFocalLength",
+     "6": "LensModel",
+     "7": "LensFocalRange",
+     "8": "LensSpec",
+     "9": "LensType2"
+    },
+    "Groups": {"2": "Camera"},
+    "Notes": "\n            attempt to identify the actual lens from all lenses with a given LensType.\n            Applies only to LensType values with a lookup table.  May be configured\n            by adding user-defined lenses\n        ",
+    "PrintConv": "\n            my $pcv;\n            # use LensType2 instead of LensType if available and valid (Sony E-mount lenses)\n            # (0x8000 or greater; 0 for several older/3rd-party E-mount lenses)\n            if (defined $val[9] and ($val[9] & 0x8000 or $val[9] == 0)) {\n                $val[0] = $val[9];\n                $prt[0] = $prt[9];\n                # Particularly GM lenses: often LensType2=0 but LensType3 is available and valid: use LensType3.\n                if ($val[9] == 0 and $val[10] & 0x8000) {\n                   $val[0] = $val[10];\n                   $prt[0] = $prt[10];\n                }\n                $pcv = $$self{TAG_INFO}{LensType2}{PrintConv};\n            }\n            # use Canon RFLensType if available\n            if ($val[12]) {\n                $val[0] = $val[12];\n                $prt[0] = $prt[12];\n                $pcv = $$self{TAG_INFO}{RFLensType}{PrintConv};\n            }\n            my $lens = Image::ExifTool::Exif::PrintLensID($self, $prt[0], $pcv, $prt[8], @val);\n            # check for use of lens converter (Pentax K-3)\n            if ($val[11] and $val[1] and $lens) {\n                my $conv = $val[1] / $val[11];\n                $lens .= sprintf(' + %.1fx converter', $conv) if $conv > 1.1;\n            }\n            return $lens;\n        ",
+    "RawConv": "\n            my $printConv = $$self{TAG_INFO}{LensType}{PrintConv};\n            return $val if ref $printConv eq 'HASH' or (ref $printConv eq 'ARRAY' and\n                ref $$printConv[0] eq 'HASH') or $val[0] =~ /(mm|\\d\\/F)/;\n            return undef;\n        ",
+    "Require": "LensType",
+    "ValueConv": "$val"
+   },
+   "LensID-2": {
+    "Desire": {"0": "LensModel", "1": "Lens", "2": "XMP-aux:LensID", "3": "Make"},
+    "Groups": {"2": "Camera"},
+    "Inhibit": {"4": "Composite:LensID"},
+    "Name": "LensID",
+    "PrintConv": "$_=$val; s/(\\d)\\/F/$1mm F/; s/mmF/mm F/; s/(\\d) mm/${1}mm/; s/ - /-/; $_",
+    "RawConv": "\n            return undef if defined $val[2] and defined $val[3];\n            return $val if defined $val[0] and $val[0] =~ /(mm|\\d\\/F)/;\n            return $val if defined $val[1] and $val[1] =~ /(mm|\\d\\/F)/;\n            return undef;\n        ",
+    "ValueConv": "\n            return $val[0] if defined $val[0] and $val[0] =~ /(mm|\\d\\/F)/;\n            return $val[1];\n        "
+   },
+   "LightValue": {
+    "Notes": "\n            calculated LV = 2 * log2(Aperture) - log2(ShutterSpeed) - log2(ISO/100);\n            similar to exposure value but normalized to ISO 100\n        ",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "Require": {"0": "Aperture", "1": "ShutterSpeed", "2": "ISO"},
+    "ValueConv": "Image::ExifTool::Exif::CalculateLV($val[0],$val[1],$prt[2])"
+   },
+   "Megapixels": {
+    "PrintConv": "sprintf(\"%.*f\", ($val >= 1 ? 1 : ($val >= 0.001 ? 3 : 6)), $val)",
+    "Require": "ImageSize",
+    "ValueConv": "my @d = ($val =~ /\\d+/g); $d[0] * $d[1] / 1000000"
+   },
+   "OtherImage": {
+    "DelCheck": "$val = \"\"; return undef",
+    "Desire": {"2": "OtherImageStart (1)", "3": "OtherImageLength (1)"},
+    "Groups": {"0": "EXIF", "1": "SubIFD", "2": "Preview"},
+    "Notes": "\n            this tag is writable, and may be used to update existing embedded images,\n            but not create or delete them\n        ",
+    "RawConv": "\n            if ($val[2] and $val[3]) {\n                my $i = 1;\n                for (;;) {\n                    my %val = ( 0 => $$val{2}, 1 => $$val{3} );\n                    $self->FoundTag($tagInfo, \\%val);\n                    ++$i;\n                    $$val{2} = \"$$val{0} ($i)\";\n                    last unless defined $$self{VALUE}{$$val{2}};\n                    $$val{3} = \"$$val{1} ($i)\";\n                    last unless defined $$self{VALUE}{$$val{3}};\n                }\n            }\n            @grps = $self->GetGroup($$val{0});\n            Image::ExifTool::Exif::ExtractImage($self,$val[0],$val[1],\"OtherImage\");\n        ",
+    "Require": {"0": "OtherImageStart", "1": "OtherImageLength"},
+    "Writable": 1,
+    "WriteAlso": {
+     "OtherImageLength": "defined $val ? 0xfeedfeed : undef",
+     "OtherImageStart": "defined $val ? 0xfeedfeed : undef"
+    },
+    "WriteCheck": "$self->CheckImage(\\$val)",
+    "WriteGroup": "All"
+   },
+   "PreviewImage": {
+    "DelCheck": "$val = \"\"; return undef",
+    "Desire": {"2": "PreviewImageValid", "3": "PreviewImageStart (1)", "4": "PreviewImageLength (1)"},
+    "Groups": {"0": "EXIF", "1": "SubIFD", "2": "Preview"},
+    "Notes": "\n            this tag is writable, and may be used to update existing embedded images,\n            but not create or delete them\n        ",
+    "RawConv": "\n            if ($val[3] and $val[4] and $val[0] ne $val[3]) {\n                my %val = (\n                    0 => 'PreviewImageStart (1)',\n                    1 => 'PreviewImageLength (1)',\n                    2 => 'PreviewImageValid',\n                );\n                $self->FoundTag($tagInfo, \\%val);\n            }\n            return undef if defined $val[2] and not $val[2];\n            @grps = $self->GetGroup($$val{0});\n            return Image::ExifTool::Exif::ExtractImage($self,$val[0],$val[1],'PreviewImage');\n        ",
+    "Require": {"0": "PreviewImageStart", "1": "PreviewImageLength"},
+    "Writable": 1,
+    "WriteAlso": {
+     "PreviewImageLength": "defined $val ? 0xfeedfeed : undef",
+     "PreviewImageStart": "defined $val ? 0xfeedfeed : undef",
+     "PreviewImageValid": "defined $val and length $val ? 1 : 0"
+    },
+    "WriteCheck": "$self->CheckImage(\\$val)",
+    "WriteGroup": "All"
+   },
+   "PreviewImageSize": {
+    "Require": {"0": "PreviewImageWidth", "1": "PreviewImageHeight"},
+    "ValueConv": "\"$val[0]x$val[1]\""
+   },
+   "PreviewJXL": {
+    "Desire": {"2": "PreviewJXLStart (1)", "3": "PreviewJXLLength (1)"},
+    "Groups": {"0": "EXIF", "1": "SubIFD", "2": "Preview"},
+    "RawConv": "\n            if ($val[2] and $val[3]) {\n                my $i = 1;\n                for (;;) {\n                    my %val = ( 0 => $$val{2}, 1 => $$val{3} );\n                    $self->FoundTag($tagInfo, \\%val);\n                    ++$i;\n                    $$val{2} = \"$$val{0} ($i)\";\n                    last unless defined $$self{VALUE}{$$val{2}};\n                    $$val{3} = \"$$val{1} ($i)\";\n                    last unless defined $$self{VALUE}{$$val{3}};\n                }\n            }\n            @grps = $self->GetGroup($$val{0});\n            my $image = $self->ExtractBinary($val[0], $val[1], 'PreviewJXL');\n            unless ($image =~ /^(Binary data|\\xff\\x0a|\\0\\0\\0\\x0cJXL \\x0d\\x0a......ftypjxl )/s) {\n                $self->Warn(\"$tag is not a valid JXL image\",1);\n                return undef;\n            }\n            return \\$image;\n        ",
+    "Require": {"0": "PreviewJXLStart", "1": "PreviewJXLLength"}
+   },
+   "RedBalance": {
+    "Desire": {
+     "0": "WB_RGGBLevels",
+     "1": "WB_RGBGLevels",
+     "10": "WBGreenLevel",
+     "2": "WB_RBGGLevels",
+     "3": "WB_GRBGLevels",
+     "4": "WB_GRGBLevels",
+     "5": "WB_GBRGLevels",
+     "6": "WB_RGBLevels",
+     "7": "WB_GRBLevels",
+     "8": "WB_RBLevels",
+     "9": "WBRedLevel"
+    },
+    "Groups": {"2": "Camera"},
+    "PrintConv": "int($val * 1e6 + 0.5) * 1e-6",
+    "ValueConv": "Image::ExifTool::Exif::RedBlueBalance(0,@val)"
+   },
+   "ScaleFactor35efl": {
+    "Description": "Scale Factor To 35 mm Equivalent",
+    "Desire": {
+     "0": "FocalLength",
+     "1": "FocalLengthIn35mmFormat",
+     "10": "ExifImageWidth",
+     "11": "ExifImageHeight",
+     "12": "CanonImageWidth",
+     "13": "CanonImageHeight",
+     "14": "ImageWidth",
+     "15": "ImageHeight",
+     "2": "Composite:DigitalZoom",
+     "3": "FocalPlaneDiagonal",
+     "4": "SensorSize",
+     "5": "FocalPlaneXSize",
+     "6": "FocalPlaneYSize",
+     "7": "FocalPlaneResolutionUnit",
+     "8": "FocalPlaneXResolution",
+     "9": "FocalPlaneYResolution"
+    },
+    "Groups": {"2": "Camera"},
+    "Notes": "\n            this value and any derived values may be incorrect if the image has been\n            resized\n        ",
+    "PrintConv": "sprintf(\"%.1f\", $val)",
+    "ValueConv": "Image::ExifTool::Exif::CalcScaleFactor35efl($self, @val)"
+   },
+   "ShutterSpeed": {
+    "Desire": {"0": "ExposureTime", "1": "ShutterSpeedValue", "2": "BulbDuration"},
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "($val[2] and $val[2]>0) ? $val[2] : (defined($val[0]) ? $val[0] : $val[1])"
+   },
+   "SubSecCreateDate": {
+    "Description": "Create Date",
+    "Desire": {"1": "EXIF:SubSecTimeDigitized", "2": "EXIF:OffsetTimeDigitized"},
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "RawConv": "\n        my $v;\n        if (defined $val[1] and $val[1]=~/^(\\d+)/) {\n            my $subSec = $1;\n            # be careful here just in case the time already contains sub-seconds or a timezone (contrary to spec)\n            undef $v unless ($v = $val[0]) =~ s/( \\d{2}:\\d{2}:\\d{2})(?!\\.\\d+)/$1\\.$subSec/;\n        }\n        if (defined $val[2] and $val[0]!~/[-+]/ and $val[2]=~/^([-+])(\\d{1,2}):(\\d{2})/) {\n            $v = ($v || $val[0]) . sprintf('%s%.2d:%.2d', $1, $2, $3);\n        }\n        return $v;\n    ",
+    "Require": {"0": "EXIF:CreateDate"},
+    "Shift": 0,
+    "Writable": 1,
+    "WriteAlso": {
+     "EXIF:CreateDate": "($val and $val=~/^(\\d{4}:\\d{2}:\\d{2} \\d{2}:\\d{2}:\\d{2})/) ? $1 : undef",
+     "EXIF:OffsetTimeDigitized": "($val and $val=~/([-+]\\d{2}:\\d{2}|Z)$/) ? ($1 eq \"Z\" ? \"+00:00\" : $1) : undef",
+     "EXIF:SubSecTimeDigitized": "($val and $val=~/\\.(\\d+)/) ? $1 : undef"
+    }
+   },
+   "SubSecDateTimeOriginal": {
+    "Description": "Date/Time Original",
+    "Desire": {"1": "EXIF:SubSecTimeOriginal", "2": "EXIF:OffsetTimeOriginal"},
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "RawConv": "\n        my $v;\n        if (defined $val[1] and $val[1]=~/^(\\d+)/) {\n            my $subSec = $1;\n            # be careful here just in case the time already contains sub-seconds or a timezone (contrary to spec)\n            undef $v unless ($v = $val[0]) =~ s/( \\d{2}:\\d{2}:\\d{2})(?!\\.\\d+)/$1\\.$subSec/;\n        }\n        if (defined $val[2] and $val[0]!~/[-+]/ and $val[2]=~/^([-+])(\\d{1,2}):(\\d{2})/) {\n            $v = ($v || $val[0]) . sprintf('%s%.2d:%.2d', $1, $2, $3);\n        }\n        return $v;\n    ",
+    "Require": {"0": "EXIF:DateTimeOriginal"},
+    "Shift": 0,
+    "Writable": 1,
+    "WriteAlso": {
+     "EXIF:DateTimeOriginal": "($val and $val=~/^(\\d{4}:\\d{2}:\\d{2} \\d{2}:\\d{2}:\\d{2})/) ? $1 : undef",
+     "EXIF:OffsetTimeOriginal": "($val and $val=~/([-+]\\d{2}:\\d{2}|Z)$/) ? ($1 eq \"Z\" ? \"+00:00\" : $1) : undef",
+     "EXIF:SubSecTimeOriginal": "($val and $val=~/\\.(\\d+)/) ? $1 : undef"
+    }
+   },
+   "SubSecModifyDate": {
+    "Description": "Modify Date",
+    "Desire": {"1": "EXIF:SubSecTime", "2": "EXIF:OffsetTime"},
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "RawConv": "\n        my $v;\n        if (defined $val[1] and $val[1]=~/^(\\d+)/) {\n            my $subSec = $1;\n            # be careful here just in case the time already contains sub-seconds or a timezone (contrary to spec)\n            undef $v unless ($v = $val[0]) =~ s/( \\d{2}:\\d{2}:\\d{2})(?!\\.\\d+)/$1\\.$subSec/;\n        }\n        if (defined $val[2] and $val[0]!~/[-+]/ and $val[2]=~/^([-+])(\\d{1,2}):(\\d{2})/) {\n            $v = ($v || $val[0]) . sprintf('%s%.2d:%.2d', $1, $2, $3);\n        }\n        return $v;\n    ",
+    "Require": {"0": "EXIF:ModifyDate"},
+    "Shift": 0,
+    "Writable": 1,
+    "WriteAlso": {
+     "EXIF:ModifyDate": "($val and $val=~/^(\\d{4}:\\d{2}:\\d{2} \\d{2}:\\d{2}:\\d{2})/) ? $1 : undef",
+     "EXIF:OffsetTime": "($val and $val=~/([-+]\\d{2}:\\d{2}|Z)$/) ? ($1 eq \"Z\" ? \"+00:00\" : $1) : undef",
+     "EXIF:SubSecTime": "($val and $val=~/\\.(\\d+)/) ? $1 : undef"
+    }
+   },
+   "ThumbnailImage": {
+    "Groups": {"0": "EXIF", "1": "IFD1", "2": "Preview"},
+    "Notes": "\n            this tag is writable, and may be used to update existing thumbnails, but may\n            only create a thumbnail in IFD1 of certain types of files.  Note that for\n            this and other Composite embedded-image tags the family 0 and 1 groups match\n            those of the originating tags\n        ",
+    "RawConv": "\n            @grps = $self->GetGroup($$val{0});  # set groups from ThumbnailOffsets\n            Image::ExifTool::Exif::ExtractImage($self,$val[0],$val[1],\"ThumbnailImage\");\n        ",
+    "Require": {"0": "ThumbnailOffset", "1": "ThumbnailLength"},
+    "Writable": 1,
+    "WriteAlso": {
+     "ThumbnailLength": "defined $val ? 0xfeedfeed : undef",
+     "ThumbnailOffset": "defined $val ? 0xfeedfeed : undef"
+    },
+    "WriteCheck": "$self->CheckImage(\\$val)",
+    "WriteGroup": "All"
+   },
+   "ThumbnailTIFF": {
+    "Desire": {"10": "PlanarConfiguration", "11": "Orientation"},
+    "Groups": {"2": "Preview"},
+    "RawConv": "\n            my $tiff;\n            ($tiff, @grps) = Image::ExifTool::Exif::RebuildTIFF($self, @val);\n            return $tiff;\n        ",
+    "Require": {
+     "0": "SubfileType",
+     "1": "Compression",
+     "2": "ImageWidth",
+     "3": "ImageHeight",
+     "4": "BitsPerSample",
+     "5": "PhotometricInterpretation",
+     "6": "StripOffsets",
+     "7": "SamplesPerPixel",
+     "8": "RowsPerStrip",
+     "9": "StripByteCounts"
+    }
+   }
+  },
+  "%Image::ExifTool::Exif::Main": {
+   "1": {
+    "Description": "Interoperability Index",
+    "Name": "InteropIndex",
+    "PrintConv": {
+     "R03": "R03 - DCF option file (Adobe RGB)",
+     "R98": "R98 - DCF basic file (sRGB)",
+     "THM": "THM - DCF thumbnail file"
+    },
+    "Protected": 1,
+    "Writable": "string",
+    "WriteGroup": "InteropIFD"
+   },
+   "11": {
+    "Name": "ProcessingSoftware",
+    "Notes": "used by ACD Systems Digital Imaging",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "18246": {"Avoid": 1, "Name": "Rating", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "18247": {"Format": "undef", "Name": "XP_DIP_XML", "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")"},
+   "18248": {
+    "Name": "StitchInfo",
+    "SubDirectory": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Microsoft::Stitch"}
+   },
+   "18249": {"Avoid": 1, "Name": "RatingPercent", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "2": {
+    "Description": "Interoperability Version",
+    "Mandatory": 1,
+    "Name": "InteropVersion",
+    "Protected": 1,
+    "RawConv": "$val=~s/\\0+$//; $val",
+    "Writable": "undef",
+    "WriteGroup": "InteropIFD"
+   },
+   "20481": {
+    "Name": "ResolutionXUnit",
+    "Notes": "ID's from 0x5001 to 0x5113 are obscure tags defined by Microsoft"
+   },
+   "20482": "ResolutionYUnit",
+   "20483": "ResolutionXLengthUnit",
+   "20484": "ResolutionYLengthUnit",
+   "20485": "PrintFlags",
+   "20486": "PrintFlagsVersion",
+   "20487": "PrintFlagsCrop",
+   "20488": "PrintFlagsBleedWidth",
+   "20489": "PrintFlagsBleedWidthScale",
+   "20490": "HalftoneLPI",
+   "20491": "HalftoneLPIUnit",
+   "20492": "HalftoneDegree",
+   "20493": "HalftoneShape",
+   "20494": "HalftoneMisc",
+   "20495": "HalftoneScreen",
+   "20496": "JPEGQuality",
+   "20497": {"Binary": 1, "Name": "GridSize"},
+   "20498": "ThumbnailFormat",
+   "20499": "ThumbnailWidth",
+   "20500": "ThumbnailHeight",
+   "20501": "ThumbnailColorDepth",
+   "20502": "ThumbnailPlanes",
+   "20503": "ThumbnailRawBytes",
+   "20504": "ThumbnailLength",
+   "20505": "ThumbnailCompressedSize",
+   "20506": {"Binary": 1, "Name": "ColorTransferFunction"},
+   "20507": {"Binary": 1, "Format": "undef", "Name": "ThumbnailData"},
+   "20512": "ThumbnailImageWidth",
+   "20513": "ThumbnailImageHeight",
+   "20514": "ThumbnailBitsPerSample",
+   "20515": "ThumbnailCompression",
+   "20516": "ThumbnailPhotometricInterp",
+   "20517": "ThumbnailDescription",
+   "20518": "ThumbnailEquipMake",
+   "20519": "ThumbnailEquipModel",
+   "20520": "ThumbnailStripOffsets",
+   "20521": "ThumbnailOrientation",
+   "20522": "ThumbnailSamplesPerPixel",
+   "20523": "ThumbnailRowsPerStrip",
+   "20524": "ThumbnailStripByteCounts",
+   "20525": "ThumbnailResolutionX",
+   "20526": "ThumbnailResolutionY",
+   "20527": "ThumbnailPlanarConfig",
+   "20528": "ThumbnailResolutionUnit",
+   "20529": "ThumbnailTransferFunction",
+   "20530": "ThumbnailSoftware",
+   "20531": {"Groups": {"2": "Time"}, "Name": "ThumbnailDateTime"},
+   "20532": "ThumbnailArtist",
+   "20533": "ThumbnailWhitePoint",
+   "20534": "ThumbnailPrimaryChromaticities",
+   "20535": "ThumbnailYCbCrCoefficients",
+   "20536": "ThumbnailYCbCrSubsampling",
+   "20537": "ThumbnailYCbCrPositioning",
+   "20538": "ThumbnailRefBlackWhite",
+   "20539": "ThumbnailCopyright",
+   "20624": "LuminanceTable",
+   "20625": "ChrominanceTable",
+   "20736": "FrameDelay",
+   "20737": "LoopCount",
+   "20738": "GlobalPalette",
+   "20739": "IndexBackground",
+   "20740": "IndexTransparent",
+   "20752": "PixelUnits",
+   "20753": "PixelsPerUnitX",
+   "20754": "PixelsPerUnitY",
+   "20755": "PaletteHistogram",
+   "254": {
+    "DataMember": "SubfileType",
+    "Name": "SubfileType",
+    "Notes": "called NewSubfileType by the TIFF specification",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::subfileType"},
+    "Protected": 1,
+    "RawConv": "\n            if ($val == ($val & 0x02)) {\n                $self->SetPriorityDir() if $val == 0;\n                $$self{PageCount} = ($$self{PageCount} || 0) + 1;\n                $$self{MultiPage} = 1 if $val == 2 or $$self{PageCount} > 1;\n            }\n            $$self{SubfileType} = $val;\n        ",
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "255": {
+    "Name": "OldSubfileType",
+    "Notes": "called SubfileType by the TIFF specification",
+    "PrintConv": {
+     "1": "Full-resolution image",
+     "2": "Reduced-resolution image",
+     "3": "Single page of multi-page image"
+    },
+    "Protected": 1,
+    "RawConv": "\n            if ($val == 1 or $val == 3) {\n                $self->SetPriorityDir() if $val == 1;\n                $$self{PageCount} = ($$self{PageCount} || 0) + 1;\n                $$self{MultiPage} = 1 if $val == 3 or $$self{PageCount} > 1;\n            }\n            $val;\n        ",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "256": {
+    "Groups": {"1": "IFD1"},
+    "Name": "ImageWidth",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "257": {
+    "Name": "ImageHeight",
+    "Notes": "called ImageLength by the EXIF spec.",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "258": {
+    "Count": -1,
+    "Name": "BitsPerSample",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "259": {
+    "DataMember": "Compression",
+    "Mandatory": 1,
+    "Name": "Compression",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::compression"},
+    "Priority": 0,
+    "Protected": 1,
+    "RawConv": "\n            Image::ExifTool::Exif::IdentifyRawFile($self, $val);\n            return $$self{Compression} = $val;\n        ",
+    "SeparateTable": "Compression",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "262": {
+    "Name": "PhotometricInterpretation",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::photometricInterpretation"},
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "263": {
+    "Name": "Thresholding",
+    "PrintConv": {"1": "No dithering or halftoning", "2": "Ordered dither or halftone", "3": "Randomized dither"},
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "264": {"Name": "CellWidth", "Protected": 1, "Writable": "int16u", "WriteGroup": "IFD0"},
+   "265": {"Name": "CellLength", "Protected": 1, "Writable": "int16u", "WriteGroup": "IFD0"},
+   "266": {
+    "Name": "FillOrder",
+    "PrintConv": {"1": "Normal", "2": "Reversed"},
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "269": {"Name": "DocumentName", "Writable": "string", "WriteGroup": "IFD0"},
+   "270": {"Name": "ImageDescription", "Priority": 0, "Writable": "string", "WriteGroup": "IFD0"},
+   "271": {
+    "DataMember": "Make",
+    "Groups": {"2": "Camera"},
+    "Name": "Make",
+    "RawConv": "$val =~ s/\\s+$//; $$self{Make} = $val",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "272": {
+    "DataMember": "Model",
+    "Description": "Camera Model Name",
+    "Groups": {"2": "Camera"},
+    "Name": "Model",
+    "RawConv": "$val =~ s/\\s+$//; $$self{Model} = $val",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "273": [
+    {
+     "ByteOrder": "LittleEndian",
+     "Condition": "\n                $$self{TIFF_TYPE} eq 'MRW' and $$self{DIR_NAME} eq 'IFD0' and\n                $$self{Model} =~ /^DiMAGE A200/\n            ",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "StripOffsets",
+     "OffsetPair": 279,
+     "ValueConv": "$val=join(\" \",unpack(\"N*\",pack(\"V*\",split(\" \",$val))));\\$val"
+    },
+    {
+     "Condition": "$$self{Compression} and $$self{Compression} eq \"34892\"",
+     "DataTag": "OtherImage",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "OtherImageStart",
+     "OffsetPair": 279
+    },
+    {
+     "Condition": "$$self{Compression} and $$self{Compression} eq \"52546\"",
+     "DataTag": "PreviewJXL",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "PreviewJXLStart",
+     "OffsetPair": 279
+    },
+    {
+     "Condition": "\n                not ($$self{TIFF_TYPE} eq 'CR2' and $$self{DIR_NAME} eq 'IFD0') and\n                not ($$self{TIFF_TYPE} =~ /^(DNG|TIFF)$/ and $$self{Compression} eq '7' and $$self{SubfileType} ne '0') and\n                not ($$self{TIFF_TYPE} eq 'APP1' and $$self{DIR_NAME} eq 'IFD2')\n            ",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "StripOffsets",
+     "OffsetPair": 279,
+     "ValueConv": "length($val) > 32 ? \\$val : $val"
+    },
+    {
+     "Condition": "$$self{TIFF_TYPE} eq \"CR2\"",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "Notes": "\n                called StripOffsets in most locations, but it is PreviewImageStart in IFD0\n                of CR2 images and various IFD's of DNG images except for SubIFD2 where it is\n                JpgFromRawStart\n            ",
+     "OffsetPair": 279,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} ne \"SubIFD2\"",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "OffsetPair": 279,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "All"
+    },
+    {
+     "DataTag": "JpgFromRaw",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "JpgFromRawStart",
+     "OffsetPair": 279,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD2"
+    }
+   ],
+   "274": {
+    "Name": "Orientation",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::orientation"},
+    "Priority": 0,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "277": {
+    "Name": "SamplesPerPixel",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "278": {
+    "Name": "RowsPerStrip",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "279": [
+    {
+     "ByteOrder": "LittleEndian",
+     "Condition": "\n                $$self{TIFF_TYPE} eq 'MRW' and $$self{DIR_NAME} eq 'IFD0' and\n                $$self{Model} =~ /^DiMAGE A200/\n            ",
+     "Name": "StripByteCounts",
+     "OffsetPair": 273,
+     "ValueConv": "$val=join(\" \",unpack(\"N*\",pack(\"V*\",split(\" \",$val))));\\$val"
+    },
+    {
+     "Condition": "$$self{Compression} and $$self{Compression} eq \"34892\"",
+     "DataTag": "OtherImage",
+     "Name": "OtherImageLength",
+     "OffsetPair": 273
+    },
+    {
+     "Condition": "$$self{Compression} and $$self{Compression} eq \"52546\"",
+     "DataTag": "PreviewJXL",
+     "Name": "PreviewJXLLength",
+     "OffsetPair": 273
+    },
+    {
+     "Condition": "\n                not ($$self{TIFF_TYPE} eq 'CR2' and $$self{DIR_NAME} eq 'IFD0') and\n                not ($$self{TIFF_TYPE} =~ /^(DNG|TIFF)$/ and $$self{Compression} eq '7' and $$self{SubfileType} ne '0') and\n                not ($$self{TIFF_TYPE} eq 'APP1' and $$self{DIR_NAME} eq 'IFD2')\n            ",
+     "Name": "StripByteCounts",
+     "OffsetPair": 273,
+     "ValueConv": "length($val) > 32 ? \\$val : $val"
+    },
+    {
+     "Condition": "$$self{TIFF_TYPE} eq \"CR2\"",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "Notes": "\n                called StripByteCounts in most locations, but it is PreviewImageLength in\n                IFD0 of CR2 images and various IFD's of DNG images except for SubIFD2 where\n                it is JpgFromRawLength\n            ",
+     "OffsetPair": 273,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} ne \"SubIFD2\"",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "OffsetPair": 273,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "All"
+    },
+    {
+     "DataTag": "JpgFromRaw",
+     "Name": "JpgFromRawLength",
+     "OffsetPair": 273,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD2"
+    }
+   ],
+   "280": {"Name": "MinSampleValue", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "281": {"Name": "MaxSampleValue", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "282": {
+    "Mandatory": 1,
+    "Name": "XResolution",
+    "Priority": 0,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "283": {
+    "Mandatory": 1,
+    "Name": "YResolution",
+    "Priority": 0,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "284": {
+    "Name": "PlanarConfiguration",
+    "PrintConv": {"1": "Chunky", "2": "Planar"},
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "285": {"Name": "PageName", "Writable": "string", "WriteGroup": "IFD0"},
+   "286": {"Name": "XPosition", "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "28672": {
+    "Name": "SonyRawFileType",
+    "PrintConv": {
+     "0": "Sony Uncompressed 14-bit RAW",
+     "1": "Sony Uncompressed 12-bit RAW",
+     "2": "Sony Compressed RAW",
+     "3": "Sony Lossless Compressed RAW",
+     "4": "Sony Lossless Compressed RAW 2",
+     "6": "Sony Compressed RAW 2"
+    }
+   },
+   "28688": {"Name": "SonyToneCurve"},
+   "287": {"Name": "YPosition", "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "28721": {
+    "Name": "VignettingCorrection",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "PrintConv": {"256": "Off", "257": "Auto", "272": "Auto (ILCE-1)", "511": "No correction params available"},
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28722": {
+    "Count": 17,
+    "Name": "VignettingCorrParams",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28724": {
+    "Name": "ChromaticAberrationCorrection",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "Auto", "255": "No correction params available"},
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28725": {
+    "Count": 33,
+    "Name": "ChromaticAberrationCorrParams",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28726": {
+    "Name": "DistortionCorrection",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "PrintConv": {"0": "Off", "1": "Auto", "17": "Auto fixed by lens", "255": "No correction params available"},
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28727": {
+    "Count": 17,
+    "Name": "DistortionCorrParams",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "28728": {
+    "Count": 2,
+    "Name": "SonyRawImageSize",
+    "Notes": "size of actual image in Sony ARW files",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "288": {
+    "IsOffset": 1,
+    "Name": "FreeOffsets",
+    "OffsetPair": 289,
+    "ValueConv": "length($val) > 32 ? \\$val : $val"
+   },
+   "289": {"Name": "FreeByteCounts", "OffsetPair": 288, "ValueConv": "length($val) > 32 ? \\$val : $val"},
+   "290": {
+    "Name": "GrayResponseUnit",
+    "PrintConv": {"1": 0.1, "2": 0.001, "3": 0.0001, "4": 1e-05, "5": 1e-06},
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "291": {"Binary": 1, "Name": "GrayResponseCurve"},
+   "292": {
+    "Name": "T4Options",
+    "PrintConv": {"BITMASK": {"0": "2-Dimensional encoding", "1": "Uncompressed", "2": "Fill bits added"}}
+   },
+   "293": {"Name": "T6Options", "PrintConv": {"BITMASK": {"1": "Uncompressed"}}},
+   "29456": {
+    "Count": 4,
+    "Name": "BlackLevel",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "SubIFD"
+   },
+   "29459": {
+    "Count": 4,
+    "Name": "WB_RGGBLevels",
+    "Notes": "found in Sony ARW images",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int16s",
+    "WriteGroup": "SubIFD"
+   },
+   "296": {
+    "Mandatory": 1,
+    "Name": "ResolutionUnit",
+    "Notes": "the value 1 is not standard EXIF",
+    "PrintConv": {"1": "None", "2": "inches", "3": "cm"},
+    "Priority": 0,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "297": {"Count": 2, "Name": "PageNumber", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "29895": {
+    "Count": 2,
+    "Name": "SonyCropTopLeft",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "29896": {
+    "Count": 2,
+    "Name": "SonyCropSize",
+    "Permanent": 1,
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "300": "ColorResponseUnit",
+   "301": {
+    "Binary": 1,
+    "Count": 768,
+    "Name": "TransferFunction",
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "305": {
+    "DataMember": "Software",
+    "Name": "Software",
+    "RawConv": "$val =~ s/\\s+$//; $$self{Software} = $val",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "306": {
+    "Groups": {"2": "Time"},
+    "Name": "ModifyDate",
+    "Notes": "called DateTime by the EXIF spec.",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,0)",
+    "Shift": "Time",
+    "Validate": "ValidateExifDate($val)",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "315": {
+    "Groups": {"2": "Author"},
+    "Name": "Artist",
+    "Notes": "becomes a list-type tag when the MWG module is loaded",
+    "RawConv": "$val =~ s/\\s+$//; $val",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "316": {"Name": "HostComputer", "Writable": "string", "WriteGroup": "IFD0"},
+   "317": {
+    "Name": "Predictor",
+    "PrintConv": {
+     "1": "None",
+     "2": "Horizontal differencing",
+     "3": "Floating point",
+     "34892": "Horizontal difference X2",
+     "34893": "Horizontal difference X4",
+     "34894": "Floating point X2",
+     "34895": "Floating point X4"
+    },
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "318": {
+    "Count": 2,
+    "Groups": {"2": "Camera"},
+    "Name": "WhitePoint",
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "319": {
+    "Count": 6,
+    "Name": "PrimaryChromaticities",
+    "Priority": 0,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "320": {"Binary": 1, "Format": "binary", "Name": "ColorMap"},
+   "321": {"Count": 2, "Name": "HalftoneHints", "Writable": "int16u", "WriteGroup": "IFD0"},
+   "322": {"Name": "TileWidth", "Protected": 1, "Writable": "int32u", "WriteGroup": "IFD0"},
+   "323": {"Name": "TileLength", "Protected": 1, "Writable": "int32u", "WriteGroup": "IFD0"},
+   "324": {
+    "IsImageData": 1,
+    "IsOffset": 1,
+    "Name": "TileOffsets",
+    "OffsetPair": 325,
+    "ValueConv": "length($val) > 32 ? \\$val : $val"
+   },
+   "325": {"Name": "TileByteCounts", "OffsetPair": 324, "ValueConv": "length($val) > 32 ? \\$val : $val"},
+   "326": "BadFaxLines",
+   "327": {"Name": "CleanFaxData", "PrintConv": {"0": "Clean", "1": "Regenerated", "2": "Unclean"}},
+   "32781": "ImageID",
+   "328": "ConsecutiveBadFaxLines",
+   "32931": {"Binary": 1, "Name": "WangTag1"},
+   "32932": {"Binary": 1, "Name": "WangAnnotation"},
+   "32933": {"Binary": 1, "Name": "WangTag3"},
+   "32934": {"Name": "WangTag4", "PrintConv": "length($val) <= 64 ? $val : \\$val"},
+   "32953": "ImageReferencePoints",
+   "32954": "RegionXformTackPoint",
+   "32955": "WarpQuadrilateral",
+   "32956": "AffineTransformMat",
+   "32995": "Matteing",
+   "32996": "DataType",
+   "32997": "ImageDepth",
+   "32998": "TileDepth",
+   "330": [
+    {
+     "Condition": "\n                $$self{DIR_NAME} ne 'IFD0' or $$self{FILE_TYPE} ne 'TIFF' or\n                $$self{Make} !~ /^SONY/ or\n                not $$self{SubfileType} or $$self{SubfileType} != 1 or\n                not $$self{Compression} or $$self{Compression} != 6 or\n                not require Image::ExifTool::Sony or\n                Image::ExifTool::Sony::SetARW($self, $valPt)\n            ",
+     "Flags": "SubIFD",
+     "Groups": {"1": "SubIFD"},
+     "Name": "SubIFD",
+     "SubDirectory": {"MaxSubdirs": 10, "Start": "$val"}
+    },
+    {
+     "DataMember": "A100DataOffset",
+     "IsOffset": 1,
+     "Name": "A100DataOffset",
+     "Notes": "the data offset in original Sony DSLR-A100 ARW images",
+     "Protected": 2,
+     "RawConv": "$$self{A100DataOffset} = $val",
+     "WriteGroup": "IFD0"
+    }
+   ],
+   "332": {
+    "Name": "InkSet",
+    "PrintConv": {"1": "CMYK", "2": "Not CMYK"},
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "333": "InkNames",
+   "33300": "ImageFullWidth",
+   "33301": "ImageFullHeight",
+   "33302": "TextureFormat",
+   "33303": "WrapModes",
+   "33304": "FovCot",
+   "33305": "MatrixWorldToScreen",
+   "33306": "MatrixWorldToCamera",
+   "334": "NumberofInks",
+   "33405": "Model2",
+   "33421": {
+    "Count": 2,
+    "Name": "CFARepeatPatternDim",
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "SubIFD"
+   },
+   "33422": {
+    "Count": -1,
+    "Format": "int8u",
+    "Name": "CFAPattern2",
+    "Protected": 1,
+    "Writable": "int8u",
+    "WriteGroup": "SubIFD"
+   },
+   "33423": {"Groups": {"2": "Camera"}, "Name": "BatteryLevel"},
+   "33424": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "KodakIFD"},
+    "Name": "KodakIFD",
+    "Notes": "used in various types of Kodak images",
+    "SubDirectory": {
+     "DirName": "KodakIFD",
+     "MaxSubdirs": 1,
+     "Start": "$val",
+     "TagTable": "Image::ExifTool::Kodak::IFD"
+    }
+   },
+   "33432": {
+    "Format": "undef",
+    "Groups": {"2": "Author"},
+    "Name": "Copyright",
+    "Notes": "\n            may contain copyright notices for photographer and editor, separated by a\n            newline.  As per the EXIF specification, the newline is replaced by a null\n            byte when writing to file, but this may be avoided by disabling the print\n            conversion\n        ",
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Exif.pm:1835"},
+    "RawConv": {"@anon_sub": "Image/ExifTool/Exif.pm:1824"},
+    "RawConvInv": "$val . \"\\0\"",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "33434": {
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64u"
+   },
+   "33437": {
+    "Name": "FNumber",
+    "PrintConv": "Image::ExifTool::Exif::PrintFNumber($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64u"
+   },
+   "33445": {"Name": "MDFileTag", "Notes": "tags 0x82a5-0x82ac are used in Molecular Dynamics GEL files"},
+   "33446": "MDScalePixel",
+   "33447": "MDColorTable",
+   "33448": "MDLabName",
+   "33449": "MDSampleInfo",
+   "33450": "MDPrepDate",
+   "33451": "MDPrepTime",
+   "33452": "MDFileUnits",
+   "33550": {"Count": 3, "Name": "PixelScale", "Writable": "double", "WriteGroup": "IFD0"},
+   "33589": "AdventScale",
+   "33590": "AdventRevision",
+   "336": "DotRange",
+   "33628": "UIC1Tag",
+   "33629": "UIC2Tag",
+   "33630": "UIC3Tag",
+   "33631": "UIC4Tag",
+   "337": {"Name": "TargetPrinter", "Writable": "string", "WriteGroup": "IFD0"},
+   "33723": {
+    "Flags": ["Binary", "Protected"],
+    "Format": "undef",
+    "Name": "IPTC-NAA",
+    "SubDirectory": {"DirName": "IPTC", "TagTable": "Image::ExifTool::IPTC::Main"},
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "338": {
+    "Name": "ExtraSamples",
+    "PrintConv": {"0": "Unspecified", "1": "Associated Alpha", "2": "Unassociated Alpha"}
+   },
+   "339": {
+    "Name": "SampleFormat",
+    "Notes": "SamplesPerPixel values",
+    "PrintConv": [
+     {"@ref": "%Image::ExifTool::Exif::Main{339}{PrintConv}[0]"},
+     {"@ref": "%Image::ExifTool::Exif::Main{339}{PrintConv}[0]"},
+     {"@ref": "%Image::ExifTool::Exif::Main{339}{PrintConv}[0]"},
+     {"@ref": "%Image::ExifTool::Exif::Main{339}{PrintConv}[0]"}
+    ],
+    "PrintConvColumns": 2,
+    "WriteGroup": "SubIFD"
+   },
+   "33918": "IntergraphPacketData",
+   "33919": "IntergraphFlagRegisters",
+   "33920": {"Count": -1, "Name": "IntergraphMatrix", "Writable": "double", "WriteGroup": "IFD0"},
+   "33921": "INGRReserved",
+   "33922": {
+    "Count": -1,
+    "Groups": {"2": "Location"},
+    "Name": "ModelTiePoint",
+    "Writable": "double",
+    "WriteGroup": "IFD0"
+   },
+   "340": "SMinSampleValue",
+   "34016": "Site",
+   "34017": "ColorSequence",
+   "34018": "IT8Header",
+   "34019": {
+    "Name": "RasterPadding",
+    "PrintConv": {"0": "Byte", "1": "Word", "10": "Long Sector", "2": "Long Word", "9": "Sector"}
+   },
+   "34020": "BitsPerRunLength",
+   "34021": "BitsPerExtendedRunLength",
+   "34022": "ColorTable",
+   "34023": {
+    "Name": "ImageColorIndicator",
+    "PrintConv": {"0": "Unspecified Image Color", "1": "Specified Image Color"}
+   },
+   "34024": {
+    "Name": "BackgroundColorIndicator",
+    "PrintConv": {"0": "Unspecified Background Color", "1": "Specified Background Color"}
+   },
+   "34025": "ImageColorValue",
+   "34026": "BackgroundColorValue",
+   "34027": "PixelIntensityRange",
+   "34028": "TransparencyIndicator",
+   "34029": "ColorCharacterization",
+   "34030": {"Name": "HCUsage", "PrintConv": {"0": "CT", "1": "Line Art", "2": "Trap"}},
+   "34031": "TrapIndicator",
+   "34032": "CMYKEquivalent",
+   "341": "SMaxSampleValue",
+   "34118": {
+    "Name": "SEMInfo",
+    "Notes": "found in some scanning electron microscope images",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "34152": {
+    "Name": "AFCP_IPTC",
+    "SubDirectory": {"DirName": "AFCP_IPTC", "TagTable": "Image::ExifTool::IPTC::Main"}
+   },
+   "342": "TransferRange",
+   "34232": "PixelMagicJBIGOptions",
+   "34263": "JPLCartoIFD",
+   "34264": {
+    "Count": 16,
+    "Groups": {"2": "Location"},
+    "Name": "ModelTransform",
+    "Writable": "double",
+    "WriteGroup": "IFD0"
+   },
+   "343": "ClipPath",
+   "34306": {"Name": "WB_GRGBLevels", "Notes": "found in IFD0 of Leaf MOS images"},
+   "34310": {
+    "Format": "undef",
+    "Name": "LeafData",
+    "SubDirectory": {"DirName": "LeafIFD", "TagTable": "Image::ExifTool::Leaf::Main"}
+   },
+   "34377": {
+    "Format": "binary",
+    "Name": "PhotoshopSettings",
+    "SubDirectory": {"DirName": "Photoshop", "TagTable": "Image::ExifTool::Photoshop::Main"},
+    "WriteGroup": "IFD0"
+   },
+   "344": "XClipPathUnits",
+   "345": "YClipPathUnits",
+   "346": {"Name": "Indexed", "PrintConv": {"0": "Not indexed", "1": "Indexed"}},
+   "34665": {
+    "Groups": {"1": "ExifIFD"},
+    "Name": "ExifOffset",
+    "SubDirectory": {"DirName": "ExifIFD", "Start": "$val"},
+    "SubIFD": 2,
+    "WriteGroup": "IFD0"
+   },
+   "34675": {
+    "Name": "ICC_Profile",
+    "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"},
+    "WriteGroup": "IFD0"
+   },
+   "34687": {
+    "Name": "TIFF_FXExtensions",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Resolution/Image Width",
+      "1": "N Layer Profile M",
+      "2": "Shared Data",
+      "3": "B&W JBIG2",
+      "4": "JBIG2 Profile M"
+     }
+    }
+   },
+   "34688": {
+    "Name": "MultiProfiles",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Profile S",
+      "1": "Profile F",
+      "10": "JBIG2 Profile M",
+      "2": "Profile J",
+      "3": "Profile C",
+      "4": "Profile L",
+      "5": "Profile M",
+      "6": "Profile T",
+      "7": "Resolution/Image Width",
+      "8": "N Layer Profile M",
+      "9": "Shared Data"
+     }
+    }
+   },
+   "34689": {"IsOffset": 1, "Name": "SharedData", "OffsetPair": -1},
+   "34690": "T88Options",
+   "347": {"Binary": 1, "Name": "JPEGTables"},
+   "34732": "ImageLayer",
+   "34735": {
+    "Binary": 1,
+    "Format": "undef",
+    "Name": "GeoTiffDirectory",
+    "Notes": "\n            these \"GeoTiff\" tags may read and written as a block, but they aren't\n            extracted unless specifically requested.  Byte order changes are handled\n            automatically when copying between TIFF images with different byte order\n        ",
+    "RawConv": "$val . GetByteOrder()",
+    "RawConvInv": "\n            return $val if length $val < 2;\n            my $order = substr($val, -2);\n            return $val unless $order eq 'II' or $order eq 'MM';\n            $val = substr($val, 0, -2);\n            return $val if $order eq GetByteOrder();\n            return pack('v*',unpack('n*',$val));\n        ",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "34736": {
+    "Binary": 1,
+    "Format": "undef",
+    "Name": "GeoTiffDoubleParams",
+    "RawConv": "$val . GetByteOrder()",
+    "RawConvInv": "\n            return $val if length $val < 2;\n            my $order = substr($val, -2);\n            return $val unless $order eq 'II' or $order eq 'MM';\n            $val = substr($val, 0, -2);\n            return $val if $order eq GetByteOrder();\n            $val =~ s/(.{4})(.{4})/$2$1/sg; # swap words\n            return pack('V*',unpack('N*',$val));\n        ",
+    "Writable": "double",
+    "WriteGroup": "IFD0"
+   },
+   "34737": {
+    "Binary": 1,
+    "Format": "undef",
+    "Name": "GeoTiffAsciiParams",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "34750": "JBIGOptions",
+   "34850": {
+    "Groups": {"2": "Camera"},
+    "Name": "ExposureProgram",
+    "Notes": "the value of 9 is not standard EXIF, but is used by some Canon models",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{34850}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "34852": {"Groups": {"2": "Camera"}, "Name": "SpectralSensitivity", "Writable": "string"},
+   "34853": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "GPS"},
+    "Name": "GPSInfo",
+    "SubDirectory": {"DirName": "GPS", "MaxSubdirs": 1, "Start": "$val", "TagTable": "Image::ExifTool::GPS::Main"},
+    "WriteGroup": "IFD0"
+   },
+   "34855": {
+    "Count": -1,
+    "Name": "ISO",
+    "Notes": "\n            called ISOSpeedRatings by EXIF 2.2, then PhotographicSensitivity by EXIF\n            2.3.  This tag has a maximum value of 65535 because the brain-dead EXIF\n            specification limits it to a short integer, and while they can change the\n            name of the tag in an updated EXIF specification, they can't allow a larger\n            storage format for some reason.  For higher ISO settings, see the other\n            ISO-related tags StandardOutputSensitivity, RecommendedExposureIndex,\n            ISOSpeed, ISOSpeedLatitudeyyy and ISOSpeedLatitudezzz.  But the meanings of\n            these new tags are anyone's guess since the defining specification, ISO\n            12232, is imprisoned by the ISO organization who extort a ransom for the\n            release of this information\n        ",
+    "PrintConv": "$val=~s/\\s+/, /g; $val",
+    "PrintConvInv": "$val=~tr/,//d; $val",
+    "Writable": "int16u"
+   },
+   "34856": {"Binary": 1, "Name": "Opto-ElectricConvFactor", "Notes": "called OECF by the EXIF spec."},
+   "34857": "Interlace",
+   "34858": {
+    "Count": -1,
+    "Name": "TimeZoneOffset",
+    "Notes": "\n            1 or 2 values: 1. The time zone offset of DateTimeOriginal from GMT in\n            hours, 2. If present, the time zone offset of ModifyDate\n        ",
+    "Writable": "int16s"
+   },
+   "34859": {"Name": "SelfTimerMode", "Writable": "int16u"},
+   "34864": {
+    "Name": "SensitivityType",
+    "Notes": "applies to EXIF:ISO tag",
+    "PrintConv": {
+     "0": "Unknown",
+     "1": "Standard Output Sensitivity",
+     "2": "Recommended Exposure Index",
+     "3": "ISO Speed",
+     "4": "Standard Output Sensitivity and Recommended Exposure Index",
+     "5": "Standard Output Sensitivity and ISO Speed",
+     "6": "Recommended Exposure Index and ISO Speed",
+     "7": "Standard Output Sensitivity, Recommended Exposure Index and ISO Speed"
+    },
+    "Writable": "int16u"
+   },
+   "34865": {"Name": "StandardOutputSensitivity", "Writable": "int32u"},
+   "34866": {"Name": "RecommendedExposureIndex", "Writable": "int32u"},
+   "34867": {"Name": "ISOSpeed", "Writable": "int32u"},
+   "34868": {"Description": "ISO Speed Latitude yyy", "Name": "ISOSpeedLatitudeyyy", "Writable": "int32u"},
+   "34869": {"Description": "ISO Speed Latitude zzz", "Name": "ISOSpeedLatitudezzz", "Writable": "int32u"},
+   "34908": "FaxRecvParams",
+   "34909": "FaxSubAddress",
+   "34910": "FaxRecvTime",
+   "34929": "FedexEDR",
+   "34954": {
+    "Flags": "SubIFD",
+    "Format": "int32u",
+    "Groups": {"1": "LeafSubIFD"},
+    "Name": "LeafSubIFD",
+    "SubDirectory": {"Start": "$val", "TagTable": "Image::ExifTool::Leaf::SubIFD"}
+   },
+   "351": {
+    "Name": "OPIProxy",
+    "PrintConv": {"0": "Higher resolution image does not exist", "1": "Higher resolution image exists"}
+   },
+   "36864": {
+    "Mandatory": 1,
+    "Name": "ExifVersion",
+    "PrintConvInv": "$val=~tr/.//d; $val=~/^\\d{4}$/ ? $val : $val =~ /^\\d{3}$/ ? \"0$val\" : undef",
+    "RawConv": "$val=~s/\\0+$//; $val",
+    "Writable": "undef"
+   },
+   "36867": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "Notes": "date/time when original image was taken",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,0)",
+    "Shift": "Time",
+    "Validate": "ValidateExifDate($val)",
+    "Writable": "string"
+   },
+   "36868": {
+    "Groups": {"2": "Time"},
+    "Name": "CreateDate",
+    "Notes": "called DateTimeDigitized by the EXIF spec.",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,0)",
+    "Shift": "Time",
+    "Validate": "ValidateExifDate($val)",
+    "Writable": "string"
+   },
+   "36873": {"Count": -1, "Format": "int8u", "Name": "GooglePlusUploadCode", "Writable": "undef"},
+   "36880": {
+    "Groups": {"2": "Time"},
+    "Name": "OffsetTime",
+    "Notes": "time zone for ModifyDate",
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::InverseOffsetTime"},
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "36881": {
+    "Groups": {"2": "Time"},
+    "Name": "OffsetTimeOriginal",
+    "Notes": "time zone for DateTimeOriginal",
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::InverseOffsetTime"},
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "36882": {
+    "Groups": {"2": "Time"},
+    "Name": "OffsetTimeDigitized",
+    "Notes": "time zone for CreateDate",
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::InverseOffsetTime"},
+    "Shift": "Time",
+    "Writable": "string"
+   },
+   "37121": {
+    "Count": 4,
+    "Format": "int8u",
+    "Mandatory": 1,
+    "Name": "ComponentsConfiguration",
+    "PrintConv": {
+     "0": "-",
+     "1": "Y",
+     "2": "Cb",
+     "3": "Cr",
+     "4": "R",
+     "5": "G",
+     "6": "B",
+     "OTHER": {"@anon_sub": "Image/ExifTool/Exif.pm:2314"}
+    },
+    "PrintConvColumns": 2,
+    "Protected": 1,
+    "ValueConvInv": "$val=~tr/,//d; $val",
+    "Writable": "undef"
+   },
+   "37122": {"Name": "CompressedBitsPerPixel", "Protected": 1, "Writable": "rational64u"},
+   "37377": {
+    "Format": "rational64s",
+    "Name": "ShutterSpeedValue",
+    "Notes": "displayed in seconds, but stored as an APEX value",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "IsFloat($val) && abs($val)<100 ? 2**(-$val) : 0",
+    "ValueConvInv": "$val>0 ? -log($val)/log(2) : -100",
+    "Writable": "rational64s"
+   },
+   "37378": {
+    "Name": "ApertureValue",
+    "Notes": "displayed as an F number, but stored as an APEX value",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0",
+    "Writable": "rational64u"
+   },
+   "37379": {"Name": "BrightnessValue", "Writable": "rational64s"},
+   "37380": {
+    "Format": "rational64s",
+    "Name": "ExposureCompensation",
+    "Notes": "called ExposureBiasValue by the EXIF spec.",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s"
+   },
+   "37381": {
+    "Groups": {"2": "Camera"},
+    "Name": "MaxApertureValue",
+    "Notes": "displayed as an F number, but stored as an APEX value",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0",
+    "Writable": "rational64u"
+   },
+   "37382": {
+    "Groups": {"2": "Camera"},
+    "Name": "SubjectDistance",
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"${val} m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//;$val",
+    "Writable": "rational64u"
+   },
+   "37383": {
+    "Groups": {"2": "Camera"},
+    "Name": "MeteringMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{37383}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "37384": {
+    "Groups": {"2": "Camera"},
+    "Name": "LightSource",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "LightSource",
+    "Writable": "int16u"
+   },
+   "37385": {
+    "Flags": "PrintHex",
+    "Groups": {"2": "Camera"},
+    "Name": "Flash",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::flash"},
+    "SeparateTable": "Flash",
+    "Writable": "int16u"
+   },
+   "37386": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalLength",
+    "PrintConv": "sprintf(\"%.1f mm\",$val)",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Writable": "rational64u"
+   },
+   "37387": {"Groups": {"2": "Camera"}, "Name": "FlashEnergy"},
+   "37388": "SpatialFrequencyResponse",
+   "37389": "Noise",
+   "37390": "FocalPlaneXResolution",
+   "37391": "FocalPlaneYResolution",
+   "37392": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalPlaneResolutionUnit",
+    "PrintConv": {"1": "None", "2": "inches", "3": "cm", "4": "mm", "5": "um"}
+   },
+   "37393": {"Name": "ImageNumber", "Writable": "int32u"},
+   "37394": {
+    "Name": "SecurityClassification",
+    "PrintConv": {"C": "Confidential", "R": "Restricted", "S": "Secret", "T": "Top Secret", "U": "Unclassified"},
+    "Writable": "string"
+   },
+   "37395": {"Name": "ImageHistory", "Writable": "string"},
+   "37396": {"Count": -1, "Groups": {"2": "Camera"}, "Name": "SubjectArea", "Writable": "int16u"},
+   "37397": "ExposureIndex",
+   "37398": {"Name": "TIFF-EPStandardID", "PrintConv": "$val =~ tr/ /./; $val"},
+   "37399": {
+    "Groups": {"2": "Camera"},
+    "Name": "SensingMethod",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{37399}{PrintConv}"}
+   },
+   "37434": "CIP3DataFile",
+   "37435": "CIP3Sheet",
+   "37436": "CIP3Side",
+   "37439": "StoNits",
+   "37500": {"@ref": "@Image::ExifTool::MakerNotes::Main"},
+   "37510": {
+    "Format": "undef",
+    "Name": "UserComment",
+    "RawConv": "Image::ExifTool::Exif::ConvertExifText($self,$val,1,$tag)",
+    "RawConvInv": "Image::ExifTool::Exif::EncodeExifText($self,$val)",
+    "Writable": "undef"
+   },
+   "37511": {
+    "Count": -1,
+    "Format": "int16u",
+    "Name": "LearningOptOutIn",
+    "Notes": "multiple values: 0. \"All / Individual Usage Not Specified\",\"Non-Generative AI/ML Training\",\"Generative AI/ML Training\",\"Data Mining\",\"Input to Foundation Model (Trained AI/ML Model)\n                                \", 1. \"Opt-out\",\"Opt-in\",\"Unspecified\"",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Exif.pm:2516"},
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Exif.pm:2524"},
+    "Writable": "undef"
+   },
+   "37520": {
+    "Groups": {"2": "Time"},
+    "Name": "SubSecTime",
+    "Notes": "fractional seconds for ModifyDate",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val=~/^(\\d+)\\s*$/ ? $1 : ($val=~/\\.(\\d+)/ ? $1 : undef)",
+    "Writable": "string"
+   },
+   "37521": {
+    "Groups": {"2": "Time"},
+    "Name": "SubSecTimeOriginal",
+    "Notes": "fractional seconds for DateTimeOriginal",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val=~/^(\\d+)\\s*$/ ? $1 : ($val=~/\\.(\\d+)/ ? $1 : undef)",
+    "Writable": "string"
+   },
+   "37522": {
+    "Groups": {"2": "Time"},
+    "Name": "SubSecTimeDigitized",
+    "Notes": "fractional seconds for CreateDate",
+    "ValueConv": "$val=~s/ +$//; $val",
+    "ValueConvInv": "$val=~/^(\\d+)\\s*$/ ? $1 : ($val=~/\\.(\\d+)/ ? $1 : undef)",
+    "Writable": "string"
+   },
+   "37679": "MSDocumentText",
+   "37680": {"Binary": 1, "Name": "MSPropertySetStorage"},
+   "37681": {"Binary": 1, "Name": "MSDocumentTextPosition"},
+   "37724": {
+    "Binary": 1,
+    "Name": "ImageSourceData",
+    "Protected": 1,
+    "ReadFromRAF": 1,
+    "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::DocumentData"},
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "37888": {
+    "Name": "AmbientTemperature",
+    "Notes": "ambient temperature in degrees C, called Temperature by the EXIF spec.",
+    "PrintConv": "\"$val C\"",
+    "PrintConvInv": "$val=~s/ ?C//; $val",
+    "Writable": "rational64s"
+   },
+   "37889": {"Name": "Humidity", "Notes": "ambient relative humidity in percent", "Writable": "rational64u"},
+   "37890": {"Name": "Pressure", "Notes": "air pressure in hPa or mbar", "Writable": "rational64u"},
+   "37891": {
+    "Name": "WaterDepth",
+    "Notes": "depth under water in metres, negative for above water",
+    "Writable": "rational64s"
+   },
+   "37892": {
+    "Name": "Acceleration",
+    "Notes": "directionless camera acceleration in units of mGal, or 10-5 m/s2",
+    "Writable": "rational64u"
+   },
+   "37893": {"Name": "CameraElevationAngle", "Writable": "rational64s"},
+   "39321": {
+    "Name": "XiaomiSettings",
+    "Protected": 1,
+    "SubDirectory": {"TagTable": "Image::ExifTool::JSON::Main"},
+    "Writable": "string"
+   },
+   "39424": {"Name": "XiaomiModel", "Protected": 1, "Writable": "string"},
+   "400": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "GlobParamIFD"},
+    "Name": "GlobalParametersIFD",
+    "SubDirectory": {"DirName": "GlobParamIFD", "MaxSubdirs": 1, "Start": "$val"}
+   },
+   "40091": {
+    "Format": "undef",
+    "Name": "XPTitle",
+    "Notes": "\n            tags 0x9c9b-0x9c9f are used by Windows Explorer; special characters\n            in these values are converted to UTF-8 by default, or Windows Latin1\n            with the -L option.  XPTitle is ignored by Windows Explorer if\n            ImageDescription exists\n        ",
+    "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")",
+    "ValueConvInv": "$self->Encode($val,\"UCS2\",\"II\") . \"\\0\\0\"",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "40092": {
+    "Format": "undef",
+    "Name": "XPComment",
+    "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")",
+    "ValueConvInv": "$self->Encode($val,\"UCS2\",\"II\") . \"\\0\\0\"",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "40093": {
+    "Format": "undef",
+    "Groups": {"2": "Author"},
+    "Name": "XPAuthor",
+    "Notes": "ignored by Windows Explorer if Artist exists",
+    "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")",
+    "ValueConvInv": "$self->Encode($val,\"UCS2\",\"II\") . \"\\0\\0\"",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "40094": {
+    "Format": "undef",
+    "Name": "XPKeywords",
+    "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")",
+    "ValueConvInv": "$self->Encode($val,\"UCS2\",\"II\") . \"\\0\\0\"",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "40095": {
+    "Format": "undef",
+    "Name": "XPSubject",
+    "ValueConv": "$self->Decode($val,\"UCS2\",\"II\")",
+    "ValueConvInv": "$self->Encode($val,\"UCS2\",\"II\") . \"\\0\\0\"",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "401": {"Name": "ProfileType", "PrintConv": {"0": "Unspecified", "1": "Group 3 FAX"}},
+   "402": {
+    "Name": "FaxProfile",
+    "PrintConv": {
+     "0": "Unknown",
+     "1": "Minimal B&W lossless, S",
+     "2": "Extended B&W lossless, F",
+     "255": "Multi Profiles",
+     "3": "Lossless JBIG B&W, J",
+     "4": "Lossy color and grayscale, C",
+     "5": "Lossless color and grayscale, L",
+     "6": "Mixed raster content, M",
+     "7": "Profile T"
+    }
+   },
+   "403": {
+    "Name": "CodingMethods",
+    "PrintConv": {
+     "BITMASK": {
+      "0": "Unspecified compression",
+      "1": "Modified Huffman",
+      "2": "Modified Read",
+      "3": "Modified MR",
+      "4": "JBIG",
+      "5": "Baseline JPEG",
+      "6": "JBIG color"
+     }
+    }
+   },
+   "404": "VersionYear",
+   "405": "ModeNumber",
+   "4096": {
+    "Name": "RelatedImageFileFormat",
+    "Protected": 1,
+    "Writable": "string",
+    "WriteGroup": "InteropIFD"
+   },
+   "40960": {
+    "Mandatory": 1,
+    "Name": "FlashpixVersion",
+    "PrintConvInv": "$val=~tr/.//d; $val=~/^\\d{4}$/ ? $val : undef",
+    "RawConv": "$val=~s/\\0+$//; $val",
+    "Writable": "undef"
+   },
+   "40961": {
+    "Mandatory": 1,
+    "Name": "ColorSpace",
+    "Notes": "\n            the value of 0x2 is not standard EXIF.  Instead, an Adobe RGB image is\n            indicated by \"Uncalibrated\" with an InteropIndex of \"R03\".  The values\n            0xfffd and 0xfffe are also non-standard, and are used by some Sony cameras\n        ",
+    "PrintConv": {
+     "1": "sRGB",
+     "2": "Adobe RGB",
+     "65533": "Wide Gamut RGB",
+     "65534": "ICC Profile",
+     "65535": "Uncalibrated"
+    },
+    "PrintHex": 1,
+    "Writable": "int16u"
+   },
+   "40962": {
+    "Mandatory": 1,
+    "Name": "ExifImageWidth",
+    "Notes": "called PixelXDimension by the EXIF spec.",
+    "Writable": "int16u"
+   },
+   "40963": {
+    "Mandatory": 1,
+    "Name": "ExifImageHeight",
+    "Notes": "called PixelYDimension by the EXIF spec.",
+    "Writable": "int16u"
+   },
+   "40964": {"Name": "RelatedSoundFile", "Writable": "string"},
+   "40965": {
+    "Description": "Interoperability Offset",
+    "Flags": "SubIFD",
+    "Groups": {"1": "InteropIFD"},
+    "Name": "InteropOffset",
+    "SubDirectory": {"DirName": "InteropIFD", "MaxSubdirs": 1, "Start": "$val"}
+   },
+   "4097": {"Name": "RelatedImageWidth", "Protected": 1, "Writable": "int16u", "WriteGroup": "InteropIFD"},
+   "40976": {"IsOffset": 1, "Name": "SamsungRawPointersOffset", "OffsetPair": 40977},
+   "40977": {"Name": "SamsungRawPointersLength", "OffsetPair": 40976},
+   "4098": {
+    "Name": "RelatedImageHeight",
+    "Notes": "called RelatedImageLength by the DCF spec.",
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "InteropIFD"
+   },
+   "41217": {"Count": 1, "FixedSize": 4, "Format": "undef", "Name": "SamsungRawByteOrder"},
+   "41218": {"Name": "SamsungRawUnknown", "Unknown": 1},
+   "41483": {"Groups": {"2": "Camera"}, "Name": "FlashEnergy", "Writable": "rational64u"},
+   "41484": {"Name": "SpatialFrequencyResponse", "PrintConv": "Image::ExifTool::Exif::PrintSFR($val)"},
+   "41485": "Noise",
+   "41486": {"Groups": {"2": "Camera"}, "Name": "FocalPlaneXResolution", "Writable": "rational64u"},
+   "41487": {"Groups": {"2": "Camera"}, "Name": "FocalPlaneYResolution", "Writable": "rational64u"},
+   "41488": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalPlaneResolutionUnit",
+    "Notes": "values 1, 4 and 5 are not standard EXIF",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{41488}{PrintConv}"},
+    "Writable": "int16u"
+   },
+   "41489": "ImageNumber",
+   "41490": "SecurityClassification",
+   "41491": "ImageHistory",
+   "41492": {"Count": 2, "Groups": {"2": "Camera"}, "Name": "SubjectLocation", "Writable": "int16u"},
+   "41493": {"Name": "ExposureIndex", "Writable": "rational64u"},
+   "41494": {"Name": "TIFF-EPStandardID", "PrintConv": "$val =~ tr/ /./; $val"},
+   "41495": {
+    "Groups": {"2": "Camera"},
+    "Name": "SensingMethod",
+    "PrintConv": {
+     "1": "Not defined",
+     "2": "One-chip color area",
+     "3": "Two-chip color area",
+     "4": "Three-chip color area",
+     "5": "Color sequential area",
+     "7": "Trilinear",
+     "8": "Color sequential linear"
+    },
+    "Writable": "int16u"
+   },
+   "41728": {
+    "Name": "FileSource",
+    "PrintConv": {
+     "\u0003\u0000\u0000\u0000": "Sigma Digital Camera",
+     "1": "Film Scanner",
+     "2": "Reflection Print Scanner",
+     "3": "Digital Camera"
+    },
+    "ValueConvInv": "($val=~/^\\d+$/ and $val < 256) ? chr($val) : $val",
+    "Writable": "undef"
+   },
+   "41729": {
+    "Name": "SceneType",
+    "PrintConv": {"1": "Directly photographed"},
+    "ValueConvInv": "chr($val & 0xff)",
+    "Writable": "undef"
+   },
+   "41730": {
+    "Name": "CFAPattern",
+    "PrintConv": "Image::ExifTool::Exif::PrintCFAPattern($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::GetCFAPattern($val)",
+    "RawConv": "Image::ExifTool::Exif::DecodeCFAPattern($self, $val)",
+    "RawConvInv": "\n            my @a = split ' ', $val;\n            return $val if @a <= 2; # also accept binary data for backward compatibility\n            return pack(GetByteOrder() eq 'II' ? 'v2C*' : 'n2C*', @a);\n        ",
+    "Writable": "undef"
+   },
+   "41985": {
+    "Name": "CustomRendered",
+    "Notes": "\n            only 0 and 1 are standard EXIF, but other values are used by Apple iOS\n            devices\n        ",
+    "PrintConv": {
+     "0": "Normal",
+     "1": "Custom",
+     "2": "HDR (no original saved)",
+     "3": "HDR (original saved)",
+     "4": "Original (for HDR)",
+     "6": "Panorama",
+     "7": "Portrait HDR",
+     "8": "Portrait"
+    },
+    "Writable": "int16u"
+   },
+   "41986": {
+    "Groups": {"2": "Camera"},
+    "Name": "ExposureMode",
+    "PrintConv": {"0": "Auto", "1": "Manual", "2": "Auto bracket"},
+    "Writable": "int16u"
+   },
+   "41987": {
+    "Groups": {"2": "Camera"},
+    "Name": "WhiteBalance",
+    "PrintConv": {"0": "Auto", "1": "Manual"},
+    "Priority": 0,
+    "Writable": "int16u"
+   },
+   "41988": {"Groups": {"2": "Camera"}, "Name": "DigitalZoomRatio", "Writable": "rational64u"},
+   "41989": {
+    "Groups": {"2": "Camera"},
+    "Name": "FocalLengthIn35mmFormat",
+    "Notes": "called FocalLengthIn35mmFilm by the EXIF spec.",
+    "PrintConv": "\"$val mm\"",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Writable": "int16u"
+   },
+   "41990": {
+    "Groups": {"2": "Camera"},
+    "Name": "SceneCaptureType",
+    "Notes": "the value of 4 is non-standard, and used by some Samsung models",
+    "PrintConv": {"0": "Standard", "1": "Landscape", "2": "Portrait", "3": "Night", "4": "Other"},
+    "Writable": "int16u"
+   },
+   "41991": {
+    "Groups": {"2": "Camera"},
+    "Name": "GainControl",
+    "PrintConv": {
+     "0": "None",
+     "1": "Low gain up",
+     "2": "High gain up",
+     "3": "Low gain down",
+     "4": "High gain down"
+    },
+    "Writable": "int16u"
+   },
+   "41992": {
+    "Groups": {"2": "Camera"},
+    "Name": "Contrast",
+    "PrintConv": {"0": "Normal", "1": "Low", "2": "High"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "int16u"
+   },
+   "41993": {
+    "Groups": {"2": "Camera"},
+    "Name": "Saturation",
+    "PrintConv": {"0": "Normal", "1": "Low", "2": "High"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "int16u"
+   },
+   "41994": {
+    "Groups": {"2": "Camera"},
+    "Name": "Sharpness",
+    "PrintConv": {"0": "Normal", "1": "Soft", "2": "Hard"},
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertParameter($val)",
+    "Writable": "int16u"
+   },
+   "41995": {"Binary": 1, "Groups": {"2": "Camera"}, "Name": "DeviceSettingDescription"},
+   "41996": {
+    "Groups": {"2": "Camera"},
+    "Name": "SubjectDistanceRange",
+    "PrintConv": {"0": "Unknown", "1": "Macro", "2": "Close", "3": "Distant"},
+    "Writable": "int16u"
+   },
+   "41997": {
+    "Name": "DevelopmentType",
+    "PrintConv": [
+     {"1": "Accurate Reproduction", "2": "Small Differences", "4": "Extreme Differences"},
+     {"1": "Factory Default Settings", "2": "Not Default Settings", "4": "Unknown Settings"}
+    ],
+    "ValueConv": "($val >> 8) . \" \" . ($val & 0xff)",
+    "ValueConvInv": "my @a=split \" \",$val; (($a[0] & 0xff) << 8) + ($a[1] & 0xff)",
+    "Writable": "int16u"
+   },
+   "41998": {
+    "Name": "DevelopmentTypeDescription",
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string"
+   },
+   "41999": {"Name": "DistortionCorrection", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int16u"},
+   "42000": {
+    "Name": "ChromaticAberrationCorrection",
+    "PrintConv": {"0": "No", "1": "Yes"},
+    "Writable": "int16u"
+   },
+   "42001": {"Name": "ShadingCorrection", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int16u"},
+   "42002": {"Name": "NoiseReduction", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int16u"},
+   "42016": {"Name": "ImageUniqueID", "Writable": "string"},
+   "42032": {"Name": "OwnerName", "Notes": "called CameraOwnerName by the EXIF spec.", "Writable": "string"},
+   "42033": {
+    "Name": "SerialNumber",
+    "Notes": "called BodySerialNumber by the EXIF spec.",
+    "Writable": "string"
+   },
+   "42034": {
+    "Count": 4,
+    "Name": "LensInfo",
+    "Notes": "\n            4 rational values giving focal and aperture ranges, called LensSpecification\n            by the EXIF spec.\n        ",
+    "PrintConv": {"@sub": "Image::ExifTool::Exif::PrintLensInfo"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::ConvertLensInfo"},
+    "Writable": "rational64u"
+   },
+   "42035": {"Name": "LensMake", "Writable": "string"},
+   "42036": {"Name": "LensModel", "Writable": "string"},
+   "42037": {"Name": "LensSerialNumber", "Writable": "string"},
+   "42038": {"Name": "ImageTitle", "Writable": "string"},
+   "42039": {"Name": "Photographer", "Writable": "string"},
+   "42040": {"Name": "ImageEditor", "Writable": "string"},
+   "42041": {"Name": "CameraFirmware", "Writable": "string"},
+   "42042": {"Name": "RAWDevelopingSoftware", "Writable": "string"},
+   "42043": {"Name": "ImageEditingSoftware", "Writable": "string"},
+   "42044": {"Name": "MetadataEditingSoftware", "Writable": "string"},
+   "42080": {
+    "Name": "CompositeImage",
+    "PrintConv": {
+     "0": "Unknown",
+     "1": "Not a Composite Image",
+     "2": "General Composite Image",
+     "3": "Composite Image Captured While Shooting"
+    },
+    "Writable": "int16u"
+   },
+   "42081": {
+    "Count": 2,
+    "Name": "CompositeImageCount",
+    "Notes": "\n            2 values: 1. Number of source images, 2. Number of images used.  Called\n            SourceImageNumberOfCompositeImage by the EXIF spec.\n        ",
+    "Writable": "int16u"
+   },
+   "42082": {
+    "Name": "CompositeImageExposureTimes",
+    "Notes": "\n            11 or more values: 1. Total exposure time period, 2. Total exposure of all\n            source images, 3. Total exposure of all used images, 4. Max exposure time of\n            source images, 5. Max exposure time of used images, 6. Min exposure time of\n            source images, 7. Min exposure of used images, 8. Number of sequences, 9.\n            Number of source images in sequence. 10-N. Exposure times of each source\n            image. Called SourceExposureTimesOfCompositeImage by the EXIF spec.\n        ",
+    "PrintConv": {"@anon_sub": "Image/ExifTool/Exif.pm:3107"},
+    "PrintConvInv": "$val",
+    "RawConv": {"@anon_sub": "Image/ExifTool/Exif.pm:3080"},
+    "RawConvInv": {"@anon_sub": "Image/ExifTool/Exif.pm:3097"},
+    "Writable": "undef"
+   },
+   "42112": {"Name": "GDALMetadata", "Writable": "string", "WriteGroup": "IFD0"},
+   "42113": {"Name": "GDALNoData", "Writable": "string", "WriteGroup": "IFD0"},
+   "42240": {"Name": "Gamma", "Writable": "rational64u"},
+   "433": "Decode",
+   "434": "DefaultImageColor",
+   "435": "T82Options",
+   "437": {"Binary": 1, "Name": "JPEGTables"},
+   "44992": "ExpandSoftware",
+   "44993": "ExpandLens",
+   "44994": "ExpandFilm",
+   "44995": "ExpandFilterLens",
+   "44996": "ExpandScanner",
+   "44997": "ExpandFlashLamp",
+   "46275": {"Binary": 1, "Format": "undef", "Name": "HasselbladRawImage"},
+   "48129": {
+    "Format": "undef",
+    "Name": "PixelFormat",
+    "Notes": "\n            tags 0xbc** are used in Windows HD Photo (HDP and WDP) images. The actual\n            PixelFormat values are 16-byte GUID's but the leading 15 bytes,\n            '6fddc324-4e03-4bfe-b1853-d77768dc9', have been removed below to avoid\n            unnecessary clutter\n        ",
+    "PrintConv": {
+     "10": "16-bit BGR565",
+     "11": "16-bit Gray",
+     "12": "24-bit BGR",
+     "13": "24-bit RGB",
+     "14": "32-bit BGR",
+     "15": "32-bit BGRA",
+     "16": "32-bit PBGRA",
+     "17": "32-bit Gray Float",
+     "18": "48-bit RGB Fixed Point",
+     "19": "32-bit BGR101010",
+     "21": "48-bit RGB",
+     "22": "64-bit RGBA",
+     "23": "64-bit PRGBA",
+     "24": "96-bit RGB Fixed Point",
+     "25": "128-bit RGBA Float",
+     "26": "128-bit PRGBA Float",
+     "27": "128-bit RGB Float",
+     "28": "32-bit CMYK",
+     "29": "64-bit RGBA Fixed Point",
+     "30": "128-bit RGBA Fixed Point",
+     "31": "64-bit CMYK",
+     "32": "24-bit 3 Channels",
+     "33": "32-bit 4 Channels",
+     "34": "40-bit 5 Channels",
+     "35": "48-bit 6 Channels",
+     "36": "56-bit 7 Channels",
+     "37": "64-bit 8 Channels",
+     "38": "48-bit 3 Channels",
+     "39": "64-bit 4 Channels",
+     "40": "80-bit 5 Channels",
+     "41": "96-bit 6 Channels",
+     "42": "112-bit 7 Channels",
+     "43": "128-bit 8 Channels",
+     "44": "40-bit CMYK Alpha",
+     "45": "80-bit CMYK Alpha",
+     "46": "32-bit 3 Channels Alpha",
+     "47": "40-bit 4 Channels Alpha",
+     "48": "48-bit 5 Channels Alpha",
+     "49": "56-bit 6 Channels Alpha",
+     "5": "Black & White",
+     "50": "64-bit 7 Channels Alpha",
+     "51": "72-bit 8 Channels Alpha",
+     "52": "64-bit 3 Channels Alpha",
+     "53": "80-bit 4 Channels Alpha",
+     "54": "96-bit 5 Channels Alpha",
+     "55": "112-bit 6 Channels Alpha",
+     "56": "128-bit 7 Channels Alpha",
+     "57": "144-bit 8 Channels Alpha",
+     "58": "64-bit RGBA Half",
+     "59": "48-bit RGB Half",
+     "61": "32-bit RGBE",
+     "62": "16-bit Gray Half",
+     "63": "32-bit Gray Fixed Point",
+     "8": "8-bit Gray",
+     "9": "16-bit BGR555"
+    },
+    "PrintHex": 1,
+    "ValueConv": "\n            require Image::ExifTool::ASF;\n            $val = Image::ExifTool::ASF::GetGUID($val);\n            # GUID's are too long, so remove redundant information\n            $val =~ s/^6fddc324-4e03-4bfe-b185-3d77768dc9//i and $val = hex($val);\n            return $val;\n        "
+   },
+   "48130": {
+    "Name": "Transformation",
+    "PrintConv": {
+     "0": "Horizontal (normal)",
+     "1": "Mirror vertical",
+     "2": "Mirror horizontal",
+     "3": "Rotate 180",
+     "4": "Rotate 90 CW",
+     "5": "Mirror horizontal and rotate 90 CW",
+     "6": "Mirror horizontal and rotate 270 CW",
+     "7": "Rotate 270 CW"
+    }
+   },
+   "48131": {"Name": "Uncompressed", "PrintConv": {"0": "No", "1": "Yes"}},
+   "48132": {"Name": "ImageType", "PrintConv": {"BITMASK": {"0": "Preview", "1": "Page"}}},
+   "48256": "ImageWidth",
+   "48257": "ImageHeight",
+   "48258": "WidthResolution",
+   "48259": "HeightResolution",
+   "48320": {"IsImageData": 1, "IsOffset": 1, "Name": "ImageOffset", "OffsetPair": 48321},
+   "48321": {"Name": "ImageByteCount", "OffsetPair": 48320},
+   "48322": {"IsImageData": 1, "IsOffset": 1, "Name": "AlphaOffset", "OffsetPair": 48323},
+   "48323": {"Name": "AlphaByteCount", "OffsetPair": 48322},
+   "48324": {
+    "Name": "ImageDataDiscard",
+    "PrintConv": {
+     "0": "Full Resolution",
+     "1": "Flexbits Discarded",
+     "2": "HighPass Frequency Data Discarded",
+     "3": "Highpass and LowPass Frequency Data Discarded"
+    }
+   },
+   "48325": {
+    "Name": "AlphaDataDiscard",
+    "PrintConv": {
+     "0": "Full Resolution",
+     "1": "Flexbits Discarded",
+     "2": "HighPass Frequency Data Discarded",
+     "3": "Highpass and LowPass Frequency Data Discarded"
+    }
+   },
+   "50215": "OceScanjobDesc",
+   "50216": "OceApplicationSelector",
+   "50217": "OceIDNumber",
+   "50218": "OceImageLogic",
+   "50255": {"Binary": 1, "Name": "Annotations"},
+   "50341": {
+    "Binary": 1,
+    "Description": "Print Image Matching",
+    "Name": "PrintIM",
+    "PrintConvInv": "$val =~ /^PrintIM/ ? $val : undef",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PrintIM::Main"},
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "50457": {
+    "Format": "undef",
+    "Name": "HasselbladXML",
+    "SubDirectory": {"DirName": "XML", "Start": "$valuePtr + 4", "TagTable": "Image::ExifTool::PLIST::Main"},
+    "TruncateOK": 1
+   },
+   "50459": {
+    "Format": "undef",
+    "Name": "HasselbladExif",
+    "SubDirectory": {
+     "Base": "$start",
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessSubTIFF"},
+     "Start": "$valuePtr",
+     "TagTable": "Image::ExifTool::Exif::Main",
+     "WriteProc": {"@anon_sub": "Image/ExifTool/Exif.pm:3317"}
+    }
+   },
+   "50547": {"Name": "OriginalFileName", "Notes": "used by some obscure software"},
+   "50560": {
+    "Name": "USPTOOriginalContentType",
+    "PrintConv": {"0": "Text or Drawing", "1": "Grayscale", "2": "Color"}
+   },
+   "50656": {
+    "Name": "CR2CFAPattern",
+    "PrintConv": {
+     "0 1 1 2": "[Red,Green][Green,Blue]",
+     "1 0 2 1": "[Green,Red][Blue,Green]",
+     "1 2 0 1": "[Green,Blue][Red,Green]",
+     "2 1 1 0": "[Blue,Green][Green,Red]"
+    },
+    "ValueConv": {"1": "0 1 1 2", "2": "2 1 1 0", "3": "1 2 0 1", "4": "1 0 2 1"}
+   },
+   "50706": {
+    "Count": 4,
+    "DataMember": "DNGVersion",
+    "Name": "DNGVersion",
+    "Notes": "\n            tags 0xc612-0xcd48 are defined by the DNG specification unless otherwise\n            noted.  See L<https://helpx.adobe.com/photoshop/digital-negative.html> for\n            the specification\n        ",
+    "PrintConv": "$val =~ tr/ /./; $val",
+    "PrintConvInv": "$val =~ tr/./ /; $val",
+    "Protected": 1,
+    "RawConv": "$$self{DNGVersion} = $val",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50707": {
+    "Count": 4,
+    "Name": "DNGBackwardVersion",
+    "PrintConv": "$val =~ tr/ /./; $val",
+    "PrintConvInv": "$val =~ tr/./ /; $val",
+    "Protected": 1,
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50708": {"Name": "UniqueCameraModel", "Writable": "string", "WriteGroup": "IFD0"},
+   "50709": {
+    "Format": "string",
+    "Name": "LocalizedCameraModel",
+    "PrintConv": "$self->Printable($val, 0)",
+    "PrintConvInv": "$val",
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50710": {
+    "Name": "CFAPlaneColor",
+    "PrintConv": "\n            my @cols = qw(Red Green Blue Cyan Magenta Yellow White);\n            my @vals = map { $cols[$_] || \"Unknown($_)\" } split(' ', $val);\n            return join(',', @vals);\n        ",
+    "WriteGroup": "SubIFD"
+   },
+   "50711": {
+    "Name": "CFALayout",
+    "PrintConv": {
+     "1": "Rectangular",
+     "2": "Even columns offset down 1/2 row",
+     "3": "Even columns offset up 1/2 row",
+     "4": "Even rows offset right 1/2 column",
+     "5": "Even rows offset left 1/2 column",
+     "6": "Even rows offset up by 1/2 row, even columns offset left by 1/2 column",
+     "7": "Even rows offset up by 1/2 row, even columns offset right by 1/2 column",
+     "8": "Even rows offset down by 1/2 row, even columns offset left by 1/2 column",
+     "9": "Even rows offset down by 1/2 row, even columns offset right by 1/2 column"
+    },
+    "WriteGroup": "SubIFD"
+   },
+   "50712": {
+    "Binary": 1,
+    "Count": -1,
+    "Name": "LinearizationTable",
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "SubIFD"
+   },
+   "50713": {
+    "Count": 2,
+    "Name": "BlackLevelRepeatDim",
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "SubIFD"
+   },
+   "50714": {
+    "Count": -1,
+    "Name": "BlackLevel",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "SubIFD"
+   },
+   "50715": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "BlackLevelDeltaH",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "rational64s",
+    "WriteGroup": "SubIFD"
+   },
+   "50716": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "BlackLevelDeltaV",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "rational64s",
+    "WriteGroup": "SubIFD"
+   },
+   "50717": {"Count": -1, "Name": "WhiteLevel", "Protected": 1, "Writable": "int32u", "WriteGroup": "SubIFD"},
+   "50718": {
+    "Count": 2,
+    "Name": "DefaultScale",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "SubIFD"
+   },
+   "50719": {
+    "Count": 2,
+    "Name": "DefaultCropOrigin",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "50720": {
+    "Count": 2,
+    "Name": "DefaultCropSize",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "50721": {
+    "Count": -1,
+    "Name": "ColorMatrix1",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50722": {
+    "Count": -1,
+    "Name": "ColorMatrix2",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50723": {
+    "Count": -1,
+    "Name": "CameraCalibration1",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50724": {
+    "Count": -1,
+    "Name": "CameraCalibration2",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50725": {
+    "Count": -1,
+    "Name": "ReductionMatrix1",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50726": {
+    "Count": -1,
+    "Name": "ReductionMatrix2",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50727": {
+    "Count": -1,
+    "Name": "AnalogBalance",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "50728": {
+    "Count": -1,
+    "Name": "AsShotNeutral",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "50729": {
+    "Count": 2,
+    "Name": "AsShotWhiteXY",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "50730": {"Name": "BaselineExposure", "Protected": 1, "Writable": "rational64s", "WriteGroup": "IFD0"},
+   "50731": {"Name": "BaselineNoise", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "50732": {"Name": "BaselineSharpness", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "50733": {"Name": "BayerGreenSplit", "Protected": 1, "Writable": "int32u", "WriteGroup": "SubIFD"},
+   "50734": {"Name": "LinearResponseLimit", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "50735": {
+    "Groups": {"2": "Camera"},
+    "Name": "CameraSerialNumber",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50736": {
+    "Count": 4,
+    "Groups": {"2": "Camera"},
+    "Name": "DNGLensInfo",
+    "PrintConv": {"@sub": "Image::ExifTool::Exif::PrintLensInfo"},
+    "PrintConvInv": {"@sub": "Image::ExifTool::Exif::ConvertLensInfo"},
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "50737": {"Name": "ChromaBlurRadius", "Protected": 1, "Writable": "rational64u", "WriteGroup": "SubIFD"},
+   "50738": {"Name": "AntiAliasStrength", "Protected": 1, "Writable": "rational64u", "WriteGroup": "SubIFD"},
+   "50739": {"Name": "ShadowScale", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "50740": [
+    {
+     "Condition": "$$self{TIFF_TYPE} =~ /^(ARW|SR2)$/",
+     "FixFormat": "int8u",
+     "Flags": "SubIFD",
+     "Format": "int32u",
+     "Groups": {"1": "SR2"},
+     "Name": "SR2Private",
+     "SubDirectory": {"DirName": "SR2Private", "Start": "$val", "TagTable": "Image::ExifTool::Sony::SR2Private"},
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "$$valPt =~ /^Adobe\\0/",
+     "Flags": ["Binary", "Protected"],
+     "Format": "undef",
+     "Name": "DNGAdobeData",
+     "NestedHtmlDump": 1,
+     "SubDirectory": {"TagTable": "Image::ExifTool::DNG::AdobeData"},
+     "Writable": "undef",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Binary": 1,
+     "Condition": "\n                $$valPt =~ /^(PENTAX |SAMSUNG)\\0/ and\n                $$self{Model} =~ /\\b(K(-[57mrx]|(10|20|100|110|200)D|2000)|GX(10|20))\\b/\n            ",
+     "Format": "undef",
+     "MakerNotes": 1,
+     "Name": "MakerNotePentax",
+     "SubDirectory": {
+      "Base": "$start - 10",
+      "ByteOrder": "Unknown",
+      "Start": "$valuePtr + 10",
+      "TagTable": "Image::ExifTool::Pentax::Main"
+     },
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$valPt =~ /^(PENTAX |SAMSUNG)\\0/",
+     "Format": "undef",
+     "MakerNotes": 1,
+     "Name": "MakerNotePentax5",
+     "SubDirectory": {
+      "Base": "$start - 10",
+      "ByteOrder": "Unknown",
+      "Start": "$valuePtr + 10",
+      "TagTable": "Image::ExifTool::Pentax::Main"
+     },
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$valPt =~ /^RICOH\\0(II|MM)/",
+     "Format": "undef",
+     "MakerNotes": 1,
+     "Name": "MakerNoteRicohPentax",
+     "SubDirectory": {
+      "Base": "$start - 8",
+      "ByteOrder": "Unknown",
+      "Start": "$valuePtr + 8",
+      "TagTable": "Image::ExifTool::Pentax::Main"
+     },
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Binary": 1,
+     "Condition": "$$valPt =~ /^\\[ae_dbg_info:/",
+     "Format": "undef",
+     "MakerNotes": 1,
+     "Name": "MakerNoteDJIInfo",
+     "NotIFD": 1,
+     "SubDirectory": {"TagTable": "Image::ExifTool::DJI::Info"},
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Flags": ["Binary", "Protected"],
+     "Format": "undef",
+     "Name": "DNGPrivateData",
+     "Writable": "int8u",
+     "WriteGroup": "IFD0"
+    }
+   ],
+   "50741": {
+    "Name": "MakerNoteSafety",
+    "PrintConv": {"0": "Unsafe", "1": "Safe"},
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "50752": {
+    "Name": "RawImageSegmentation",
+    "Notes": "\n            used in segmented Canon CR2 images.  3 numbers: 1. Number of segments minus\n            one; 2. Pixel width of segments except last; 3. Pixel width of last segment\n        "
+   },
+   "50778": {
+    "Name": "CalibrationIlluminant1",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "Protected": 1,
+    "SeparateTable": "LightSource",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "50779": {
+    "Name": "CalibrationIlluminant2",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "Protected": 1,
+    "SeparateTable": "LightSource",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "50780": {"Name": "BestQualityScale", "Protected": 1, "Writable": "rational64u", "WriteGroup": "SubIFD"},
+   "50781": {
+    "Count": 16,
+    "Format": "undef",
+    "Name": "RawDataUniqueID",
+    "Protected": 1,
+    "ValueConv": "uc(unpack(\"H*\",$val))",
+    "ValueConvInv": "pack(\"H*\", $val)",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50784": {"Name": "AliasLayerMetadata", "Notes": "used by Alias Sketchbook Pro"},
+   "50827": {
+    "Format": "string",
+    "Name": "OriginalRawFileName",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50828": {
+    "Flags": ["Binary", "Protected"],
+    "Name": "OriginalRawFileData",
+    "SubDirectory": {"TagTable": "Image::ExifTool::DNG::OriginalRaw"},
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "50829": {"Count": 4, "Name": "ActiveArea", "Protected": 1, "Writable": "int32u", "WriteGroup": "SubIFD"},
+   "50830": {
+    "Count": -1,
+    "Name": "MaskedAreas",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD"
+   },
+   "50831": {
+    "Binary": 1,
+    "Name": "AsShotICCProfile",
+    "Protected": 1,
+    "SubDirectory": {"DirName": "AsShotICCProfile", "TagTable": "Image::ExifTool::ICC_Profile::Main"},
+    "Writable": "undef",
+    "WriteCheck": "\n            require Image::ExifTool::ICC_Profile;\n            return Image::ExifTool::ICC_Profile::ValidateICC(\\$val);\n        ",
+    "WriteGroup": "IFD0"
+   },
+   "50832": {
+    "Count": -1,
+    "Name": "AsShotPreProfileMatrix",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50833": {
+    "Binary": 1,
+    "Name": "CurrentICCProfile",
+    "Protected": 1,
+    "SubDirectory": {"DirName": "CurrentICCProfile", "TagTable": "Image::ExifTool::ICC_Profile::Main"},
+    "Writable": "undef",
+    "WriteCheck": "\n            require Image::ExifTool::ICC_Profile;\n            return Image::ExifTool::ICC_Profile::ValidateICC(\\$val);\n        ",
+    "WriteGroup": "IFD0"
+   },
+   "50834": {
+    "Count": -1,
+    "Name": "CurrentPreProfileMatrix",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50879": {
+    "Name": "ColorimetricReference",
+    "PrintConv": {
+     "0": "Scene-referred",
+     "1": "Output-referred (ICC Profile Dynamic Range)",
+     "2": "Output-referred (High Dyanmic Range)"
+    },
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "50885": {"Description": "SRaw Type", "Name": "SRawType", "WriteGroup": "IFD0"},
+   "50898": {
+    "Format": "string",
+    "Name": "PanasonicTitle",
+    "Notes": "proprietary Panasonic tag used for baby/pet name, etc",
+    "RawConv": "length($val) ? $val : undef",
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "50899": {
+    "Format": "string",
+    "Name": "PanasonicTitle2",
+    "Notes": "proprietary Panasonic tag used for baby/pet name with age",
+    "RawConv": "length($val) ? $val : undef",
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "50931": {
+    "Format": "string",
+    "Name": "CameraCalibrationSig",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50932": {
+    "Format": "string",
+    "Name": "ProfileCalibrationSig",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50933": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "ProfileIFD"},
+    "Name": "ProfileIFD",
+    "SubDirectory": {
+     "Base": "$start",
+     "DirName": "ProfileIFD",
+     "Magic": 17234,
+     "MaxSubdirs": 10,
+     "ProcessProc": {"@sub": "Image::ExifTool::Exif::ProcessTiffIFD"},
+     "Start": "$val",
+     "WriteProc": {"@sub": "Image::ExifTool::Exif::ProcessTiffIFD"}
+    },
+    "WriteGroup": "IFD0"
+   },
+   "50934": {
+    "Format": "string",
+    "Name": "AsShotProfileName",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50935": {
+    "Name": "NoiseReductionApplied",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "SubIFD"
+   },
+   "50936": {
+    "Format": "string",
+    "Name": "ProfileName",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50937": {
+    "Count": 3,
+    "Name": "ProfileHueSatMapDims",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "50938": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "ProfileHueSatMapData1",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "float",
+    "WriteGroup": "IFD0"
+   },
+   "50939": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "ProfileHueSatMapData2",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "float",
+    "WriteGroup": "IFD0"
+   },
+   "50940": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "ProfileToneCurve",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "float",
+    "WriteGroup": "IFD0"
+   },
+   "50941": {
+    "Name": "ProfileEmbedPolicy",
+    "PrintConv": {"0": "Allow Copying", "1": "Embed if Used", "2": "Never Embed", "3": "No Restrictions"},
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "50942": {
+    "Format": "string",
+    "Name": "ProfileCopyright",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50964": {
+    "Count": -1,
+    "Name": "ForwardMatrix1",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50965": {
+    "Count": -1,
+    "Name": "ForwardMatrix2",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "50966": {
+    "Format": "string",
+    "Name": "PreviewApplicationName",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50967": {
+    "Format": "string",
+    "Name": "PreviewApplicationVersion",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50968": {
+    "Format": "string",
+    "Name": "PreviewSettingsName",
+    "Protected": 1,
+    "ValueConv": "$self->Decode($val, \"UTF8\")",
+    "ValueConvInv": "$self->Encode($val,\"UTF8\")",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50969": {
+    "Format": "undef",
+    "Name": "PreviewSettingsDigest",
+    "Protected": 1,
+    "ValueConv": "unpack(\"H*\", $val)",
+    "ValueConvInv": "pack(\"H*\", $val)",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50970": {
+    "Name": "PreviewColorSpace",
+    "PrintConv": {"0": "Unknown", "1": "Gray Gamma 2.2", "2": "sRGB", "3": "Adobe RGB", "4": "ProPhoto RGB"},
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "50971": {
+    "Groups": {"2": "Time"},
+    "Name": "PreviewDateTime",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val,1,1)",
+    "Protected": 1,
+    "Shift": "Time",
+    "ValueConv": "\n            require Image::ExifTool::XMP;\n            return Image::ExifTool::XMP::ConvertXMPDate($val);\n        ",
+    "ValueConvInv": "\n            require Image::ExifTool::XMP;\n            return Image::ExifTool::XMP::FormatXMPDate($val);\n        ",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "50972": {
+    "Count": 16,
+    "Format": "undef",
+    "Name": "RawImageDigest",
+    "Protected": 1,
+    "ValueConv": "unpack(\"H*\", $val)",
+    "ValueConvInv": "pack(\"H*\", $val)",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50973": {
+    "Count": 16,
+    "Format": "undef",
+    "Name": "OriginalRawFileDigest",
+    "Protected": 1,
+    "ValueConv": "unpack(\"H*\", $val)",
+    "ValueConvInv": "pack(\"H*\", $val)",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "50974": "SubTileBlockSize",
+   "50975": "RowInterleaveFactor",
+   "50981": {
+    "Count": 3,
+    "Name": "ProfileLookTableDims",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "50982": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "ProfileLookTableData",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "float",
+    "WriteGroup": "IFD0"
+   },
+   "51008": {
+    "Binary": 1,
+    "ConvertBinary": 1,
+    "Name": "OpcodeList1",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{51008}{PrintConv}"},
+    "PrintConvColumns": 2,
+    "PrintConvInv": null,
+    "Protected": 1,
+    "Writable": "undef",
+    "WriteGroup": "SubIFD"
+   },
+   "51009": {
+    "Binary": 1,
+    "ConvertBinary": 1,
+    "Name": "OpcodeList2",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{51008}{PrintConv}"},
+    "PrintConvColumns": 2,
+    "PrintConvInv": null,
+    "Protected": 1,
+    "Writable": "undef",
+    "WriteGroup": "SubIFD"
+   },
+   "51022": {
+    "Binary": 1,
+    "ConvertBinary": 1,
+    "Name": "OpcodeList3",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::Main{51008}{PrintConv}"},
+    "PrintConvColumns": 2,
+    "PrintConvInv": null,
+    "Protected": 1,
+    "Writable": "undef",
+    "WriteGroup": "SubIFD"
+   },
+   "51041": {
+    "Count": -1,
+    "Name": "NoiseProfile",
+    "Protected": 1,
+    "Writable": "double",
+    "WriteGroup": "SubIFD"
+   },
+   "51043": {
+    "Count": -1,
+    "Name": "TimeCodes",
+    "PrintConv": "\n            my @a = map hex, split /[. ]+/, $val;\n            my @v;\n            while (@a >= 8) {\n                my $str = sprintf(\"%.2x:%.2x:%.2x.%.2x\", $a[3]&0x3f,\n                                 $a[2]&0x7f, $a[1]&0x7f, $a[0]&0x3f);\n                if ($a[3] & 0x80) { # date+timezone exist if BGF2 is set\n                    my $tz = $a[7] & 0x3f;\n                    my $bz = sprintf('%.2x', $tz);\n                    $bz = 100 if $bz =~ /[a-f]/i; # not BCD\n                    if ($bz < 26) {\n                        $tz = ($bz < 13 ? 0 : 26) - $bz;\n                    } elsif ($bz == 32) {\n                        $tz = 12.75;\n                    } elsif ($bz >= 28 and $bz <= 31) {\n                        $tz = 0;    # UTC\n                    } elsif ($bz < 100) {\n                        undef $tz;  # undefined or user-defined\n                    } elsif ($tz < 0x20) {\n                        $tz = (($tz < 0x10 ? 10 : 20) - $tz) - 0.5;\n                    } else {\n                        $tz = (($tz < 0x30 ? 53 : 63) - $tz) + 0.5;\n                    }\n                    if ($a[7] & 0x80) { # MJD format (/w UTC time)\n                        my ($h,$m,$s,$f) = split /[:.]/, $str;\n                        my $jday = sprintf('%x%.2x%.2x', reverse @a[4..6]);\n                        $str = ConvertUnixTime(($jday - 40587) * 24 * 3600\n                                 + ((($h+$tz) * 60) + $m) * 60 + $s) . \".$f\";\n                        $str =~ s/^(\\d+):(\\d+):(\\d+) /$1-$2-${3}T/;\n                    } else { # YYMMDD (Note: CinemaDNG 1.1 example seems wrong)\n                        my $yr = sprintf('%.2x',$a[6]) + 1900;\n                        $yr += 100 if $yr < 1970;\n                        $str = sprintf('%d-%.2x-%.2xT%s',$yr,$a[5],$a[4],$str);\n                    }\n                    $str .= TimeZoneString($tz*60) if defined $tz;\n                }\n                push @v, $str;\n                splice @a, 0, 8;\n            }\n            join ' ', @v;\n        ",
+    "PrintConvInv": "\n            my @a = split ' ', $val;\n            my @v;\n            foreach (@a) {\n                my @td = reverse split /T/;\n                my $tz = 0x39; # default to unknown timezone\n                if ($td[0] =~ s/([-+])(\\d+):(\\d+)$//) {\n                    if ($3 == 0) {\n                        $tz = hex(($1 eq '-') ? $2 : 0x26 - $2);\n                    } elsif ($3 == 30) {\n                        if ($1 eq '-') {\n                            $tz = $2 + 0x0a;\n                            $tz += 0x0a if $tz > 0x0f;\n                        } else {\n                            $tz = 0x3f - $2;\n                            $tz -= 0x0a if $tz < 0x3a;\n                        }\n                    } elsif ($3 == 45) {\n                        $tz = 0x32 if $1 eq '+' and $2 == 12;\n                    }\n                }\n                my @t = split /[:.]/, $td[0];\n                push @t, '00' while @t < 4;\n                my $bg;\n                if ($td[1]) {\n                    # date was specified: fill in date & timezone\n                    my @d = split /[-]/, $td[1];\n                    next if @d < 3;\n                    $bg = sprintf('.%.2d.%.2d.%.2d.%.2x', $d[2], $d[1], $d[0]%100, $tz);\n                    $t[0] = sprintf('%.2x', hex($t[0]) + 0xc0); # set BGF1+BGF2\n                } else { # time only\n                    $bg = '.00.00.00.00';\n                }\n                push @v, join('.', reverse(@t[0..3])) . $bg;\n            }\n            join ' ', @v;\n        ",
+    "ValueConv": "\n            my @a = split ' ', $val;\n            my @v;\n            push @v, join('.', map { sprintf('%.2x',$_) } splice(@a,0,8)) while @a >= 8;\n            join ' ', @v;\n        ",
+    "ValueConvInv": "\n            my @a = map hex, split /[. ]+/, $val;\n            join ' ', @a;\n        ",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "51044": {
+    "Name": "FrameRate",
+    "PrintConv": "int($val * 1000 + 0.5) / 1000",
+    "PrintConvInv": "$val",
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "51058": {
+    "Count": -1,
+    "Name": "TStop",
+    "PrintConv": "join(\"-\", map { sprintf(\"%.2f\",$_) } split \" \", $val)",
+    "PrintConvInv": "$val=~tr/-/ /; $val",
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "51081": {"Name": "ReelName", "Writable": "string", "WriteGroup": "IFD0"},
+   "51089": {
+    "Count": 2,
+    "Name": "OriginalDefaultFinalSize",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "51090": {
+    "Count": 2,
+    "Name": "OriginalBestQualitySize",
+    "Notes": "called OriginalBestQualityFinalSize by the DNG spec",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "51091": {
+    "Count": 2,
+    "Name": "OriginalDefaultCropSize",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "51105": {"Name": "CameraLabel", "Writable": "string", "WriteGroup": "IFD0"},
+   "51107": {
+    "Name": "ProfileHueSatMapEncoding",
+    "PrintConv": {"0": "Linear", "1": "sRGB"},
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "51108": {
+    "Name": "ProfileLookTableEncoding",
+    "PrintConv": {"0": "Linear", "1": "sRGB"},
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "51109": {
+    "Name": "BaselineExposureOffset",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "51110": {
+    "Name": "DefaultBlackRender",
+    "PrintConv": {"0": "Auto", "1": "None"},
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "51111": {
+    "Count": 16,
+    "Format": "undef",
+    "Name": "NewRawImageDigest",
+    "Protected": 1,
+    "ValueConv": "unpack(\"H*\", $val)",
+    "ValueConvInv": "pack(\"H*\", $val)",
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "51112": {"Name": "RawToPreviewGain", "Protected": 1, "Writable": "double", "WriteGroup": "IFD0"},
+   "51114": {
+    "Count": 4,
+    "Format": "int8u",
+    "Name": "CacheVersion",
+    "PrintConv": "$val =~ tr/ /./; $val",
+    "PrintConvInv": "$val =~ tr/./ /; $val",
+    "Protected": 1,
+    "Writable": "int32u",
+    "WriteGroup": "SubIFD2"
+   },
+   "51125": {
+    "Count": 4,
+    "Name": "DefaultUserCrop",
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "SubIFD"
+   },
+   "51157": {
+    "Condition": "$$valPt =~ /^Nikon\\0/",
+    "Name": "NikonNEFInfo",
+    "SubDirectory": {
+     "Base": "$start - 8",
+     "ByteOrder": "Unknown",
+     "Start": "$valuePtr + 18",
+     "TagTable": "Image::ExifTool::Nikon::NEFInfo"
+    }
+   },
+   "51159": {"Binary": 1, "Name": "ZIFMetadata"},
+   "51160": {"Binary": 1, "Name": "ZIFAnnotations"},
+   "51177": {
+    "Name": "DepthFormat",
+    "Notes": "tags 0xc7e9-0xc7ee added by DNG 1.5.0.0",
+    "PrintConv": {"0": "Unknown", "1": "Linear", "2": "Inverse"},
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "51178": {"Name": "DepthNear", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "51179": {"Name": "DepthFar", "Protected": 1, "Writable": "rational64u", "WriteGroup": "IFD0"},
+   "51180": {
+    "Name": "DepthUnits",
+    "PrintConv": {"0": "Unknown", "1": "Meters"},
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "51181": {
+    "Name": "DepthMeasureType",
+    "PrintConv": {"0": "Unknown", "1": "Optical Axis", "2": "Optical Ray"},
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "51182": {"Name": "EnhanceParams", "Protected": 1, "Writable": "string", "WriteGroup": "IFD0"},
+   "512": {"Name": "JPEGProc", "PrintConv": {"1": "Baseline", "14": "Lossless"}},
+   "513": [
+    {
+     "Condition": "\n                # recognize NRW file from a JPEG-compressed thumbnail in IFD0\n                if ($$self{TIFF_TYPE} eq 'NEF' and $$self{DIR_NAME} eq 'IFD0' and $$self{Compression} == 6) {\n                    $self->OverrideFileType($$self{TIFF_TYPE} = 'NRW');\n                }\n                $$self{DIR_NAME} eq 'IFD1' or\n                ($$self{DIR_NAME} eq 'IFD0' and $$self{FILE_TYPE} =~ /^(RIFF|MOV)$/)\n            ",
+     "DataTag": "ThumbnailImage",
+     "IsOffset": 1,
+     "Name": "ThumbnailOffset",
+     "Notes": "\n                called JPEGInterchangeFormat in the specification, this is ThumbnailOffset\n                in IFD1 of JPEG and some TIFF-based images, IFD0 of MRW images and AVI and\n                MOV videos, and the SubIFD in IFD1 of SRW images; PreviewImageStart in\n                MakerNotes and IFD0 of ARW and SR2 images; JpgFromRawStart in SubIFD of NEF\n                images and IFD2 of PEF images; and OtherImageStart in everything else\n            ",
+     "OffsetPair": 514,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteCondition": "\n                $$self{FILE_TYPE} ne \"TIFF\" or\n                $$self{TIFF_TYPE} =~ /^(CR2|ARW|SR2|PEF)$/\n            ",
+     "WriteGroup": "IFD1"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD0\" and $$self{TIFF_TYPE} =~ /^(MRW|NRW)$/",
+     "DataTag": "ThumbnailImage",
+     "IsOffset": 1,
+     "Name": "ThumbnailOffset",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0",
+     "WrongBase": "$$self{Model} =~ /^DiMAGE A200/ ? $$self{MRW_WrongBase} : undef"
+    },
+    {
+     "Condition": "\n                $$self{TIFF_TYPE} eq 'SRW' and $$self{DIR_NAME} eq 'SubIFD' and\n                $$self{PATH}[-2] eq 'IFD1'\n            ",
+     "DataTag": "ThumbnailImage",
+     "IsOffset": 1,
+     "Name": "ThumbnailOffset",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"MakerNotes\"",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD0\" and $$self{TIFF_TYPE} =~ /^(ARW|SR2)$/",
+     "DataTag": "PreviewImage",
+     "IsOffset": 1,
+     "Name": "PreviewImageStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD\"",
+     "DataTag": "JpgFromRaw",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "JpgFromRawStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD2\"",
+     "DataTag": "JpgFromRaw",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "JpgFromRawStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD2"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD1\"",
+     "DataTag": "OtherImage",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "OtherImageStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD1"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD2\"",
+     "DataTag": "OtherImage",
+     "IsImageData": 1,
+     "IsOffset": 1,
+     "Name": "OtherImageStart",
+     "OffsetPair": 514,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD2"
+    },
+    {"IsImageData": 1, "IsOffset": 1, "Name": "OtherImageStart", "OffsetPair": 514}
+   ],
+   "514": [
+    {
+     "Condition": "\n                $$self{DIR_NAME} eq 'IFD1' or\n                ($$self{DIR_NAME} eq 'IFD0' and $$self{FILE_TYPE} =~ /^(RIFF|MOV)$/)\n            ",
+     "DataTag": "ThumbnailImage",
+     "Name": "ThumbnailLength",
+     "Notes": "\n                called JPEGInterchangeFormatLength in the specification, this is\n                ThumbnailLength in IFD1 of JPEG and some TIFF-based images, IFD0 of MRW\n                images and AVI and MOV videos, and the SubIFD in IFD1 of SRW images;\n                PreviewImageLength in MakerNotes and IFD0 of ARW and SR2 images;\n                JpgFromRawLength in SubIFD of NEF images, and IFD2 of PEF images; and\n                OtherImageLength in everything else\n            ",
+     "OffsetPair": 513,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteCondition": "\n                $$self{FILE_TYPE} ne \"TIFF\" or\n                $$self{TIFF_TYPE} =~ /^(CR2|ARW|SR2|PEF)$/\n            ",
+     "WriteGroup": "IFD1"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD0\" and $$self{TIFF_TYPE} =~ /^(MRW|NRW)$/",
+     "DataTag": "ThumbnailImage",
+     "Name": "ThumbnailLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "\n                $$self{TIFF_TYPE} eq 'SRW' and $$self{DIR_NAME} eq 'SubIFD' and\n                $$self{PATH}[-2] eq 'IFD1'\n            ",
+     "DataTag": "ThumbnailImage",
+     "Name": "ThumbnailLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"MakerNotes\"",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "MakerNotes"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD0\" and $$self{TIFF_TYPE} =~ /^(ARW|SR2)$/",
+     "DataTag": "PreviewImage",
+     "Name": "PreviewImageLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD0"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD\"",
+     "DataTag": "JpgFromRaw",
+     "Name": "JpgFromRawLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"IFD2\"",
+     "DataTag": "JpgFromRaw",
+     "Name": "JpgFromRawLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "IFD2"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD1\"",
+     "DataTag": "OtherImage",
+     "Name": "OtherImageLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD1"
+    },
+    {
+     "Condition": "$$self{DIR_NAME} eq \"SubIFD2\"",
+     "DataTag": "OtherImage",
+     "Name": "OtherImageLength",
+     "OffsetPair": 513,
+     "Permanent": 1,
+     "Protected": 2,
+     "Writable": "int32u",
+     "WriteGroup": "SubIFD2"
+    },
+    {"Name": "OtherImageLength", "OffsetPair": 513}
+   ],
+   "515": "JPEGRestartInterval",
+   "517": "JPEGLosslessPredictors",
+   "518": "JPEGPointTransforms",
+   "519": {"IsOffset": 1, "Name": "JPEGQTables", "OffsetPair": -1},
+   "520": {"IsOffset": 1, "Name": "JPEGDCTables", "OffsetPair": -1},
+   "521": {"IsOffset": 1, "Name": "JPEGACTables", "OffsetPair": -1},
+   "52525": {
+    "Binary": 1,
+    "Name": "ProfileGainTableMap",
+    "Protected": 1,
+    "Writable": "undef",
+    "WriteGroup": "SubIFD"
+   },
+   "52526": {"Name": "SemanticName", "WriteGroup": "SubIFD"},
+   "52528": {"Name": "SemanticInstanceID", "WriteGroup": "SubIFD"},
+   "52529": {
+    "Name": "CalibrationIlluminant3",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "Protected": 1,
+    "SeparateTable": "LightSource",
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "52530": {
+    "Count": -1,
+    "Name": "CameraCalibration3",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "52531": {
+    "Count": -1,
+    "Name": "ColorMatrix3",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "52532": {
+    "Count": -1,
+    "Name": "ForwardMatrix3",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "52533": {"Name": "IlluminantData1", "Protected": 1, "Writable": "undef", "WriteGroup": "IFD0"},
+   "52534": {"Name": "IlluminantData2", "Protected": 1, "Writable": "undef", "WriteGroup": "IFD0"},
+   "52535": {"Name": "IlluminantData3", "Protected": 1, "Writable": "undef", "WriteGroup": "IFD0"},
+   "52536": {"Count": 4, "Name": "MaskSubArea", "WriteGroup": "SubIFD"},
+   "52537": {
+    "Count": -1,
+    "LongBinary": 1,
+    "Name": "ProfileHueSatMapData3",
+    "Protected": 1,
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "float",
+    "WriteGroup": "IFD0"
+   },
+   "52538": {
+    "Count": -1,
+    "Name": "ReductionMatrix3",
+    "Protected": 1,
+    "Writable": "rational64s",
+    "WriteGroup": "IFD0"
+   },
+   "52543": {"Binary": 1, "Name": "RGBTables", "Protected": 1, "Writable": "undef", "WriteGroup": "IFD0"},
+   "52544": {
+    "Binary": 1,
+    "Name": "ProfileGainTableMap2",
+    "Protected": 1,
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "52545": {
+    "Deletable": 1,
+    "Name": "JUMBF",
+    "SubDirectory": {"ByteOrder": "BigEndian", "DirName": "JUMBF", "TagTable": "Image::ExifTool::Jpeg2000::Main"}
+   },
+   "52547": {"Name": "ColumnInterleaveFactor", "Protected": 1, "Writable": "int32u", "WriteGroup": "SubIFD"},
+   "52548": {
+    "Name": "ImageSequenceInfo",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::DNG::ImageSeq"},
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "52550": {"Binary": 1, "Name": "ImageStats", "Protected": 1, "Writable": "undef", "WriteGroup": "IFD0"},
+   "52551": {
+    "Name": "ProfileDynamicRange",
+    "SubDirectory": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::DNG::ProfileDynamicRange"},
+    "Writable": "undef",
+    "WriteGroup": "IFD0"
+   },
+   "52552": {
+    "Format": "string",
+    "Name": "ProfileGroupName",
+    "Protected": 1,
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "52553": {"Name": "JXLDistance", "Writable": "float", "WriteGroup": "IFD0"},
+   "52554": {
+    "Name": "JXLEffort",
+    "Notes": "values range from 1=low to 9=high",
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "52555": {
+    "Name": "JXLDecodeSpeed",
+    "Notes": "values range from 1=slow to 4=fast",
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "52897": {
+    "Name": "SEAL",
+    "SubDirectory": {"TagTable": "Image::ExifTool::XMP::SEAL"},
+    "Writable": "string",
+    "WriteCheck": "return \"Can only delete\"",
+    "WriteGroup": "IFD0"
+   },
+   "529": {
+    "Count": 3,
+    "Name": "YCbCrCoefficients",
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "530": {
+    "Count": 2,
+    "Name": "YCbCrSubSampling",
+    "PrintConv": {"@ref": "%Image::ExifTool::JPEG::yCbCrSubSampling"},
+    "PrintConvColumns": 2,
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "531": {
+    "Mandatory": 1,
+    "Name": "YCbCrPositioning",
+    "PrintConv": {"1": "Centered", "2": "Co-sited"},
+    "Priority": 0,
+    "Protected": 1,
+    "Writable": "int16u",
+    "WriteGroup": "IFD0"
+   },
+   "532": {
+    "Count": 6,
+    "Name": "ReferenceBlackWhite",
+    "Priority": 0,
+    "Writable": "rational64u",
+    "WriteGroup": "IFD0"
+   },
+   "559": "StripRowCounts",
+   "59932": {
+    "Binary": 1,
+    "Name": "Padding",
+    "Protected": 1,
+    "RawConvInv": "$val=~s/^../\\x1c\\xea/s; $val",
+    "Writable": "undef"
+   },
+   "59933": {
+    "Name": "OffsetSchema",
+    "Notes": "Microsoft's ill-conceived maker note offset difference",
+    "Protected": 1,
+    "Writable": "int32s"
+   },
+   "65000": {
+    "Avoid": 1,
+    "Condition": "$$self{TIFF_TYPE} ne \"DCR\"",
+    "Name": "OwnerName",
+    "Notes": "\n            tags 0xfde8-0xfdea and 0xfe4c-0xfe58 are generated by Photoshop Camera RAW.\n            Some names are the same as other EXIF tags, but ExifTool will avoid writing\n            these unless they already exist in the file\n        ",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Owner's Name: $val\"",
+    "Writable": "string"
+   },
+   "65001": {
+    "Avoid": 1,
+    "Condition": "$$self{TIFF_TYPE} ne \"DCR\"",
+    "Name": "SerialNumber",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Serial Number: $val\"",
+    "Writable": "string"
+   },
+   "65002": {
+    "Avoid": 1,
+    "Condition": "$$self{TIFF_TYPE} ne \"DCR\"",
+    "Name": "Lens",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Lens: $val\"",
+    "Writable": "string"
+   },
+   "65024": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "KDC_IFD"},
+    "Name": "KDC_IFD",
+    "Notes": "used in some Kodak KDC images",
+    "SubDirectory": {"DirName": "KDC_IFD", "Start": "$val", "TagTable": "Image::ExifTool::Kodak::KDC_IFD"}
+   },
+   "65100": {
+    "Avoid": 1,
+    "Name": "RawFile",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Raw File: $val\"",
+    "Writable": "string"
+   },
+   "65101": {
+    "Avoid": 1,
+    "Name": "Converter",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Converter: $val\"",
+    "Writable": "string"
+   },
+   "65102": {
+    "Avoid": 1,
+    "Name": "WhiteBalance",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"White Balance: $val\"",
+    "Writable": "string"
+   },
+   "65105": {
+    "Avoid": 1,
+    "Name": "Exposure",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Exposure: $val\"",
+    "Writable": "string"
+   },
+   "65106": {
+    "Avoid": 1,
+    "Name": "Shadows",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Shadows: $val\"",
+    "Writable": "string"
+   },
+   "65107": {
+    "Avoid": 1,
+    "Name": "Brightness",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Brightness: $val\"",
+    "Writable": "string"
+   },
+   "65108": {
+    "Avoid": 1,
+    "Name": "Contrast",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Contrast: $val\"",
+    "Writable": "string"
+   },
+   "65109": {
+    "Avoid": 1,
+    "Name": "Saturation",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Saturation: $val\"",
+    "Writable": "string"
+   },
+   "65110": {
+    "Avoid": 1,
+    "Name": "Sharpness",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Sharpness: $val\"",
+    "Writable": "string"
+   },
+   "65111": {
+    "Avoid": 1,
+    "Name": "Smoothness",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Smoothness: $val\"",
+    "Writable": "string"
+   },
+   "65112": {
+    "Avoid": 1,
+    "Name": "MoireFilter",
+    "PSRaw": 1,
+    "ValueConv": "$val=~s/^.*: //;$val",
+    "ValueConvInv": "\"Moire Filter: $val\"",
+    "Writable": "string"
+   },
+   "700": {
+    "Flags": ["Binary", "Protected"],
+    "Format": "undef",
+    "Name": "ApplicationNotes",
+    "SubDirectory": {"DirName": "XMP", "TagTable": "Image::ExifTool::XMP::Main"},
+    "Writable": "int8u",
+    "WriteGroup": "IFD0"
+   },
+   "771": {
+    "Format": "int8u",
+    "Name": "RenderingIntent",
+    "PrintConv": {
+     "0": "Perceptual",
+     "1": "Relative Colorimetric",
+     "2": "Saturation",
+     "3": "Absolute colorimetric"
+    }
+   },
+   "999": "USPTOMiscellaneous",
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "EXIF", "1": "IFD0", "2": "Image"},
+   "SET_GROUP1": 1,
+   "WRITE_GROUP": "ExifIFD",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "%Image::ExifTool::Exif::Unknown": {
+   "GROUPS": {"0": "EXIF", "1": "UnknownIFD", "2": "Image"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::Exif::VERSION": "4.65",
+  "%Image::ExifTool::Exif::compression": {
+   "1": "Uncompressed",
+   "10": "JBIG Color",
+   "2": "CCITT 1D",
+   "262": "Kodak 262",
+   "3": "T4/Group 3 Fax",
+   "32766": "NeXt or Sony ARW Compressed 2",
+   "32767": "Sony ARW Compressed",
+   "32769": "Packed RAW",
+   "32770": "Samsung SRW Compressed",
+   "32771": "CCIRLEW",
+   "32772": "Samsung SRW Compressed 2",
+   "32773": "PackBits",
+   "32809": "Thunderscan",
+   "32867": "Kodak KDC Compressed",
+   "32895": "IT8CTPAD",
+   "32896": "IT8LW",
+   "32897": "IT8MP",
+   "32898": "IT8BL",
+   "32908": "PixarFilm",
+   "32909": "PixarLog",
+   "32946": "Deflate",
+   "32947": "DCS",
+   "33003": "Aperio JPEG 2000 YCbCr",
+   "33005": "Aperio JPEG 2000 RGB",
+   "34661": "JBIG",
+   "34676": "SGILog",
+   "34677": "SGILog24",
+   "34712": "JPEG 2000",
+   "34713": "Nikon NEF Compressed",
+   "34715": "JBIG2 TIFF FX",
+   "34718": "Microsoft Document Imaging (MDI) Binary Level Codec",
+   "34719": "Microsoft Document Imaging (MDI) Progressive Transform Codec",
+   "34720": "Microsoft Document Imaging (MDI) Vector",
+   "34887": "ESRI Lerc",
+   "34892": "Lossy JPEG",
+   "34925": "LZMA2",
+   "34926": "Zstd (old)",
+   "34927": "WebP (old)",
+   "34933": "PNG",
+   "34934": "JPEG XR",
+   "4": "T6/Group 4 Fax",
+   "5": "LZW",
+   "50000": "Zstd",
+   "50001": "WebP",
+   "50002": "JPEG XL (old)",
+   "52546": "JPEG XL",
+   "6": "JPEG (old-style)",
+   "65000": "Kodak DCR Compressed",
+   "65535": "Pentax PEF Compressed",
+   "7": "JPEG",
+   "8": "Adobe Deflate",
+   "9": "JBIG B&W or VC-5",
+   "99": "JPEG"
+  },
+  "%Image::ExifTool::Exif::flash": {
+   "0": "No Flash",
+   "1": "Fired",
+   "13": "On, Return not detected",
+   "15": "On, Return detected",
+   "16": "Off, Did not fire",
+   "20": "Off, Did not fire, Return not detected",
+   "24": "Auto, Did not fire",
+   "25": "Auto, Fired",
+   "29": "Auto, Fired, Return not detected",
+   "31": "Auto, Fired, Return detected",
+   "32": "No flash function",
+   "48": "Off, No flash function",
+   "5": "Fired, Return not detected",
+   "65": "Fired, Red-eye reduction",
+   "69": "Fired, Red-eye reduction, Return not detected",
+   "7": "Fired, Return detected",
+   "71": "Fired, Red-eye reduction, Return detected",
+   "73": "On, Red-eye reduction",
+   "77": "On, Red-eye reduction, Return not detected",
+   "79": "On, Red-eye reduction, Return detected",
+   "8": "On, Did not fire",
+   "80": "Off, Red-eye reduction",
+   "88": "Auto, Did not fire, Red-eye reduction",
+   "89": "Auto, Fired, Red-eye reduction",
+   "9": "On, Fired",
+   "93": "Auto, Fired, Red-eye reduction, Return not detected",
+   "95": "Auto, Fired, Red-eye reduction, Return detected",
+   "OTHER": {"@anon_sub": "Image/ExifTool/Exif.pm:178"}
+  },
+  "@Image::ExifTool::Exif::formatName": [
+   null,
+   "int8u",
+   "string",
+   "int16u",
+   "int32u",
+   "rational64u",
+   "int8s",
+   "undef",
+   "int16s",
+   "int32s",
+   "rational64s",
+   "float",
+   "double",
+   "ifd",
+   "unicode",
+   "complex",
+   "int64u",
+   "int64s",
+   "ifd64",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "utf8"
+  ],
+  "%Image::ExifTool::Exif::formatNumber": {
+   "binary": 7,
+   "complex": 15,
+   "double": 12,
+   "float": 11,
+   "ifd": 13,
+   "ifd64": 18,
+   "int16s": 8,
+   "int16u": 3,
+   "int32s": 9,
+   "int32u": 4,
+   "int64s": 17,
+   "int64u": 16,
+   "int8s": 6,
+   "int8u": 1,
+   "rational64s": 10,
+   "rational64u": 5,
+   "string": 2,
+   "undef": 7,
+   "unicode": 14,
+   "utf8": 129
+  },
+  "@Image::ExifTool::Exif::formatSize": [
+   null,
+   1,
+   1,
+   2,
+   4,
+   8,
+   1,
+   1,
+   2,
+   4,
+   8,
+   4,
+   8,
+   4,
+   2,
+   8,
+   8,
+   8,
+   8,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1
+  ],
+  "%Image::ExifTool::Exif::intFormat": {
+   "ifd": 13,
+   "ifd64": 18,
+   "int16s": 8,
+   "int16u": 3,
+   "int32s": 9,
+   "int32u": 4,
+   "int64s": 17,
+   "int64u": 16,
+   "int8s": 6,
+   "int8u": 1
+  },
+  "%Image::ExifTool::Exif::lightSource": {
+   "0": "Unknown",
+   "1": "Daylight",
+   "10": "Cloudy",
+   "11": "Shade",
+   "12": "Daylight Fluorescent",
+   "13": "Day White Fluorescent",
+   "14": "Cool White Fluorescent",
+   "15": "White Fluorescent",
+   "16": "Warm White Fluorescent",
+   "17": "Standard Light A",
+   "18": "Standard Light B",
+   "19": "Standard Light C",
+   "2": "Fluorescent",
+   "20": "D55",
+   "21": "D65",
+   "22": "D75",
+   "23": "D50",
+   "24": "ISO Studio Tungsten",
+   "25": "Daylight",
+   "255": "Other",
+   "26": "Day White",
+   "27": "Cool White",
+   "28": "White",
+   "29": "Warm White",
+   "3": "Tungsten (Incandescent)",
+   "30": "Daylight LED",
+   "31": "Day White LED",
+   "32": "Cool White LED",
+   "33": "White LED",
+   "34": "Warm White LED",
+   "4": "Flash",
+   "9": "Fine Weather"
+  },
+  "%Image::ExifTool::Exif::orientation": {
+   "1": "Horizontal (normal)",
+   "2": "Mirror horizontal",
+   "3": "Rotate 180",
+   "4": "Mirror vertical",
+   "5": "Mirror horizontal and rotate 270 CW",
+   "6": "Rotate 90 CW",
+   "7": "Mirror horizontal and rotate 90 CW",
+   "8": "Rotate 270 CW"
+  },
+  "%Image::ExifTool::Exif::photometricInterpretation": {
+   "0": "WhiteIsZero",
+   "1": "BlackIsZero",
+   "10": "ITULab",
+   "2": "RGB",
+   "3": "RGB Palette",
+   "32803": "Color Filter Array",
+   "32844": "Pixar LogL",
+   "32845": "Pixar LogLuv",
+   "32892": "Sequential Color Filter",
+   "34892": "Linear Raw",
+   "4": "Transparency Mask",
+   "5": "CMYK",
+   "51177": "Depth Map",
+   "52527": "Semantic Mask",
+   "6": "YCbCr",
+   "8": "CIELab",
+   "9": "ICCLab"
+  },
+  "%Image::ExifTool::Exif::printParameter": {"PrintConv": {"@ref": "%Image::ExifTool::Exif::printParameter{PrintConv}"}},
+  "%Image::ExifTool::Exif::saveForValidate": {"256": 1, "257": 1, "258": 1, "259": 1, "277": 1},
+  "%Image::ExifTool::Exif::subfileType": {
+   "0": "Full-resolution image",
+   "1": "Reduced-resolution image",
+   "16": "Enhanced image data",
+   "2": "Single page of multi-page image",
+   "3": "Single page of multi-page reduced-resolution image",
+   "4": "Transparency mask",
+   "4294967295": "invalid",
+   "5": "Transparency mask of reduced-resolution image",
+   "6": "Transparency mask of multi-page image",
+   "65537": "Alternate reduced-resolution image",
+   "65540": "Semantic Mask",
+   "7": "Transparency mask of reduced-resolution multi-page image",
+   "8": "Depth map",
+   "9": "Depth map of reduced-resolution image",
+   "BITMASK": {
+    "0": "Reduced resolution",
+    "1": "Single page",
+    "2": "Transparency mask",
+    "3": "TIFF/IT final page",
+    "4": "TIFF-FX mixed raster content"
+   }
+  },
+  "my @Image::ExifTool::Exif::rggbLookup": [
+   [0, 1, 2, 3],
+   [0, 1, 3, 2],
+   [0, 2, 3, 1],
+   [1, 0, 3, 2],
+   [1, 0, 2, 3],
+   [2, 3, 0, 1],
+   [0, 1, 1, 2],
+   [1, 0, 0, 2],
+   [0, 256, 256, 1]
+  ],
+  "my %Image::ExifTool::Exif::ind": {"0": "Opt-out", "1": "Opt-in", "2": "Unspecified"},
+  "my %Image::ExifTool::Exif::use": {
+   "0": "All / Individual Usage Not Specified",
+   "1": "Non-Generative AI/ML Training",
+   "2": "Generative AI/ML Training",
+   "3": "Data Mining",
+   "4": "Input to Foundation Model (Trained AI/ML Model)"
+  }
+ }
+}

@@ -1,0 +1,2178 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::NikonSettings",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}": {"1": "Enable", "2": "Disable"},
+  "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}": {"1": "On", "2": "Off"},
+  "%Image::ExifTool::NikonSettings::Main{154}{PrintConv}": {"1": "1/3 EV", "2": "1/2 EV", "3": "1 EV"},
+  "%Image::ExifTool::NikonSettings::Main{158}{PrintConv}": {
+   "1": "Preset Focus Point - Press To Recall",
+   "10": "AF-AreaMode Group C1",
+   "11": "AF-AreaMode Group C2",
+   "12": "AF-AreaMode Auto Area",
+   "13": "AF-AreaMode + AF-On S",
+   "14": "AF-AreaMode + AF-On D9",
+   "15": "AF-AreaMode + AF-On D25",
+   "16": "AF-AreaMode + AF-On D49",
+   "17": "AF-AreaMode + AF-On D105",
+   "18": "AF-AreaMode + AF-On 3D",
+   "19": "AF-AreaMode + AF-On Group",
+   "2": "Preset Focus Point - Hold To Recall",
+   "20": "AF-AreaMode + AF-On Group C1",
+   "21": "AF-AreaMode + AF-On Group C2",
+   "22": "AF-AreaMode + AF-On Auto Area",
+   "23": "AF-On",
+   "24": "AF Lock Only",
+   "25": "AE Lock (hold)",
+   "26": "AE/WB Lock (hold)",
+   "27": "AE Lock (reset on release)",
+   "28": "AE Lock Only",
+   "29": "AE/AF Lock",
+   "3": "AF-AreaMode S",
+   "30": "FV Lock",
+   "31": "Flash Disable/Enable",
+   "32": "Preview",
+   "33": "Recall Shooting Functions",
+   "34": "Bracketing Burst",
+   "35": "Synchronized Release (Master)",
+   "36": "Synchronized Release (Remote)",
+   "39": "+NEF(RAW)",
+   "4": "AF-AreaMode D9",
+   "40": "Grid Display",
+   "41": "Virtual Horizon",
+   "42": "Voice Memo",
+   "43": "Wired LAN",
+   "44": "My Menu",
+   "45": "My Menu Top Item",
+   "46": "Playback",
+   "47": "Filtered Playback",
+   "48": "Photo Shooting Bank",
+   "49": "AF Mode/AF Area Mode",
+   "5": "AF-AreaMode D25",
+   "50": "Image Area",
+   "51": "Active-D Lighting",
+   "52": "Exposure Delay Mode",
+   "53": "Shutter/Aperture Lock",
+   "54": "1 Stop Speed/Aperture",
+   "55": "Non-CPU Lens",
+   "56": "None",
+   "6": "AF-AreaMode D49",
+   "7": "AF-AreaMode D105",
+   "8": "AF-AreaMode 3D",
+   "9": "AF-AreaMode Group"
+  },
+  "%Image::ExifTool::NikonSettings::Main{15}{PrintConv}": {"1": "Yes", "2": "No"},
+  "%Image::ExifTool::NikonSettings::Main{160}[1]{PrintConv}": {
+   "1": "AF-On or Subject Tracking",
+   "10": "Matrix Metering",
+   "11": "Center-weighted Metering",
+   "12": "Spot Metering",
+   "13": "Highlight-weighted Metering",
+   "14": "Bracketing Burst",
+   "15": "Synchronized Release (Master)",
+   "16": "Synchronized Release (Remote)",
+   "19": "+NEF(RAW)",
+   "2": "AF Lock Only",
+   "20": "Framing Grid Display",
+   "22": "Zoom On/Off",
+   "24": "My Menu",
+   "25": "My Menu Top Item",
+   "26": "Playback",
+   "27": "Protect",
+   "28": "Image Area",
+   "29": "Image Quality",
+   "3": "AE Lock (hold)",
+   "30": "White Balance",
+   "31": "Picture Control",
+   "32": "Active D-Lighting",
+   "33": "Metering",
+   "34": "Flash Mode",
+   "35": "Focus Mode",
+   "36": "Auto Bracketing",
+   "37": "Multiple Exposure",
+   "38": "HDR",
+   "39": "Exposure Delay Mode",
+   "4": "AE Lock (reset on release)",
+   "40": "Shutter/Aperture Lock",
+   "41": "Focus Peaking",
+   "42": "Rating",
+   "43": "Non-CPU Lens",
+   "44": "None",
+   "5": "AE Lock Only",
+   "6": "AE/AF Lock",
+   "7": "FV Lock",
+   "8": "Flash Disable/Enable",
+   "9": "Preview"
+  },
+  "%Image::ExifTool::NikonSettings::Main{160}[2]{PrintConv}": {
+   "1": "AF-On",
+   "10": "Matrix Metering",
+   "11": "Center-weighted Metering",
+   "12": "Spot Metering",
+   "13": "Highlight-weighted Metering",
+   "14": "Bracketing Burst",
+   "15": "Synchronized Release (Master)",
+   "16": "Synchronized Release (Remote)",
+   "19": "+NEF(RAW)",
+   "2": "AF Lock Only",
+   "20": "Subject Tracking",
+   "21": "Silent Photography",
+   "22": "LiveView Info Display On/Off",
+   "23": "Grid Display",
+   "24": "Zoom (Low)",
+   "25": "Zoom (1:1)",
+   "26": "Zoom (High)",
+   "27": "My Menu",
+   "28": "My Menu Top Item",
+   "29": "Playback",
+   "3": "AE Lock (hold)",
+   "30": "Protect",
+   "31": "Image Area",
+   "32": "Image Quality",
+   "33": "White Balance",
+   "34": "Picture Control",
+   "35": "Active-D Lighting",
+   "36": "Metering",
+   "37": "Flash Mode",
+   "38": "Focus Mode",
+   "39": "Auto Bracketing",
+   "4": "AE Lock (reset on release)",
+   "40": "Multiple Exposure",
+   "41": "HDR",
+   "42": "Exposure Delay Mode",
+   "43": "Shutter/Aperture Lock",
+   "44": "Focus Peaking",
+   "45": "Rating 0",
+   "46": "Rating 5",
+   "47": "Rating 4",
+   "48": "Rating 3",
+   "49": "Rating 2",
+   "5": "AE Lock Only",
+   "50": "Rating 1",
+   "52": "None",
+   "6": "AE/AF Lock",
+   "7": "FV Lock",
+   "8": "Flash Disable/Enable",
+   "9": "Preview"
+  },
+  "%Image::ExifTool::NikonSettings::Main{164}{PrintConv}": {"1": "Same as MultiSelector", "2": "Focus Point Selection"},
+  "%Image::ExifTool::NikonSettings::Main{167}[1]{PrintConv}": {
+   "1": "AF-On",
+   "10": "Matrix Metering",
+   "11": "Center-weighted Metering",
+   "12": "Spot Metering",
+   "13": "Highlight-weighted Metering",
+   "14": "Bracketing Burst",
+   "15": "Synchronized Release (Master)",
+   "16": "Synchronized Release (Remote)",
+   "19": "+NEF(RAW)",
+   "2": "AF Lock Only",
+   "20": "Subject Tracking",
+   "21": "Grid Display",
+   "22": "Zoom (Low)",
+   "23": "Zoom (1:1)",
+   "24": "Zoom (High)",
+   "25": "My Menu",
+   "26": "My Menu Top Item",
+   "27": "Playback",
+   "28": "None",
+   "3": "AE Lock (hold)",
+   "4": "AE Lock (reset on release)",
+   "5": "AE Lock Only",
+   "6": "AE/AF Lock",
+   "7": "FV Lock",
+   "8": "Flash Disable/Enable",
+   "9": "Preview"
+  },
+  "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}": {"1": "Limit", "2": "No Limit"},
+  "%Image::ExifTool::NikonSettings::Main{1}[0]{PrintConv}": {
+   "1": "ISO 200",
+   "10": "ISO 1000",
+   "11": "ISO 1100",
+   "12": "ISO 1250",
+   "13": "ISO 1600",
+   "14": "ISO 2000",
+   "15": "ISO 2200",
+   "16": "ISO 2500",
+   "17": "ISO 3200",
+   "18": "ISO 4000",
+   "19": "ISO 4500",
+   "2": "ISO 250",
+   "20": "ISO 5000",
+   "21": "ISO 6400",
+   "22": "ISO 8000",
+   "23": "ISO 9000",
+   "24": "ISO 10000",
+   "25": "ISO 12800",
+   "26": "ISO 16000",
+   "27": "ISO 18000",
+   "28": "ISO 20000",
+   "29": "ISO 25600",
+   "3": "ISO 280",
+   "30": "ISO 32000",
+   "31": "ISO 36000",
+   "32": "ISO 40000",
+   "33": "ISO 51200",
+   "34": "ISO 64000",
+   "35": "ISO 72000",
+   "36": "ISO 81200",
+   "37": "ISO 102400",
+   "38": "ISO Hi 0.3",
+   "39": "ISO Hi 0.5",
+   "4": "ISO 320",
+   "40": "ISO Hi 0.7",
+   "41": "ISO Hi 1.0",
+   "42": "ISO Hi 2.0",
+   "43": "ISO Hi 3.0",
+   "44": "ISO Hi 4.0",
+   "45": "ISO Hi 5.0",
+   "5": "ISO 400",
+   "6": "ISO 500",
+   "7": "ISO 560",
+   "8": "ISO 640",
+   "9": "ISO 800"
+  },
+  "%Image::ExifTool::NikonSettings::Main{212}{PrintConv}": {"1": "A", "2": "B", "3": "C", "4": "D"},
+  "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}": {"1": "No", "2": "Yes"},
+  "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}": {"0": "No Limit", "1": "Limit", "2": "No Limit"},
+  "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}": {"1": "Off", "2": "On"},
+  "%Image::ExifTool::NikonSettings::Main{29}[1]{PrintConv}": {"1": "Release", "2": "Focus"},
+  "%Image::ExifTool::NikonSettings::Main{313}{PrintConv}": {"1": "Rating", "2": "Select To Send", "3": "Protect", "4": "Voice Memo", "5": "None"},
+  "%Image::ExifTool::NikonSettings::Main{314}{PrintConv}": {
+   "1": "Rating 5",
+   "2": "Rating 4",
+   "3": "Rating 3",
+   "4": "Rating 2",
+   "5": "Rating 1",
+   "6": "Candidate for Deletion"
+  },
+  "%Image::ExifTool::NikonSettings::Main{56}{PrintConv}": {"1": "4 s", "2": "10 s", "3": "20 s", "4": "1 min", "5": "5 min", "6": "10 min"}
+ },
+ "vars": {
+  "%Image::ExifTool::NikonSettings::Main": {
+   "1": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "ISOAutoHiLimit",
+     "Notes": "D6",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{1}[0]{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (7|7_2)\\b/i",
+     "Name": "ISOAutoHiLimit",
+     "Notes": "Z7 and Z7_2",
+     "PrintConv": {
+      "1": "ISO 100",
+      "10": "ISO 500",
+      "12": "ISO 640",
+      "13": "ISO 800",
+      "14": "ISO 1000",
+      "16": "ISO 1250",
+      "17": "ISO 1600",
+      "18": "ISO 2000",
+      "2": "ISO 125",
+      "20": "ISO 2500",
+      "21": "ISO 3200",
+      "22": "ISO 4000",
+      "24": "ISO 5000",
+      "25": "ISO 6400",
+      "26": "ISO 8000",
+      "28": "ISO 10000",
+      "29": "ISO 12800",
+      "30": "ISO 16000",
+      "32": "ISO 20000",
+      "33": "ISO 25600",
+      "38": "ISO Hi 0.3",
+      "39": "ISO Hi 0.5",
+      "4": "ISO 160",
+      "40": "ISO Hi 0.7",
+      "41": "ISO Hi 1.0",
+      "42": "ISO Hi 2.0",
+      "5": "ISO 200",
+      "6": "ISO 250",
+      "8": "ISO 320",
+      "9": "ISO 400"
+     }
+    }
+   ],
+   "108": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "ShootingInfoDisplay",
+     "Notes": "D6",
+     "PrintConv": {"1": "Auto", "2": "Manual (dark on light)", "3": "Manual (light on dark)"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "ShootingInfoDisplay",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"1": "Manual (dark on light)", "2": "Manual (light on dark)"}
+    }
+   ],
+   "11": {
+    "Name": "FlickerReductionShooting",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}"}
+   },
+   "116": {"Name": "FlickAdvanceDirection", "PrintConv": {"1": "Right to Left", "2": "Left to Right"}},
+   "117": {
+    "Name": "HDMIOutputResolution",
+    "PrintConv": {"1": "Auto", "2": "2160p", "3": "1080p", "4": "1080i", "5": "720p", "6": "576p", "7": "480p"}
+   },
+   "119": {"Name": "HDMIOutputRange", "PrintConv": {"1": "Auto", "2": "Limit", "3": "Full"}},
+   "12": {
+    "Name": "FlickerReductionIndicator",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}"}
+   },
+   "128": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "RemoteFuncButton",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "AF-On",
+      "10": "LiveView Info Display On/Off",
+      "11": "Recall Shooting Functions",
+      "12": "None",
+      "2": "AF Lock Only",
+      "3": "AE Lock (reset on release)",
+      "4": "AE Lock Only",
+      "5": "AE/AF Lock",
+      "6": "FV Lock",
+      "7": "Flash Disable/Enable",
+      "8": "Preview",
+      "9": "+NEF(RAW)"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "RemoteFuncButton",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "AF-On",
+      "10": "None",
+      "11": "LiveView Info Display On/Off",
+      "2": "AF Lock Only",
+      "3": "AE Lock (reset on release)",
+      "4": "AE Lock Only",
+      "5": "AE/AF Lock",
+      "6": "FV Lock",
+      "7": "Flash Disable/Enable",
+      "8": "Preview",
+      "9": "+NEF(RAW)"
+     }
+    }
+   ],
+   "13": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MovieISOAutoHiLimit",
+     "Notes": "D6",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{1}[0]{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (7|7_2)\\b/i",
+     "Name": "MovieISOAutoHiLimit",
+     "Notes": "Z7 and Z7_2",
+     "PrintConv": {
+      "1": "ISO 200",
+      "10": "ISO 1000",
+      "12": "ISO 1250",
+      "13": "ISO 1600",
+      "14": "ISO 2000",
+      "16": "ISO 2500",
+      "17": "ISO 3200",
+      "18": "ISO 4000",
+      "2": "ISO 250",
+      "20": "ISO 5000",
+      "21": "ISO 6400",
+      "22": "ISO 8000",
+      "24": "ISO 10000",
+      "25": "ISO 12800",
+      "26": "ISO 16000",
+      "28": "ISO 20000",
+      "29": "ISO 25600",
+      "34": "ISO Hi 0.3",
+      "35": "ISO Hi 0.5",
+      "36": "ISO Hi 0.7",
+      "37": "ISO Hi 1.0",
+      "38": "ISO Hi 2.0",
+      "4": "ISO 320",
+      "5": "ISO 400",
+      "6": "ISO 500",
+      "8": "ISO 640",
+      "9": "ISO 800"
+     }
+    }
+   ],
+   "139": [
+    {
+     "Condition": "$$self{CmdDialsReverseRotExposureComp} and $$self{CmdDialsReverseRotExposureComp} == 1",
+     "Name": "CmdDialsReverseRotation",
+     "PrintConv": {"1": "No", "2": "Shutter Speed & Aperture"}
+    },
+    {
+     "Name": "CmdDialsReverseRotation",
+     "PrintConv": {"1": "Exposure Compensation", "2": "Exposure Compensation, Shutter Speed & Aperture"}
+    }
+   ],
+   "14": {
+    "Name": "MovieISOAutoControlManualMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "141": {
+    "Name": "FocusPeakingHighlightColor",
+    "PrintConv": {"1": "Red", "2": "Yellow", "3": "Blue", "4": "White"}
+   },
+   "142": {
+    "Name": "ContinuousModeDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "143": {
+    "Name": "ShutterSpeedLock",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "144": {
+    "Name": "ApertureLock",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "145": {
+    "Name": "MovieHighlightDisplayThreshold",
+    "PrintConv": {"1": "255", "2": "248", "3": "235", "4": "224", "5": "213", "6": "202", "7": "191", "8": "180"}
+   },
+   "146": {
+    "Name": "HDMIExternalRecorder",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "147": {
+    "Name": "BlockShotAFResponse",
+    "PrintConv": {"1": "1 (Quick)", "2": "2", "3": "3 (Normal)", "4": "4", "5": "5 (Delay)"}
+   },
+   "148": {"Name": "SubjectMotion", "PrintConv": {"1": "Erratic", "2": "Steady"}},
+   "149": {
+    "Name": "Three-DTrackingFaceDetection",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "15": {
+    "Name": "MovieWhiteBalanceSameAsPhoto",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{15}{PrintConv}"}
+   },
+   "151": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "StoreByOrientation",
+     "Notes": "D6",
+     "PrintConv": {"1": "Focus Point", "2": "Focus Point and AF-area mode", "3": "Off"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "StoreByOrientation",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"1": "Focus Point", "2": "Off"}
+    }
+   ],
+   "153": {
+    "Name": "DynamicAreaAFAssist",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "154": {
+    "Name": "ExposureCompStepSize",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{154}{PrintConv}"}
+   },
+   "155": {"Name": "SyncReleaseMode", "PrintConv": {"1": "Sync", "2": "No Sync"}},
+   "156": {
+    "Name": "ModelingFlash",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "157": {
+    "Name": "AutoBracketModeM",
+    "PrintConv": {"1": "Flash/Speed", "2": "Flash/Speed/Aperture", "3": "Flash/Aperture", "4": "Flash Only"}
+   },
+   "158": {
+    "Name": "PreviewButton",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{158}{PrintConv}"}
+   },
+   "160": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "Func1Button",
+     "Notes": "D6",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{158}{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z [67]\\b/",
+     "Name": "Func1Button",
+     "Notes": "Z6 and Z7",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{160}[1]{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "Func1Button",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{160}[2]{PrintConv}"}
+    }
+   ],
+   "162": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "Func2Button",
+     "Notes": "D6",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{158}{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z [67]\\b/",
+     "Name": "Func2Button",
+     "Notes": "Z6 and Z7",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{160}[1]{PrintConv}"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "Func2Button",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{160}[2]{PrintConv}"}
+    }
+   ],
+   "163": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "AF-OnButton",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "AF-AreaMode S",
+      "10": "AF-AreaMode Auto Area",
+      "11": "AF-AreaMode + AF-On S",
+      "12": "AF-AreaMode + AF-On D9",
+      "13": "AF-AreaMode + AF-On D25",
+      "14": "AF-AreaMode + AF-On D49",
+      "15": "AF-AreaMode + AF-On D105",
+      "16": "AF-AreaMode + AF-On 3D",
+      "17": "AF-AreaMode + AF-On Group",
+      "18": "AF-AreaMode + AF-On Group C1",
+      "19": "AF-AreaMode + AF-On Group C2",
+      "2": "AF-AreaMode D9",
+      "20": "AF-AreaMode + AF-On Auto Area",
+      "21": "AF-On",
+      "22": "AF Lock Only",
+      "23": "AE Lock (hold)",
+      "24": "AE/WB Lock (hold)",
+      "25": "AE Lock (reset on release)",
+      "26": "AE Lock Only",
+      "27": "AE/AF Lock",
+      "28": "Recall Shooting Functions",
+      "29": "None",
+      "3": "AF-AreaMode D25",
+      "4": "AF-AreaMode D49",
+      "5": "AF-AreaMode D105",
+      "6": "AF-AreaMode 3D",
+      "7": "AF-AreaMode Group",
+      "8": "AF-AreaMode Group C1",
+      "9": "AF-AreaMode Group C2"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "AF-OnButton",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "10": "Zoom (1:1)",
+      "11": "Zoom (High)",
+      "12": "None",
+      "2": "AF-On",
+      "3": "AF Lock Only",
+      "4": "AE Lock (hold)",
+      "5": "AE Lock (reset on release)",
+      "6": "AE Lock Only",
+      "7": "AE/AF Lock",
+      "8": "LiveView Info Display On/Off",
+      "9": "Zoom (Low)"
+     }
+    }
+   ],
+   "164": {
+    "Name": "SubSelector",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{164}{PrintConv}"}
+   },
+   "165": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "SubSelectorCenter",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Preset Focus Point - Press To Recall",
+      "10": "AF-AreaMode Group",
+      "11": "AF-AreaMode Group C1",
+      "12": "AF-AreaMode Group C2",
+      "13": "AF-AreaMode Auto Area",
+      "14": "AF-AreaMode + AF-On S",
+      "15": "AF-AreaMode + AF-On D9",
+      "16": "AF-AreaMode + AF-On D25",
+      "17": "AF-AreaMode + AF-On D49",
+      "18": "AF-AreaMode + AF-On D105",
+      "19": "AF-AreaMode + AF-On 3D",
+      "2": "Preset Focus Point - Hold To Recall",
+      "20": "AF-AreaMode + AF-On Group",
+      "21": "AF-AreaMode + AF-On Group C1",
+      "22": "AF-AreaMode + AF-On Group C2",
+      "23": "AF-AreaMode + AF-On Auto Area",
+      "24": "AF-On",
+      "25": "AF Lock Only",
+      "26": "AE Lock (hold)",
+      "27": "AE/WB Lock (hold)",
+      "28": "AE Lock (reset on release)",
+      "29": "AE Lock Only",
+      "3": "Center Focus Point",
+      "30": "AE/AF Lock",
+      "31": "FV Lock",
+      "32": "Flash Disable/Enable",
+      "33": "Preview",
+      "34": "Recall Shooting Functions",
+      "35": "Bracketing Burst",
+      "36": "Synchronized Release (Master)",
+      "37": "Synchronized Release (Remote)",
+      "38": "None",
+      "4": "AF-AreaMode S",
+      "5": "AF-AreaMode D9",
+      "6": "AF-AreaMode D25",
+      "7": "AF-AreaMode D49",
+      "8": "AF-AreaMode D105",
+      "9": "AF-AreaMode 3D"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "SubSelectorCenter",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "10": "Preview",
+      "11": "Matrix Metering",
+      "12": "Center-weighted Metering",
+      "13": "Spot Metering",
+      "14": "Highlight-weighted Metering",
+      "15": "Bracketing Burst",
+      "16": "Synchronized Release (Master)",
+      "17": "Synchronized Release (Remote)",
+      "2": "AF-On",
+      "20": "+NEF(RAW)",
+      "21": "LiveView Info Display On/Off",
+      "22": "Grid Display",
+      "23": "Image Area",
+      "24": "Non-CPU Lens",
+      "25": "None",
+      "3": "AF Lock Only",
+      "4": "AE Lock (hold)",
+      "5": "AE Lock (reset on release)",
+      "6": "AE Lock Only",
+      "7": "AE/AF Lock",
+      "8": "FV Lock",
+      "9": "Flash Disable/Enable"
+     }
+    }
+   ],
+   "167": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "LensFunc1Button",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Preset Focus Point - Press To Recall",
+      "10": "AF-AreaMode Group C1",
+      "11": "AF-AreaMode Group C2",
+      "12": "AF-AreaMode Auto Area",
+      "13": "AF-AreaMode + AF-On S",
+      "14": "AF-AreaMode + AF-On D9",
+      "15": "AF-AreaMode + AF-On D25",
+      "16": "AF-AreaMode + AF-On D49",
+      "17": "AF-AreaMode + AF-On D105",
+      "18": "AF-AreaMode + AF-On 3D",
+      "19": "AF-AreaMode + AF-On Group",
+      "2": "Preset Focus Point - Hold To Recall",
+      "20": "AF-AreaMode + AF-On Group C1",
+      "21": "AF-AreaMode + AF-On Group C2",
+      "22": "AF-AreaMode + AF-On Auto Area",
+      "23": "AF-On",
+      "24": "AF Lock Only",
+      "25": "AE Lock Only",
+      "26": "AE/AF Lock",
+      "27": "Flash Disable/Enable",
+      "28": "Recall Shooting Functions",
+      "29": "Synchronized Release (Master)",
+      "3": "AF-AreaMode S",
+      "30": "Synchronized Release (Remote)",
+      "4": "AF-AreaMode D9",
+      "5": "AF-AreaMode D25",
+      "6": "AF-AreaMode D49",
+      "7": "AF-AreaMode D105",
+      "8": "AF-AreaMode 3D",
+      "9": "AF-AreaMode Group"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "LensFunc1Button",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{167}[1]{PrintConv}"}
+    }
+   ],
+   "168": {"Name": "CmdDialsApertureSetting", "PrintConv": {"1": "Sub-command Dial", "2": "Aperture Ring"}},
+   "169": {"Name": "MultiSelector", "PrintConv": {"1": "Restart Standby Timer", "2": "Do Nothing"}},
+   "170": {
+    "Name": "LiveViewButtonOptions",
+    "PrintConv": {"1": "Enable", "2": "Enable (Standby Timer Active)", "3": "Disable"}
+   },
+   "171": {
+    "Name": "LightSwitch",
+    "PrintConv": {"1": "LCD Backlight", "2": "LCD Backlight and Shooting Information"}
+   },
+   "177": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MoviePreviewButton",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Power Aperture (Open)",
+      "2": "Exposure Compensation",
+      "3": "Grid Display",
+      "4": "Zoom (Low)",
+      "5": "Zoom (1:1)",
+      "6": "Zoom (High)",
+      "7": "Image Area",
+      "8": "Microphone Sensitivity",
+      "9": "None"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "MovieFunc1Button",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Power Aperture (Open)",
+      "10": "Image Area",
+      "11": "White Balance",
+      "12": "Picture Control",
+      "13": "Active-D Lighting",
+      "14": "Metering",
+      "15": "Focus Mode",
+      "16": "Microphone Sensitivity",
+      "17": "Focus Peaking",
+      "18": "Rating (None)",
+      "19": "Rating (5)",
+      "2": "Exposure Compensation",
+      "20": "Rating (4)",
+      "21": "Rating (3)",
+      "22": "Rating (2)",
+      "23": "Rating (1)",
+      "25": "None",
+      "3": "Subject Tracking",
+      "4": "LiveView Info Display On/Off",
+      "5": "Grid Display",
+      "6": "Zoom (Low)",
+      "7": "Zoom (1:1)",
+      "8": "Zoom (High)",
+      "9": "Protect"
+     }
+    }
+   ],
+   "179": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MovieFunc1Button",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Power Aperture (Close)",
+      "2": "Exposure Compensation",
+      "3": "Grid Display",
+      "4": "Zoom (Low)",
+      "5": "Zoom (1:1)",
+      "6": "Zoom (High)",
+      "7": "Image Area",
+      "8": "Microphone Sensitivity",
+      "9": "None"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "MovieFunc2Button",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Power Aperture (Close)",
+      "10": "Image Area",
+      "11": "White Balance",
+      "12": "Picture Control",
+      "13": "Active-D Lighting",
+      "14": "Metering",
+      "15": "Focus Mode",
+      "16": "Microphone Sensitivity",
+      "17": "Focus Peaking",
+      "18": "Rating (None)",
+      "19": "Rating (5)",
+      "2": "Exposure Compensation",
+      "20": "Rating (4)",
+      "21": "Rating (3)",
+      "22": "Rating (2)",
+      "23": "Rating (1)",
+      "25": "None",
+      "3": "Subject Tracking",
+      "4": "LiveView Info Display On/Off",
+      "5": "Grid Display",
+      "6": "Zoom (Low)",
+      "7": "Zoom (1:1)",
+      "8": "Zoom (High)",
+      "9": "Protect"
+     }
+    }
+   ],
+   "181": {
+    "Name": "MovieFunc2Button",
+    "PrintConv": {
+     "1": "Grid Display",
+     "2": "Zoom (Low)",
+     "3": "Zoom (1:1)",
+     "4": "Zoom (High)",
+     "5": "Image Area",
+     "6": "Microphone Sensitivity",
+     "7": "None"
+    }
+   },
+   "182": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "AssignMovieSubselector",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "10": "Record Movie",
+      "11": "None",
+      "2": "AF Lock Only",
+      "3": "AE Lock (hold)",
+      "4": "AE/WB Lock (hold)",
+      "5": "AE Lock Only",
+      "6": "AE/AF Lock",
+      "7": "Zoom (Low)",
+      "8": "Zoom (1:1)",
+      "9": "Zoom (High)"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "AssignMovieSubselector",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "10": "Zoom (High)",
+      "11": "Record Movie",
+      "12": "Image Area",
+      "13": "None",
+      "2": "AF Lock Only",
+      "3": "AE Lock (hold)",
+      "4": "AE Lock Only",
+      "5": "AE/AF Lock",
+      "6": "LiveView Info Display On/Off",
+      "7": "Grid Display",
+      "8": "Zoom (Low)",
+      "9": "Zoom (1:1)"
+     }
+    }
+   ],
+   "184": {
+    "Name": "LimitAFAreaModeSelD9",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "185": {
+    "Name": "LimitAFAreaModeSelD25",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "188": {
+    "Name": "LimitAFAreaModeSel3D",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "189": {
+    "Name": "LimitAFAreaModeSelGroup",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "190": {
+    "Name": "LimitAFAreaModeSelAuto",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "193": {
+    "Name": "LimitSelectableImageArea5To4",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "194": {
+    "Name": "LimitSelectableImageArea1To1",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "2": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "ISOAutoFlashLimit",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Same As Without Flash",
+      "10": "ISO 800",
+      "11": "ISO 1000",
+      "13": "ISO 1250",
+      "14": "ISO 1600",
+      "15": "ISO 2000",
+      "17": "ISO 2500",
+      "18": "ISO 3200",
+      "19": "ISO 4000",
+      "2": "ISO 200",
+      "21": "ISO 5000",
+      "22": "ISO 6400",
+      "23": "ISO 8000",
+      "25": "ISO 10000",
+      "26": "ISO 12800",
+      "27": "ISO 16000",
+      "29": "ISO 20000",
+      "3": "ISO 250",
+      "30": "ISO 25600",
+      "31": "ISO 32000",
+      "33": "ISO 40000",
+      "34": "ISO 51200",
+      "35": "ISO 64000",
+      "36": "ISO 72000",
+      "37": "ISO 81200",
+      "38": "ISO 102400",
+      "39": "ISO Hi 0.3",
+      "40": "ISO Hi 0.5",
+      "41": "ISO Hi 0.7",
+      "42": "ISO Hi 1.0",
+      "43": "ISO Hi 2.0",
+      "44": "ISO Hi 3.0",
+      "45": "ISO Hi 4.0",
+      "46": "ISO Hi 5.0",
+      "5": "ISO 320",
+      "6": "ISO 400",
+      "7": "ISO 500",
+      "9": "ISO 640"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (7|7_2)\\b/i",
+     "Name": "ISOAutoFlashLimit",
+     "Notes": "Z7 and Z7_2",
+     "PrintConv": {
+      "1": "Same As Without Flash",
+      "10": "ISO 400",
+      "11": "ISO 500",
+      "13": "ISO 640",
+      "14": "ISO 800",
+      "15": "ISO 1000",
+      "17": "ISO 1250",
+      "18": "ISO 1600",
+      "19": "ISO 2000",
+      "2": "ISO 100",
+      "21": "ISO 2500",
+      "22": "ISO 3200",
+      "23": "ISO 4000",
+      "25": "ISO 5000",
+      "26": "ISO 6400",
+      "27": "ISO 8000",
+      "29": "ISO 10000",
+      "3": "ISO 125",
+      "30": "ISO 12800",
+      "31": "ISO 16000",
+      "33": "ISO 20000",
+      "34": "ISO 25600",
+      "39": "ISO Hi 0.3",
+      "40": "ISO Hi 0.5",
+      "41": "ISO Hi 0.7",
+      "42": "ISO Hi 1.0",
+      "43": "ISO Hi 2.0",
+      "5": "ISO 160",
+      "6": "ISO 200",
+      "7": "ISO 250",
+      "9": "ISO 320"
+     }
+    }
+   ],
+   "212": {
+    "Name": "PhotoShootingMenuBank",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{212}{PrintConv}"}
+   },
+   "213": {
+    "Name": "CustomSettingsBank",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{212}{PrintConv}"}
+   },
+   "214": {
+    "Name": "LimitAF-AreaModeSelPinpoint",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "215": {
+    "Name": "LimitAF-AreaModeSelDynamic",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "216": {
+    "Name": "LimitAF-AreaModeSelWideAF_S",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "217": {
+    "Name": "LimitAF-AreaModeSelWideAF_L",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "218": {
+    "Name": "LowLightAF",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "219": {
+    "Name": "LimitSelectableImageAreaDX",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "220": {
+    "Name": "LimitSelectableImageArea5To4",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "221": {
+    "Name": "LimitSelectableImageArea1To1",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "222": {
+    "Name": "LimitSelectableImageArea16To9",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "223": {
+    "Name": "ApplySettingsToLiveView",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "224": {
+    "Name": "FocusPeakingLevel",
+    "PrintConv": {"1": "High Sensitivity", "2": "Standard Sensitivity", "3": "Low Sensitivity", "4": "Off"}
+   },
+   "234": {
+    "Name": "LensControlRing",
+    "PrintConv": {"1": "Aperture", "2": "Exposure Compensation", "3": "ISO Sensitivity", "4": "None (Disabled)"}
+   },
+   "237": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MovieMultiSelector",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "2": "Zoom (Low)",
+      "3": "Zoom (1:1)",
+      "4": "Zoom (High)",
+      "5": "Record Movie",
+      "6": "None"
+     }
+    },
+    {
+     "Name": "MovieMultiSelector",
+     "PrintConv": {
+      "1": "Center Focus Point",
+      "2": "Zoom (Low)",
+      "3": "Zoom (1:1)",
+      "4": "Zoom (High)",
+      "5": "Record Movie",
+      "6": "None"
+     }
+    }
+   ],
+   "238": {"Name": "MovieAFSpeed", "ValueConv": "$val - 6", "ValueConvInv": "$val + 6"},
+   "239": {"Name": "MovieAFSpeedApply", "PrintConv": {"1": "Always", "2": "Only During Recording"}},
+   "240": {
+    "Name": "MovieAFTrackingSensitivity",
+    "PrintConv": {"1": "1 (High)", "2": "2", "3": "3", "4": "4 (Normal)", "5": "5", "6": "6", "7": "7 (Low)"}
+   },
+   "241": {
+    "Name": "MovieHighlightDisplayPattern",
+    "PrintConv": {"1": "Pattern 1", "2": "Pattern 2", "3": "Off"}
+   },
+   "242": {
+    "Name": "SubDialFrameAdvanceRating5",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "243": {
+    "Name": "SubDialFrameAdvanceRating4",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "244": {
+    "Name": "SubDialFrameAdvanceRating3",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "245": {
+    "Name": "SubDialFrameAdvanceRating2",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "246": {
+    "Name": "SubDialFrameAdvanceRating1",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "247": {
+    "Name": "SubDialFrameAdvanceRating0",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{242}{PrintConv}"},
+    "Unknown": 1
+   },
+   "249": {
+    "Name": "MovieAF-OnButton",
+    "PrintConv": {
+     "1": "Center Focus Point",
+     "10": "Zoom (High)",
+     "11": "Record Movie",
+     "12": "None",
+     "2": "AF-On",
+     "3": "AF Lock Only",
+     "4": "AE Lock (hold)",
+     "5": "AE Lock Only",
+     "6": "AE/AF Lock",
+     "7": "LiveView Info Display On/Off",
+     "8": "Zoom (Low)",
+     "9": "Zoom (1:1)"
+    }
+   },
+   "251": {
+    "Name": "SecondarySlotFunction",
+    "PrintConv": {
+     "1": "Overflow",
+     "2": "Backup",
+     "3": "NEF Primary + JPG Secondary",
+     "4": "JPG Primary + JPG Secondary"
+    }
+   },
+   "252": {
+    "Name": "SilentPhotography",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "253": {
+    "Name": "ExtendedShutterSpeeds",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "258": {
+    "Name": "HDMIBitDepth",
+    "PrintConv": {"1": "8 Bit", "2": "10 Bit"},
+    "RawConv": "$$self{HDMIBitDepth} = $val"
+   },
+   "259": {
+    "Condition": "$$self{HDMIBitDepth}  == 2",
+    "Name": "HDMIOutputHDR",
+    "PrintConv": {"2": "On", "3": "Off"},
+    "RawConv": "$$self{HDMIOutputHDR} = $val"
+   },
+   "260": {
+    "Condition": "$$self{HDMIBitDepth}  == 2",
+    "Name": "HDMIViewAssist",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "265": {
+    "Name": "BracketSet",
+    "PrintConv": {"1": "AE/Flash", "2": "AE", "3": "Flash", "4": "White Balance", "5": "Active-D Lighting"},
+    "RawConv": "$$self{BracketSet} = $val"
+   },
+   "266": [
+    {
+     "Condition": "$$self{BracketSet} < 4",
+     "Name": "BracketProgram",
+     "Notes": "AE and/or Flash Bracketing",
+     "PrintConv": {
+      "15": "+3F",
+      "16": "-3F",
+      "17": "+2F",
+      "18": "-2F",
+      "19": "Disabled",
+      "20": "3F",
+      "21": "5F",
+      "22": "7F",
+      "23": "9F"
+     },
+     "RawConv": "$$self{BracketProgram} = $val"
+    },
+    {
+     "Condition": "$$self{BracketSet} and $$self{BracketSet} == 4",
+     "Name": "BracketProgram",
+     "Notes": "White Balance Bracketing",
+     "PrintConv": {
+      "1": "B3F",
+      "19": "N/A",
+      "2": "A3F",
+      "3": "B2F",
+      "4": "A2F",
+      "5": "Disabled",
+      "6": "3F",
+      "7": "5F",
+      "8": "7F",
+      "9": "9F"
+     },
+     "RawConv": "$$self{BracketProgram} = $val"
+    },
+    {
+     "Condition": "$$self{BracketSet} and $$self{BracketSet} == 5",
+     "Mask": 15,
+     "Name": "BracketProgram",
+     "Notes": "Active-D Bracketing",
+     "PrintConv": {
+      "10": "Disabled",
+      "11": "2 Exposures",
+      "12": "3 Exposures",
+      "13": "4 Exposures",
+      "14": "5 Exposures"
+     },
+     "RawConv": "$$self{BracketProgram} = $val"
+    }
+   ],
+   "267": [
+    {
+     "Condition": "$$self{BracketSet} < 4 and $$self{BracketProgram} ne 19",
+     "Name": "BracketIncrement",
+     "Notes": "AE and/or Flash Bracketing enabled",
+     "PrintConv": {"1": "0.3", "3": "0.5", "4": "1.0", "5": "2.0", "6": "3.0"}
+    },
+    {
+     "Condition": "$$self{BracketSet} == 4 and $$self{BracketProgram} ne 5",
+     "Name": "BracketIncrement",
+     "Notes": "White Balance Bracketing enabled",
+     "PrintConv": "$val-6"
+    }
+   ],
+   "268": {
+    "Condition": "$$self{BracketSet} == 5 and $$self{BracketProgram} ne 10",
+    "Name": "BracketIncrement",
+    "Notes": "Active-D Bracketing enabled",
+    "PrintConv": {
+     "0": "Off",
+     "1": "Off, Low",
+     "2": "Off, Normal",
+     "3": "Off, High",
+     "4": "Off, Extra High",
+     "5": "Off, Auto",
+     "6": "Off, Low, Normal",
+     "7": "Off, Low, Normal, High",
+     "8": "Off, Low, Normal, High, Extra High"
+    }
+   },
+   "270": {"Name": "MonitorBrightness", "ValueConv": "$val - 6"},
+   "278": {
+    "Name": "GroupAreaC1",
+    "PrintConv": {
+     "1": "1x7",
+     "10": "7x7",
+     "11": "7x5",
+     "12": "7x3",
+     "13": "7x1",
+     "14": "11x3",
+     "15": "11x1",
+     "16": "15x3",
+     "17": "15x1",
+     "2": "1x5",
+     "3": "3x7",
+     "4": "3x5",
+     "5": "3x3",
+     "6": "5x7",
+     "7": "5x5",
+     "8": "5x3",
+     "9": "5x1"
+    }
+   },
+   "279": {
+    "Name": "AutoAreaAFStartingPoint",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}"}
+   },
+   "280": {"Name": "FocusPointPersistence", "PrintConv": {"1": "Auto", "2": "Off"}},
+   "281": {
+    "Name": "LimitAFAreaModeSelD49",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "282": {
+    "Name": "LimitAFAreaModeSelD105",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "283": {
+    "Name": "LimitAFAreaModeSelGroupC1",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "284": {
+    "Name": "LimitAFAreaModeSelGroupC2",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "285": {"Name": "AutoFocusModeRestrictions", "PrintConv": {"1": "AF-S", "2": "AF-C", "3": "No Limit"}},
+   "286": {
+    "Name": "FocusPointBrightness",
+    "PrintConv": {"1": "Extra High", "2": "High", "3": "Normal", "4": "Low"}
+   },
+   "287": {
+    "Name": "CHModeShootingSpeed",
+    "PrintConv": "\"$val fps\"",
+    "PrintConvInv": "$val=~s/\\s*fps//i; $val",
+    "ValueConv": "15 - $val",
+    "ValueConvInv": "15 + $val"
+   },
+   "288": {
+    "Name": "CLModeShootingSpeed",
+    "PrintConv": "\"$val fps\"",
+    "PrintConvInv": "$val=~s/\\s*fps//i; $val",
+    "ValueConv": "11 - $val",
+    "ValueConvInv": "11 + $val"
+   },
+   "289": {
+    "Name": "QuietShutterShootingSpeed",
+    "PrintConv": {"1": "Single", "2": "5 fps", "3": "4 fps", "4": "3 fps", "5": "2 fps", "6": "1 fps"}
+   },
+   "29": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "AF-CPrioritySel",
+     "Notes": "D6",
+     "PrintConv": {"1": "Release", "2": "Release + Focus", "3": "Focus + Release", "4": "Focus"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "AF-CPrioritySel",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{29}[1]{PrintConv}"}
+    }
+   ],
+   "290": {
+    "Name": "LimitReleaseModeSelCL",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}"},
+    "Unknown": 1
+   },
+   "291": {
+    "Name": "LimitReleaseModeSelCH",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}"},
+    "Unknown": 1
+   },
+   "292": {
+    "Name": "LimitReleaseModeSelQ",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}"},
+    "Unknown": 1
+   },
+   "293": {
+    "Name": "LimitReleaseModeSelTimer",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}"},
+    "Unknown": 1
+   },
+   "294": {
+    "Name": "LimitReleaseModeSelMirror-Up",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{290}{PrintConv}"},
+    "Unknown": 1
+   },
+   "295": {
+    "Name": "LimitSelectableImageArea16To9",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "296": {"Name": "RearControPanelDisplay", "PrintConv": {"1": "Release Mode", "2": "Frame Count"}},
+   "297": {"Name": "FlashBurstPriority", "PrintConv": {"1": "Frame Rate", "2": "Exposure"}},
+   "298": {
+    "Name": "RecallShootFuncExposureMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "299": {
+    "Name": "RecallShootFuncShutterSpeed",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "3": {
+    "Name": "ISOAutoShutterTime",
+    "PrintConv": {
+     "1": "Auto (Slowest)",
+     "10": "1/1600 s",
+     "11": "1/1250 s",
+     "12": "1/1000 s",
+     "13": "1/800 s",
+     "14": "1/640 s",
+     "15": "1/500 s",
+     "16": "1/400 s",
+     "17": "1/320 s",
+     "18": "1/250 s",
+     "19": "1/200 s",
+     "2": "Auto (Slower)",
+     "20": "1/160 s",
+     "21": "1/125 s",
+     "22": "1/100 s",
+     "23": "1/80 s",
+     "24": "1/60 s",
+     "25": "1/50 s",
+     "26": "1/40 s",
+     "27": "1/30 s",
+     "28": "1/25 s",
+     "29": "1/20 s",
+     "3": "Auto",
+     "30": "1/15 s",
+     "31": "1/13 s",
+     "32": "1/10 s",
+     "33": "1/8 s",
+     "34": "1/6 s",
+     "35": "1/5 s",
+     "36": "1/4 s",
+     "37": "1/3 s",
+     "38": "1/2.5 s",
+     "39": "1/2 s",
+     "4": "Auto (Faster)",
+     "40": "1/1.6 s",
+     "41": "1/1.3 s",
+     "42": "1 s",
+     "43": "1.3 s",
+     "44": "1.6 s",
+     "45": "2 s",
+     "46": "2.5 s",
+     "47": "3 s",
+     "48": "4 s",
+     "49": "5 s",
+     "5": "Auto (Fastest)",
+     "50": "6 s",
+     "51": "8 s",
+     "52": "10 s",
+     "53": "13 s",
+     "54": "15 s",
+     "55": "20 s",
+     "56": "25 s",
+     "57": "30 s",
+     "6": "1/4000 s",
+     "7": "1/3200 s",
+     "8": "1/2500 s",
+     "9": "1/2000 s"
+    }
+   },
+   "30": {
+    "Name": "AF-SPrioritySel",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{29}[1]{PrintConv}"}
+   },
+   "300": {
+    "Name": "RecallShootFuncAperture",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "301": {
+    "Name": "RecallShootFuncExposureComp",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "302": {
+    "Name": "RecallShootFuncISO",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "303": {
+    "Name": "RecallShootFuncMeteringMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "304": {
+    "Name": "RecallShootFuncWhiteBalance",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "305": {
+    "Name": "RecallShootFuncAFAreaMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "306": {
+    "Name": "RecallShootFuncFocusTracking",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "307": {
+    "Name": "RecallShootFuncAF-On",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "308": {
+    "Name": "VerticalFuncButton",
+    "PrintConv": {
+     "1": "Preset Focus Point",
+     "10": "Voice Memo",
+     "11": "Playback",
+     "12": "Filtered Playback",
+     "13": "Photo Shooting Bank",
+     "14": "Exposure Mode",
+     "15": "Exposure Comp",
+     "16": "AF Mode/AF Area Mode",
+     "17": "Image Area",
+     "18": "ISO",
+     "19": "Active-D Lighting",
+     "2": "AE Lock (hold)",
+     "20": "Metering",
+     "21": "Exposure Delay Mode",
+     "22": "Shutter/Aperture Lock",
+     "23": "1 Stop Speed/Aperture",
+     "24": "Rating 0",
+     "25": "Rating 5",
+     "26": "Rating 4",
+     "27": "Rating 3",
+     "28": "Rating 2",
+     "29": "Rating 1",
+     "3": "AE/WB Lock (hold)",
+     "30": "Candidate For Deletion",
+     "31": "Non-CPU Lens",
+     "32": "None",
+     "4": "AE Lock (reset on release)",
+     "5": "FV Lock",
+     "6": "Preview",
+     "7": "+NEF(RAW)",
+     "8": "Grid Display",
+     "9": "Virtual Horizon"
+    }
+   },
+   "309": {
+    "Name": "Func3Button",
+    "PrintConv": {
+     "1": "Voice Memo",
+     "10": "Rating 3",
+     "11": "Rating 2",
+     "12": "Rating 1",
+     "13": "Candidate For Deletion",
+     "14": "None",
+     "2": "Select To Send",
+     "3": "Wired LAN",
+     "4": "My Menu",
+     "5": "My Menu Top Item",
+     "6": "Filtered Playback",
+     "7": "Rating 0",
+     "8": "Rating 5",
+     "9": "Rating 4"
+    }
+   },
+   "310": {
+    "Name": "VerticalAF-OnButton",
+    "PrintConv": {
+     "1": "AF-AreaMode S",
+     "10": "AF-AreaMode Auto Area",
+     "11": "AF-AreaMode + AF-On S",
+     "12": "AF-AreaMode + AF-On D9",
+     "13": "AF-AreaMode + AF-On D25",
+     "14": "AF-AreaMode + AF-On D49",
+     "15": "AF-AreaMode + AF-On D105",
+     "16": "AF-AreaMode + AF-On 3D",
+     "17": "AF-AreaMode + AF-On Group",
+     "18": "AF-AreaMode + AF-On Group C1",
+     "19": "AF-AreaMode + AF-On Group C2",
+     "2": "AF-AreaMode D9",
+     "20": "AF-AreaMode + AF-On Auto Area",
+     "21": "Same as AF-On",
+     "22": "AF-On",
+     "23": "AF Lock Only",
+     "24": "AE Lock (hold)",
+     "25": "AE/WB Lock (hold)",
+     "26": "AE Lock (reset on release)",
+     "27": "AE Lock Only",
+     "28": "AE/AF Lock",
+     "29": "Recall Shooting Functions",
+     "3": "AF-AreaMode D25",
+     "30": "None",
+     "4": "AF-AreaMode D49",
+     "5": "AF-AreaMode D105",
+     "6": "AF-AreaMode 3D",
+     "7": "AF-AreaMode Group",
+     "8": "AF-AreaMode Group C1",
+     "9": "AF-AreaMode Group C2"
+    }
+   },
+   "311": {
+    "Name": "VerticalMultiSelector",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{164}{PrintConv}"}
+   },
+   "312": {
+    "Name": "MeteringButton",
+    "PrintConv": {
+     "1": "Photo Shooting Bank",
+     "2": "Image Area",
+     "3": "Active-D Lighting",
+     "4": "Metering",
+     "5": "Exposure Delay Mode",
+     "6": "Shutter/Aperture Lock",
+     "7": "1 Stop Speed/Aperture",
+     "8": "Non-CPU Lens",
+     "9": "None"
+    }
+   },
+   "313": {
+    "Name": "PlaybackFlickUp",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{313}{PrintConv}"},
+    "RawConv": "$$self{PlaybackFlickUp} = $val"
+   },
+   "314": {
+    "Condition": "$$self{PlaybackFlickUp} and $$self{PlaybackFlickUp} == 1",
+    "Name": "PlaybackFlickUpRating",
+    "Notes": "Meaningful only when PlaybackFlickUp is Rating",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{314}{PrintConv}"}
+   },
+   "315": {
+    "Name": "PlaybackFlickDown",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{313}{PrintConv}"},
+    "RawConv": "$$self{PlaybackFlickDown} = $val"
+   },
+   "316": {
+    "Condition": "$$self{PlaybackFlickDown} and $$self{PlaybackFlickDown} == 1",
+    "Name": "PlaybackFlickDownRating",
+    "Notes": "Meaningful only when PlaybackFlickDown is Rating",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{314}{PrintConv}"}
+   },
+   "317": {
+    "Name": "MovieFunc3Button",
+    "PrintConv": {"1": "Record Movie", "2": "My Menu", "3": "My Menu Top Item", "4": "None"}
+   },
+   "32": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "AFPointSel",
+     "Notes": "D6",
+     "PrintConv": {"1": "105 Points", "2": "27 Points", "3": "15 Points"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "AFPointSel",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"1": "Use All", "2": "Use Half"}
+    }
+   ],
+   "336": {"Name": "ShutterType", "PrintConv": {"1": "Auto", "2": "Mechanical", "3": "Electronic"}},
+   "337": {
+    "Name": "LensFunc2Button",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{167}[1]{PrintConv}"}
+   },
+   "34": {"Name": "AFActivation", "PrintConv": {"1": "Shutter/AF-On", "2": "AF-On Only"}},
+   "344": {
+    "Name": "USBPowerDelivery",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}"}
+   },
+   "345": {
+    "Name": "EnergySavingMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "348": {
+    "Name": "BracketingBurstOptions",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{11}{PrintConv}"}
+   },
+   "35": {"Name": "FocusPointWrap", "PrintConv": {"1": "Wrap", "2": "No Wrap"}},
+   "350": {"Name": "PrimarySlot", "PrintConv": {"1": "CFexpress/XQD Card", "2": "SD Card"}},
+   "351": {"Name": "ReverseFocusRing", "PrintConv": {"1": "Not Reversed", "2": "Reversed"}},
+   "352": {
+    "Name": "VerticalFuncButton",
+    "PrintConv": {
+     "1": "AE Lock (hold)",
+     "10": "Image Area",
+     "11": "Metering",
+     "12": "Flash Mode",
+     "13": "Focus Mode",
+     "14": "Exposure Delay Mode",
+     "15": "Shutter/Aperture Lock",
+     "16": "Exposure Compensation",
+     "17": "ISO Sensitivity",
+     "18": "None",
+     "2": "AE Lock (reset on release)",
+     "3": "FV Lock",
+     "4": "Preview",
+     "5": "+NEF(RAW)",
+     "6": "Subject Tracking",
+     "7": "Silent Photography",
+     "8": "LiveView Info Display On/Off",
+     "9": "Playback"
+    }
+   },
+   "353": {
+    "Name": "VerticalAFOnButton",
+    "PrintConv": {
+     "1": "Same as AF-On Button",
+     "10": "Zoom (Low)",
+     "11": "Zoom (1:1)",
+     "12": "Zoom (High)",
+     "13": "None",
+     "2": "Select Center Focus Point",
+     "3": "AF-On",
+     "4": "AF Lock Only",
+     "5": "AE Lock (hold)",
+     "6": "AE Lock (reset on release)",
+     "7": "AE Lock Only",
+     "8": "AE/AF Lock",
+     "9": "LiveView Info Display On/Off"
+    }
+   },
+   "354": {
+    "Name": "VerticalMultiSelector",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{164}{PrintConv}"}
+   },
+   "356": {
+    "Name": "VerticalMovieFuncButton",
+    "PrintConv": {
+     "1": "LiveView Info Display On/Off",
+     "2": "Record Movie",
+     "3": "Exposure Compensation",
+     "4": "ISO",
+     "5": "None"
+    }
+   },
+   "357": {
+    "Name": "VerticalMovieAFOnButton",
+    "PrintConv": {
+     "1": "Same as AF-On",
+     "10": "Zoom (1:1)",
+     "11": "Zoom (High)",
+     "12": "Record Movie",
+     "13": "None",
+     "2": "Center Focus Point",
+     "3": "AF-On",
+     "4": "AF Lock Only",
+     "5": "AE Lock (hold)",
+     "6": "AE Lock Only",
+     "7": "AE/AF Lock",
+     "8": "LiveView Info Display On/Off",
+     "9": "Zoom (Low)"
+    }
+   },
+   "361": {
+    "Name": "LimitAF-AreaModeSelAutoPeople",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "362": {
+    "Name": "LimitAF-AreaModeSelAutoAnimals",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "363": {
+    "Name": "LimitAF-AreaModeSelWideLPeople",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "364": {
+    "Name": "LimitAF-AreaModeSelWideLAnimals",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{184}{PrintConv}"},
+    "Unknown": 1
+   },
+   "365": {
+    "Name": "SaveFocus",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "366": {
+    "Name": "AFAreaMode",
+    "PrintConv": {
+     "10": "Auto (Animals)",
+     "2": "Single-point",
+     "3": "Dynamic-area",
+     "4": "Wide (S)",
+     "5": "Wide (L)",
+     "6": "Wide (L-people)",
+     "7": "Wide (L-animals)",
+     "8": "Auto",
+     "9": "Auto (People)"
+    },
+    "RawConv": "$$self{AFAreaMode} = $val"
+   },
+   "367": {
+    "Name": "MovieAFAreaMode",
+    "PrintConv": {
+     "1": "Single-point",
+     "2": "Wide (S)",
+     "3": "Wide (L)",
+     "4": "Wide (L-people)",
+     "5": "Wide (L-animals)",
+     "6": "Auto",
+     "7": "Auto (People)",
+     "8": "Auto (Animals)"
+    }
+   },
+   "368": {
+    "Name": "PreferSubSelectorCenter",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{298}{PrintConv}"}
+   },
+   "369": {
+    "Name": "KeepExposureWithTeleconverter",
+    "PrintConv": {"1": "Off", "2": "Shutter Speed", "3": "ISO"}
+   },
+   "37": {
+    "Name": "ManualFocusPointIllumination",
+    "PrintConv": {"1": "On", "2": "On During Focus Point Selection Only"}
+   },
+   "372": {"Name": "FocusPointSelectionSpeed", "PrintConv": {"1": "Normal", "2": "High", "3": "Very High"}},
+   "38": {
+    "Name": "AF-AssistIlluminator",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "39": {
+    "Name": "ManualFocusRingInAFMode",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "41": {
+    "Name": "ISOStepSize",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{154}{PrintConv}"}
+   },
+   "42": {
+    "Name": "ExposureControlStepSize",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{154}{PrintConv}"}
+   },
+   "43": {
+    "Name": "EasyExposureCompensation",
+    "PrintConv": {"1": "On (auto reset)", "2": "On", "3": "Off"}
+   },
+   "44": {"Name": "MatrixMetering", "PrintConv": {"1": "Face Detection On", "2": "Face Detection Off"}},
+   "45": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "CenterWeightedAreaSize",
+     "Notes": "D6",
+     "PrintConv": {"1": "8 mm", "2": "12 mm", "3": "15 mm", "4": "20 mm", "5": "Average"}
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "CenterWeightedAreaSize",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {"1": "12 mm", "2": "Average"}
+    }
+   ],
+   "47": {
+    "Name": "FineTuneOptMatrixMetering",
+    "PrintConv": "$val ? sprintf(\"%+.2f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "($val - 7) / 6",
+    "ValueConvInv": "int($val*6+7)"
+   },
+   "48": {
+    "Name": "FineTuneOptCenterWeighted",
+    "PrintConv": "$val ? sprintf(\"%+.2f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "($val - 7) / 6",
+    "ValueConvInv": "int($val*6+7)"
+   },
+   "49": {
+    "Name": "FineTuneOptSpotMetering",
+    "PrintConv": "$val ? sprintf(\"%+.2f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "($val - 7) / 6",
+    "ValueConvInv": "int($val*6+7)"
+   },
+   "50": {
+    "Name": "FineTuneOptHighlightWeighted",
+    "PrintConv": "$val ? sprintf(\"%+.2f\", $val) : 0",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "($val - 7) / 6",
+    "ValueConvInv": "int($val*6+7)"
+   },
+   "51": {
+    "Name": "ShutterReleaseButtonAE-L",
+    "PrintConv": {"1": "On (Half Press)", "2": "On (Burst Mode)", "3": "Off"}
+   },
+   "52": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "StandbyMonitorOffTime",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "4 s",
+      "2": "6 s",
+      "3": "10 s",
+      "4": "30 s",
+      "5": "1 min",
+      "6": "5 min",
+      "7": "10 min",
+      "8": "30 min",
+      "9": "No Limit"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "StandbyMonitorOffTime",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "10 s",
+      "2": "20 s",
+      "3": "30 s",
+      "4": "1 min",
+      "5": "5 min",
+      "6": "10 min",
+      "7": "30 min",
+      "8": "No Limit"
+     }
+    }
+   ],
+   "53": {"Name": "SelfTimerTime", "PrintConv": {"1": "2 s", "2": "5 s", "3": "10 s", "4": "20 s"}},
+   "54": {"Name": "SelfTimerShotCount", "ValueConv": "10 - $val", "ValueConvInv": "10 + $val"},
+   "55": {
+    "Name": "SelfTimerShotInterval",
+    "PrintConv": {"1": "0.5 s", "2": "1 s", "3": "2 s", "4": "3 s"}
+   },
+   "56": {
+    "Name": "PlaybackMonitorOffTime",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{56}{PrintConv}"}
+   },
+   "57": {
+    "Name": "MenuMonitorOffTime",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{56}{PrintConv}"}
+   },
+   "58": {
+    "Name": "ShootingInfoMonitorOffTime",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{56}{PrintConv}"}
+   },
+   "59": {
+    "Name": "ImageReviewMonitorOffTime",
+    "PrintConv": {"1": "2 s", "2": "4 s", "3": "10 s", "4": "20 s", "5": "1 min", "6": "5 min", "7": "10 min"}
+   },
+   "60": {
+    "Name": "LiveViewMonitorOffTime",
+    "PrintConv": {"1": "5 min", "2": "10 min", "3": "15 min", "4": "20 min", "5": "30 min", "6": "No Limit"}
+   },
+   "62": {
+    "Name": "CLModeShootingSpeed",
+    "PrintConv": "\"$val fps\"",
+    "PrintConvInv": "$val=~s/\\s*fps//i; $val",
+    "ValueConv": "6 - $val",
+    "ValueConvInv": "6 + $val"
+   },
+   "63": {"Name": "MaxContinuousRelease"},
+   "64": {
+    "Name": "ExposureDelayMode",
+    "PrintConv": {"1": "3 s", "2": "2 s", "3": "1 s", "4": "0.5 s", "5": "0.2 s", "6": "Off"}
+   },
+   "65": {
+    "Name": "ElectronicFront-CurtainShutter",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "66": {
+    "Name": "FileNumberSequence",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "67": {
+    "Name": "FramingGridDisplay",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "69": {
+    "Name": "LCDIllumination",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "70": {
+    "Name": "OpticalVR",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{14}{PrintConv}"}
+   },
+   "71": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "FlashSyncSpeed",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "1/250 s (auto FP)",
+      "2": "1/250 s",
+      "3": "1/200 s",
+      "4": "1/160 s",
+      "5": "1/125 s",
+      "6": "1/100 s",
+      "7": "1/80 s",
+      "8": "1/60 s"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "FlashSyncSpeed",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "1/200 s (auto FP)",
+      "2": "1/200 s",
+      "3": "1/160 s",
+      "4": "1/125 s",
+      "5": "1/100 s",
+      "6": "1/80 s",
+      "7": "1/60 s"
+     }
+    }
+   ],
+   "72": {
+    "Name": "FlashShutterSpeed",
+    "PrintConv": {
+     "1": "1/60 s",
+     "2": "1/30 s",
+     "3": "1/15 s",
+     "4": "1/8 s",
+     "5": "1/4 s",
+     "6": "1/2 s",
+     "7": "1 s",
+     "8": "2 s"
+    }
+   },
+   "73": {"Name": "FlashExposureCompArea", "PrintConv": {"1": "Entire Frame", "2": "Background Only"}},
+   "74": {
+    "Name": "AutoFlashISOSensitivity",
+    "PrintConv": {"1": "Subject and Background", "2": "Subject Only"}
+   },
+   "81": {
+    "Name": "AssignBktButton",
+    "PrintConv": {"1": "Auto Bracketing", "2": "Multiple Exposure", "3": "HDR (high dynamic range)", "4": "None"}
+   },
+   "82": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "AssignMovieRecordButton",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Voice Memo",
+      "2": "Photo Shooting Bank",
+      "3": "Exposure Mode",
+      "4": "AF Mode/AF Area Mode",
+      "5": "Image Area",
+      "6": "Shutter/Aperture Lock",
+      "7": "None"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "AssignMovieRecordButton",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "AE Lock (hold)",
+      "10": "My Menu",
+      "11": "My Menu Top Item",
+      "12": "Image Area",
+      "13": "Image Quality",
+      "14": "White Balance",
+      "15": "Picture Control",
+      "16": "Active-D Lighting",
+      "17": "Metering",
+      "18": "Flash Mode",
+      "19": "Focus Mode",
+      "2": "AE Lock (reset on release)",
+      "20": "Auto Bracketing",
+      "21": "Multiple Exposure",
+      "22": "HDR",
+      "23": "Exposure Delay Mode",
+      "24": "Shutter/Aperture Lock",
+      "25": "Non-CPU Lens",
+      "26": "None",
+      "3": "Preview",
+      "4": "+NEF(RAW)",
+      "5": "LiveView Info Display On/Off",
+      "6": "Grid Display",
+      "7": "Zoom (Low)",
+      "8": "Zoom (1:1)",
+      "9": "Zoom (High)"
+     }
+    }
+   ],
+   "83": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MultiSelectorShootMode",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Select Center Focus Point",
+      "2": "Preset Focus Point - Press To Recall",
+      "3": "Preset Focus Point - Hold To Recall",
+      "4": "None"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "MultiSelectorShootMode",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Select Center Focus Point",
+      "2": "Zoom (Low)",
+      "3": "Zoom (1:1)",
+      "4": "Zoom (High)",
+      "5": "None"
+     }
+    }
+   ],
+   "84": [
+    {
+     "Condition": "$$self{Model} =~ /^NIKON D6\\b/i",
+     "Name": "MultiSelectorPlaybackMode",
+     "Notes": "D6",
+     "PrintConv": {
+      "1": "Filtered Playback",
+      "2": "View Histograms",
+      "3": "Zoom (Low)",
+      "4": "Zoom (1:1)",
+      "5": "Zoom (High)",
+      "6": "Choose Folder"
+     }
+    },
+    {
+     "Condition": "$$self{Model} =~ /^NIKON Z (5|50|6|6_2|7|7_2|fc)\\b/i",
+     "Name": "MultiSelectorPlaybackMode",
+     "Notes": "Z Series cameras thru November 2021",
+     "PrintConv": {
+      "1": "Thumbnail On/Off",
+      "2": "View Histograms",
+      "3": "Zoom (Low)",
+      "4": "Zoom (1:1)",
+      "5": "Zoom (High)",
+      "6": "Choose Folder"
+     }
+    }
+   ],
+   "86": {
+    "Name": "MultiSelectorLiveView",
+    "PrintConv": {
+     "1": "Select Center Focus Point",
+     "2": "Zoom (Low)",
+     "3": "Zoom (1:1)",
+     "4": "Zoom (High)",
+     "5": "None"
+    }
+   },
+   "88": {
+    "Name": "CmdDialsReverseRotExposureComp",
+    "RawConv": "$$self{CmdDialsReverseRotExposureComp} = $val",
+    "Unknown": 1
+   },
+   "89": {
+    "Name": "CmdDialsChangeMainSubExposure",
+    "RawConv": "$$self{CmdDialsChangeMainSubExposure} = $val",
+    "Unknown": 1
+   },
+   "90": [
+    {
+     "Condition": "$$self{CmdDialsChangeMainSubExposure} and $$self{CmdDialsChangeMainSubExposure} == 1",
+     "Name": "CmdDialsChangeMainSub",
+     "PrintConv": {"1": "Autofocus On, Exposure On", "2": "Autofocus Off, Exposure On"}
+    },
+    {
+     "Condition": "$$self{CmdDialsChangeMainSubExposure} and $$self{CmdDialsChangeMainSubExposure} == 2",
+     "Name": "CmdDialsChangeMainSub",
+     "PrintConv": {"1": "Autofocus On, Exposure On (Mode A)", "2": "Autofocus Off, Exposure On (Mode A)"}
+    },
+    {
+     "Name": "CmdDialsChangeMainSub",
+     "PrintConv": {"1": "Autofocus On, Exposure Off", "2": "Autofocus Off, Exposure Off"}
+    }
+   ],
+   "91": {
+    "Name": "CmdDialsMenuAndPlayback",
+    "PrintConv": {"1": "On", "2": "On (Image Review Excluded)", "3": "Off"}
+   },
+   "92": {
+    "Name": "SubDialFrameAdvance",
+    "PrintConv": {
+     "1": "10 Frames",
+     "2": "50 Frames",
+     "3": "Rating",
+     "4": "Protect",
+     "5": "Stills Only",
+     "6": "Movies Only",
+     "7": "Folder"
+    }
+   },
+   "93": {
+    "Name": "ReleaseButtonToUseDial",
+    "PrintConv": {"@ref": "%Image::ExifTool::NikonSettings::Main{15}{PrintConv}"}
+   },
+   "94": {"Name": "ReverseIndicators", "PrintConv": {"1": "+ 0 -", "2": "- 0 +"}},
+   "98": {"Name": "MovieShutterButton", "PrintConv": {"1": "Take Photo", "2": "Record Movie"}},
+   "99": {
+    "Name": "Language",
+    "PrintConv": {"15": "Portuguese (Br)", "5": "English", "6": "Spanish", "8": "French"}
+   },
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        User settings for newer Nikon models.  A number of the tags are marked as\n        Unknown only to reduce the volume of the normal output.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::NikonSettings::ProcessNikonSettings"}
+  },
+  "$Image::ExifTool::NikonSettings::VERSION": "1.08"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::SigmaRaw",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::SigmaRaw::Header": {
+   "1": {"Name": "FileVersion", "ValueConv": "($val >> 16) . \".\" . ($val & 0xffff)"},
+   "10": {"Format": "string[32]", "Name": "WhiteBalance"},
+   "18": {"Format": "string[32]", "Name": "SceneCaptureType"},
+   "2": {"Format": "undef[16]", "Name": "ImageUniqueID", "ValueConv": "unpack(\"H*\", $val)"},
+   "6": {"Name": "MarkBits", "PrintConv": {"BITMASK": {}}},
+   "7": "ImageWidth",
+   "8": "ImageHeight",
+   "9": "Rotation",
+   "FORMAT": "int32u",
+   "NOTES": "Information extracted from the header of an X3F file.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::SigmaRaw::ProcessX3FHeader"}
+  },
+  "%Image::ExifTool::SigmaRaw::Header4": {
+   "1": {"Name": "FileVersion", "ValueConv": "($val >> 16) . \".\" . ($val & 0xffff)"},
+   "10": "ImageWidth",
+   "11": "ImageHeight",
+   "12": "Rotation",
+   "FORMAT": "int32u",
+   "NOTES": "Header information for version 4.0 or greater X3F.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::SigmaRaw::HeaderExt": {
+   "0": "Unused",
+   "1": {"Name": "ExposureAdjust", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "10": {"Name": "X3FillLight", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "2": {"Name": "Contrast", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "3": {"Name": "Shadow", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "4": {"Name": "Highlight", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "5": {"Name": "Saturation", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "6": {"Name": "Sharpness", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "7": {"Name": "RedAdjust", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "8": {"Name": "GreenAdjust", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "9": {"Name": "BlueAdjust", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "FORMAT": "float",
+   "GROUPS": {"2": "Camera"},
+   "NOTES": "Extended header data found in version 2.1 and 2.2 files"
+  },
+  "%Image::ExifTool::SigmaRaw::Main": {
+   "Header": {"SubDirectory": {"TagTable": "Image::ExifTool::SigmaRaw::Header"}},
+   "Header4": {"SubDirectory": {"TagTable": "Image::ExifTool::SigmaRaw::Header4"}},
+   "HeaderExt": {"SubDirectory": {"TagTable": "Image::ExifTool::SigmaRaw::HeaderExt"}},
+   "IMA2": [
+    {
+     "Binary": 1,
+     "Condition": "not $$self{IsJpgFromRaw}",
+     "Groups": {"2": "Preview"},
+     "Name": "PreviewImage"
+    },
+    {"Binary": 1, "Groups": {"2": "Preview"}, "Name": "JpgFromRaw"}
+   ],
+   "IMAG": {"Binary": 1, "Groups": {"2": "Preview"}, "Name": "PreviewImage"},
+   "NOTES": "\n        These tags are used in Sigma and Foveon RAW (.X3F) images.  Metadata is also\n        extracted from the JpgFromRaw image if it exists (all models but the SD9 and\n        SD10).  Currently, metadata may only be written to the embedded JpgFromRaw.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::SigmaRaw::ProcessX3FDirectory"},
+   "PROP": {"Name": "Properties", "SubDirectory": {"TagTable": "Image::ExifTool::SigmaRaw::Properties"}}
+  },
+  "%Image::ExifTool::SigmaRaw::Properties": {
+   "AEMODE": {
+    "Name": "MeteringMode",
+    "PrintConv": {"8": "8-segment", "A": "Average", "C": "Center-weighted average"}
+   },
+   "AFAREA": "AFArea",
+   "AFINFOCUS": "AFInFocus",
+   "AFMODE": "FocusMode",
+   "APERTURE": {"Groups": {"2": "Image"}, "Name": "FNumber", "PrintConv": "sprintf(\"%.1f\",$val)"},
+   "AP_DESC": "ApertureDisplayed",
+   "BRACKET": "BracketShot",
+   "BURST": "BurstShot",
+   "CAMMANUF": "Make",
+   "CAMMODEL": "Model",
+   "CAMNAME": "CameraName",
+   "CAMSERIAL": "SerialNumber",
+   "CM_DESC": "SceneCaptureType",
+   "COLORSPACE": "ColorSpace",
+   "DRIVE": {
+    "Name": "DriveMode",
+    "PrintConv": {
+     "10S": "10 s Timer",
+     "2S": "2 s Timer",
+     "AB": "Auto Bracket",
+     "MULTI": "Multi Shot",
+     "OFF": "Off",
+     "SINGLE": "Single Shot",
+     "UP": "Mirror Up"
+    }
+   },
+   "EVAL_STATE": "EvalState",
+   "EXPCOMP": {
+    "Groups": {"2": "Image"},
+    "Name": "ExposureCompensation",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)"
+   },
+   "EXPNET": {
+    "Groups": {"2": "Image"},
+    "Name": "NetExposureCompensation",
+    "PrintConv": "Image::ExifTool::Exif::PrintFraction($val)"
+   },
+   "EXPTIME": {
+    "Groups": {"2": "Image"},
+    "Name": "IntegrationTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "ValueConv": "$val * 1e-6"
+   },
+   "FIRMVERS": "FirmwareVersion",
+   "FLASH": {"Name": "FlashMode", "PrintConv": "ucfirst(lc($val))"},
+   "FLASHEXPCOMP": "FlashExpComp",
+   "FLASHPOWER": "FlashPower",
+   "FLASHTTLMODE": "FlashTTLMode",
+   "FLASHTYPE": "FlashType",
+   "FLENGTH": {"Name": "FocalLength", "PrintConv": "sprintf(\"%.1f mm\",$val)"},
+   "FLEQ35MM": {"Name": "FocalLengthIn35mmFormat", "PrintConv": "sprintf(\"%.1f mm\",$val)"},
+   "FOCUS": {
+    "Name": "Focus",
+    "PrintConv": {"AF": "Auto-focus Locked", "M": "Manual", "NO LOCK": "Auto-focus Didn't Lock"}
+   },
+   "GROUPS": {"2": "Camera"},
+   "IMAGEBOARDID": "ImageBoardID",
+   "IMAGERBOARDID": "ImagerBoardID",
+   "IMAGERTEMP": {"Name": "SensorTemperature", "PrintConv": "\"$val C\""},
+   "ISO": "ISO",
+   "LENSARANGE": "LensApertureRange",
+   "LENSFRANGE": "LensFocalRange",
+   "LENSMODEL": {
+    "Name": "LensType",
+    "PrintConv": {"@ref": "%Image::ExifTool::Sigma::sigmaLensTypes"},
+    "PrintHex": 1,
+    "SeparateTable": "Sigma LensType",
+    "ValueConv": "$val =~ /^[0-9a-f]+$/i ? hex($val) : $val",
+    "ValueConvInv": "$val=~s/\\.\\d+$//; IsInt($val) ? sprintf(\"%x\",$val) : $val"
+   },
+   "PMODE": {
+    "Name": "ExposureProgram",
+    "PrintConv": {"A": "Aperture Priority", "M": "Manual", "P": "Program", "S": "Shutter Priority"}
+   },
+   "PRIORITY": 0,
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::SigmaRaw::ProcessX3FProperties"},
+   "RESOLUTION": {"Name": "Quality", "PrintConv": {"HI": "High", "LOW": "Low", "MED": "Medium"}},
+   "SENSORID": "SensorID",
+   "SHUTTER": {
+    "Groups": {"2": "Image"},
+    "Name": "ExposureTime",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)"
+   },
+   "SH_DESC": "ShutterSpeedDisplayed",
+   "TIME": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "ValueConv": "ConvertUnixTime($val)"
+   },
+   "VERSION_BF": "VersionBF",
+   "WB_DESC": "WhiteBalance"
+  },
+  "$Image::ExifTool::SigmaRaw::VERSION": "1.33"
+ }
+}

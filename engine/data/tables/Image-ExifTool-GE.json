@@ -1,0 +1,21 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::GE",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::GE::Main": {
+   "514": {"Name": "Macro", "PrintConv": {"0": "Off", "1": "On"}, "Writable": "int16u"},
+   "519": {"Format": "string", "Name": "GEModel"},
+   "768": {"Format": "string", "Name": "GEMake"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "\n        This table lists tags found in the maker notes of some General Imaging\n        camera models.\n    ",
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::GE::VERSION": "1.00"
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::GPS",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::GPS"]],
+ "shared": {
+  "%Image::ExifTool::GPS::Main{1}{PrintConv}": {"N": "North", "OTHER": {"@anon_sub": "Image/ExifTool/GPS.pm:27"}, "S": "South"},
+  "%Image::ExifTool::GPS::Main{21}{PrintConv}": {"E": "East", "OTHER": {"@anon_sub": "Image/ExifTool/GPS.pm:41"}, "W": "West"}
+ },
+ "vars": {
+  "%Image::ExifTool::GPS::Composite": {
+   "GPSAltitude": {
+    "Desire": {
+     "0": "GPS:GPSAltitude",
+     "1": "GPS:GPSAltitudeRef",
+     "2": "XMP:GPSAltitude",
+     "3": "XMP:GPSAltitudeRef"
+    },
+    "PrintConv": "\n            foreach (0,2) {\n                next unless defined $val[$_] and IsFloat($val[$_]);\n                next unless defined $prt[$_+1] and $prt[$_+1] =~ /Sea/;\n                return((int($val[$_]*10)/10) . ' m ' . $prt[$_+1]);\n            }\n            $val = int($val * 10) / 10;\n            return(($val =~ s/^-// ? \"$val m Below\" : \"$val m Above\") . \" Sea Level\");\n        ",
+    "RawConv": "(defined $val[1] or defined $val[3]) ? $val : undef",
+    "SubDoc": [1, 3],
+    "ValueConv": "\n            foreach (0,2) {\n                next unless defined $val[$_] and IsFloat($val[$_]) and defined $val[$_+1];\n                return $val[$_+1] ? -abs($val[$_]) : $val[$_];\n            }\n            return undef;\n        "
+   },
+   "GPSDateTime": {
+    "Description": "GPS Date/Time",
+    "Groups": {"2": "Time"},
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "Require": {"0": "GPS:GPSDateStamp", "1": "GPS:GPSTimeStamp"},
+    "SubDoc": 1,
+    "ValueConv": "\"$val[0] $val[1]Z\""
+   },
+   "GPSDestLatitude": {
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "Require": {"0": "GPS:GPSDestLatitude", "1": "GPS:GPSDestLatitudeRef"},
+    "ValueConv": "$val[1] =~ /^S/i ? -$val[0] : $val[0]"
+   },
+   "GPSDestLongitude": {
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "Require": {"0": "GPS:GPSDestLongitude", "1": "GPS:GPSDestLongitudeRef"},
+    "SubDoc": 1,
+    "ValueConv": "$val[1] =~ /^W/i ? -$val[0] : $val[0]"
+   },
+   "GPSLatitude": {
+    "Avoid": 1,
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lat\")",
+    "Priority": 1,
+    "Require": {"0": "GPS:GPSLatitude", "1": "GPS:GPSLatitudeRef"},
+    "SubDoc": 1,
+    "ValueConv": "$val[1] =~ /^S/i ? -$val[0] : $val[0]",
+    "Writable": 1,
+    "WriteAlso": {"GPS:GPSLatitude": "$val", "GPS:GPSLatitudeRef": "(defined $val and $val < 0) ? \"S\" : \"N\""}
+   },
+   "GPSLongitude": {
+    "Avoid": 1,
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val, 1, \"lon\")",
+    "Priority": 1,
+    "Require": {"0": "GPS:GPSLongitude", "1": "GPS:GPSLongitudeRef"},
+    "SubDoc": 1,
+    "ValueConv": "$val[1] =~ /^W/i ? -$val[0] : $val[0]",
+    "Writable": 1,
+    "WriteAlso": {
+     "GPS:GPSLongitude": "$val",
+     "GPS:GPSLongitudeRef": "(defined $val and $val < 0) ? \"W\" : \"E\""
+    }
+   },
+   "GROUPS": {"2": "Location"}
+  },
+  "%Image::ExifTool::GPS::Main": {
+   "0": {
+    "Count": 4,
+    "Mandatory": 1,
+    "Name": "GPSVersionID",
+    "PrintConv": "$val =~ tr/ /./; $val",
+    "PrintConvInv": "$val =~ tr/./ /; $val",
+    "Writable": "int8u"
+   },
+   "1": {
+    "Count": 2,
+    "Name": "GPSLatitudeRef",
+    "Notes": "\n            tags 0x0001-0x0006 used for camera location according to MWG 2.0. ExifTool\n            will also accept a number when writing GPSLatitudeRef, positive for north\n            latitudes or negative for south, or a string containing N, North, S or South\n        ",
+    "PrintConv": {"@ref": "%Image::ExifTool::GPS::Main{1}{PrintConv}"},
+    "Writable": "string"
+   },
+   "10": {
+    "Count": 2,
+    "Name": "GPSMeasureMode",
+    "PrintConv": {"2": "2-Dimensional Measurement", "3": "3-Dimensional Measurement"},
+    "Writable": "string"
+   },
+   "11": {"Description": "GPS Dilution Of Precision", "Name": "GPSDOP", "Writable": "rational64u"},
+   "12": {
+    "Count": 2,
+    "Name": "GPSSpeedRef",
+    "PrintConv": {"K": "km/h", "M": "mph", "N": "knots"},
+    "Writable": "string"
+   },
+   "13": {"Name": "GPSSpeed", "Writable": "rational64u"},
+   "14": {
+    "Count": 2,
+    "Name": "GPSTrackRef",
+    "PrintConv": {"M": "Magnetic North", "T": "True North"},
+    "Writable": "string"
+   },
+   "15": {"Name": "GPSTrack", "Writable": "rational64u"},
+   "16": {
+    "Count": 2,
+    "Name": "GPSImgDirectionRef",
+    "PrintConv": {"M": "Magnetic North", "T": "True North"},
+    "Writable": "string"
+   },
+   "17": {"Name": "GPSImgDirection", "Writable": "rational64u"},
+   "18": {"Name": "GPSMapDatum", "Writable": "string"},
+   "19": {
+    "Count": 2,
+    "Name": "GPSDestLatitudeRef",
+    "Notes": "tags 0x0013-0x001a used for subject location according to MWG 2.0",
+    "PrintConv": {"@ref": "%Image::ExifTool::GPS::Main{1}{PrintConv}"},
+    "Writable": "string"
+   },
+   "2": {
+    "Count": 3,
+    "Name": "GPSLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val,undef,\"lat\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val)",
+    "Writable": "rational64u"
+   },
+   "20": {
+    "Count": 3,
+    "Name": "GPSDestLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val,undef,\"lat\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val)",
+    "Writable": "rational64u"
+   },
+   "21": {
+    "Count": 2,
+    "Name": "GPSDestLongitudeRef",
+    "PrintConv": {"@ref": "%Image::ExifTool::GPS::Main{21}{PrintConv}"},
+    "Writable": "string"
+   },
+   "22": {
+    "Count": 3,
+    "Name": "GPSDestLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val,undef,\"lon\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val)",
+    "Writable": "rational64u"
+   },
+   "23": {
+    "Count": 2,
+    "Name": "GPSDestBearingRef",
+    "PrintConv": {"M": "Magnetic North", "T": "True North"},
+    "Writable": "string"
+   },
+   "24": {"Name": "GPSDestBearing", "Writable": "rational64u"},
+   "25": {
+    "Count": 2,
+    "Name": "GPSDestDistanceRef",
+    "PrintConv": {"K": "Kilometers", "M": "Miles", "N": "Nautical Miles"},
+    "Writable": "string"
+   },
+   "26": {"Name": "GPSDestDistance", "Writable": "rational64u"},
+   "27": {
+    "Name": "GPSProcessingMethod",
+    "Notes": "values of \"GPS\", \"CELLID\", \"WLAN\" or \"MANUAL\" by the EXIF spec.",
+    "RawConv": "Image::ExifTool::Exif::ConvertExifText($self,$val,1,$tag)",
+    "RawConvInv": "Image::ExifTool::Exif::EncodeExifText($self,$val)",
+    "Writable": "undef"
+   },
+   "28": {
+    "Name": "GPSAreaInformation",
+    "RawConv": "Image::ExifTool::Exif::ConvertExifText($self,$val,1,$tag)",
+    "RawConvInv": "Image::ExifTool::Exif::EncodeExifText($self,$val)",
+    "Writable": "undef"
+   },
+   "29": {
+    "Count": 11,
+    "Format": "undef",
+    "Groups": {"2": "Time"},
+    "Name": "GPSDateStamp",
+    "Notes": "\n            when writing, time is stripped off if present, after adjusting date/time to\n            UTC if time includes a timezone.  Format is YYYY:mm:dd\n        ",
+    "PrintConvInv": "\n            my $secs;\n            $val = $self->TimeNow() if lc($val) eq 'now';\n            if ($val =~ /[-+]/ and ($secs = Image::ExifTool::GetUnixTime($val, 1))) {\n                $val = Image::ExifTool::ConvertUnixTime($secs);\n            }\n            return $val =~ /(\\d{4}).*?(\\d{2}).*?(\\d{2})/ ? \"$1:$2:$3\" : undef;\n        ",
+    "RawConv": "$val =~ s/\\0+$//; $val",
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::Exif::ExifDate($val)",
+    "ValueConvInv": "$val",
+    "Writable": "string"
+   },
+   "3": {
+    "Count": 2,
+    "Name": "GPSLongitudeRef",
+    "Notes": "\n            ExifTool will also accept a number when writing this tag, positive for east\n            longitudes or negative for west, or a string containing E, East, W or West\n        ",
+    "PrintConv": {"@ref": "%Image::ExifTool::GPS::Main{21}{PrintConv}"},
+    "Writable": "string"
+   },
+   "30": {
+    "Name": "GPSDifferential",
+    "PrintConv": {"0": "No Correction", "1": "Differential Corrected"},
+    "Writable": "int16u"
+   },
+   "31": {
+    "Description": "GPS Horizontal Positioning Error",
+    "Name": "GPSHPositioningError",
+    "PrintConv": "\"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//; $val",
+    "Writable": "rational64u"
+   },
+   "4": {
+    "Count": 3,
+    "Name": "GPSLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1)",
+    "PrintConvInv": "Image::ExifTool::GPS::ToDegrees($val,undef,\"lon\")",
+    "ValueConv": "Image::ExifTool::GPS::ToDegrees($val)",
+    "ValueConvInv": "Image::ExifTool::GPS::ToDMS($self, $val)",
+    "Writable": "rational64u"
+   },
+   "5": {
+    "Name": "GPSAltitudeRef",
+    "Notes": "\n            ExifTool will also accept number when writing this tag, with negative\n            numbers indicating below sea level\n        ",
+    "PrintConv": {
+     "0": "Above Sea Level",
+     "1": "Below Sea Level",
+     "2": "Positive Sea Level (sea-level ref)",
+     "3": "Negative Sea Level (sea-level ref)",
+     "OTHER": {"@anon_sub": "Image/ExifTool/GPS.pm:109"}
+    },
+    "Writable": "int8u"
+   },
+   "6": {
+    "Name": "GPSAltitude",
+    "PrintConv": "$val =~ /^(inf|undef)$/ ? $val : \"$val m\"",
+    "PrintConvInv": "$val=~s/\\s*m$//;$val",
+    "ValueConvInv": "$val=~/((?=\\d|\\.\\d)\\d*(?:\\.\\d*)?)/ ? $1 : undef",
+    "Writable": "rational64u"
+   },
+   "7": {
+    "Count": 3,
+    "Groups": {"2": "Time"},
+    "Name": "GPSTimeStamp",
+    "Notes": "\n            UTC time of GPS fix.  When writing, date is stripped off if present, and\n            time is adjusted to UTC if it includes a timezone\n        ",
+    "PrintConv": "Image::ExifTool::GPS::PrintTimeStamp($val)",
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/GPS.pm:143"},
+    "Shift": "Time",
+    "ValueConv": "Image::ExifTool::GPS::ConvertTimeStamp($val)",
+    "ValueConvInv": "$val=~tr/:/ /;$val",
+    "Writable": "rational64u"
+   },
+   "8": {"Name": "GPSSatellites", "Writable": "string"},
+   "9": {
+    "Count": 2,
+    "Name": "GPSStatus",
+    "PrintConv": {"A": "Measurement Active", "V": "Measurement Void"},
+    "Writable": "string"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "EXIF", "1": "GPS", "2": "Location"},
+   "WRITABLE": 1,
+   "WRITE_GROUP": "GPS",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::GPS::VERSION": "1.58"
+ }
+}

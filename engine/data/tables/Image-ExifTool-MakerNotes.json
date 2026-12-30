@@ -1,0 +1,1394 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::MakerNotes",
+ "load_time_calls": [],
+ "shared": {
+  "@Image::ExifTool::MakerNotes::Main[0]{SubDirectory}": {
+   "Base": "$start - 14",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 14",
+   "TagTable": "Image::ExifTool::Apple::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[10]{SubDirectory}": {
+   "Base": "$start - 6",
+   "ByteOrder": "LittleEndian",
+   "FixOffsets": "$valuePtr -= 210 if $tagID >= 0x1303",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessGE2"},
+   "Start": "$valuePtr + 12",
+   "TagTable": "Image::ExifTool::FujiFilm::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[11]{SubDirectory}": {"TagTable": "Image::ExifTool::Google::HDRPlusMakerNote"},
+  "@Image::ExifTool::MakerNotes::Main[12]{SubDirectory}": {
+   "Base": 0,
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr",
+   "TagTable": "Image::ExifTool::Unknown::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[13]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::HP::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[14]{SubDirectory}": {"ByteOrder": "LittleEndian", "Start": "$valuePtr", "TagTable": "Image::ExifTool::HP::Type2"},
+  "@Image::ExifTool::MakerNotes::Main[15]{SubDirectory}": {"ByteOrder": "LittleEndian", "Start": "$valuePtr", "TagTable": "Image::ExifTool::HP::Type4"},
+  "@Image::ExifTool::MakerNotes::Main[16]{SubDirectory}": {"ByteOrder": "LittleEndian", "Start": "$valuePtr", "TagTable": "Image::ExifTool::HP::Type6"},
+  "@Image::ExifTool::MakerNotes::Main[17]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 24",
+   "TagTable": "Image::ExifTool::Unknown::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[18]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 4", "TagTable": "Image::ExifTool::JVC::Main"},
+  "@Image::ExifTool::MakerNotes::Main[19]{SubDirectory}": {"TagTable": "Image::ExifTool::JVC::Text"},
+  "@Image::ExifTool::MakerNotes::Main[1]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 18",
+   "TagTable": "Image::ExifTool::Nikon::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[20]{SubDirectory}": {"ByteOrder": "BigEndian", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Kodak::Main"},
+  "@Image::ExifTool::MakerNotes::Main[21]{SubDirectory}": {
+   "ByteOrder": "LittleEndian",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Kodak::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[22]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Type2"},
+  "@Image::ExifTool::MakerNotes::Main[23]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Type3"},
+  "@Image::ExifTool::MakerNotes::Main[24]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Type4"},
+  "@Image::ExifTool::MakerNotes::Main[25]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Type5"},
+  "@Image::ExifTool::MakerNotes::Main[26]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Type6"},
+  "@Image::ExifTool::MakerNotes::Main[27]{SubDirectory}": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Kodak::Type6"},
+  "@Image::ExifTool::MakerNotes::Main[28]{SubDirectory}": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Kodak::Type7"},
+  "@Image::ExifTool::MakerNotes::Main[29]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::Kodak::Type8"
+  },
+  "@Image::ExifTool::MakerNotes::Main[2]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessCanon"},
+   "TagTable": "Image::ExifTool::Canon::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[30]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "BigEndian",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessKodakPatch"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Kodak::Type8"
+  },
+  "@Image::ExifTool::MakerNotes::Main[31]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Kodak::Type8"
+  },
+  "@Image::ExifTool::MakerNotes::Main[32]{SubDirectory}": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Kodak::Type9"},
+  "@Image::ExifTool::MakerNotes::Main[33]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "Start": "$valuePtr + 2",
+   "TagTable": "Image::ExifTool::Kodak::Type10"
+  },
+  "@Image::ExifTool::MakerNotes::Main[34]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "LittleEndian",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessKodakPatch"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Kodak::Type11"
+  },
+  "@Image::ExifTool::MakerNotes::Main[35]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "BigEndian",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessKodakPatch"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Kodak::Type11"
+  },
+  "@Image::ExifTool::MakerNotes::Main[36]{SubDirectory}": {"ByteOrder": "BigEndian", "TagTable": "Image::ExifTool::Kodak::Unknown"},
+  "@Image::ExifTool::MakerNotes::Main[37]{SubDirectory}": {
+   "Base": "$start + 2",
+   "ByteOrder": "Unknown",
+   "EntryBased": 1,
+   "Start": "$valuePtr + 22",
+   "TagTable": "Image::ExifTool::Unknown::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[38]{SubDirectory}": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Minolta::Main"},
+  "@Image::ExifTool::MakerNotes::Main[39]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Olympus::Main"},
+  "@Image::ExifTool::MakerNotes::Main[3]{SubDirectory}": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Casio::Main"},
+  "@Image::ExifTool::MakerNotes::Main[41]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Motorola::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[42]{SubDirectory}": {
+   "ByteOrder": "LittleEndian",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Nikon::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[43]{SubDirectory}": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Nikon::Main"},
+  "@Image::ExifTool::MakerNotes::Main[44]{SubDirectory}": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Nintendo::Main"},
+  "@Image::ExifTool::MakerNotes::Main[45]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Olympus::Main"},
+  "@Image::ExifTool::MakerNotes::Main[46]{SubDirectory}": {
+   "Base": "$start - 12",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 12",
+   "TagTable": "Image::ExifTool::Olympus::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[47]{SubDirectory}": {
+   "Base": "$start - 16",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 16",
+   "TagTable": "Image::ExifTool::Olympus::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[48]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Panasonic::Main"},
+  "@Image::ExifTool::MakerNotes::Main[49]{SubDirectory}": {
+   "Base": "$start",
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::FixLeicaBase"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[4]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "Start": "$valuePtr + 6",
+   "TagTable": "Image::ExifTool::Casio::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[50]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr", "TagTable": "Image::ExifTool::Panasonic::Leica3"},
+  "@Image::ExifTool::MakerNotes::Main[51]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica4"
+  },
+  "@Image::ExifTool::MakerNotes::Main[52]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica5"
+  },
+  "@Image::ExifTool::MakerNotes::Main[53]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica6"
+  },
+  "@Image::ExifTool::MakerNotes::Main[54]{SubDirectory}": {
+   "Base": "-$base",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica6"
+  },
+  "@Image::ExifTool::MakerNotes::Main[55]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica5"
+  },
+  "@Image::ExifTool::MakerNotes::Main[56]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Panasonic::Leica9"
+  },
+  "@Image::ExifTool::MakerNotes::Main[57]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 18",
+   "TagTable": "Image::ExifTool::Panasonic::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[58]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 12",
+   "TagTable": "Image::ExifTool::Panasonic::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[59]{SubDirectory}": {"ByteOrder": "LittleEndian", "TagTable": "Image::ExifTool::Panasonic::Type2"},
+  "@Image::ExifTool::MakerNotes::Main[5]{SubDirectory}": {"TagTable": "Image::ExifTool::DJI::Info"},
+  "@Image::ExifTool::MakerNotes::Main[60]{SubDirectory}": {
+   "Base": 12,
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 12",
+   "TagTable": "Image::ExifTool::Panasonic::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[61]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::Pentax::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[62]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::Pentax::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[63]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::Casio::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[64]{SubDirectory}": {"ByteOrder": "LittleEndian", "Start": "$valuePtr", "TagTable": "Image::ExifTool::Pentax::Type4"},
+  "@Image::ExifTool::MakerNotes::Main[65]{SubDirectory}": {
+   "Base": "$start - 10",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 10",
+   "TagTable": "Image::ExifTool::Pentax::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[66]{SubDirectory}": {
+   "Base": "$start - 12",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 12",
+   "TagTable": "Image::ExifTool::Pentax::S1"
+  },
+  "@Image::ExifTool::MakerNotes::Main[67]{SubDirectory}": {"TagTable": "Image::ExifTool::PhaseOne::Main"},
+  "@Image::ExifTool::MakerNotes::Main[68]{SubDirectory}": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::Reconyx::HyperFire"},
+  "@Image::ExifTool::MakerNotes::Main[69]{SubDirectory}": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::Reconyx::UltraFire"},
+  "@Image::ExifTool::MakerNotes::Main[6]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr", "TagTable": "Image::ExifTool::DJI::Main"},
+  "@Image::ExifTool::MakerNotes::Main[70]{SubDirectory}": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::Reconyx::HyperFire2"},
+  "@Image::ExifTool::MakerNotes::Main[71]{SubDirectory}": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::Reconyx::MicroFire"},
+  "@Image::ExifTool::MakerNotes::Main[72]{SubDirectory}": {"ByteOrder": "Little-endian", "TagTable": "Image::ExifTool::Reconyx::HyperFire4K"},
+  "@Image::ExifTool::MakerNotes::Main[73]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Pentax::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[74]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Ricoh::Main"},
+  "@Image::ExifTool::MakerNotes::Main[75]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessKodakPatch"},
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Ricoh::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[76]{SubDirectory}": {"ByteOrder": "Unknown", "TagTable": "Image::ExifTool::Ricoh::Text"},
+  "@Image::ExifTool::MakerNotes::Main[78]{SubDirectory}": {"TagTable": "Image::ExifTool::Samsung::Main"},
+  "@Image::ExifTool::MakerNotes::Main[79]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknown"},
+   "TagTable": "Image::ExifTool::Samsung::Type2"
+  },
+  "@Image::ExifTool::MakerNotes::Main[7]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr", "TagTable": "Image::ExifTool::FLIR::Main"},
+  "@Image::ExifTool::MakerNotes::Main[80]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Sanyo::Main",
+   "Validate": "$val =~ /^SANYO/"
+  },
+  "@Image::ExifTool::MakerNotes::Main[81]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Sanyo::Main",
+   "Validate": "$val =~ /^SANYO/"
+  },
+  "@Image::ExifTool::MakerNotes::Main[82]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixOffsets": "Image::ExifTool::Sanyo::FixOffsets($valuePtr, $valEnd, $size, $tagID, $wFlag)",
+   "Start": "$valuePtr + 8",
+   "TagTable": "Image::ExifTool::Sanyo::Main",
+   "Validate": "$val =~ /^SANYO/"
+  },
+  "@Image::ExifTool::MakerNotes::Main[83]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 10",
+   "TagTable": "Image::ExifTool::Sigma::Main",
+   "Validate": "$val =~ /^(SIGMA|FOVEON)/"
+  },
+  "@Image::ExifTool::MakerNotes::Main[84]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 12", "TagTable": "Image::ExifTool::Sony::Main"},
+  "@Image::ExifTool::MakerNotes::Main[85]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 12", "TagTable": "Image::ExifTool::Olympus::Main"},
+  "@Image::ExifTool::MakerNotes::Main[86]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr + 8", "TagTable": "Image::ExifTool::Olympus::Main"},
+  "@Image::ExifTool::MakerNotes::Main[87]{SubDirectory}": {"TagTable": "Image::ExifTool::Sony::PIC"},
+  "@Image::ExifTool::MakerNotes::Main[88]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr", "TagTable": "Image::ExifTool::Sony::Main"},
+  "@Image::ExifTool::MakerNotes::Main[89]{SubDirectory}": {
+   "Base": "$start - 8",
+   "ByteOrder": "Unknown",
+   "Start": "$valuePtr + 20",
+   "TagTable": "Image::ExifTool::Sony::Ericsson"
+  },
+  "@Image::ExifTool::MakerNotes::Main[8]{SubDirectory}": {
+   "Base": "$start",
+   "ByteOrder": "LittleEndian",
+   "OffsetPt": "$valuePtr+8",
+   "TagTable": "Image::ExifTool::FujiFilm::Main"
+  },
+  "@Image::ExifTool::MakerNotes::Main[90]{SubDirectory}": {"ByteOrder": "Unknown", "Start": "$valuePtr", "TagTable": "Image::ExifTool::Sony::SRF"},
+  "@Image::ExifTool::MakerNotes::Main[93]{SubDirectory}": {
+   "ByteOrder": "Unknown",
+   "FixBase": 2,
+   "ProcessProc": {"@sub": "Image::ExifTool::MakerNotes::ProcessUnknownOrPreview"},
+   "TagTable": "Image::ExifTool::Unknown::Main",
+   "WriteProc": {"@sub": "Image::ExifTool::MakerNotes::WriteUnknownOrPreview"}
+  },
+  "@Image::ExifTool::MakerNotes::Main[9]{SubDirectory}": {
+   "AutoFix": 1,
+   "ByteOrder": "Unknown",
+   "FixBase": 1,
+   "Start": "$valuePtr + 18",
+   "TagTable": "Image::ExifTool::GE::Main"
+  }
+ },
+ "vars": {
+  "@Image::ExifTool::MakerNotes::Main": [
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^Apple iOS\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteApple",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[0]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^Nikon\\x00\\x02/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteNikon",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[1]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^Canon/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteCanon",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[2]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^CASIO/ and $$valPt!~/^(QVC|DCI)\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteCasio",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[3]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^(QVC|DCI)\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteCasio2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[4]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^\\[ae_dbg_info:/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteDJIInfo",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[5]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} eq \"DJI\" and $$valPt !~ /^(...\\@AMBA|DJI)/s",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteDJI",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[6]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^(FLIR Systems|Teledyne FLIR)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteFLIR",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[7]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^(FUJIFILM|GENERALE)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteFujiFilm",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[8]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^GE(\\0\\0|NIC\\0)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteGE",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[9]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^GE\\x0c\\0\\0\\0\\x16\\0\\0\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteGE2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[10]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^HDRP[\\x02\\x03]/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteGoogle",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[11]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} eq \"Hasselblad\"",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteHasselblad",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[12]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^(Hewlett-Packard|Vivitar)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteHP",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[13]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^610[\\0-\\4]/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteHP2",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[14]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^IIII[\\x04|\\x05]\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteHP4",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[15]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^IIII\\x06\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteHP6",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[16]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^ISLMAKERNOTE000\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteISL",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[17]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^JVC /",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteJVC",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[18]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^(JVC|Victor)/ and $$valPt=~/^VER:/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteJVCText",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[19]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^EASTMAN KODAK/ and $$valPt=~/^KDK INFO/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak1a",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[20]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^EASTMAN KODAK/ and $$valPt=~/^KDK/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak1b",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[21]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$valPt =~ /^.{8}Eastman Kodak/s or\n            $$valPt =~ /^\\x01\\0[\\0\\x01]\\0\\0\\0\\x04\\0[a-zA-Z]{4}/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak2",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[22]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make} =~ /^EASTMAN KODAK/ and\n            $$valPt =~ /^(?!MM|II).{12}\\x07/s and\n            $$valPt !~ /^(MM|II|AOC)/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak3",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[23]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make} =~ /^Eastman Kodak/ and\n            $$valPt =~ /^.{41}JPG/s and\n            $$valPt !~ /^(MM|II|AOC)/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak4",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[24]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/^EASTMAN KODAK/ and\n            ($$self{Model}=~/CX(4200|4230|4300|4310|6200|6230)/ or\n            # try to pick up similar models we haven't tested yet\n            $$valPt=~/^\\0(\\x1a\\x18|\\x3a\\x08|\\x59\\xf8|\\x14\\x80)\\0/)\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak5",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[25]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/^EASTMAN KODAK/ and\n            $$self{Model}=~/DX3215/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak6a",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[26]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/^EASTMAN KODAK/ and\n            $$self{Model}=~/DX3700/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak6b",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[27]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/Kodak/i and\n            $$valPt =~ /^[CK][A-Z\\d]{3} ?[A-Z\\d]{1,2}\\d{2}[A-Z\\d]\\d{4}[ \\0]/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak7",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[28]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/Kodak/i and\n            ($$valPt =~ /^\\0[\\x02-\\x7f]..\\0[\\x01-\\x0c]\\0\\0/s or\n             $$valPt =~ /^[\\x02-\\x7f]\\0..[\\x01-\\x0c]\\0..\\0\\0/s)\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak8a",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[29]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/Kodak/i and\n            $$valPt =~ /^MM\\0\\x2a\\0\\0\\0\\x08\\0.\\0\\0/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak8b",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[30]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/Kodak/i and\n            $$valPt =~ /^(MM\\0\\x2a\\0\\0\\0\\x08|II\\x2a\\0\\x08\\0\\0\\0)/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak8c",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[31]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ m{^IIII[\\x02\\x03]\\0.{14}\\d{4}/\\d{2}/\\d{2} }s",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak9",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[32]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/Kodak/i and\n            $$valPt =~ /^(MM\\0[\\x02-\\x7f]|II[\\x02-\\x7f]\\0)/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak10",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[33]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Model}=~/(Kodak|PixPro)/i and\n            $$valPt =~ /^II\\x2a\\0\\x08\\0\\0\\0.\\0\\0\\0/s\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak11",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[34]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Model}=~/(Kodak|PixPro)/i and\n            $$valPt =~ /^MM\\0\\x2a\\0\\0\\0\\x08\\0\\0\\0./s\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodak12",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[35]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/Kodak/i and $$valPt!~/^AOC\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKodakUnknown",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[36]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^KYOCERA/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteKyocera",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[37]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make}=~/^(Konica Minolta|Minolta)/i and\n            $$valPt !~ /^(MINOL|CAMER|MLY0|KC|\\+M\\+M|\\xd7)/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteMinolta",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[38]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^(MINOL|CAMER)\\0/ and $$self{OlympusCAMER} = 1",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteMinolta2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[39]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^(Konica Minolta|Minolta)/i",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "Name": "MakerNoteMinolta3",
+    "Notes": "not EXIF-based",
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^MOT\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteMotorola",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[41]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^Nikon\\x00\\x01/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteNikon2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[42]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^NIKON/i",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteNikon3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[43]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} eq \"Nintendo\"",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteNintendo",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[44]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^(OLYMP|EPSON)\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteOlympus",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[45]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^OLYMPUS\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteOlympus2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[46]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^OM SYSTEM\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteOlympus3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[47]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} eq \"LEICA\"",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[48]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^Leica Camera AG/ and $$valPt =~ /^LEICA\\0\\0\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[49]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make} =~ /^Leica Camera AG/ and $$valPt !~ /^LEICA/ and\n            $$self{Model} ne \"S2\" and $$self{Model} ne \"LEICA M (Typ 240)\"\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[50]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^Leica Camera AG/ and $$valPt =~ /^LEICA0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica4",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[51]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^LEICA\\0[\\x01\\x04\\x05\\x06\\x07\\x10\\x1a]\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica5",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[52]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            ($$self{Make} eq 'Leica Camera AG' and ($$self{Model} eq 'S2' or\n            $$self{Model} eq 'LEICA M (Typ 240)' or $$self{Model} eq 'LEICA S (Typ 006)'))\n        ",
+    "DataTag": "LeicaTrailer",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "LeicaTrailer": 1,
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica6",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[53]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^LEICA\\0\\x02\\xff/",
+    "DataTag": "LeicaTrailer",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "LeicaTrailer": 1,
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica7",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[54]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^LEICA\\0[\\x08\\x09\\x0a]\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica8",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[55]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make} =~ /^Leica Camera AG/ and $$valPt =~ /^LEICA\\0\\x02\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica9",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[56]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^LEICA CAMERA AG\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteLeica10",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[57]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^Panasonic/ and $$self{Model} ne \"DC-FT7\"",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePanasonic",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[58]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^Panasonic/ and $$valPt=~/^MKE/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePanasonic2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[59]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^Panasonic/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePanasonic3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[60]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$valPt=~/^AOC\\0/ and\n            $$self{Model} !~ /^PENTAX Optio ?[34]30RS\\s*$/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[61]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^Asahi/ and $$valPt!~/^AOC\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[62]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^Asahi/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[63]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^PENTAX/ and $$valPt=~/^\\d{3}/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax4",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[64]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^PENTAX \\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax5",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[65]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^S1\\0{6}\\x0c\\0{3}/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNotePentax6",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[66]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            return undef unless $$valPt =~ /^(IIII.waR|MMMMRaw.)/s;\n            $self->OverrideFileType($$self{TIFF_TYPE} = 'IIQ') if $count > 1000000;\n            return 1;\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "IsPhaseOne": 1,
+    "MakerNotes": 1,
+    "Name": "MakerNotePhaseOne",
+    "NotIFD": 1,
+    "PutFirst": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[67]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$valPt =~ /^\\x01\\xf1([\\x02\\x03]\\x00)?/ and\n            ($1 or $$self{Make} eq \"RECONYX\")\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteReconyxHyperFire",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[68]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^RECONYXUF\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteReconyxUltraFire",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[69]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^RECONYXH2\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteReconyxHyperFire2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[70]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^RECONYXMF\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteReconyxMicroFire",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[71]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^RECONYXHF4K\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteReconyxHyperFire4K",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[72]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^RICOH\\0(II|MM)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteRicohPentax",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[73]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make} =~ /^(PENTAX )?RICOH/ and\n            $$valPt =~ /^(Ricoh|      |MM\\0\\x2a|II\\x2a\\0)/i and\n            $$valPt !~ /^(MM\\0\\x2a\\0\\0\\0\\x08\\0.\\0\\0|II\\x2a\\0\\x08\\0\\0\\0.\\0\\0\\0)/s and\n            $$self{Model} ne 'RICOH WG-M1'\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteRicoh",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[74]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            $$self{Make} =~ /^(PENTAX )?RICOH/ and ($$self{Model} eq 'RICOH WG-M1' or\n            $$valPt =~ /^(MM\\0\\x2a\\0\\0\\0\\x08\\0.\\0\\0|II\\x2a\\0\\x08\\0\\0\\0.\\0\\0\\0)/s)\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteRicoh2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[75]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^RICOH/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteRicohText",
+    "NotIFD": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[76]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^STMN\\d{3}.\\0{4}/s",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "Name": "MakerNoteSamsung1a",
+    "Notes": "Samsung \"STMN\" maker notes without PreviewImage",
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^STMN\\d{3}/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSamsung1b",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[78]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            uc $$self{Make} eq 'SAMSUNG' and ($$self{TIFF_TYPE} eq 'SRW' or\n            $$valPt=~/^(\\0.\\0\\x01\\0\\x07\\0{3}\\x04|.\\0\\x01\\0\\x07\\0\\x04\\0{3})0100/s)\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSamsung2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[79]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^SANYO/ and $$self{Model}!~/^(C4|J\\d|S\\d)\\b/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSanyo",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[80]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^SANYO/ and $$self{Model}=~/^C4\\b/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSanyoC4",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[81]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^SANYO/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSanyoPatch",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[82]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            return undef unless $$self{Make}=~/^(SIGMA|FOVEON)/i;\n            # save version number in \"MakerNoteSigmaVer\" member variable\n            $$self{MakerNoteSigmaVer} = $$valPt=~/^SIGMA\\0\\0\\0.(.)/s ? ord($1) : -1;\n            return 1;\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSigma",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[83]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^(SONY (DSC|CAM|MOBILE)|\\0\\0SONY PIC\\0|VHAB     \\0)/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSony",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[84]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^SONY PI\\0/ and $$self{OlympusCAMER}=1",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSony2",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[85]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^(PREMI)\\0/ and $$self{OlympusCAMER}=1",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSony3",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[86]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt=~/^SONY PIC\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSony4",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[87]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "\n            ($$self{Make}=~/^SONY/ or ($$self{Make}=~/^HASSELBLAD/ and\n            $$self{Model}=~/^(HV|Stellar|Lusso|Lunar)/)) and $$valPt!~/^\\x01\\x00/\n        ",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSony5",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[88]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^SEMC MS\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSonyEricsson",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[89]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$self{Make}=~/^SONY/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteSonySRF",
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[90]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Condition": "$$valPt =~ /^[\\x09\\x0d\\x0a\\x20-\\x7e]+\\0*$/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "Name": "MakerNoteUnknownText",
+    "Notes": "unknown text-based maker notes",
+    "ValueConv": "length($val) > 64 ? \\$val : $val",
+    "ValueConvInv": "$val",
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Condition": "$$valPt =~ /^LSI1\\0/",
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "Name": "MakerNoteUnknownBinary",
+    "Notes": "unknown binary maker notes",
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   },
+   {
+    "Binary": 1,
+    "Format": "undef",
+    "Groups": {"1": "MakerNotes"},
+    "MakerNotes": 1,
+    "Name": "MakerNoteUnknown",
+    "PossiblePreview": 1,
+    "SubDirectory": {"@ref": "@Image::ExifTool::MakerNotes::Main[93]{SubDirectory}"},
+    "Writable": "undef",
+    "WriteGroup": "ExifIFD"
+   }
+  ],
+  "$Image::ExifTool::MakerNotes::VERSION": "2.19"
+ }
+}

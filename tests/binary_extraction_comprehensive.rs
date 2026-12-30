@@ -8,7 +8,7 @@
 
 #![cfg(feature = "integration-tests")]
 
-use exif_oxide::compat::run_exiftool;
+use exif_oxide::compat::{exact_json_text, run_exiftool, VENDORED_EXIFTOOL};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -49,7 +49,6 @@ struct ComprehensiveResults {
     total_extractions_attempted: usize,
     successful_extractions: Vec<BinaryExtractionResult>,
     failed_extractions: Vec<BinaryExtractionResult>,
-    errors: Vec<String>,
 
     // Statistics by format and manufacturer
     results_by_extension: HashMap<String, (usize, usize)>, // (success, total)
@@ -81,10 +80,6 @@ impl ComprehensiveResults {
             .push(result.file_path.clone());
 
         self.failed_extractions.push(result);
-    }
-
-    fn add_error(&mut self, error: String) {
-        self.errors.push(error);
     }
 
     fn update_statistics(&mut self, result: &BinaryExtractionResult, success: bool) {
@@ -126,7 +121,6 @@ impl ComprehensiveResults {
             self.successful_extractions.len()
         );
         println!("  Failed extractions: {}", self.failed_extractions.len());
-        println!("  Errors encountered: {}", self.errors.len());
 
         // Success rate calculation
         if self.total_extractions_attempted > 0 {
@@ -205,14 +199,6 @@ impl ComprehensiveResults {
             }
         }
 
-        // Errors
-        if !self.errors.is_empty() {
-            println!("\n⚠️  Errors Encountered:");
-            for error in &self.errors {
-                println!("  {}", error);
-            }
-        }
-
         // Digestible failure summary by MIME type and tag name
         if !self.failures_by_mime_tag.is_empty() {
             println!("\n🎯 ACTIONABLE FAILURE SUMMARY");
@@ -273,85 +259,79 @@ fn test_specific_binary_extraction() {
     );
 
     // Test this specific file
-    match test_binary_extraction_for_file(file_path) {
-        Ok(results) => {
-            if results.is_empty() {
-                println!("📝 No binary data found in this file");
+    let results = test_binary_extraction_for_file(file_path);
+    if results.is_empty() {
+        println!("📝 No binary data found in this file");
 
-                // Still run ExifTool to see what it shows
-                println!("\n🔍 Checking what ExifTool sees:");
-                match run_exiftool(&file_path.to_string_lossy()) {
-                    Ok(exiftool_data) => {
-                        if let Some(obj) = exiftool_data.as_object() {
-                            println!("📋 All tags containing 'binary' or 'image':");
-                            for (key, value) in obj {
-                                if let Some(value_str) = value.as_str() {
-                                    let key_lower = key.to_lowercase();
-                                    let value_lower = value_str.to_lowercase();
-                                    if key_lower.contains("image")
-                                        || key_lower.contains("binary")
-                                        || value_lower.contains("binary")
-                                        || value_lower.contains("image")
-                                    {
-                                        println!("  {}: {}", key, value_str);
-                                    }
-                                }
+        // Still run ExifTool to see what it shows
+        println!("\n🔍 Checking what ExifTool sees:");
+        match run_exiftool(&file_path.to_string_lossy()) {
+            Ok(exiftool_data) => {
+                if let Some(obj) = exiftool_data.as_object() {
+                    println!("📋 All tags containing 'binary' or 'image':");
+                    for (key, value) in obj {
+                        if let Some(value_str) = value.as_str() {
+                            let key_lower = key.to_lowercase();
+                            let value_lower = value_str.to_lowercase();
+                            if key_lower.contains("image")
+                                || key_lower.contains("binary")
+                                || value_lower.contains("binary")
+                                || value_lower.contains("image")
+                            {
+                                println!("  {}: {}", key, exact_json_text(value));
                             }
                         }
                     }
-                    Err(e) => println!("❌ Failed to run ExifTool: {}", e),
                 }
+            }
+            Err(e) => panic!("vendored ExifTool failed on {test_file}: {e}"),
+        }
+    } else {
+        println!("📊 Found {} binary tag(s) to test", results.len());
+
+        let mut successes = 0;
+        let mut failures = 0;
+
+        for result in &results {
+            if result.matches && result.error.is_none() {
+                successes += 1;
+                println!(
+                    "✅ {}: SUCCESS ({} bytes, SHA256: {}...{})",
+                    result.tag_name,
+                    result.exiftool_size,
+                    &result.exiftool_sha256[..8],
+                    &result.exiftool_sha256[result.exiftool_sha256.len() - 8..]
+                );
             } else {
-                println!("📊 Found {} binary tag(s) to test", results.len());
-
-                let mut successes = 0;
-                let mut failures = 0;
-
-                for result in &results {
-                    if result.matches && result.error.is_none() {
-                        successes += 1;
-                        println!(
-                            "✅ {}: SUCCESS ({} bytes, SHA256: {}...{})",
-                            result.tag_name,
-                            result.exiftool_size,
-                            &result.exiftool_sha256[..8],
-                            &result.exiftool_sha256[result.exiftool_sha256.len() - 8..]
-                        );
-                    } else {
-                        failures += 1;
-                        println!(
-                            "❌ {}: FAILED ({} vs {} bytes)",
-                            result.tag_name, result.exiftool_size, result.exif_oxide_size
-                        );
-                        if let Some(error) = &result.error {
-                            println!("   Error: {}", error);
-                        }
-                    }
-                }
-
+                failures += 1;
                 println!(
-                    "\n📊 Summary for {}:",
-                    file_path.file_name().unwrap().to_string_lossy()
+                    "❌ {}: FAILED ({} vs {} bytes)",
+                    result.tag_name, result.exiftool_size, result.exif_oxide_size
                 );
-                println!("  ✅ Successful extractions: {}", successes);
-                println!("  ❌ Failed extractions: {}", failures);
-                println!(
-                    "  📈 Success rate: {:.1}%",
-                    if !results.is_empty() {
-                        (successes as f64 / results.len() as f64) * 100.0
-                    } else {
-                        0.0
-                    }
-                );
-
-                // Don't fail the test - this is for debugging
-                if failures > 0 {
-                    println!("\n💡 This test is for debugging - failures are expected during development");
+                if let Some(error) = &result.error {
+                    println!("   Error: {}", error);
                 }
             }
         }
-        Err(e) => {
-            panic!("Failed to test file {}: {}", test_file, e);
+
+        println!(
+            "\n📊 Summary for {}:",
+            file_path.file_name().unwrap().to_string_lossy()
+        );
+        println!("  ✅ Successful extractions: {}", successes);
+        println!("  ❌ Failed extractions: {}", failures);
+        println!(
+            "  📈 Success rate: {:.1}%",
+            if !results.is_empty() {
+                (successes as f64 / results.len() as f64) * 100.0
+            } else {
+                0.0
+            }
+        );
+
+        // Don't fail the test - this is for debugging
+        if failures > 0 {
+            println!("\n💡 This test is for debugging - failures are expected during development");
         }
     }
 }
@@ -381,43 +361,25 @@ fn test_comprehensive_binary_extraction() {
     for file_path in test_files {
         println!("🔍 Testing: {}", file_path.display());
 
-        match test_binary_extraction_for_file(&file_path) {
-            Ok(file_results) => {
-                if file_results.is_empty() {
-                    // No binary data found - normal for many files
-                    continue;
-                } else {
-                    results.files_with_binary_data += 1;
-                    results.total_extractions_attempted += file_results.len();
+        let file_results = test_binary_extraction_for_file(&file_path);
+        if file_results.is_empty() {
+            // No binary data found - normal for many files
+            continue;
+        } else {
+            results.files_with_binary_data += 1;
+            results.total_extractions_attempted += file_results.len();
 
-                    for result in file_results {
-                        if result.matches && result.error.is_none() {
-                            results.add_success(result);
-                        } else {
-                            // Get ExifTool data for MIME type detection
-                            match run_exiftool(&file_path.to_string_lossy()) {
-                                Ok(exiftool_data) => {
-                                    results.add_failure(result, &exiftool_data);
-                                }
-                                Err(_) => {
-                                    // Fallback if ExifTool fails - use generic MIME type
-                                    let mut generic_data = serde_json::Map::new();
-                                    generic_data.insert(
-                                        "File:MIMEType".to_string(),
-                                        serde_json::Value::String(
-                                            "application/octet-stream".to_string(),
-                                        ),
-                                    );
-                                    let generic_value = serde_json::Value::Object(generic_data);
-                                    results.add_failure(result, &generic_value);
-                                }
-                            }
-                        }
-                    }
+            for result in file_results {
+                if result.matches && result.error.is_none() {
+                    results.add_success(result);
+                } else {
+                    // Get ExifTool data for MIME type detection
+                    let exiftool_data =
+                        run_exiftool(&file_path.to_string_lossy()).unwrap_or_else(|e| {
+                            panic!("vendored ExifTool failed on {}: {e}", file_path.display())
+                        });
+                    results.add_failure(result, &exiftool_data);
                 }
-            }
-            Err(e) => {
-                results.add_error(format!("Failed to test {}: {}", file_path.display(), e));
             }
         }
     }
@@ -520,20 +482,19 @@ fn discover_test_files() -> Vec<PathBuf> {
 }
 
 /// Test binary extraction for a single file, returning all results
-fn test_binary_extraction_for_file(
-    file_path: &Path,
-) -> Result<Vec<BinaryExtractionResult>, Box<dyn std::error::Error>> {
+fn test_binary_extraction_for_file(file_path: &Path) -> Vec<BinaryExtractionResult> {
     let mut results = Vec::new();
 
     // Get ExifTool metadata to discover binary tags
-    let exiftool_data = run_exiftool(&file_path.to_string_lossy())?;
+    let exiftool_data = run_exiftool(&file_path.to_string_lossy())
+        .unwrap_or_else(|e| panic!("vendored ExifTool failed on {}: {e}", file_path.display()));
 
     // Discover binary tags by looking for "Binary data X bytes" patterns
     let binary_tags = discover_binary_tags(&exiftool_data);
 
     if binary_tags.is_empty() {
         // No binary data in this file - normal case
-        return Ok(results);
+        return results;
     }
 
     println!("  Found binary tags: {}", binary_tags.join(", "));
@@ -557,7 +518,7 @@ fn test_binary_extraction_for_file(
         }
     }
 
-    Ok(results)
+    results
 }
 
 /// Discover binary tags in ExifTool JSON output
@@ -598,18 +559,17 @@ fn test_single_tag_extraction(
 ) -> Result<BinaryExtractionResult, Box<dyn std::error::Error>> {
     let file_path_str = file_path.to_string_lossy();
 
-    // Extract with ExifTool
-    let exiftool_output = Command::new("exiftool")
+    // Extract with the vendored ExifTool. An oracle failure aborts the test
+    // instead of becoming a per-tag failure row in the report.
+    let exiftool_output = Command::new(VENDORED_EXIFTOOL)
         .args(["-b", &format!("-{}", tag_name), &file_path_str])
-        .output()?;
-
-    if !exiftool_output.status.success() {
-        return Err(format!(
-            "ExifTool extraction failed: {}",
-            String::from_utf8_lossy(&exiftool_output.stderr)
-        )
-        .into());
-    }
+        .output()
+        .expect("failed to run vendored ExifTool");
+    assert!(
+        exiftool_output.status.success(),
+        "vendored ExifTool -b -{tag_name} failed on {file_path_str}: {}",
+        String::from_utf8_lossy(&exiftool_output.stderr)
+    );
 
     let exiftool_data = exiftool_output.stdout;
     let exiftool_size = exiftool_data.len();

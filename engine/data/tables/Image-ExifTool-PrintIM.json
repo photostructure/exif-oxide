@@ -1,0 +1,18 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PrintIM",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::PrintIM::Main": {
+   "GROUPS": {"0": "PrintIM", "1": "PrintIM", "2": "Printing"},
+   "PRINT_CONV": "sprintf(\"0x%.8x\", $val)",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PrintIM::ProcessPrintIM"},
+   "PrintIMVersion": {"Description": "PrintIM Version", "PrintConv": null},
+   "TAG_PREFIX": "PrintIM"
+  },
+  "$Image::ExifTool::PrintIM::VERSION": "1.07"
+ }
+}

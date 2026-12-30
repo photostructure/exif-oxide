@@ -14,22 +14,12 @@ const TEST_IMAGE_APPLE_MOV: &str = "test-images/apple/IMG_3755.MOV";
 /// Has an EXIF FileSource tag, which a `File*` *name* pattern also selects.
 const TEST_IMAGE_NIKON: &str = "test-images/nikon/d3000.jpg";
 
-/// Resolve a repo-relative test asset, searching the crate directory and its ancestors.
-///
-/// A `git worktree` created under `<repo>/.claude/worktrees/<name>` carries neither the
-/// untracked `test-images/` tree nor a populated `third-party/exiftool` submodule, so the
-/// asset only exists in the primary checkout further up the path. Returns `None` when the
-/// asset is missing entirely, letting a test skip instead of panicking.
-fn find_test_asset(relative: &str) -> Option<PathBuf> {
-    let mut dir = Some(Path::new(env!("CARGO_MANIFEST_DIR")));
-    while let Some(current) = dir {
-        let candidate = current.join(relative);
-        if candidate.exists() {
-            return Some(candidate);
-        }
-        dir = current.parent();
-    }
-    None
+/// Resolve a repo-relative test asset under the crate directory, failing the
+/// test when it is missing (`make pull-test-images` provides test-images/).
+fn find_test_asset(relative: &str) -> PathBuf {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
+    assert!(path.exists(), "missing test asset {}", path.display());
+    path
 }
 
 #[test]
@@ -541,10 +531,7 @@ fn test_numeric_request_order_decides_duration_output() {
 ///   exiftool -j -G1 -FNumber -Make      => {"ExifIFD:FNumber": 4.0, "IFD0:Make": "Canon"}
 #[test]
 fn test_family1_group_request_selects_by_group1() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     let filter = FilterOptions::from_requests(vec![TagRequest::new("ExifIFD:FNum?er", true)]);
 
@@ -573,10 +560,7 @@ fn test_family1_group_request_selects_by_group1() {
 ///   exiftool -j -G "-IFD0:Make"    => {"EXIF:Make": "Canon"}
 #[test]
 fn test_family1_group_request_rejects_wrong_subdirectory() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     let wrong_ifd = FilterOptions {
         extract_all: false,
@@ -611,10 +595,7 @@ fn test_family1_group_request_rejects_wrong_subdirectory() {
 ///   exiftool -j -G "-ALL#" => identical (the match is case-insensitive)
 #[test]
 fn test_all_numeric_request_returns_every_tag_numerically() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     let unfiltered = extract_metadata(&image, false, false, None).unwrap();
 
@@ -653,10 +634,7 @@ fn test_all_numeric_request_returns_every_tag_numerically() {
 ///   exiftool -j -G -all# -Orientation => "EXIF:Orientation": 8
 #[test]
 fn test_all_numeric_mixed_with_exact_request_honours_order() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     // A numeric request overwrites `print` with `value`, so `print == value` is the
     // signal that the `#` applied to this tag.
@@ -704,10 +682,7 @@ fn test_all_numeric_mixed_with_exact_request_honours_order() {
 ///   exiftool -j -G -all -Orientation# => "EXIF:Orientation": "Rotate 270 CW"
 #[test]
 fn test_numeric_request_applies_under_extract_all() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     let numeric_first = FilterOptions::from_requests(vec![
         TagRequest::new("Orientation", true),
@@ -750,10 +725,7 @@ fn test_numeric_request_applies_under_extract_all() {
 ///   exiftool -j -G "-*#" => byte-identical to `exiftool -j -G "-all#"`
 #[test]
 fn test_star_numeric_request_returns_every_tag_numerically() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     let unfiltered = extract_metadata(&image, false, false, None).unwrap();
 
@@ -794,10 +766,7 @@ fn test_star_numeric_request_returns_every_tag_numerically() {
 ///                                  "Warning: Invalid group name 'EX.IF'"
 #[test]
 fn test_illegal_characters_are_stripped_from_tag_requests() {
-    let Some(image) = find_test_asset(TEST_IMAGE_CANON) else {
-        eprintln!("skipping: {TEST_IMAGE_CANON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_CANON);
 
     // Wildcard request with an illegal '.' - sterilized to "F*Number".
     let wildcard = FilterOptions {
@@ -861,10 +830,7 @@ fn test_illegal_characters_are_stripped_from_tag_requests() {
 /// ```
 #[test]
 fn test_bare_file_name_pattern_reaches_exif_tags() {
-    let Some(image) = find_test_asset(TEST_IMAGE_NIKON) else {
-        eprintln!("skipping: {TEST_IMAGE_NIKON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_NIKON);
 
     let filter = FilterOptions::from_requests(vec![TagRequest::new("File*", true)]);
 
@@ -953,10 +919,7 @@ fn test_file_group_qualified_requests_keep_fast_path() {
         "-File:* must keep the stat-only shortcut"
     );
 
-    let Some(image) = find_test_asset(TEST_IMAGE_NIKON) else {
-        eprintln!("skipping: {TEST_IMAGE_NIKON} not available");
-        return;
-    };
+    let image = find_test_asset(TEST_IMAGE_NIKON);
     let result = extract_metadata(&image, false, false, Some(group_all)).unwrap();
     assert!(
         result.tags.iter().all(|t| t.group == "File"),
@@ -1007,10 +970,12 @@ fn test_fast_path_system_tags_match_full_parse() {
     .map(|s| s.to_string())
     .collect();
 
-    let Some(path) = find_test_asset(TEST_IMAGE_NIKON) else {
-        eprintln!("skipping: {TEST_IMAGE_NIKON} not available");
-        return;
-    };
+    let path = find_test_asset(TEST_IMAGE_NIKON);
+    // The full parse reads the file before it stats it, and under relatime a read
+    // moves the access time when the old one is a day old or no newer than
+    // mtime/ctime. Reading it once here leaves an access time neither rule moves,
+    // so both paths report the same FileAccessDate.
+    std::fs::read(&path).unwrap();
     let describe = |filter: FilterOptions| -> Vec<String> {
         let mut described: Vec<String> = extract_metadata(&path, false, false, Some(filter))
             .unwrap()
@@ -1069,10 +1034,7 @@ fn test_fast_path_system_tags_match_full_parse() {
 fn test_file_permissions_value_is_octal_mode() {
     use std::os::unix::fs::PermissionsExt;
 
-    let Some(path) = find_test_asset(TEST_IMAGE_NIKON) else {
-        eprintln!("skipping: {TEST_IMAGE_NIKON} not available");
-        return;
-    };
+    let path = find_test_asset(TEST_IMAGE_NIKON);
     let mode = std::fs::metadata(&path).unwrap().permissions().mode();
     let expected_value = TagValue::U64(format!("{mode:03o}").parse::<u64>().unwrap());
 

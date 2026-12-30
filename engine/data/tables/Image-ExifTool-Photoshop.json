@@ -1,0 +1,465 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::Photoshop",
+ "load_time_calls": [],
+ "shared": {
+  "%Image::ExifTool::Photoshop::Main{1061}": {
+   "Name": "IPTCDigest",
+   "Notes": "\n            this tag indicates provides a way for XMP-aware applications to indicate\n            that the XMP is synchronized with the IPTC.  The MWG recommendation is to\n            ignore the XMP if IPTCDigest exists and doesn't match the CurrentIPTCDigest.\n            When writing, special values of \"new\" and \"old\" represent the digests of the\n            IPTC from the edited and original files respectively, and are undefined if\n            the IPTC does not exist in the respective file.  Set this to \"new\" as an\n            indication that the XMP is synchronized with the IPTC\n        ",
+   "Protected": 1,
+   "ValueConv": "unpack(\"H*\", $val)",
+   "ValueConvInv": "\n            if (lc($val) eq 'new' or lc($val) eq 'old') {\n                {\n                    local $SIG{'__WARN__'} = sub { };\n                    return lc($val) if eval { require Digest::MD5 };\n                }\n                warn \"Digest::MD5 must be installed\\n\";\n                return undef;\n            }\n            return pack('H*', $val) if $val =~ /^[0-9a-f]{32}$/i;\n            warn \"Value must be 'new', 'old' or 32 hexadecimal digits\\n\";\n            return undef;\n        ",
+   "Writable": "string"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::Photoshop::ChannelOptions": {
+   "0": {
+    "Format": "int16u",
+    "Name": "ChannelColorSpace",
+    "PrintConv": {"0": "RGB", "1": "HSB", "2": "CMYK", "7": "Lab", "8": "Grayscale"}
+   },
+   "11": {"Name": "ChannelOpacity", "PrintConv": "\"$val%\""},
+   "12": {
+    "Name": "ChannelColorIndicates",
+    "PrintConv": {"0": "Selected Areas", "1": "Masked Areas", "2": "Spot Color"}
+   },
+   "2": {"Format": "int16u[4]", "Name": "ChannelColorData"},
+   "GROUPS": {"2": "Image"},
+   "NOTES": "These tags relate only to the appearance of a channel.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Photoshop::ProcessChannelOptions"},
+   "VARS": {"IS_BINARY": 1}
+  },
+  "%Image::ExifTool::Photoshop::DocumentData": {
+   "GROUPS": {"2": "Image"},
+   "Layr": {"Name": "Layers", "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::Layers"}},
+   "Lr16": {"Name": "Layers", "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::Layers"}},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Photoshop::ProcessDocumentData"}
+  },
+  "%Image::ExifTool::Photoshop::Header": {
+   "11": "BitDepth",
+   "12": {
+    "Name": "ColorMode",
+    "PrintConv": {
+     "0": "Bitmap",
+     "1": "Grayscale",
+     "2": "Indexed",
+     "3": "RGB",
+     "4": "CMYK",
+     "7": "Multichannel",
+     "8": "Duotone",
+     "9": "Lab"
+    },
+    "PrintConvColumns": 2
+   },
+   "6": "NumChannels",
+   "7": {"Format": "int32u", "Name": "ImageHeight"},
+   "9": {"Format": "int32u", "Name": "ImageWidth"},
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Image"},
+   "NOTES": "This information is found in the PSD file header.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::ImageData": {
+   "0": {
+    "Format": "int16u",
+    "Name": "Compression",
+    "PrintConv": {"0": "Uncompressed", "1": "RLE", "2": "ZIP without prediction", "3": "ZIP with prediction"}
+   },
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::JPEG_Quality": {
+   "0": {"Name": "PhotoshopQuality", "PrintConv": "$val + 4", "PrintConvInv": "$val - 4", "Writable": 1},
+   "1": {
+    "Name": "PhotoshopFormat",
+    "PrintConv": {"0": "Standard", "1": "Optimized", "257": "Progressive"},
+    "RawConv": "$$self{PhotoshopFormat} = $val"
+   },
+   "2": {
+    "Condition": "$$self{PhotoshopFormat} == 0x0101",
+    "Name": "ProgressiveScans",
+    "PrintConv": {"1": "3 Scans", "2": "4 Scans", "3": "5 Scans"}
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "DATAMEMBER": [1],
+   "FORMAT": "int16s",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::Layers": {
+   "GROUPS": {"2": "Image"},
+   "NOTES": "Tags extracted from Photoshop layer information.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Photoshop::ProcessLayers"},
+   "_xbnd": {
+    "Format": "undef",
+    "List": 1,
+    "Name": "LayerBlendModes",
+    "PrintConv": {
+     "colr": "Color",
+     "dark": "Darken",
+     "diff": "Difference",
+     "diss": "Dissolve",
+     "div ": "Color Dodge",
+     "dkCl": "Darker Color",
+     "fdiv": "Divide",
+     "fsub": "Subtract",
+     "hLit": "Hard Light",
+     "hMix": "Hard Mix",
+     "hue ": "Hue",
+     "idiv": "Color Burn",
+     "lLit": "Linear Light",
+     "lbrn": "Linear Burn",
+     "lddg": "Linear Dodge",
+     "lgCl": "Lighter Color",
+     "lite": "Lighten",
+     "lum ": "Luminosity",
+     "mul ": "Multiply",
+     "norm": "Normal",
+     "over": "Overlay",
+     "pLit": "Pin Light",
+     "pass": "Pass Through",
+     "sLit": "Soft Light",
+     "sat ": "Saturation",
+     "scrn": "Screen",
+     "smud": "Exclusion",
+     "vLit": "Vivid Light"
+    },
+    "RawConv": "GetByteOrder() eq \"II\" ? pack \"N*\", unpack \"V*\", $val : $val"
+   },
+   "_xcnt": {"Format": "int16u", "Name": "LayerCount"},
+   "_xnam": {
+    "Format": "string",
+    "List": 1,
+    "Name": "LayerNames",
+    "ValueConv": "\n            my $charset = $self->Options('CharsetPhotoshop') || 'Latin';\n            return $self->Decode($val, $charset);\n        "
+   },
+   "_xopc": {
+    "Format": "int8u",
+    "List": 1,
+    "Name": "LayerOpacities",
+    "PrintConv": "sprintf(\"%d%%\",$val)",
+    "ValueConv": "100 * $val / 255"
+   },
+   "_xrct": {
+    "Count": 4,
+    "Format": "int32u",
+    "List": 1,
+    "Name": "LayerRectangles",
+    "Notes": "top left bottom right"
+   },
+   "_xvis": {
+    "Format": "int8u",
+    "List": 1,
+    "Name": "LayerVisible",
+    "PrintConv": {"0": "Yes", "2": "No"},
+    "ValueConv": "$val & 0x02"
+   },
+   "lclr": {
+    "Count": 1,
+    "Format": "int16u",
+    "List": 1,
+    "Name": "LayerColors",
+    "PrintConv": {
+     "0": "None",
+     "1": "Red",
+     "2": "Orange",
+     "3": "Yellow",
+     "4": "Green",
+     "5": "Blue",
+     "6": "Violet",
+     "7": "Gray"
+    }
+   },
+   "lsct": {
+    "Count": 1,
+    "Format": "int32u",
+    "List": 1,
+    "Name": "LayerSections",
+    "PrintConv": {"0": "Layer", "1": "Folder (open)", "2": "Folder (closed)", "3": "Divider"}
+   },
+   "luni": {
+    "List": 1,
+    "Name": "LayerUnicodeNames",
+    "RawConv": "\n            return '' if length($val) < 4;\n            my $len = Get32u(\\$val, 0);\n            return $self->Decode(substr($val, 4, $len * 2), 'UTF16');\n        "
+   },
+   "lyid": {"Description": "Layer IDs", "Format": "int32u", "List": 1, "Name": "LayerIDs", "Unknown": 1},
+   "shmd": {
+    "Groups": {"2": "Time"},
+    "List": 1,
+    "Name": "LayerModifyDates",
+    "PrintConv": "length $val ? $self->ConvertDateTime($val) : \"\"",
+    "RawConv": "\n            return '' unless $val =~ /layerTime(doub|buod)(.{8})/s;\n            my $tmp = $2;\n            return GetDouble(\\$tmp, 0);\n        ",
+    "ValueConv": "length $val ? ConvertUnixTime($val,1) : \"\""
+   }
+  },
+  "%Image::ExifTool::Photoshop::Main": {
+   "1000": {"Name": "Photoshop2Info", "Unknown": 1},
+   "10000": {"Name": "PrintFlagsInfo", "Unknown": 1},
+   "1001": {"Name": "MacintoshPrintInfo", "Unknown": 1},
+   "1002": {"Binary": 1, "Name": "XMLData", "Unknown": 1},
+   "1003": {"Name": "Photoshop2ColorTable", "Unknown": 1},
+   "1005": {
+    "Name": "ResolutionInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::Resolution"}
+   },
+   "1006": {
+    "Name": "AlphaChannelsNames",
+    "ValueConv": "Image::ExifTool::Photoshop::ConvertPascalString($self,$val)"
+   },
+   "1007": {"Name": "DisplayInfo", "Unknown": 1},
+   "1008": {"Name": "PStringCaption", "Unknown": 1},
+   "1009": {"Name": "BorderInformation", "Unknown": 1},
+   "1010": {"Name": "BackgroundColor", "Unknown": 1},
+   "1011": {
+    "Format": "int8u",
+    "Name": "PrintFlags",
+    "PrintConv": "\n            my $byte = 0;\n            my @bits = $val =~ /\\d+/g;\n            $byte = ($byte << 1) | ($_ ? 1 : 0) foreach reverse @bits;\n            return DecodeBits($byte, \\%Image::ExifTool::Photoshop::printFlags);\n        ",
+    "Unknown": 1
+   },
+   "1012": {"Name": "BW_HalftoningInfo", "Unknown": 1},
+   "1013": {"Name": "ColorHalftoningInfo", "Unknown": 1},
+   "1014": {"Name": "DuotoneHalftoningInfo", "Unknown": 1},
+   "1015": {"Name": "BW_TransferFunc", "Unknown": 1},
+   "1016": {"Name": "ColorTransferFuncs", "Unknown": 1},
+   "1017": {"Name": "DuotoneTransferFuncs", "Unknown": 1},
+   "1018": {"Name": "DuotoneImageInfo", "Unknown": 1},
+   "1019": {"Format": "int8u", "Name": "EffectiveBW", "Unknown": 1},
+   "1020": {"Name": "ObsoletePhotoshopTag1", "Unknown": 1},
+   "1021": {"Name": "EPSOptions", "Unknown": 1},
+   "1022": {"Name": "QuickMaskInfo", "Unknown": 1},
+   "1023": {"Name": "ObsoletePhotoshopTag2", "Unknown": 1},
+   "1024": {"Format": "int16u", "Name": "TargetLayerID", "Unknown": 1},
+   "1025": {"Name": "WorkingPath", "Unknown": 1},
+   "1026": {"Format": "int16u", "Name": "LayersGroupInfo", "Unknown": 1},
+   "1027": {"Name": "ObsoletePhotoshopTag3", "Unknown": 1},
+   "1028": {
+    "Name": "IPTCData",
+    "SubDirectory": {"DirName": "IPTC", "TagTable": "Image::ExifTool::IPTC::Main"}
+   },
+   "1029": {"Name": "RawImageMode", "Unknown": 1},
+   "1030": {
+    "Name": "JPEG_Quality",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::JPEG_Quality"}
+   },
+   "1032": {"Name": "GridGuidesInfo", "Unknown": 1},
+   "1033": {
+    "Groups": {"2": "Preview"},
+    "Name": "PhotoshopBGRThumbnail",
+    "Notes": "this is a JPEG image, but in BGR format instead of RGB",
+    "Protected": 1,
+    "RawConv": "my $img=substr($val,0x1c); $self->ValidateImage(\\$img,$tag)",
+    "ValueConvInv": "\n        my $et = Image::ExifTool->new;\n        my @tags = qw{ImageWidth ImageHeight FileType};\n        my $info = $et->ImageInfo(\\$val, @tags);\n        my ($w, $h, $type) = @$info{@tags};\n        $w and $h and $type and $type eq 'JPEG' or warn(\"Not a valid JPEG image\\n\"), return undef;\n        my $wbytes = int(($w * 24 + 31) / 32) * 4;\n        return pack('N6n2', 1, $w, $h, $wbytes, $wbytes * $h, length($val), 24, 1) . $val;\n    ",
+    "Writable": "undef"
+   },
+   "1034": {
+    "Groups": {"2": "Author"},
+    "Name": "CopyrightFlag",
+    "PrintConv": {"0": "False", "1": "True"},
+    "ValueConv": "join(\" \",unpack(\"C*\", $val))",
+    "ValueConvInv": "pack(\"C*\",split(\" \",$val))",
+    "Writable": "int8u"
+   },
+   "1035": {"Groups": {"2": "Author"}, "Name": "URL", "Writable": "string"},
+   "1036": {
+    "Groups": {"2": "Preview"},
+    "Name": "PhotoshopThumbnail",
+    "Protected": 1,
+    "RawConv": "my $img=substr($val,0x1c); $self->ValidateImage(\\$img,$tag)",
+    "ValueConvInv": "\n        my $et = Image::ExifTool->new;\n        my @tags = qw{ImageWidth ImageHeight FileType};\n        my $info = $et->ImageInfo(\\$val, @tags);\n        my ($w, $h, $type) = @$info{@tags};\n        $w and $h and $type and $type eq 'JPEG' or warn(\"Not a valid JPEG image\\n\"), return undef;\n        my $wbytes = int(($w * 24 + 31) / 32) * 4;\n        return pack('N6n2', 1, $w, $h, $wbytes, $wbytes * $h, length($val), 24, 1) . $val;\n    ",
+    "Writable": "undef"
+   },
+   "1037": {
+    "Name": "GlobalAngle",
+    "ValueConv": "unpack(\"N\",$val)",
+    "ValueConvInv": "pack(\"N\",$val)",
+    "Writable": "int32u"
+   },
+   "1038": {"Name": "ColorSamplersResource", "Unknown": 1},
+   "1039": {"Name": "ICC_Profile", "SubDirectory": {"TagTable": "Image::ExifTool::ICC_Profile::Main"}},
+   "1040": {"Format": "int8u", "Name": "Watermark", "Unknown": 1},
+   "1041": {"Format": "int8u", "Name": "ICC_Untagged", "Unknown": 1},
+   "1042": {"Format": "int8u", "Name": "EffectsVisible", "Unknown": 1},
+   "1043": {"Name": "SpotHalftone", "Unknown": 1},
+   "1044": {"Description": "IDs Base Value", "Format": "int32u", "Name": "IDsBaseValue", "Unknown": 1},
+   "1045": {"Name": "UnicodeAlphaNames", "Unknown": 1},
+   "1046": {"Format": "int16u", "Name": "IndexedColorTableCount", "Unknown": 1},
+   "1047": {"Format": "int16u", "Name": "TransparentIndex", "Unknown": 1},
+   "1049": {
+    "Name": "GlobalAltitude",
+    "ValueConv": "unpack(\"N\",$val)",
+    "ValueConvInv": "pack(\"N\",$val)",
+    "Writable": "int32u"
+   },
+   "1050": {"Name": "SliceInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::SliceInfo"}},
+   "1051": {
+    "Name": "WorkflowURL",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Photoshop.pm:87"},
+    "ValueConvInv": {"@anon_sub": "Image/ExifTool/Photoshop.pm:94"}
+   },
+   "1052": {"Name": "JumpToXPEP", "Unknown": 1},
+   "1053": {"Name": "AlphaIdentifiers", "Unknown": 1},
+   "1054": {
+    "List": 1,
+    "Name": "URL_List",
+    "ValueConv": {"@anon_sub": "Image/ExifTool/Photoshop.pm:231"},
+    "Writable": 1
+   },
+   "1057": {"Name": "VersionInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::VersionInfo"}},
+   "1058": {
+    "Name": "EXIFInfo",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "TagTable": "Image::ExifTool::Exif::Main",
+     "WriteProc": {"@sub": "Image::ExifTool::WriteTIFF"}
+    }
+   },
+   "1059": {"Binary": 1, "Name": "ExifInfo2", "Unknown": 1},
+   "1060": {"Name": "XMP", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}},
+   "1061": {"@ref": "%Image::ExifTool::Photoshop::Main{1061}"},
+   "1062": {
+    "Name": "PrintScaleInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::PrintScaleInfo"}
+   },
+   "1064": {"Name": "PixelInfo", "SubDirectory": {"TagTable": "Image::ExifTool::Photoshop::PixelInfo"}},
+   "1065": {"Name": "LayerComps", "Unknown": 1},
+   "1066": {"Name": "AlternateDuotoneColors", "Unknown": 1},
+   "1067": {"Name": "AlternateSpotColors", "Unknown": 1},
+   "1069": {
+    "Description": "Layer Selection IDs",
+    "Name": "LayerSelectionIDs",
+    "Unknown": 1,
+    "ValueConv": "\n            my ($n, @a) = unpack(\"nN*\",$val);\n            $#a = $n - 1 if $n > @a;\n            return join(' ', @a);\n        "
+   },
+   "1070": {"Name": "HDRToningInfo", "Unknown": 1},
+   "1071": {"Name": "PrintInfo", "Unknown": 1},
+   "1072": {"Format": "int8u", "Name": "LayerGroupsEnabledID", "Unknown": 1},
+   "1073": {"Name": "ColorSamplersResource2", "Unknown": 1},
+   "1074": {"Name": "MeasurementScale", "Unknown": 1},
+   "1075": {"Name": "TimelineInfo", "Unknown": 1},
+   "1076": {"Name": "SheetDisclosure", "Unknown": 1},
+   "1077": {
+    "Name": "ChannelOptions",
+    "SubDirectory": {"Start": 4, "TagTable": "Image::ExifTool::Photoshop::ChannelOptions"}
+   },
+   "1078": {"Name": "OnionSkins", "Unknown": 1},
+   "1080": {"Name": "CountInfo", "Unknown": 1},
+   "1082": {"Name": "PrintInfo2", "Unknown": 1},
+   "1083": {"Name": "PrintStyle", "Unknown": 1},
+   "1084": {"Name": "MacintoshNSPrintInfo", "Unknown": 1},
+   "1085": {"Name": "WindowsDEVMODE", "Unknown": 1},
+   "1086": {"Name": "AutoSaveFilePath", "Unknown": 1},
+   "1087": {"Name": "AutoSaveFormat", "Unknown": 1},
+   "1088": {"Name": "PathSelectionState", "Unknown": 1},
+   "2999": {
+    "Name": "ClippingPathName",
+    "ValueConv": "\n            my $len = ord($val);\n            $val = substr($val, 0, $len+1) if $len < length($val);\n            return Image::ExifTool::Photoshop::ConvertPascalString($self,$val);\n        "
+   },
+   "3000": {"Name": "OriginPathInfo", "Unknown": 1},
+   "7000": {"Name": "ImageReadyVariables", "Unknown": 1},
+   "7001": {"Name": "ImageReadyDataSets", "Unknown": 1},
+   "8000": {"Name": "LightroomWorkflow", "Unknown": 1},
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::Photoshop::ProcessPhotoshop"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Photoshop::WritePhotoshop"}
+  },
+  "%Image::ExifTool::Photoshop::PixelInfo": {
+   "4": {"Format": "double", "Name": "PixelAspectRatio"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::PrintScaleInfo": {
+   "0": {
+    "Format": "int16u",
+    "Name": "PrintStyle",
+    "PrintConv": {"0": "Centered", "1": "Size to Fit", "2": "User Defined"}
+   },
+   "10": {"Format": "float", "Name": "PrintScale"},
+   "2": {"Format": "float[2]", "Name": "PrintPosition"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::Resolution": {
+   "0": {
+    "Format": "int32u",
+    "Name": "XResolution",
+    "PrintConv": "int($val * 100 + 0.5) / 100",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "ValueConv": "$val / 0x10000",
+    "ValueConvInv": "int($val * 0x10000 + 0.5)"
+   },
+   "2": {"Name": "DisplayedUnitsX", "PrintConv": {"1": "inches", "2": "cm"}},
+   "4": {
+    "Format": "int32u",
+    "Name": "YResolution",
+    "PrintConv": "int($val * 100 + 0.5) / 100",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "ValueConv": "$val / 0x10000",
+    "ValueConvInv": "int($val * 0x10000 + 0.5)"
+   },
+   "6": {"Name": "DisplayedUnitsY", "PrintConv": {"1": "inches", "2": "cm"}},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::SliceInfo": {
+   "20": {"Format": "var_ustr32", "Name": "SlicesGroupName"},
+   "24": {"Format": "int32u", "Name": "NumSlices"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"}
+  },
+  "%Image::ExifTool::Photoshop::Unknown": {"GROUPS": {"2": "Unknown"}},
+  "$Image::ExifTool::Photoshop::VERSION": "1.73",
+  "%Image::ExifTool::Photoshop::VersionInfo": {
+   "4": {"Format": "int8u", "Name": "HasRealMergedData", "PrintConv": {"0": "No", "1": "Yes"}},
+   "5": {"Format": "var_ustr32", "Name": "WriterName"},
+   "9": {"Format": "var_ustr32", "Name": "ReaderName"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::Photoshop::iptcDigestInfo": {"@ref": "%Image::ExifTool::Photoshop::Main{1061}"},
+  "%Image::ExifTool::Photoshop::printFlags": {
+   "0": "Labels",
+   "1": "Corner crop marks",
+   "2": "Color bars",
+   "3": "Registration marks",
+   "4": "Negative",
+   "5": "Emulsion down",
+   "6": "Interpolate",
+   "7": "Description",
+   "8": "Print flags"
+  },
+  "my %Image::ExifTool::Photoshop::psdMap": {
+   "EXIFInfo": "Photoshop",
+   "ExifIFD": "IFD0",
+   "GPS": "IFD0",
+   "GlobParamIFD": "IFD0",
+   "ICC_Profile": "Photoshop",
+   "IFD0": "EXIFInfo",
+   "IFD1": "IFD0",
+   "IPTC": "Photoshop",
+   "InteropIFD": "ExifIFD",
+   "MakerNotes": "ExifIFD",
+   "PrintIM": "IFD0",
+   "SubIFD": "IFD0",
+   "XMP": "Photoshop"
+  }
+ }
+}

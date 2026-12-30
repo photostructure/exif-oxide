@@ -19,21 +19,19 @@ pub struct TagDifference {
 }
 
 impl TagDifference {
-    /// Format a value for display, truncating large arrays to avoid massive output
+    /// The value as its tool printed it (numbers as written, strings quoted),
+    /// truncated to 100 characters.
     pub fn format_value_truncated(value: &Option<Value>) -> String {
         match value {
-            Some(Value::Array(arr)) if arr.len() > 10 => {
-                format!(
-                    "Array[{}] with {} elements (showing first 3: {:?}...)",
-                    arr.len(),
-                    arr.len(),
-                    arr.iter().take(3).collect::<Vec<_>>()
-                )
+            Some(val) => {
+                let text = exact_json_text(val);
+                match text.char_indices().nth(97) {
+                    Some((cut, _)) => {
+                        format!("{}... ({} chars)", &text[..cut], text.chars().count())
+                    }
+                    None => text,
+                }
             }
-            Some(Value::String(s)) if s.len() > 100 => {
-                format!("String[{}]: \"{}...\"", s.len(), &s[..97])
-            }
-            Some(val) => format!("Some({:?})", val),
             None => "None".to_string(),
         }
     }
@@ -328,10 +326,9 @@ pub fn analyze_tag_differences(
 
         let difference_type = match (expected, actual) {
             (Some(exp), Some(act)) => {
-                if values_match_semantically(exp, act) || values_match_with_tolerance(tag, exp, act)
-                {
-                    DifferenceType::Working // Semantic matches or GPS coordinates within tolerance should be Working
-                } else if same_data_different_format_with_tag(tag, exp, act) {
+                if values_match_semantically(exp, act) {
+                    DifferenceType::Working
+                } else if same_data_different_format(exp, act) {
                     DifferenceType::ValueFormatMismatch
                 } else {
                     DifferenceType::TypeMismatch
@@ -413,8 +410,8 @@ fn is_composite_dependency_failure(tag: &str, _our_obj: &serde_json::Map<String,
     false
 }
 
-/// Analyze differences between two JSON objects without filtering to supported tags
-/// Useful for ad-hoc comparison of any two JSON outputs
+/// Analyze differences between two JSON objects over every key either one
+/// holds, SourceFile included (both tools are given the same path).
 pub fn analyze_all_tag_differences(
     file_path: &str,
     exiftool_data: &Value,
@@ -433,20 +430,14 @@ pub fn analyze_all_tag_differences(
 
     // Analyze each tag
     for tag in all_tags {
-        if tag == "SourceFile" {
-            continue; // Skip SourceFile as it's always different
-        }
-
         let expected = exiftool_obj.get(&tag);
         let actual = our_obj.get(&tag);
 
         let difference_type = match (expected, actual) {
             (Some(exp), Some(act)) => {
-                if values_match_semantically(exp, act)
-                    || values_match_with_tolerance(&tag, exp, act)
-                {
+                if values_match_semantically(exp, act) {
                     DifferenceType::Working
-                } else if same_data_different_format_with_tag(&tag, exp, act) {
+                } else if same_data_different_format(exp, act) {
                     DifferenceType::ValueFormatMismatch
                 } else {
                     DifferenceType::TypeMismatch

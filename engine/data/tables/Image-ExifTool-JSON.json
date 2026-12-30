@@ -1,0 +1,32 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::JSON",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::JSON::Main": {
+   "GROUPS": {"0": "JSON", "1": "JSON", "2": "Other"},
+   "NOTES": "\n        Other than a few tags in the table below, JSON tags have not been\n        pre-defined.  However, ExifTool will read any existing tags from basic\n        JSON-formatted files.\n    ",
+   "ON1_SettingsData": {
+    "RawConv": "\n            require Image::ExifTool::XMP;\n            $val = Image::ExifTool::XMP::DecodeBase64($val);\n        ",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PLIST::Main"}
+   },
+   "ON1_SettingsMetadataCreated": {"Groups": {"2": "Time"}},
+   "ON1_SettingsMetadataModified": {"Groups": {"2": "Time"}},
+   "ON1_SettingsMetadataName": {},
+   "ON1_SettingsMetadataPluginID": {},
+   "ON1_SettingsMetadataTimestamp": {"Groups": {"2": "Time"}},
+   "ON1_SettingsMetadataUsage": {},
+   "ON1_SettingsMetadataVisibleToUser": {},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::JSON::ProcessJSON"},
+   "VARS": {"ID_FMT": "none"},
+   "adjustmentsSettingsStatisticsLightMap": {
+    "Name": "AdjustmentsSettingsStatisticsLightMap",
+    "ValueConv": "Image::ExifTool::XMP::DecodeBase64($val)"
+   }
+  },
+  "$Image::ExifTool::JSON::VERSION": "1.11"
+ }
+}

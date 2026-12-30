@@ -1,0 +1,479 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PanasonicRaw",
+ "load_time_calls": [["Image::ExifTool::AddCompositeTags", "Image::ExifTool::PanasonicRaw"]],
+ "shared": {
+  "%Image::ExifTool::PanasonicRaw::CameraIFD{13056}{PrintConv}": {
+   "0": "Auto",
+   "1": "Daylight",
+   "10": "Custom#3",
+   "11": "Custom#4",
+   "12": "Shade",
+   "13": "Kelvin",
+   "16": "AWBc",
+   "2": "Cloudy",
+   "3": "Tungsten",
+   "4": "n/a",
+   "5": "Flash",
+   "6": "n/a",
+   "7": "n/a",
+   "8": "Custom#1",
+   "9": "Custom#2"
+  }
+ },
+ "vars": {
+  "%Image::ExifTool::PanasonicRaw::CameraIFD": {
+   "12800": {"Name": "WB_CFA0_LevelDaylight", "Writable": "int16u"},
+   "12801": {"Name": "WB_CFA1_LevelDaylight", "Writable": "int16u"},
+   "12802": {"Name": "WB_CFA2_LevelDaylight", "Writable": "int16u"},
+   "12803": {"Name": "WB_CFA3_LevelDaylight", "Writable": "int16u"},
+   "13056": {
+    "Name": "WhiteBalanceSet",
+    "PrintConv": {"@ref": "%Image::ExifTool::PanasonicRaw::CameraIFD{13056}{PrintConv}"},
+    "SeparateTable": "WhiteBalance",
+    "Writable": "int8u"
+   },
+   "13344": {"Name": "WB_RedLevelAuto", "Writable": "int16u"},
+   "13345": {"Name": "WB_BlueLevelAuto", "Writable": "int16u"},
+   "13569": {
+    "Name": "Orientation",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::orientation"},
+    "Writable": "int8u"
+   },
+   "13824": {
+    "Name": "WhiteBalanceDetected",
+    "PrintConv": {"@ref": "%Image::ExifTool::PanasonicRaw::CameraIFD{13056}{PrintConv}"},
+    "SeparateTable": "WhiteBalance",
+    "Writable": "int8u"
+   },
+   "4097": {"Name": "MultishotOn", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int32u"},
+   "4352": {"Name": "FocusStepNear", "Writable": "int16s"},
+   "4353": {"Name": "FocusStepCount", "Writable": "int16s"},
+   "4354": {"Name": "FlashFired", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int32u"},
+   "4357": {"Name": "ZoomPosition", "Notes": "in the range 0-255 for most cameras", "Writable": "int32u"},
+   "4608": {
+    "Name": "LensAttached",
+    "Notes": "many CameraIFD tags are invalid if there is no lens attached",
+    "PrintConv": {"0": "No", "1": "Yes"},
+    "Writable": "int32u"
+   },
+   "4609": {"Condition": "$format eq \"int16u\"", "Name": "LensTypeMake", "Writable": "int16u"},
+   "4610": {
+    "Condition": "$format eq \"int16u\"",
+    "Name": "LensTypeModel",
+    "RawConv": "\n            return undef unless $val;\n            require Image::ExifTool::Olympus; # (to load Composite LensID)\n            return $val;\n        ",
+    "ValueConv": "$_=sprintf(\"%.4x\",$val); s/(..)(..)/$2 $1/; $_",
+    "ValueConvInv": "$val =~ s/(..) (..)/$2$1/; hex($val)",
+    "Writable": "int16u"
+   },
+   "4611": {
+    "Name": "FocalLengthIn35mmFormat",
+    "PrintConv": "\"$val mm\"",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val",
+    "Writable": "int16u"
+   },
+   "4865": {
+    "Name": "ApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "Priority": 0,
+    "ValueConv": "2 ** ($val / 512)",
+    "ValueConvInv": "$val>0 ? 512*log($val)/log(2) : 0",
+    "Writable": "int16s"
+   },
+   "4866": {
+    "Name": "ShutterSpeedValue",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "Priority": 0,
+    "ValueConv": "abs($val/256)<100 ? 2**(-$val/256) : 0",
+    "ValueConvInv": "$val>0 ? -256*log($val)/log(2) : -25600",
+    "Writable": "int16s"
+   },
+   "4867": {
+    "Name": "SensitivityValue",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256)",
+    "Writable": "int16s"
+   },
+   "4869": {
+    "Name": "HighISOMode",
+    "PrintConv": {"1": "On", "2": "Off"},
+    "RawConv": "$val || undef",
+    "Writable": "int16u"
+   },
+   "5138": {"Name": "FacesDetected", "PrintConv": {"0": "No", "1": "Yes"}, "Writable": "int8u"},
+   "GROUPS": {"0": "PanasonicRaw", "1": "CameraIFD", "2": "Camera"},
+   "VARS": {"MAP_FORMAT": {"257": 4, "258": 4}}
+  },
+  "%Image::ExifTool::PanasonicRaw::Composite": {
+   "ImageHeight": {
+    "Require": {"0": "IFD0:SensorTopBorder", "1": "IFD0:SensorBottomBorder"},
+    "ValueConv": "$val[1] - $val[0]"
+   },
+   "ImageWidth": {
+    "Require": {"0": "IFD0:SensorLeftBorder", "1": "IFD0:SensorRightBorder"},
+    "ValueConv": "$val[1] - $val[0]"
+   }
+  },
+  "%Image::ExifTool::PanasonicRaw::DistortionInfo": {
+   "11": {"Name": "DistortionParam11", "ValueConv": "$val / 32768", "ValueConvInv": "$val * 32768"},
+   "12": {"Name": "DistortionN", "Unknown": 1},
+   "2": {"Name": "DistortionParam02", "ValueConv": "$val / 32768", "ValueConvInv": "$val * 32768"},
+   "4": {"Name": "DistortionParam04", "ValueConv": "$val / 32768", "ValueConvInv": "$val * 32768"},
+   "5": {
+    "Name": "DistortionScale",
+    "ValueConv": "1 / (1 + $val/32768)",
+    "ValueConvInv": "(1/$val - 1) * 32768"
+   },
+   "7.1": {"Mask": 15, "Name": "DistortionCorrection", "PrintConv": {"0": "Off", "1": "On"}},
+   "8": {"Name": "DistortionParam08", "ValueConv": "$val / 32768", "ValueConvInv": "$val * 32768"},
+   "9": {"Name": "DistortionParam09", "ValueConv": "$val / 32768", "ValueConvInv": "$val * 32768"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16s",
+   "GROUPS": {"0": "PanasonicRaw", "1": "PanasonicRaw", "2": "Image"},
+   "NOTES": "Lens distortion correction information.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PanasonicRaw::ProcessDistortionInfo"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::PanasonicRaw::WriteDistortionInfo"}
+  },
+  "%Image::ExifTool::PanasonicRaw::Main": {
+   "1": {"Name": "PanasonicRawVersion", "Writable": "undef"},
+   "10": {"Name": "BitsPerSample", "Protected": 1, "Writable": "int16u"},
+   "11": {
+    "Name": "Compression",
+    "PrintConv": {
+     "34316": "Panasonic RAW 1",
+     "34826": "Panasonic RAW 2",
+     "34828": "Panasonic RAW 3",
+     "34830": "Panasonic RAW 4"
+    },
+    "Protected": 1,
+    "Writable": "int16u"
+   },
+   "14": {"Name": "LinearityLimitRed", "Writable": "int16u"},
+   "15": {"Name": "LinearityLimitGreen", "Writable": "int16u"},
+   "16": {"Name": "LinearityLimitBlue", "Writable": "int16u"},
+   "17": {
+    "Name": "RedBalance",
+    "Notes": "found in Digilux 2 RAW images",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "18": {
+    "Name": "BlueBalance",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "19": {"Name": "WBInfo", "SubDirectory": {"TagTable": "Image::ExifTool::PanasonicRaw::WBInfo"}},
+   "2": "SensorWidth",
+   "23": {"Name": "ISO", "Writable": "int16u"},
+   "24": {
+    "Name": "HighISOMultiplierRed",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "25": {
+    "Name": "HighISOMultiplierGreen",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "26": {
+    "Name": "HighISOMultiplierBlue",
+    "ValueConv": "$val / 256",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "27": {
+    "Count": -1,
+    "Flags": "Protected",
+    "Format": "int16u",
+    "Name": "NoiseReductionParams",
+    "Notes": "\n            the camera's default noise reduction setup.  The first number is the number\n            of entries, then for each entry there are 4 numbers: an ISO speed, and\n            noise-reduction strengths the R, G and B channels\n        ",
+    "Writable": "undef"
+   },
+   "271": {
+    "DataMember": "Make",
+    "Groups": {"2": "Camera"},
+    "Name": "Make",
+    "RawConv": "$self->{Make} = $val",
+    "Writable": "string"
+   },
+   "272": {
+    "DataMember": "Model",
+    "Description": "Camera Model Name",
+    "Groups": {"2": "Camera"},
+    "Name": "Model",
+    "RawConv": "$self->{Model} = $val",
+    "Writable": "string"
+   },
+   "273": {
+    "Flags": ["IsOffset", "PanasonicHack"],
+    "Name": "StripOffsets",
+    "OffsetPair": 279,
+    "ValueConv": "length($val) > 32 ? \\$val : $val"
+   },
+   "274": {
+    "Name": "Orientation",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::orientation"},
+    "Priority": 0,
+    "Writable": "int16u"
+   },
+   "278": {"Name": "RowsPerStrip", "Priority": 0},
+   "279": {"Name": "StripByteCounts", "OffsetPair": 273, "ValueConv": "length($val) > 32 ? \\$val : $val"},
+   "28": {"Name": "BlackLevelRed", "Writable": "int16u"},
+   "280": {
+    "IsImageData": 1,
+    "IsOffset": "$$et{TIFF_TYPE} =~ /^(RW2|RWL)$/",
+    "Name": "RawDataOffset",
+    "NotRealPair": 1,
+    "OffsetPair": 279,
+    "PanasonicHack": 1
+   },
+   "281": {
+    "Name": "DistortionInfo",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PanasonicRaw::DistortionInfo"}
+   },
+   "284": {
+    "Name": "Gamma",
+    "ValueConv": "$val / ($val >= 1024 ? 1024 : ($val >= 256 ? 256 : 100))",
+    "ValueConvInv": "int($val * 256 + 0.5)",
+    "Writable": "int16u"
+   },
+   "288": {
+    "Name": "CameraIFD",
+    "SubDirectory": {
+     "Base": "$start",
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "TagTable": "Image::ExifTool::PanasonicRaw::CameraIFD"
+    }
+   },
+   "289": {"Name": "Multishot", "PrintConv": {"0": "Off", "65536": "Pixel Shift"}, "Writable": "int32u"},
+   "29": {"Name": "BlackLevelGreen", "Writable": "int16u"},
+   "295": {
+    "DataTag": "JpgFromRaw2",
+    "Groups": {"2": "Preview"},
+    "Name": "JpgFromRaw2",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)"
+   },
+   "3": "SensorHeight",
+   "30": {"Name": "BlackLevelBlue", "Writable": "int16u"},
+   "315": {
+    "Groups": {"2": "Author"},
+    "Name": "Artist",
+    "Permanent": 1,
+    "RawConv": "$val =~ s/\\s+$//; $val",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "33432": {
+    "Format": "undef",
+    "Groups": {"2": "Author"},
+    "Name": "Copyright",
+    "Permanent": 1,
+    "PrintConvInv": {"@anon_sub": "Image/ExifTool/Exif.pm:1835"},
+    "RawConv": {"@anon_sub": "Image/ExifTool/Exif.pm:1824"},
+    "RawConvInv": "$val . \"\\0\"",
+    "Writable": "string",
+    "WriteGroup": "IFD0"
+   },
+   "33723": {
+    "Flags": ["Binary", "Protected"],
+    "Format": "undef",
+    "Name": "IPTC-NAA",
+    "SubDirectory": {"DirName": "IPTC", "TagTable": "Image::ExifTool::IPTC::Main"},
+    "Writable": "int32u",
+    "WriteGroup": "IFD0"
+   },
+   "34665": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "ExifIFD"},
+    "Name": "ExifOffset",
+    "SubDirectory": {"DirName": "ExifIFD", "Start": "$val", "TagTable": "Image::ExifTool::Exif::Main"}
+   },
+   "34853": {
+    "Flags": "SubIFD",
+    "Groups": {"1": "GPS"},
+    "Name": "GPSInfo",
+    "SubDirectory": {"DirName": "GPS", "Start": "$val", "TagTable": "Image::ExifTool::GPS::Main"}
+   },
+   "36": {"Name": "WBRedLevel", "Writable": "int16u"},
+   "37": {"Name": "WBGreenLevel", "Writable": "int16u"},
+   "38": {"Name": "WBBlueLevel", "Writable": "int16u"},
+   "39": {"Name": "WBInfo2", "SubDirectory": {"TagTable": "Image::ExifTool::PanasonicRaw::WBInfo2"}},
+   "4": "SensorTopBorder",
+   "45": {"Name": "RawFormat", "Protected": 1, "Writable": "int16u"},
+   "46": {
+    "DataTag": "JpgFromRaw",
+    "Flags": ["Binary", "Protected", "NestedHtmlDump", "BlockExtract"],
+    "Groups": {"2": "Preview"},
+    "Name": "JpgFromRaw",
+    "Notes": "processed as an embedded document because it contains full EXIF",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::PanasonicRaw::ProcessJpgFromRaw"},
+     "TagTable": "Image::ExifTool::JPEG::Main",
+     "WriteProc": {"@sub": "Image::ExifTool::PanasonicRaw::WriteJpgFromRaw"}
+    },
+    "Writable": "undef",
+    "WriteCheck": "$val eq \"none\" ? undef : $self->CheckImage(\\$val)"
+   },
+   "47": {"Name": "CropTop", "Writable": "int16u"},
+   "48": {"Name": "CropLeft", "Writable": "int16u"},
+   "49": {"Name": "CropBottom", "Writable": "int16u"},
+   "5": "SensorLeftBorder",
+   "50": {"Name": "CropRight", "Writable": "int16u"},
+   "55": {"Name": "ISO", "Writable": "int32u"},
+   "6": "SensorBottomBorder",
+   "7": "SensorRightBorder",
+   "700": {
+    "Flags": ["Binary", "Protected"],
+    "Format": "undef",
+    "Name": "ApplicationNotes",
+    "SubDirectory": {"DirName": "XMP", "TagTable": "Image::ExifTool::XMP::Main"},
+    "Writable": "int8u"
+   },
+   "8": {"Name": "SamplesPerPixel", "Protected": 1, "Writable": "int16u"},
+   "9": {
+    "Name": "CFAPattern",
+    "PrintConv": {
+     "0": "n/a",
+     "1": "[Red,Green][Green,Blue]",
+     "2": "[Green,Red][Blue,Green]",
+     "3": "[Green,Blue][Red,Green]",
+     "4": "[Blue,Green][Green,Red]"
+    },
+    "Protected": 1,
+    "Writable": "int16u"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "EXIF", "1": "IFD0", "2": "Image"},
+   "NOTES": "These tags are found in IFD0 of Panasonic/Leica RAW, RW2 and RWL images.",
+   "WRITE_GROUP": "IFD0",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::Exif::WriteExif"}
+  },
+  "$Image::ExifTool::PanasonicRaw::VERSION": "1.29",
+  "%Image::ExifTool::PanasonicRaw::WBInfo": {
+   "0": "NumWBEntries",
+   "1": {
+    "Name": "WBType1",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "10": {
+    "Name": "WBType4",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "11": {"Format": "int16u[2]", "Name": "WB_RBLevels4"},
+   "13": {
+    "Name": "WBType5",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "14": {"Format": "int16u[2]", "Name": "WB_RBLevels5"},
+   "16": {
+    "Name": "WBType6",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "17": {"Format": "int16u[2]", "Name": "WB_RBLevels6"},
+   "19": {
+    "Name": "WBType7",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "2": {"Format": "int16u[2]", "Name": "WB_RBLevels1"},
+   "20": {"Format": "int16u[2]", "Name": "WB_RBLevels7"},
+   "4": {
+    "Name": "WBType2",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "5": {"Format": "int16u[2]", "Name": "WB_RBLevels2"},
+   "7": {
+    "Name": "WBType3",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "8": {"Format": "int16u[2]", "Name": "WB_RBLevels3"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "%Image::ExifTool::PanasonicRaw::WBInfo2": {
+   "0": "NumWBEntries",
+   "1": {
+    "Name": "WBType1",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "10": {"Format": "int16u[3]", "Name": "WB_RGBLevels3"},
+   "13": {
+    "Name": "WBType4",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "14": {"Format": "int16u[3]", "Name": "WB_RGBLevels4"},
+   "17": {
+    "Name": "WBType5",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "18": {"Format": "int16u[3]", "Name": "WB_RGBLevels5"},
+   "2": {"Format": "int16u[3]", "Name": "WB_RGBLevels1"},
+   "21": {
+    "Name": "WBType6",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "22": {"Format": "int16u[3]", "Name": "WB_RGBLevels6"},
+   "25": {
+    "Name": "WBType7",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "26": {"Format": "int16u[3]", "Name": "WB_RGBLevels7"},
+   "5": {
+    "Name": "WBType2",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "6": {"Format": "int16u[3]", "Name": "WB_RGBLevels2"},
+   "9": {
+    "Name": "WBType3",
+    "PrintConv": {"@ref": "%Image::ExifTool::Exif::lightSource"},
+    "SeparateTable": "EXIF LightSource"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int16u",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "my %Image::ExifTool::PanasonicRaw::jpgFromRawMap": {
+   "Comment": "COM",
+   "EXIF": "IFD0",
+   "ExifIFD": "IFD0",
+   "GPS": "IFD0",
+   "GlobParamIFD": "IFD0",
+   "IFD0": "APP1",
+   "IFD1": "IFD0",
+   "InteropIFD": "ExifIFD",
+   "MakerNotes": "ExifIFD",
+   "PrintIM": "IFD0",
+   "SubIFD": "IFD0"
+  }
+ }
+}
