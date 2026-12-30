@@ -1,0 +1,249 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::PhaseOne",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::PhaseOne::Main": {
+   "1024": {
+    "Format": "float",
+    "Name": "ShutterSpeedValue",
+    "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)",
+    "PrintConvInv": "Image::ExifTool::Exif::ConvertFraction($val)",
+    "ValueConv": "abs($val)<100 ? 2**(-$val) : 0",
+    "ValueConvInv": "$val>0 ? -log($val)/log(2) : -100"
+   },
+   "1025": {
+    "Format": "float",
+    "Name": "ApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0"
+   },
+   "1026": {
+    "Format": "float",
+    "Name": "ExposureCompensation",
+    "PrintConv": "sprintf(\"%.3f\",$val)",
+    "PrintConvInv": "$val"
+   },
+   "1027": {
+    "Format": "float",
+    "Name": "FocalLength",
+    "PrintConv": "sprintf(\"%.1f mm\",$val)",
+    "PrintConvInv": "$val=~s/\\s*mm$//;$val"
+   },
+   "1040": {"Format": "string", "Name": "CameraModel"},
+   "1042": {"Format": "string", "Name": "LensModel"},
+   "1044": {
+    "Format": "float",
+    "Name": "MaxApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0"
+   },
+   "1045": {
+    "Format": "float",
+    "Name": "MinApertureValue",
+    "PrintConv": "sprintf(\"%.1f\",$val)",
+    "PrintConvInv": "$val",
+    "ValueConv": "2 ** ($val / 2)",
+    "ValueConvInv": "$val>0 ? 2*log($val)/log(2) : 0"
+   },
+   "1109": {"Format": "string", "Name": "Viewfinder"},
+   "256": {
+    "Name": "CameraOrientation",
+    "PrintConv": {"0": "Horizontal (normal)", "1": "Rotate 90 CW", "2": "Rotate 270 CW", "3": "Rotate 180"},
+    "ValueConv": "$val & 0x03"
+   },
+   "258": {"Format": "string", "Name": "SerialNumber"},
+   "261": "ISO",
+   "262": {
+    "Count": 9,
+    "Format": "float",
+    "Name": "ColorMatrix1",
+    "PrintConv": "\n            my @a = map { sprintf('%.3f', $_) } split ' ', $val;\n            return \"@a\";\n        ",
+    "PrintConvInv": "$val"
+   },
+   "263": {"Count": 3, "Format": "float", "Name": "WB_RGBLevels"},
+   "264": "SensorWidth",
+   "265": "SensorHeight",
+   "266": "SensorLeftMargin",
+   "267": "SensorTopMargin",
+   "268": "ImageWidth",
+   "269": "ImageHeight",
+   "270": {
+    "Name": "RawFormat",
+    "PrintConv": {
+     "0": "Uncompressed",
+     "1": "RAW 1",
+     "2": "RAW 2",
+     "3": "IIQ L",
+     "5": "IIQ S",
+     "6": "IIQ Sv2",
+     "8": "IIQ L16"
+    }
+   },
+   "271": {
+    "Binary": 1,
+    "Drop": 1,
+    "Format": "undef",
+    "IsImageData": 1,
+    "Name": "RawData",
+    "PutFirst": 1,
+    "Writable": 0
+   },
+   "272": {
+    "Name": "SensorCalibration",
+    "SubDirectory": {"TagTable": "Image::ExifTool::PhaseOne::SensorCalibration"}
+   },
+   "274": {
+    "Description": "Date/Time Original",
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "Notes": "may be used as a key to encrypt the raw data",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Priority": 0,
+    "Shift": "Time",
+    "ValueConv": "ConvertUnixTime($val)",
+    "ValueConvInv": "GetUnixTime($val)",
+    "Writable": 0
+   },
+   "275": "ImageNumber",
+   "515": {"Format": "string", "Name": "Software"},
+   "516": {"Format": "string", "Name": "System"},
+   "528": {
+    "Format": "float",
+    "Name": "SensorTemperature",
+    "PrintConv": "sprintf(\"%.2f C\",$val)",
+    "PrintConvInv": "$val=~s/ ?C//; $val"
+   },
+   "529": {
+    "Format": "float",
+    "Name": "SensorTemperature2",
+    "PrintConv": "sprintf(\"%.2f C\",$val)",
+    "PrintConvInv": "$val=~s/ ?C//; $val"
+   },
+   "530": {
+    "Format": "int32u",
+    "Groups": {"2": "Time"},
+    "Name": "UnknownDate",
+    "PrintConv": "$self->ConvertDateTime($val)",
+    "PrintConvInv": "$self->InverseDateTime($val)",
+    "Shift": "Time",
+    "Unknown": 1,
+    "ValueConv": "ConvertUnixTime($val)",
+    "ValueConvInv": "GetUnixTime($val)"
+   },
+   "540": {"Binary": 1, "Name": "StripOffsets", "Writable": 0},
+   "541": "BlackLevel",
+   "546": "SplitColumn",
+   "547": {"Binary": 1, "Count": -1, "Format": "int16u", "Name": "BlackLevelData"},
+   "549": {
+    "Count": -1,
+    "Flags": ["Unknown", "Hidden"],
+    "Format": "int16s",
+    "Name": "PhaseOne_0x0225",
+    "PrintConv": {"@sub": "Image::ExifTool::LimitLongValues"}
+   },
+   "550": {
+    "Count": 9,
+    "Format": "float",
+    "Name": "ColorMatrix2",
+    "PrintConv": "\n            my @a = map { sprintf('%.3f', $_) } split ' ', $val;\n            return \"@a\";\n        ",
+    "PrintConvInv": "$val"
+   },
+   "555": {"Flags": ["Unknown", "Hidden"], "Format": "float", "Name": "PhaseOne_0x022b"},
+   "600": {
+    "Flags": ["Unknown", "Hidden"],
+    "Format": "int16s",
+    "Name": "PhaseOne_0x0258",
+    "PrintConv": {"@sub": "Image::ExifTool::LimitLongValues"}
+   },
+   "602": {
+    "Flags": ["Unknown", "Hidden"],
+    "Format": "int16s",
+    "Name": "PhaseOne_0x025a",
+    "PrintConv": {"@sub": "Image::ExifTool::LimitLongValues"}
+   },
+   "610": {"Format": "string", "Name": "SequenceID"},
+   "611": {
+    "Name": "SequenceKind",
+    "PrintConv": {
+     "0": "Bracketing: Shutter Speed",
+     "1": "Bracketing: Aperture",
+     "2": "Bracketing: ISO",
+     "3": "Hyperfocal",
+     "4": "Time Lapse",
+     "5": "HDR",
+     "6": "Focus Stacking"
+    },
+    "PrintConvInv": "$val"
+   },
+   "612": "SequenceFrameNumber",
+   "613": "SequenceFrameCount",
+   "615": {"Format": "float", "Name": "AFAdjustment"},
+   "769": {"Format": "string", "Name": "FirmwareVersions"},
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "FORMAT": "int32s",
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "NOTES": "These tags are extracted from the maker notes of Phase One images.",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PhaseOne::ProcessPhaseOne"},
+   "VARS": {"ENTRY_SIZE": 16},
+   "WRITABLE": "1",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::PhaseOne::WritePhaseOne"}
+  },
+  "%Image::ExifTool::PhaseOne::SensorCalibration": {
+   "1024": {"Binary": 1, "Format": "undef", "Name": "SensorDefects"},
+   "1025": {"Flags": ["Unknown", "Binary"], "Format": "undef", "Name": "AllColorFlatField1"},
+   "1028": {"Flags": ["Unknown", "Hidden"], "Format": "string", "Name": "SensorCalibration_0x0404"},
+   "1029": {"Flags": ["Unknown", "Hidden"], "Format": "string", "Name": "SensorCalibration_0x0405"},
+   "1030": {"Flags": ["Unknown", "Hidden"], "Format": "string", "Name": "SensorCalibration_0x0406"},
+   "1031": {"Format": "string", "Name": "SerialNumber", "Writable": 1},
+   "1032": {"Flags": ["Unknown", "Hidden"], "Format": "float", "Name": "SensorCalibration_0x0408"},
+   "1035": {"Flags": ["Unknown", "Binary"], "Format": "undef", "Name": "RedBlueFlatField"},
+   "1039": {"Flags": ["Unknown", "Hidden"], "Format": "undef", "Name": "SensorCalibration_0x040f"},
+   "1040": {"Flags": ["Unknown", "Binary"], "Format": "undef", "Name": "AllColorFlatField2"},
+   "1043": {"Flags": ["Unknown", "Hidden"], "Format": "double", "Name": "SensorCalibration_0x0413"},
+   "1044": {
+    "Flags": ["Unknown", "Hidden"],
+    "Format": "undef",
+    "Name": "SensorCalibration_0x0414",
+    "ValueConv": "\n            my $order = GetByteOrder();\n            if (length $val >= 8 and SetByteOrder(substr($val,0,2))) {\n                $val = ReadValue(\\$val, 2, 'int16u', 1, length($val)-2) . ' ' .\n                       ReadValue(\\$val, 4, 'float', undef, length($val)-4);\n                SetByteOrder($order);\n            }\n            return $val;\n        "
+   },
+   "1046": {"Flags": ["Unknown", "Binary"], "Format": "undef", "Name": "AllColorFlatField3"},
+   "1048": {"Flags": ["Unknown", "Hidden"], "Format": "undef", "Name": "SensorCalibration_0x0418"},
+   "1049": {
+    "Format": "float",
+    "Name": "LinearizationCoefficients1",
+    "PrintConv": "my @a=split \" \",$val;join \" \", map { sprintf(\"%.5g\",$_) } @a"
+   },
+   "1050": {
+    "Format": "float",
+    "Name": "LinearizationCoefficients2",
+    "PrintConv": "my @a=split \" \",$val;join \" \", map { sprintf(\"%.5g\",$_) } @a"
+   },
+   "1052": {"Flags": ["Unknown", "Hidden"], "Format": "float", "Name": "SensorCalibration_0x041c"},
+   "1054": {
+    "Flags": ["Unknown", "Hidden"],
+    "Format": "undef",
+    "Name": "SensorCalibration_0x041e",
+    "ValueConv": "\n            my $order = GetByteOrder();\n            if (length $val >= 8 and SetByteOrder(substr($val,0,2))) {\n                $val = ReadValue(\\$val, 2, 'int16u', 1, length($val)-2) . ' ' .\n                       ReadValue(\\$val, 4, 'float', undef, length($val)-4);\n                SetByteOrder($order);\n            }\n            return $val;\n        "
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::Exif::CheckExif"},
+   "GROUPS": {"0": "MakerNotes", "2": "Camera"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::PhaseOne::ProcessPhaseOne"},
+   "TAG_PREFIX": "SensorCalibration",
+   "VARS": {"ENTRY_SIZE": 12},
+   "WRITE_GROUP": "PhaseOne",
+   "WRITE_PROC": {"@sub": "Image::ExifTool::PhaseOne::WritePhaseOne"}
+  },
+  "$Image::ExifTool::PhaseOne::VERSION": "1.12",
+  "my @Image::ExifTool::PhaseOne::formatName": [null, "string", "int16s", null, "int32s"]
+ }
+}

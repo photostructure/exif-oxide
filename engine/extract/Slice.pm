@@ -107,6 +107,8 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # M2TS.pm reads AVCHD video, and H264.pm the camera's information in it.
 # Matroska.pm reads MKV, MKA, MKS and WebM files.
 # KyoceraRaw.pm reads the raw files of the Contax N Digital.
+# PhaseOne.pm reads the maker notes of Phase One's and Leaf's digital backs, which
+# hold the raw image of IIQ files.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -183,6 +185,7 @@ our @MODULES = qw(
   Image::ExifTool::H264
   Image::ExifTool::Matroska
   Image::ExifTool::KyoceraRaw
+  Image::ExifTool::PhaseOne
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -268,6 +271,7 @@ our @PACKAGES = qw(
   Image::ExifTool::H264
   Image::ExifTool::Matroska
   Image::ExifTool::KyoceraRaw
+  Image::ExifTool::PhaseOne
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

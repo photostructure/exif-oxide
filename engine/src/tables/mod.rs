@@ -235,6 +235,7 @@ embed! {
     "Image::ExifTool::Panasonic" => "Image-ExifTool-Panasonic.json",
     "Image::ExifTool::PanasonicRaw" => "Image-ExifTool-PanasonicRaw.json",
     "Image::ExifTool::Pentax" => "Image-ExifTool-Pentax.json",
+    "Image::ExifTool::PhaseOne" => "Image-ExifTool-PhaseOne.json",
     "Image::ExifTool::PhotoMechanic" => "Image-ExifTool-PhotoMechanic.json",
     "Image::ExifTool::Photoshop" => "Image-ExifTool-Photoshop.json",
     "Image::ExifTool::PrintIM" => "Image-ExifTool-PrintIM.json",

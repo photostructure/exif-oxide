@@ -233,6 +233,11 @@ pub mod perl;
 /// Test-only Perl processes: Perl's own regex matching and the function harness.
 #[cfg(test)]
 mod perl_oracle;
+/// Ports of PhaseOne.pm subs.
+mod phaseone;
+/// Phase One maker notes and IIQ files against vendored ExifTool.
+#[cfg(test)]
+mod phaseone_tests;
 /// Ports of PhotoCD.pm subs.
 mod photocd;
 /// Ports of PhotoMechanic.pm subs.

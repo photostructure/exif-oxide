@@ -6855,6 +6855,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" | "Image::ExifTool::KyoceraRaw" => &[],
+        "Image::ExifTool::PhaseOne" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],
         "Image::ExifTool::CBOR" => &["Image::ExifTool::JSON"],
         "Image::ExifTool::Samsung" => &["Image::ExifTool::Exif", "Image::ExifTool::JSON"],
@@ -7011,6 +7012,9 @@ pub fn call_process_proc(
         }
         "Image::ExifTool::HP::ProcessTDHD" => crate::hp::process_tdhd(et, dir_info, table),
         "Image::ExifTool::HP::ProcessHP" => crate::hp::process_hp(et, dir_info, table),
+        "Image::ExifTool::PhaseOne::ProcessPhaseOne" => {
+            crate::phaseone::process_phase_one(et, dir_info, table)
+        }
         "Image::ExifTool::PLIST::ProcessPLIST" => {
             crate::plist::process_plist(et, dir_info, Some(table))
         }

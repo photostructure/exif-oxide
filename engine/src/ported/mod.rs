@@ -27,6 +27,7 @@ mod olympus;
 mod other;
 mod panasonic;
 mod pentax;
+mod phaseone;
 mod png;
 mod quicktime;
 mod ricoh;
@@ -54,6 +55,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     samsung::HAND_PORTS,
     hp::HAND_PORTS,
     pentax::HAND_PORTS,
+    phaseone::HAND_PORTS,
     apple::HAND_PORTS,
     kodak::HAND_PORTS,
     jvc::HAND_PORTS,
