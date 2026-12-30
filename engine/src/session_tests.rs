@@ -987,6 +987,21 @@ fn radiance_variables_after_an_unanswered_file() {
     check_answered("hdr", &earlier, &file("qqq=a\n12=b\nmy tag=c\nMYTAG=d"));
 }
 
+// So does an OpenEXR attribute.
+#[test]
+fn openexr_attributes_after_an_unanswered_file() {
+    let file = |names: &[&str], value: &str| {
+        let mut out = b"\x76\x2f\x31\x01\x02\0\0\0".to_vec();
+        for name in names {
+            let size = (value.len() as u32).to_le_bytes();
+            out.extend([name.as_bytes(), b"\0string\0", &size, value.as_bytes()].concat());
+        }
+        [&out[..], b"\0"].concat()
+    };
+    let names = ["my.own", "x", "--", "...", "Warning"];
+    check_answered("exr", &file(&names, "a"), &file(&names, "b"));
+}
+
 // Two namespaces are unknown until a file uses their tables: afterwards their
 // URIs give any prefix the standard one, and their prefixes are taken.
 #[test]

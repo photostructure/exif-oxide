@@ -454,6 +454,7 @@ impl<'e, 'a> Evaluator<'e, 'a> {
                         })
                         .collect();
                     self.beside(&others, |s| s.string_operand(e, &v, op))?;
+                    no_address(&v)?;
                     out.extend_from_slice(&v.to_bytes());
                 }
                 Part::Array(e) => {
@@ -567,7 +568,11 @@ impl<'e, 'a> Evaluator<'e, 'a> {
             Div => left.div(right)?,
             Mod => left.modulo(right)?,
             Pow => left.pow(right),
-            Concat => left.concat(right),
+            Concat => {
+                no_address(left)?;
+                no_address(right)?;
+                left.concat(right)
+            }
             Repeat => left.repeat(right),
             NumEq => Scalar::from_bool(left.num_eq(right)),
             NumNe => {
@@ -1291,6 +1296,14 @@ fn is_builtin(name: &str) -> bool {
             | "split"
             | "reverse"
     )
+}
+
+/// A reference in a text is its address, which differs from run to run.
+fn no_address(v: &Scalar) -> Result<(), PerlError> {
+    match v.ref_type() {
+        Some(kind) => Err(unsupported(format!("the address of a {kind} in a text"))),
+        None => Ok(()),
+    }
 }
 
 /// Whether `e` involves no variable, so it can't be the undefined operand

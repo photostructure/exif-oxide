@@ -216,6 +216,11 @@ mod olympus;
 /// Olympus.pm ports against vendored ExifTool.
 #[cfg(test)]
 mod olympus_tests;
+/// Ports of OpenEXR.pm subs.
+mod openexr;
+/// OpenEXR files against vendored ExifTool.
+#[cfg(test)]
+mod openexr_tests;
 /// Ports of Other.pm subs.
 mod other;
 /// Ports of Panasonic.pm subs.

@@ -1,0 +1,123 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::OpenEXR",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::OpenEXR::Main": {
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        Information extracted from EXR images.  Use the ExtractEmbedded option to\n        extract information from all frames of a multipart image.  See\n        L<http://www.openexr.com/> for the official specification.\n    ",
+   "_flags": {
+    "Name": "Flags",
+    "PrintConv": {"BITMASK": {"10": "Long names", "11": "Deep data", "12": "Multipart", "9": "Tiled"}}
+   },
+   "_ver": {"Name": "EXRVersion", "Notes": "low byte of Flags word"},
+   "adoptedNeutral": {},
+   "altitude": {
+    "Groups": {"2": "Location"},
+    "Name": "GPSAltitude",
+    "PrintConv": "\n            $val = int($val * 10) / 10;\n            return(($val =~ s/^-// ? \"$val m Below\" : \"$val m Above\") . \" Sea Level\");\n        "
+   },
+   "aperture": {"PrintConv": "sprintf(\"%.1f\",$val)"},
+   "capDate": {
+    "Description": "Date/Time Original",
+    "Groups": {"2": "Time"},
+    "Name": "DateTimeOriginal",
+    "PrintConv": "$self->ConvertDateTime($val)"
+   },
+   "channels": {},
+   "chromaticities": {},
+   "chunkCount": {},
+   "comments": {},
+   "compression": {
+    "PrintConv": {
+     "0": "None",
+     "1": "RLE",
+     "2": "ZIPS",
+     "3": "ZIP",
+     "4": "PIZ",
+     "5": "PXR24",
+     "6": "B44",
+     "7": "B44A",
+     "8": "DWAA",
+     "9": "DWAB"
+    },
+    "PrintConvColumns": 2
+   },
+   "dataWindow": {},
+   "displayWindow": {},
+   "envmap": {"Name": "EnvironmentMap", "PrintConv": {"0": "Latitude/Longitude", "1": "Cube"}},
+   "exif": {
+    "Name": "EXIF",
+    "SubDirectory": {
+     "ProcessProc": {"@sub": "Image::ExifTool::ProcessTIFF"},
+     "Start": 4,
+     "TagTable": "Image::ExifTool::Exif::Main"
+    }
+   },
+   "expTime": {"Name": "ExposureTime", "PrintConv": "Image::ExifTool::Exif::PrintExposureTime($val)"},
+   "focus": {"Name": "FocusDistance", "PrintConv": "\"$val m\""},
+   "framesPerSecond": {},
+   "isoSpeed": {"Name": "ISO"},
+   "keyCode": {},
+   "latitude": {
+    "Groups": {"2": "Location"},
+    "Name": "GPSLatitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"N\")"
+   },
+   "lineOrder": {"PrintConv": {"0": "Increasing Y", "1": "Decreasing Y", "2": "Random Y"}},
+   "longitude": {
+    "Groups": {"2": "Location"},
+    "Name": "GPSLongitude",
+    "PrintConv": "Image::ExifTool::GPS::ToDMS($self, $val, 1, \"E\")"
+   },
+   "lookModTransform": {},
+   "multiView": {},
+   "name": {},
+   "owner": {"Groups": {"2": "Author"}},
+   "pixelAspectRatio": {},
+   "preview": {"Groups": {"2": "Preview"}},
+   "renderingTransform": {},
+   "screenWindowCenter": {},
+   "screenWindowWidth": {},
+   "tiles": {},
+   "timeCode": {},
+   "type": {},
+   "utcOffset": {"Groups": {"2": "Time"}, "Name": "TimeZone", "PrintConv": "TimeZoneString($val / 60)"},
+   "version": {},
+   "whiteLuminance": {},
+   "worldToCamera": {},
+   "worldToNDC": {},
+   "wrapmodes": {"Name": "WrapModes"},
+   "xDensity": {"Name": "XResolution"},
+   "xmp": {"Name": "XMP", "SubDirectory": {"TagTable": "Image::ExifTool::XMP::Main"}}
+  },
+  "$Image::ExifTool::OpenEXR::VERSION": "1.07",
+  "my %Image::ExifTool::OpenEXR::formatType": {
+   "box2f": "float[4]",
+   "box2i": "int32s[4]",
+   "chlist": 1,
+   "chromaticities": "float[8]",
+   "compression": "int8u",
+   "double": "double",
+   "envmap": "int8u",
+   "float": "float",
+   "int": "int32s",
+   "keycode": "int32s[7]",
+   "lineOrder": "int8u",
+   "m33f": "float[9]",
+   "m44f": "float[16]",
+   "rational": "rational64s",
+   "string": "string",
+   "stringvector": 1,
+   "tiledesc": 1,
+   "timecode": "int32u[2]",
+   "v2f": "float[2]",
+   "v2i": "int32s[2]",
+   "v3f": "float[3]",
+   "v3i": "int32s[3]"
+  }
+ }
+}

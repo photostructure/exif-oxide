@@ -407,6 +407,12 @@ fn gps_altitude_print_conv(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
             [v.to_bytes().as_ref(), b" m ", &p.to_bytes()].concat(),
         ));
     }
+    altitude_print_conv(env)
+}
+
+/// The statements at the end of [`gps_altitude_print_conv`], which are all of
+/// the OpenEXR::Main altitude PrintConv.
+pub(super) fn altitude_print_conv(env: &mut EvalEnv) -> Result<Scalar, PerlError> {
     let val = var(env, "val");
     numeric_use(env, &val, "$val", "multiplication (*)")?;
     let mut val = val.mul(&Scalar::Int(10)).int().div(&Scalar::Int(10))?;

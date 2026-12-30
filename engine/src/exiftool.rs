@@ -846,6 +846,7 @@ fn process_file(
                     | b"BMP"
                     | b"CRW"
                     | b"DV"
+                    | b"EXR"
                     | b"FLIR"
                     | b"FPF"
                     | b"GIF"
@@ -909,6 +910,7 @@ fn process_file(
             b"BMP" => crate::bmp::process_bmp(et)?,
             b"CRW" => crate::canonraw::process_crw(et, None)?,
             b"DV" => crate::dv::process_dv(et)?,
+            b"EXR" => crate::openexr::process_exr(et)?,
             b"FLIR" => crate::flir::process_flir(et, &mut dir_info, None)?,
             b"FPF" => crate::flir::process_fpf(et)?,
             b"GIF" => crate::gif::process_gif(et)?,
@@ -1606,6 +1608,10 @@ fn get_value_of(
                     };
                 }
                 if let Scalar::HashRef(_) = &conv {
+                    // (the first value of an empty list)
+                    if !val.is_defined() {
+                        return unsupported("a hash conversion of no value (a Perl warning)");
+                    }
                     // look up converted value in hash
                     converted = hget(&conv, &val.to_bytes());
                     if !converted.is_defined() {
@@ -6371,6 +6377,13 @@ pub fn do_process_tiff(
         if dir_len == 0 {
             dir_len = pt.len() as i64 - dir_start;
         }
+        if dir_start > pt.len() as i64 {
+            return unsupported("EXIF data that starts after its end (Perl warns)");
+        }
+        // (a negative length leaves that many bytes off the end)
+        if dir_len < 0 {
+            dir_len = pt.len() as i64 + dir_len - dir_start;
+        }
         data = substr_bytes(&pt, dir_start, dir_len);
     } else {
         data = Vec::new();
@@ -6862,6 +6875,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         "Image::ExifTool::M2TS" => &[],
         "Image::ExifTool::H264" => &["Image::ExifTool::Exif", "Image::ExifTool::GPS"],
         "Image::ExifTool::Matroska" | "Image::ExifTool::MNG" => &[],
+        "Image::ExifTool::OpenEXR" => &["Image::ExifTool::GPS"],
         "Image::ExifTool::Other" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::Radiance" | "Image::ExifTool::ICO" | "Image::ExifTool::PCX" => &[],
         "Image::ExifTool::JSON" => &["Image::ExifTool::Import"],

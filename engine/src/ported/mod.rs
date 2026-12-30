@@ -25,6 +25,7 @@ mod mng;
 mod mpeg;
 mod nikon;
 mod olympus;
+mod openexr;
 mod other;
 mod panasonic;
 mod pentax;
@@ -47,6 +48,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     canon::HAND_PORTS,
     nikon::HAND_PORTS,
     olympus::HAND_PORTS,
+    openexr::HAND_PORTS,
     other::HAND_PORTS,
     sony::HAND_PORTS,
     fujifilm::HAND_PORTS,

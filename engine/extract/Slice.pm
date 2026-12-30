@@ -112,6 +112,7 @@ our $EXIFTOOL_LIB = Cwd::abs_path("$Bin/../../third-party/exiftool/lib")
 # Radiance.pm reads Radiance RGBE files.
 # ICO.pm reads Windows icons and cursors.
 # PCX.pm reads PC Paintbrush files.
+# OpenEXR.pm reads OpenEXR files.
 our @MODULES = qw(
   Image::ExifTool::Exif
   Image::ExifTool::GPS
@@ -192,6 +193,7 @@ our @MODULES = qw(
   Image::ExifTool::Radiance
   Image::ExifTool::ICO
   Image::ExifTool::PCX
+  Image::ExifTool::OpenEXR
 );
 
 # Packages whose variables are dumped, one JSON file each. ExifTool.pm declares
@@ -281,6 +283,7 @@ our @PACKAGES = qw(
   Image::ExifTool::Radiance
   Image::ExifTool::ICO
   Image::ExifTool::PCX
+  Image::ExifTool::OpenEXR
 );
 
 # Package variables, and file-scope lexicals that subs use ("my $Pkg::name"),

@@ -230,6 +230,7 @@ embed! {
     "Image::ExifTool::NikonCustom" => "Image-ExifTool-NikonCustom.json",
     "Image::ExifTool::NikonSettings" => "Image-ExifTool-NikonSettings.json",
     "Image::ExifTool::Olympus" => "Image-ExifTool-Olympus.json",
+    "Image::ExifTool::OpenEXR" => "Image-ExifTool-OpenEXR.json",
     "Image::ExifTool::Other" => "Image-ExifTool-Other.json",
     "Image::ExifTool::PCX" => "Image-ExifTool-PCX.json",
     "Image::ExifTool::PLIST" => "Image-ExifTool-PLIST.json",
