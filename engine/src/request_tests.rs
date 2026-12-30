@@ -317,8 +317,8 @@ fn fast_ignores_a_trailer_like_perl() {
     let scratch = Scratch::new();
     let file = scratch.write("trailer.jpg", &jpeg);
     let file = file.to_str().expect("path");
-    assert_eq!(unsupported(&read("-all", file)), "AFCP trailer");
-    check_commands(&[read("-fast -all", file)]);
+    let out = check_commands(&[read("-all", file), read("-fast -all", file)]);
+    assert_eq!(out.matches("Adjusted AFCP offsets").count(), 1, "{out}");
 }
 
 // Tags excluded with -x: by group in several families, by wildcard, by

@@ -230,7 +230,7 @@ fn directives_are_exactly_special_tags() {
 }
 
 // perl engine/extract/validate_tables.pl | tail -1
-//   => OK: 1066 tag tables, 19050 entries, 20023 tag infos, 360 variant lists; ...
+//   => OK: 1069 tag tables, 19068 entries, 20041 tag infos, 360 variant lists; ...
 #[test]
 fn every_tag_table_in_the_slice_decodes() {
     let (mut n_tables, mut n_entries, mut n_infos, mut n_lists) = (0, 0, 0, 0);
@@ -250,7 +250,7 @@ fn every_tag_table_in_the_slice_decodes() {
     }
     assert_eq!(
         (n_tables, n_entries, n_infos, n_lists),
-        (1066, 19050, 20023, 360)
+        (1069, 19068, 20041, 360)
     );
 }
 

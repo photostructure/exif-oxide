@@ -176,6 +176,7 @@ macro_rules! embed {
 
 embed! {
     "Image::ExifTool" => "Image-ExifTool.json",
+    "Image::ExifTool::AFCP" => "Image-ExifTool-AFCP.json",
     "Image::ExifTool::APE" => "Image-ExifTool-APE.json",
     "Image::ExifTool::APP12" => "Image-ExifTool-APP12.json",
     "Image::ExifTool::ASF" => "Image-ExifTool-ASF.json",
@@ -196,6 +197,7 @@ embed! {
     "Image::ExifTool::FLIR" => "Image-ExifTool-FLIR.json",
     "Image::ExifTool::FlashPix" => "Image-ExifTool-FlashPix.json",
     "Image::ExifTool::Font" => "Image-ExifTool-Font.json",
+    "Image::ExifTool::FotoStation" => "Image-ExifTool-FotoStation.json",
     "Image::ExifTool::FujiFilm" => "Image-ExifTool-FujiFilm.json",
     "Image::ExifTool::GE" => "Image-ExifTool-GE.json",
     "Image::ExifTool::GIF" => "Image-ExifTool-GIF.json",

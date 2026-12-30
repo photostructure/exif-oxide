@@ -215,11 +215,9 @@ fn unported_trailers_are_unsupported() {
     let edits = photo_mechanic(&[(222, 3)]);
     let dir = Scratch::new();
     for (name, end) in [
-        ("AFCP", &b"AXS!\0\0\0\0\0\0\0\0"[..]),
-        ("FotoStation", b"\xa1\xb2\xc3\xd4"),
         (
             "CanonVRD",
-            &[&b"CANON OPTIONAL DATA\0"[..], &[0; 44]].concat(),
+            &[&b"CANON OPTIONAL DATA\0"[..], &[0; 44]].concat()[..],
         ),
         ("MIE", b"~\0\x04\0zmie~\0\0\x06\0\0\0\x01\x10\x04"),
         ("Insta360", b"8db42d694ccc418790edff439fe026bf"),

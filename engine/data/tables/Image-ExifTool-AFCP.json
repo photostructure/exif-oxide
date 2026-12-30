@@ -1,0 +1,27 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::AFCP",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::AFCP::Main": {
+   "IPTC": {"SubDirectory": {"TagTable": "Image::ExifTool::IPTC::Main"}},
+   "NOTES": "\nAFCP stands for AXS File Concatenation Protocol, and is a poorly designed\nprotocol for appending information to the end of files.  This can be used as\nan auxiliary technique to store IPTC information in images, but is\nincompatible with some file formats.\n\nExifTool will read and write (but not create) AFCP IPTC information in JPEG\nand TIFF images.\n\nSee\nL<http://web.archive.org/web/20080828211305/http://www.tocarte.com/media/axs_afcp_spec.pdf>\nfor the AFCP specification.\n    ",
+   "Nail": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "RawConv": "\n            pos($val) = 10;\n            my $start = ($val =~ /\\xff\\xd8\\xff/g) ? pos($val) - 3 : 18;\n            my $img = substr($val, $start);\n            return $self->ValidateImage(\\$img, $tag);\n        "
+   },
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::AFCP::ProcessAFCP"},
+   "PrVw": {
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "RawConv": "\n            pos($val) = 10;\n            my $start = ($val =~ /\\xff\\xd8\\xff/g) ? pos($val) - 3 : 18;\n            my $img = substr($val, $start);\n            return $self->ValidateImage(\\$img, $tag);\n        "
+   },
+   "TEXT": "Text"
+  },
+  "$Image::ExifTool::AFCP::VERSION": "1.10"
+ }
+}

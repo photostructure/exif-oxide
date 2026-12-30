@@ -4831,6 +4831,15 @@ pub fn process_trailers(
         apush(&path, s("Trailer"));
         apush(&path, s(dir_name));
         let result = match dir_name {
+            "AFCP" => {
+                require_module("Image::ExifTool::AFCP")?;
+                let scan = info.scan_for_trailer;
+                crate::afcp::process_afcp(et, data, &mut dir_info, scan)?
+            }
+            "FotoStation" => {
+                require_module("Image::ExifTool::FotoStation")?;
+                crate::fotostation::process_foto_station(et, data, &mut dir_info)?
+            }
             "PhotoMechanic" => {
                 require_module("Image::ExifTool::PhotoMechanic")?;
                 crate::photomechanic::process_photo_mechanic(et, data, &mut dir_info)?
@@ -4861,6 +4870,11 @@ pub fn process_trailers(
         let dir_len = dir_info.dir_len.unwrap_or(0);
         if !(result > 0 && dir_len != 0) {
             break;
+        }
+        if dir_len < 0 {
+            // (an AFCP trailer that says it starts inside a later one, which
+            //  Perl then reads again, maybe without end)
+            return unsupported(format!("{dir_name} trailer that starts after its end"));
         }
         offset += dir_len;
         let data_pos = dir_info.data_pos.unwrap_or(0);
@@ -6954,6 +6968,7 @@ fn load_module(module: &str) -> Result<(), PerlError> {
         ],
         "Image::ExifTool::GE" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::HP" | "Image::ExifTool::InfiRay" => &[],
+        "Image::ExifTool::AFCP" | "Image::ExifTool::FotoStation" => &[],
         "Image::ExifTool::Kodak" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::JVC" => &["Image::ExifTool::Exif"],
         "Image::ExifTool::Sanyo" => &["Image::ExifTool::Exif"],

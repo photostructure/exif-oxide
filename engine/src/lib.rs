@@ -5,6 +5,11 @@
 //! source order, each citing its sub. This crate never depends on the frozen
 //! engine in `src/` (no `TagValue`, registry, or `src/generated/`).
 
+/// Ports of AFCP.pm subs.
+mod afcp;
+/// AFCP trailers against vendored ExifTool.
+#[cfg(test)]
+mod afcp_tests;
 /// Ports of APP12.pm subs.
 pub mod app12;
 /// Ports of Apple.pm subs.
@@ -78,6 +83,11 @@ mod flir;
 /// FLIR.pm ports against vendored ExifTool.
 #[cfg(test)]
 mod flir_tests;
+/// Ports of FotoStation.pm subs.
+mod fotostation;
+/// FotoStation trailers against vendored ExifTool.
+#[cfg(test)]
+mod fotostation_tests;
 /// Ports of FujiFilm.pm subs.
 pub mod fujifilm;
 /// FujiFilm.pm's maker-note ports, and GE.pm's table, against vendored

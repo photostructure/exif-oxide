@@ -3,6 +3,7 @@
 //! that defines the table. The named subs table code calls are ported in
 //! the module of their Perl file (`crate::exif`, `crate::canon`, ...).
 
+mod afcp;
 mod apple;
 mod asf;
 mod bmp;
@@ -73,6 +74,7 @@ pub(crate) static HAND_PORTS: &[&[HandPort]] = &[
     mpeg::HAND_PORTS,
     h264::HAND_PORTS,
     matroska::HAND_PORTS,
+    afcp::HAND_PORTS,
 ];
 
 pub(crate) static CODE_PORTS: &[&[CodePort]] = &[

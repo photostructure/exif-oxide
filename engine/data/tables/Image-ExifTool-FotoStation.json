@@ -1,0 +1,79 @@
+{
+ "exiftool_version": "13.59",
+ "format": 1,
+ "hash_key_order": "sorted by code point; Perl does not define hash key order",
+ "package": "Image::ExifTool::FotoStation",
+ "load_time_calls": [],
+ "shared": {},
+ "vars": {
+  "%Image::ExifTool::FotoStation::Main": {
+   "1": {"Name": "IPTC", "SubDirectory": {"TagTable": "Image::ExifTool::IPTC::Main"}},
+   "2": {"Name": "SoftEdit", "SubDirectory": {"TagTable": "Image::ExifTool::FotoStation::SoftEdit"}},
+   "3": {
+    "Groups": {"2": "Preview"},
+    "Name": "ThumbnailImage",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "Writable": 1
+   },
+   "4": {
+    "Groups": {"2": "Preview"},
+    "Name": "PreviewImage",
+    "RawConv": "$self->ValidateImage(\\$val,$tag)",
+    "Writable": 1
+   },
+   "GROUPS": {"2": "Image"},
+   "NOTES": "\n        The following tables define information found in the FotoWare FotoStation\n        trailer.\n    ",
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::FotoStation::ProcessFotoStation"},
+   "WRITE_PROC": {"@sub": "Image::ExifTool::FotoStation::ProcessFotoStation"}
+  },
+  "%Image::ExifTool::FotoStation::SoftEdit": {
+   "0": {"Name": "OriginalImageWidth"},
+   "1": "OriginalImageHeight",
+   "11": {"Name": "CropRotation", "ValueConv": "-$val / 100", "ValueConvInv": "-$val * 100"},
+   "2": "ColorPlanes",
+   "3": {"Name": "XYResolution", "ValueConv": "$val / 1000", "ValueConvInv": "$val * 1000"},
+   "4": {
+    "Name": "Rotation",
+    "Notes": "\n            rotations are stored as degrees CCW * 100, but converted to degrees CW by\n            ExifTool\n        ",
+    "ValueConv": "$val ? 360 - $val / 100 : 0",
+    "ValueConvInv": "$val ? (360 - $val) * 100 : 0"
+   },
+   "6": {
+    "Name": "CropLeft",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "7": {
+    "Name": "CropTop",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "8": {
+    "Name": "CropRight",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "9": {
+    "Name": "CropBottom",
+    "PrintConv": "\"$val%\"",
+    "PrintConvInv": "$val=~tr/ %//d; $val",
+    "ValueConv": "$val / 1000",
+    "ValueConvInv": "$val * 1000"
+   },
+   "CHECK_PROC": {"@sub": "Image::ExifTool::CheckBinaryData"},
+   "FIRST_ENTRY": 0,
+   "FORMAT": "int32s",
+   "GROUPS": {"2": "Image"},
+   "PROCESS_PROC": {"@sub": "Image::ExifTool::ProcessBinaryData"},
+   "WRITABLE": 1,
+   "WRITE_PROC": {"@sub": "Image::ExifTool::WriteBinaryData"}
+  },
+  "$Image::ExifTool::FotoStation::VERSION": "1.04"
+ }
+}
