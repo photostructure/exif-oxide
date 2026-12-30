@@ -333,8 +333,8 @@ pub(crate) fn process_crw(et: &mut ExifTool, segment: Option<Vec<u8>>) -> Result
 
     // process trailers if they exist in CRW file (not in CIFF information!)
     if et.member(b"FILE_TYPE").to_bytes().as_ref() == b"CRW" {
-        if let Some(trailer) = identify_trailer(et, &mut data, 0)? {
-            process_trailers(et, &mut data, trailer)?;
+        if let Some(mut info) = identify_trailer(et, &mut data, 0)? {
+            process_trailers(et, &mut data, &mut info)?;
         }
     }
 

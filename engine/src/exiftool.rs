@@ -4734,7 +4734,19 @@ pub fn convert_file_name(et: &ExifTool, val: &[u8]) -> Result<Vec<u8>, PerlError
     Ok(val.to_vec())
 }
 
-/// `IdentifyTrailer($self, $raf, $offset)`: the type of the trailer that ends
+/// The trailer information that IdentifyTrailer returns and ProcessTrailers
+/// updates. (Its RAF is their `data` argument.)
+pub struct TrailerInfo {
+    /// `DirName`: the type of the trailer to read next.
+    pub dir_name: &'static str,
+    /// `Offset`: how far before the end of the file that trailer ends.
+    pub offset: i64,
+    /// `ScanForTrailer`: whether to search from the current file position for
+    /// the start of a trailer that isn't where it says.
+    pub scan_for_trailer: bool,
+}
+
+/// `IdentifyTrailer($self, $raf, $offset)`: the trailer that ends
 /// `offset` bytes before the end of the file, if any, for
 /// [`process_trailers`]. `data` is the `$raf` that isn't `$$self{RAF}`, if
 /// any (see [`the_raf`]).
@@ -4742,7 +4754,7 @@ pub fn identify_trailer(
     et: &mut ExifTool,
     data: &mut Option<RandomAccess>,
     offset: i64,
-) -> Result<Option<&'static str>, PerlError> {
+) -> Result<Option<TrailerInfo>, PerlError> {
     let process_google = et.member(b"ProcessGoogleTrailer").is_true();
     let raf = the_raf(et, data);
     let pos = raf.tell() as i64;
@@ -4762,8 +4774,14 @@ pub fn identify_trailer(
             }
         }
     }
-    raf.seek(pos, 0);
-    Ok(type_)
+    raf.seek(pos, 0); // restore original file position
+                      // (Perl returns no Offset, which ProcessTrailers takes for 0; only its own
+                      //  call has another one, and it keeps that itself)
+    Ok(type_.map(|dir_name| TrailerInfo {
+        dir_name,
+        offset: 0,
+        scan_for_trailer: false,
+    }))
 }
 
 /// `$$dirInfo{RAF}` in a sub that also reads embedded data: `data`, made
@@ -4778,24 +4796,32 @@ pub(crate) fn the_raf<'a>(
     }
 }
 
-/// `ProcessTrailers($self, $dirInfo)`, reading: the trailer `dir_name` at the
-/// end of the file, then each trailer before it. Leaves the file position and
-/// the byte order as they were. `data` is the `$raf` that isn't
-/// `$$self{RAF}`, if any. Perl returns false when a trailer can't be read
-/// before its start is known (AFCP, for one); those are Unsupported.
+/// `ProcessTrailers($self, $dirInfo)`, reading: the trailer `info` names, then
+/// each trailer before it. Leaves the file position and the byte order as they
+/// were. `data` is the `$raf` that isn't `$$self{RAF}`, if any. Returns false
+/// at a trailer whose start has to be searched for; `info` then names that
+/// trailer, for another call with `scan_for_trailer`.
 pub fn process_trailers(
     et: &mut ExifTool,
     data: &mut Option<RandomAccess>,
-    mut dir_name: &'static str,
-) -> Result<(), PerlError> {
-    let mut offset = 0;
+    info: &mut TrailerInfo,
+) -> Result<bool, PerlError> {
+    let mut offset = info.offset;
     let pos = the_raf(et, data).tell() as i64;
     let byte_order = (et.byte_order, et.byte_order_set);
+    let mut success = true;
     let path = et.member(b"PATH");
-    // ($$self{FileEnd} is only for trailers that aren't ported)
+    // get position of end of file
+    let raf = the_raf(et, data);
+    raf.seek(0, 2);
+    let file_end = raf.tell() as i64;
+    et.set_member(b"FileEnd", Scalar::Int(file_end));
     loop {
         // loop through all trailers
         the_raf(et, data).seek(pos, 0);
+        let dir_name = info.dir_name;
+        // (a new hash for each trailer: every sub that sets DirLen also sets
+        //  DataPos, the only element that Perl keeps from the one before)
         let mut dir_info = DirInfo {
             dir_name: Some(dir_name.into()),
             offset: Some(offset), // set offset from end of file
@@ -4827,6 +4853,11 @@ pub fn process_trailers(
             items.borrow_mut().pop();
             items.borrow_mut().pop();
         }
+        if result < 0 {
+            // can't continue if we must scan for this trailer
+            success = false;
+            break;
+        }
         let dir_len = dir_info.dir_len.unwrap_or(0);
         if !(result > 0 && dir_len != 0) {
             break;
@@ -4838,8 +4869,8 @@ pub fn process_trailers(
             break;
         }
         // look for next trailer
-        dir_name = match identify_trailer(et, data, offset)? {
-            Some(next) => next,
+        info.dir_name = match identify_trailer(et, data, offset)? {
+            Some(next) => next.dir_name,
             // process Google trailer after all others if necessary and not done already
             None if et.member(b"ProcessGoogleTrailer").is_true() => "Google",
             None => break,
@@ -4847,7 +4878,8 @@ pub fn process_trailers(
     }
     (et.byte_order, et.byte_order_set) = byte_order; // restore original byte order
     the_raf(et, data).seek(pos, 0); // restore original file position
-    Ok(())
+    info.offset = offset; // return offset from EOF to start of first trailer
+    Ok(success)
 }
 
 /// `JpegMarkerName($marker)`
@@ -5157,6 +5189,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
     let mut next_seg_pos: i64 = 0;
     let mut success = false;
     let mut want_trailer = false;
+    let mut trail_info: Option<TrailerInfo> = None;
     let mut found_sos = false;
     let mut got_size = false;
     // (@iccChunk: one slot for each value of the one-byte chunk number)
@@ -5382,13 +5415,22 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
             }
             // we are here because we are looking for trailer information
             // (a preview or the Leica trailer: SOS returns Unsupported for the
-            //  files that would set $wantTrailer or $trailInfo for another reason)
+            //  files that would set $wantTrailer for another reason)
             if want_trailer {
                 if et.member(b"PreviewImageStart").is_true() {
                     find_trailer_preview(et, &mut data)?;
                 } else if hget(&options, b"ExtractEmbedded").is_true() {
                     return unsupported("JPEG trailer scan");
                 }
+            }
+            // process trailer now or finish processing trailers
+            // and scan for AFCP if necessary
+            let mut from_end = 0;
+            if let Some(mut info) = trail_info.take() {
+                info.scan_for_trailer = true; // scan now if necessary
+                process_trailers(et, &mut data, &mut info)?;
+                // save offset from end of file to start of first trailer
+                from_end = info.offset;
             }
             let trailer = et.member(b"LeicaTrailer");
             if trailer.is_true() {
@@ -5400,7 +5442,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 let raf = the_raf(et, &mut data);
                 let pos = raf.tell() as i64;
                 raf.seek(0, 2);
-                let len = raf.tell() as i64 - pos;
+                let len = raf.tell() as i64 - pos - from_end;
                 hset(&trailer, b"TrailPos", Scalar::Int(pos));
                 hset(&trailer, b"TrailLen", Scalar::Int(len));
                 crate::panasonic::process_leica_trailer(et)?;
@@ -5485,8 +5527,13 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 }
             }
             if fast == 0 {
-                if let Some(trailer) = identify_trailer(et, &mut data, 0)? {
-                    process_trailers(et, &mut data, trailer)?;
+                trail_info = identify_trailer(et, &mut data, 0)?;
+                if let Some(info) = &mut trail_info {
+                    // process trailers (keep trailInfo to finish processing later
+                    // only if we can't finish without scanning from JPEG EOF)
+                    if process_trailers(et, &mut data, info)? {
+                        trail_info = None;
+                    }
                 }
                 let start = et.member(b"PreviewImageStart");
                 if want_trailer && start.is_true() {
@@ -5518,7 +5565,7 @@ pub fn process_jpeg(et: &mut ExifTool, dir_info: &mut DirInfo) -> Result<i64, Pe
                 {
                     return unsupported("JPEG trailer scan");
                 }
-                if want_trailer {
+                if trail_info.is_some() || want_trailer {
                     continue;
                 }
             }
@@ -6623,9 +6670,11 @@ pub fn do_process_tiff(
     }
     // process information in recognized trailers
     if raf {
-        if let Some(trailer) = identify_trailer(et, &mut None, 0)? {
-            // (ScanForTrailer is only for trailers that aren't ported)
-            process_trailers(et, &mut None, trailer)?;
+        if let Some(mut info) = identify_trailer(et, &mut None, 0)? {
+            // scan to find AFCP if necessary (Note: we are scanning
+            // from a random file position in the TIFF)
+            info.scan_for_trailer = true;
+            process_trailers(et, &mut None, &mut info)?;
         }
     }
     // update FileType if necessary now that we know more about the file
